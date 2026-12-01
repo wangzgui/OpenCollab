@@ -1,0 +1,86 @@
+........................................................................ [  0%]
+........................................................................ [  1%]
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+..............................................F
+=================================== FAILURES ===================================
+_ test_factory_traced_snapshot_runs_workflows_with_independent_observation[False-authored] _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_factory_traced_snapshot_r0')
+native_requests = ([{'max_tokens': 128, 'messages': [{'content': 'Read the local marker when requested.', 'role': 'system'}, {'content':...perature': 0.35, ...}], [<openai.AsyncOpenAI object at 0x7552095621d0>, <openai.AsyncOpenAI object at 0x7552094b5b50>])
+workflow = 'authored', observed = False
+
+    @pytest.mark.parametrize("workflow", ["authored", "authored-error", "registered"])
+    @pytest.mark.parametrize("observed", [False, True])
+    async def test_factory_traced_snapshot_runs_workflows_with_independent_observation(
+        tmp_path, native_requests, workflow, observed,
+    ):
+        requests, clients = native_requests
+        source_events, branch_events = [], []
+        source, config = _factory(tmp_path, source_events)
+        tracer, bus = config.tracer, config.event_bus
+        branch = None
+        try:
+            await source.add_user_message("Prepare the source")
+            assert await source.run_loop() == "PARENT_READY"
+            await source.add_user_message("Resume this turn after snapshotting")
+            await source.enqueue_auto_save()
+            source_trace = _trace_lines(tracer)
+            source_saved = _saved_files(source)
+            source_event_count = len(source_events)
+            source_tokens = source.used_tokens
+            branch = snapshot_session(source, **({"event_sink": branch_events.append} if observed else {}))
+            assert branch.tracer is None
+            assert branch.auto_save_path is None
+            authored = branch.agent.find_tool("manage_workflow")
+            registered = branch.agent.find_tool("run_workflow")
+            assert authored._config is registered._config
+            assert authored is branch.runner._initial_agent_tools[-2]
+            assert registered is branch.runner._initial_agent_tools[-1]
+            copied = authored._config
+            assert copied is not config
+            assert copied.tracer is None
+            assert copied.event_bus.subscribers == ()
+            assert copied.event_bus is not bus
+            assert copied.model_settings() == config.model_settings()
+            assert copied.model_settings("reader") == config.model_settings("reader")
+            for name in vars(config).keys() - {"tracer", "event_bus"}:
+                assert getattr(copied, name) == getattr(config, name)
+            copied.thinking_params["metadata"]["labels"].append("branch")
+            copied.model_routes["reader"]["model"] = "gpt-4o-mini"
+            assert config.thinking_params["metadata"]["labels"] == ["source"]
+            assert config.model_routes["reader"]["model"] == "gpt-4o"
+            assert config.tracer is tracer
+            assert config.event_bus is bus
+    
+            await branch.env.write_file("marker.txt", "BRANCH_MARKER")
+            assert await branch.run_loop() == "PARENT_READY"
+            await branch.add_user_message("Run the workflow")
+            runtime = ToolRuntime(branch.env, None, None)
+            if workflow.startswith("authored"):
+                launched = json.loads(await authored.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 20_000,
+                    "args": {"fail": workflow == "authored-error"},
+                }, runtime))
+                finished = json.loads(await authored.execute_with_runtime({
+                    "action": "wait", "id": launched["id"], "timeout": 15,
+                }, runtime))
+                if workflow == "authored-error":
+                    assert finished["status"] == "failed", finished
+                    assert "authored failure after native child" in finished["result"]["reason"]
+                else:
+>                   assert finished["status"] == "completed", finished
+E                   AssertionError: {'artifacts': '/tmp/pytest-of-root/pytest-9/test_factory_traced_snapshot_r0/snapshot-te2sf3f6/.opencollab/child-runs/c...a09877d4c01838568b4d01b200b', 'id': 'child-3e8a8a09877d4c01838568b4d01b200b', 'result': None, 'status': 'running', ...}
+E                   assert 'running' == 'completed'
+E                     
+E                     - completed
+E                     + running
+
+tests/agents/test_session_snapshot_observation.py:213: AssertionError
+=========================== short test summary info ============================
+FAILED tests/agents/test_session_snapshot_observation.py::test_factory_traced_snapshot_runs_workflows_with_independent_observation[False-authored]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 550 passed in 204.24s (0:03:24)

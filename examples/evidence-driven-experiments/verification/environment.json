@@ -1,0 +1,31 @@
+{
+  "python": "3.11.14 (main, Dec  9 2025, 19:02:23) [Clang 21.1.4 ]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.27",
+  "model_api": "not configured or called",
+  "transport_in_acceptance": "scripted TEST ONLY; real framework and sandbox",
+  "versions": {
+    "opencollab": "0.9.6",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "pytest": "9.0.3",
+    "openai": "2.36.0",
+    "anthropic": "1.12.1"
+  },
+  "docker": {
+    "ServerVersion": "29.10.1",
+    "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+    "OSType": "linux",
+    "Driver": "overlay2",
+    "CgroupVersion": "2",
+    "SecurityOptions": [
+      "name=seccomp,profile=builtin",
+      "name=cgroupns"
+    ],
+    "MemoryLimit": true,
+    "SwapLimit": false,
+    "PidsLimit": true,
+    "CpuCfsQuota": true
+  },
+  "current_worker_image": "sha256:58140d138a137e4605b5687dc2ba942a7f873c09af9e93bcc7dcca537824f7ae"
+}

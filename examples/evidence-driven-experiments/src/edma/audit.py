@@ -1,0 +1,26 @@
+def verify_audit(payload, available: set[str], deterministic_passed: bool):
+    if (
+        not isinstance(payload, dict)
+        or payload.get("verdict") not in {"PASS", "REJECT", "INSUFFICIENT_EVIDENCE"}
+        or not payload.get("findings")
+    ):
+        return {
+            "verdict": "INSUFFICIENT_EVIDENCE",
+            "findings": [],
+            "next_action": "Auditor did not submit a valid assessment",
+        }
+    for finding in payload["findings"]:
+        citations = finding.get("evidence", [])
+        if not finding.get("claim") or not citations or not set(citations).issubset(available):
+            return {
+                "verdict": "INSUFFICIENT_EVIDENCE",
+                "findings": [],
+                "next_action": "Missing or unknown evidence reference",
+            }
+    if payload["verdict"] == "PASS" and not deterministic_passed:
+        return {
+            **payload,
+            "verdict": "REJECT",
+            "next_action": "Deterministic verification failed; an LLM cannot override it",
+        }
+    return payload

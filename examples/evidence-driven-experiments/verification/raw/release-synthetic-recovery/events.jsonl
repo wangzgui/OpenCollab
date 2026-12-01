@@ -1,0 +1,16 @@
+{"mode": "multi", "split_id": "c953ff41b7f9adc2a34a880c5fe6abf5c8ed55807941c072d4c015b0069eb862", "time": 1796121372.9548793, "type": "initialized"}
+{"experiment": "e001", "parents": [], "proposal": "4061666efee0209783846a304d4e3376afc880b286c814355b8225600e1c5b03", "time": 1796121373.0481393, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e001", "passed": false, "time": 1796121380.3222325, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e001", "time": 1796121380.466412, "type": "audit_completed", "verdict": "REJECT"}
+{"attempt": 1, "experiment": "e001", "passed": true, "time": 1796121391.0659566, "type": "experiment_executed"}
+{"attempt": 1, "experiment": "e001", "time": 1796121391.2781143, "type": "audit_completed", "verdict": "PASS"}
+{"experiment": "e001", "status": "accepted", "time": 1796121391.2830465, "type": "experiment_completed", "value": 0.5416666666666666}
+{"experiment": "e002", "parents": ["e001"], "proposal": "b8082557af507c8ea741122f24a108ac2270a5c42f9e1aa084d02d8cb7ac83ca", "time": 1796121391.3769262, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e002", "passed": true, "time": 1796121399.3302536, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e002", "time": 1796121399.498151, "type": "audit_completed", "verdict": "PASS"}
+{"experiment": "e002", "status": "accepted", "time": 1796121399.503322, "type": "experiment_completed", "value": 0.8541666666666666}
+{"experiment": "e003", "parents": ["e002"], "proposal": "6f685a634938fa7f81382e4f55cfc9e0fd5ef9d069885a87ee1e6cbb3a31f5ad", "time": 1796121399.614989, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e003", "passed": true, "time": 1796121407.5252097, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e003", "time": 1796121407.7217908, "type": "audit_completed", "verdict": "PASS"}
+{"experiment": "e003", "status": "accepted", "time": 1796121407.72619, "type": "experiment_completed", "value": 0.9166666666666666}
+{"code_sha256": "f618f3c4bf30e20f20136b7858bc401067615a96e495d9e1c8c55b3333305dad", "experiment": "e003", "time": 1796121407.7313912, "type": "selection_frozen"}

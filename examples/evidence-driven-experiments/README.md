@@ -1,0 +1,200 @@
+# Evidence-Driven Multi-Agent Experiment System
+
+A controlled, evidence-preserving tabular experiment application built on **real
+OpenCollab Workflow and Session primitives**. The application lives in this fork's
+`examples/evidence-driven-experiments/`; the framework core remains unchanged from
+`0d041faca476124d27f9e1d8ce9090decbfc166b` (OpenCollab 0.9.6).
+
+[中文说明](README.zh-CN.md) · [Design and contracts](docs/design.md) ·
+[Validation record](verification/README.md)
+
+## Current delivery boundary
+
+The full multi-experiment control loop is implemented, including data profiling,
+planning contracts, generated pipeline submission, real Docker execution,
+deterministic verification, evidence-linked auditing, one repair per experiment,
+history-dependent planning, selection and final evaluation. Single and multi modes
+share the Controller, Runner, Validator, repository and total resource limits.
+
+**No remote model API is configured or invoked.** Offline acceptance uses a
+clearly labeled scripted transport in `tests/`, while running actual OpenCollab
+sessions and actual sandboxed scikit-learn jobs. It verifies software behavior,
+not LLM planning quality, auditor reasoning quality or multi-agent superiority.
+Test doubles are never used as a production execution fallback.
+
+## Supported scope
+
+- CSV tabular input, target column, task description and optional unlabeled test CSV.
+- Classification: accuracy, balanced accuracy, weighted F1; binary ROC AUC.
+- Regression: RMSE, MAE, R².
+- Random train/validation/final-holdout split; classification is stratified.
+- Numeric/categorical features, missing-value handling and generated sklearn
+  mean/median imputation, optional standard scaling, degree-1/2 numeric feature
+  expansion and explicit feature subsets inside a Pipeline. Categorical encoding
+  follows a fixed missing-value/one-hot protocol.
+- Candidate families: dummy reference, linear, random forest and extra trees;
+  at most 200 trees, no exhaustive hyperparameter search.
+- Small local tasks: up to 200 features, input file <=100 MiB; profiling is
+  bounded to 100,000 development rows. No time/group split support in this version.
+
+Inputs whose target/split requirements cannot be satisfied are rejected explicitly.
+Identical feature rows spanning evaluation partitions are reported for semantic
+review. Repeated measurements may require a future group-aware protocol; duplicate
+features alone do not prove leakage.
+
+## Installation (Linux or WSL2 Linux)
+
+From a clone of [the application fork](https://github.com/wangzgui/OpenCollab):
+
+```bash
+git switch feat/evidence-driven-experiments
+uv sync --locked --extra dev --python 3.11
+. .venv/bin/activate
+uv pip install -e 'examples/evidence-driven-experiments[test]'
+cd examples/evidence-driven-experiments
+python scripts/check_framework.py
+```
+
+For the exact recorded controller/test dependencies, run `uv pip sync
+requirements-test.lock` from this directory with that virtual environment active.
+Use an isolated environment; do not install them into the system Python.
+Native Windows Python is not a supported OpenCollab execution host. Keep runtime
+environments and large Docker data on the Linux filesystem when using WSL2.
+
+## Build the trusted worker image
+
+With a running Linux Docker engine:
+
+```bash
+docker build -t edma-worker:0.1 docker
+python -m edma.cli doctor
+```
+
+Image building downloads trusted dependencies and can use network access.
+**Candidate containers always use `--network=none`.** The image does not contain
+the Controller, labels for evaluation, credentials or an LLM client configuration.
+
+The optional `scripts/start-test-docker.sh` starts an isolated test engine from
+official Docker binaries using caller-specified paths. It exposes a private Unix
+socket, no TCP endpoint and no bridge. For this optional engine, trusted image
+building needs `docker build --network=host ...`. Do not use host networking for
+candidates. Stop the test engine after use; it is not a production service.
+
+## Input and offline commands
+
+```bash
+python -m edma.cli make-fixtures /tmp/edma-fixtures
+python -m edma.cli profile /tmp/edma-fixtures/synthetic.json --output /tmp/edma-profile
+```
+
+Fixtures include synthetic data and the Iris/Diabetes datasets bundled with
+scikit-learn; the command does not download a dataset. Their upstream attribution
+is available in `sklearn.datasets.load_iris().DESCR` and `load_diabetes().DESCR`.
+Generated CSVs and private run data should stay out of Git history.
+
+Minimal task JSON, with data paths relative to the JSON file:
+
+```json
+{
+  "csv": "train.csv",
+  "test_csv": "test.csv",
+  "target": "label",
+  "description": "Compare compact pipelines with a reproducible validation protocol",
+  "kind": "classification",
+  "metric": "accuracy",
+  "mode": "multi",
+  "seed": 42,
+  "limits": {
+    "max_experiments": 3,
+    "repair_attempts": 1,
+    "max_failures": 2,
+    "total_tokens": 60000,
+    "stage_tokens": 8000,
+    "max_steps": 12,
+    "max_cost": 1.0,
+    "wall_seconds": 900,
+    "execution_seconds": 60,
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids": 64
+  }
+}
+```
+
+`test_csv` is optional and must contain exactly the feature columns without target.
+Use `kind=regression, metric=rmse` for a regression task. A final holdout is kept
+separate from adaptive validation even when an external unlabeled test is supplied.
+External predictions also produce `final-external.submission.csv`, with row identity
+and the original target label names restored for classification.
+
+Run the **test-only** end-to-end acceptance harness, without any model API:
+
+```bash
+python tests/run_offline_acceptance.py /tmp/edma-fixtures/synthetic.json \
+  --mode multi --output /tmp/edma-acceptance-multi
+python tests/run_offline_acceptance.py /tmp/edma-fixtures/synthetic.json \
+  --mode single --output /tmp/edma-acceptance-single
+python -m edma.cli inspect /tmp/edma-acceptance-multi
+python -m edma.cli reproduce /tmp/edma-acceptance-multi --output /tmp/edma-reproduced
+python tests/run_offline_acceptance.py /tmp/edma-fixtures/synthetic.json \
+  --mode multi --inject-first-error --output /tmp/edma-recovery-test
+```
+
+Output directories must not already exist. This prevents overwriting prior evidence.
+The application API is `edma.workflow.run_with_opencollab(task, root, llm=..., pricing=...)`.
+It requires an explicitly supplied transport and pricing; `llm=None` is rejected.
+Provider/endpoint setup is intentionally deferred until the user chooses a model,
+service and budget. There is no implicit paid-provider fallback or API environment file.
+
+## Tests
+
+```bash
+pytest tests -q
+EDMA_DOCKER_TESTS=1 pytest tests -q
+ruff check src tests scripts
+```
+
+The first command explicitly skips Docker tests. The second requires real Docker
+and fails if its image, daemon or isolation is unavailable. Keep the two outcomes
+separate. The real-framework integration tests require the pinned Linux installation.
+
+## Repository and reports
+
+Each run contains:
+
+- `summary.json`, `report.md`: application outcome, comparisons, failure analysis,
+  selection, final evaluation, versions, limits and cost-estimate caveats.
+- `events.jsonl`: iteration decisions, plan rejections, attempts, audits and stop reason.
+- `registry.json`, `artifacts/`: immutable published cards, source, parameters,
+  predictions, serialized models, validation, audit and selection references.
+- `private-data/`: split protocol, feature partitions and encoded labels; never
+  exposed to agents or mounted wholesale into candidate containers.
+- `executions/`: exact inputs, trusted worker, raw stdout/stderr and Runner records.
+- `opencollab/`: native workflow manifest, per-session history and trace.
+
+The host never deserializes candidate joblib/pickle models. They are evidence
+artifacts; reproduction re-runs the frozen source in the same worker image.
+Keep the complete private run directory and cached recorded image for reproduction;
+the public evidence extracts in `verification/raw/` intentionally omit private inputs/models.
+SHA-256 identifies the exact code/data crossing the execution and publication
+boundaries. It detects post-verification changes, not scientific truth.
+
+## Limitations and next research phase
+
+No scientific comparison of real models/agents has been performed. Scripted token
+counters in acceptance runs are fixture counters, not measured provider billing.
+Cost authorization conservatively uses the larger configured token rate; usage
+not reported by a transport cannot be recovered. Limits prevent further requests,
+but cannot guarantee an exact provider invoice ceiling for in-flight requests.
+
+Code-policy checks constrain pipeline builders; they are not a Python sandbox or
+a proof against every leakage path. The OS boundary is Docker, verified separately.
+Containers share the host kernel and are not a defense against kernel exploits.
+Auditors can still be wrong, especially when roles use the same model.
+Single mode is a self-review baseline and makes no claim of independent auditing.
+
+Selection uses adaptive validation; final holdout results are never sent back for
+another planning round. A failed final evaluation remains a failed final evaluation.
+Runs are immutable and inspectable; automatic crash-resume is not implemented.
+Five-task repeated comparisons, ablations, an evidence-backed upstream issue and
+its validated framework improvement belong to the next research phase.

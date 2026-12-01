@@ -1,0 +1,14 @@
+{"mode": "single", "split_id": "c953ff41b7f9adc2a34a880c5fe6abf5c8ed55807941c072d4c015b0069eb862", "time": 1796121536.9037864, "type": "initialized"}
+{"experiment": "e001", "parents": [], "proposal": "4061666efee0209783846a304d4e3376afc880b286c814355b8225600e1c5b03", "time": 1796121536.9420342, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e001", "passed": true, "time": 1796121544.659677, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e001", "time": 1796121544.7282481, "type": "audit_completed", "verdict": "PASS"}
+{"experiment": "e001", "status": "accepted", "time": 1796121544.7338736, "type": "experiment_completed", "value": 0.5416666666666666}
+{"experiment": "e002", "parents": ["e001"], "proposal": "b8082557af507c8ea741122f24a108ac2270a5c42f9e1aa084d02d8cb7ac83ca", "time": 1796121544.7499292, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e002", "passed": true, "time": 1796121553.343706, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e002", "time": 1796121553.4276953, "type": "audit_completed", "verdict": "PASS"}
+{"experiment": "e002", "status": "accepted", "time": 1796121553.4365635, "type": "experiment_completed", "value": 0.8541666666666666}
+{"experiment": "e003", "parents": ["e002"], "proposal": "6f685a634938fa7f81382e4f55cfc9e0fd5ef9d069885a87ee1e6cbb3a31f5ad", "time": 1796121553.461112, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e003", "passed": true, "time": 1796121563.1411552, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e003", "time": 1796121563.2192957, "type": "audit_completed", "verdict": "PASS"}
+{"experiment": "e003", "status": "accepted", "time": 1796121563.2265232, "type": "experiment_completed", "value": 0.9166666666666666}
+{"code_sha256": "f618f3c4bf30e20f20136b7858bc401067615a96e495d9e1c8c55b3333305dad", "experiment": "e003", "time": 1796121563.3045158, "type": "selection_frozen"}

@@ -1,0 +1,172 @@
+[
+  {
+    "run": "release-synthetic-single",
+    "mode": "single",
+    "kind": "classification",
+    "application_success": true,
+    "experiments": 3,
+    "attempts": 3,
+    "tokens": 1200,
+    "validation": [
+      0.5416666666666666,
+      0.8541666666666666,
+      0.9166666666666666
+    ],
+    "final": {
+      "holdout": {
+        "checks": {
+          "artifacts_complete": true,
+          "class_domain": true,
+          "code_identity": true,
+          "declared_configuration": true,
+          "execution_success": true,
+          "finite_predictions": true,
+          "pipeline_builder_policy": true,
+          "prediction_shape": true,
+          "row_alignment": true,
+          "sandbox_verified": true,
+          "split_disjoint": true,
+          "valid_probabilities": true
+        },
+        "error_analysis": {
+          "confusion_matrix": [
+            [
+              24,
+              2
+            ],
+            [
+              1,
+              21
+            ]
+          ],
+          "errors": 3
+        },
+        "metric": "accuracy",
+        "partition": "holdout",
+        "passed": true,
+        "value": 0.9375,
+        "warnings": [
+          "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+        ]
+      }
+    },
+    "versions": {
+      "evidence-driven-experiments": "0.1.0",
+      "numpy": "2.4.6",
+      "opencollab": "0.9.6",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  {
+    "run": "release-synthetic-recovery",
+    "mode": "multi",
+    "kind": "classification",
+    "application_success": true,
+    "experiments": 3,
+    "attempts": 4,
+    "tokens": 1360,
+    "validation": [
+      0.5416666666666666,
+      0.8541666666666666,
+      0.9166666666666666
+    ],
+    "final": {
+      "holdout": {
+        "checks": {
+          "artifacts_complete": true,
+          "class_domain": true,
+          "code_identity": true,
+          "declared_configuration": true,
+          "execution_success": true,
+          "finite_predictions": true,
+          "pipeline_builder_policy": true,
+          "prediction_shape": true,
+          "row_alignment": true,
+          "sandbox_verified": true,
+          "split_disjoint": true,
+          "valid_probabilities": true
+        },
+        "error_analysis": {
+          "confusion_matrix": [
+            [
+              24,
+              2
+            ],
+            [
+              1,
+              21
+            ]
+          ],
+          "errors": 3
+        },
+        "metric": "accuracy",
+        "partition": "holdout",
+        "passed": true,
+        "value": 0.9375,
+        "warnings": [
+          "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+        ]
+      }
+    },
+    "versions": {
+      "evidence-driven-experiments": "0.1.0",
+      "numpy": "2.4.6",
+      "opencollab": "0.9.6",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  {
+    "run": "release-diabetes-multi",
+    "mode": "multi",
+    "kind": "regression",
+    "application_success": true,
+    "experiments": 3,
+    "attempts": 3,
+    "tokens": 1200,
+    "validation": [
+      75.6392051783995,
+      51.10314502902913,
+      54.15247390781956
+    ],
+    "final": {
+      "holdout": {
+        "checks": {
+          "artifacts_complete": true,
+          "code_identity": true,
+          "declared_configuration": true,
+          "execution_success": true,
+          "finite_predictions": true,
+          "pipeline_builder_policy": true,
+          "prediction_shape": true,
+          "row_alignment": true,
+          "sandbox_verified": true,
+          "split_disjoint": true
+        },
+        "error_analysis": {
+          "absolute_error_quantiles": [
+            35.355083943348774,
+            88.55118367165306,
+            152.034861941439
+          ],
+          "mean_residual": 7.864865816962469
+        },
+        "metric": "rmse",
+        "partition": "holdout",
+        "passed": true,
+        "value": 54.03085309500451,
+        "warnings": [
+          "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+        ]
+      }
+    },
+    "versions": {
+      "evidence-driven-experiments": "0.1.0",
+      "numpy": "2.4.6",
+      "opencollab": "0.9.6",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1"
+    }
+  }
+]
