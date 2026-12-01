@@ -1,0 +1,56 @@
+import sklearn
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder, PolynomialFeatures
+from sklearn.linear_model import LogisticRegression
+
+def build_pipeline(frame, card, kind, seed):
+    # Identify numeric and categorical columns
+    numeric_cols = frame.select_dtypes(include=['int64', 'float64']).columns.tolist()
+    categorical_cols = frame.select_dtypes(include=['object', 'category', 'string']).columns.tolist()
+    
+    # Remove 'signal' from numeric columns as per hypothesis
+    if 'signal' in numeric_cols:
+        numeric_cols.remove('signal')
+    
+    # Create numeric preprocessing pipeline
+    numeric_pipeline = Pipeline([
+        ('impute', SimpleImputer(strategy=card['preprocessing']['numeric_imputation'], keep_empty_features=True)),
+        ('scale', StandardScaler() if card['preprocessing']['scaling'] == 'standard' else 'passthrough'),
+        ('features', PolynomialFeatures(degree=card['preprocessing']['polynomial_degree'], include_bias=False) 
+         if card['preprocessing']['polynomial_degree'] > 1 else 'passthrough')
+    ])
+    
+    # Create categorical preprocessing pipeline
+    categorical_pipeline = Pipeline([
+        ('impute', SimpleImputer(strategy='most_frequent', keep_empty_features=True)),
+        ('encode', OneHotEncoder(handle_unknown='ignore', sparse_output=False))
+    ])
+    
+    # Create column transformer
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ('numeric', numeric_pipeline, numeric_cols),
+            ('categorical', categorical_pipeline, categorical_cols)
+        ],
+        remainder='drop'
+    )
+    
+    # Create model based on card specification
+    if card['model'] == 'linear':
+        model = LogisticRegression(
+            C=card['parameters']['C'],
+            random_state=seed,
+            max_iter=1000
+        )
+    else:
+        raise ValueError(f"Unsupported model type: {card['model']}")
+    
+    # Create final pipeline
+    pipeline = Pipeline([
+        ('preprocess', preprocessor),
+        ('model', model)
+    ])
+    
+    return pipeline

@@ -1,0 +1,169 @@
+{
+  "model": "glm-4.5-air",
+  "settings": {
+    "model": "glm-4.5-air",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+    "thinking": false,
+    "temperature": 0.0,
+    "max_output_tokens": 512,
+    "timeout_seconds": 90.0,
+    "provider": "openai",
+    "wire_protocol": "chat_completions",
+    "tool_choice_policy": "auto; none requests omit tools",
+    "native_config": {
+      "wire_protocol": "chat_completions",
+      "thinking": false,
+      "thinking_params": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "temperature": 0.0,
+      "max_output_tokens": 512,
+      "context_window": 128000,
+      "llm_timeout": 90.0,
+      "llm_connect_timeout": 15,
+      "llm_max_retries": 0,
+      "llm_stream_chat": false,
+      "provider_error_time_budget": 0
+    },
+    "pricing": {
+      "input_per_million": 1.2,
+      "output_per_million": 8.0,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)",
+      "currency": "CNY"
+    }
+  },
+  "checks": [
+    {
+      "name": "plain_text",
+      "passed": true,
+      "response": "EDMA_OK",
+      "provider_model": "glm-4.5-air"
+    },
+    {
+      "name": "function_calling",
+      "passed": true,
+      "calls": [
+        {
+          "id": "call_-7023751849568105047",
+          "type": "function",
+          "function": {
+            "name": "add",
+            "arguments": "{\"a\":2,\"b\":3}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_round_trip",
+      "passed": true,
+      "response": "\n5"
+    },
+    {
+      "name": "sdk_structured_output",
+      "passed": true,
+      "output": {
+        "status": "ok",
+        "number": 5
+      }
+    }
+  ],
+  "scope": "text, function, continuation and SDK schema",
+  "thinking_enabled": "not exercised: initial pilot deliberately disables thinking",
+  "strict_json_schema_response_format": "not exercised: application uses SDK structured tool submission",
+  "completed": true,
+  "usage": {
+    "authorization": {
+      "smoke": 30000,
+      "pilot": 120000
+    },
+    "calls": [
+      {
+        "id": "f45f6c4592b14db69f884ade08dbd006",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma-mvp/live-v01/protocol-probe",
+        "status": "settled",
+        "reserved_tokens": 1881,
+        "charged_tokens": 20,
+        "started_unix": 1796130073.6611717,
+        "stage": "probe-text",
+        "provider_model": "glm-4.5-air",
+        "seconds": 2.769930922999947,
+        "list_price_estimate_cny": 1.12e-05,
+        "finished_unix": 1796130076.4389598,
+        "usage": {
+          "input_tokens": 16,
+          "output_tokens": 4,
+          "reasoning_tokens": null,
+          "cache_read_tokens": 15,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "2c9e06a503124c8bae2067f63386fc53",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma-mvp/live-v01/protocol-probe",
+        "status": "settled",
+        "reserved_tokens": 2398,
+        "charged_tokens": 227,
+        "started_unix": 1796130076.4561293,
+        "stage": "probe-function",
+        "provider_model": "glm-4.5-air",
+        "seconds": 1.0205083959999683,
+        "list_price_estimate_cny": 0.00019848,
+        "finished_unix": 1796130077.4808187,
+        "usage": {
+          "input_tokens": 190,
+          "output_tokens": 37,
+          "reasoning_tokens": null,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "f3ae87f7cc9741529a3129120fc9a368",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma-mvp/live-v01/protocol-probe",
+        "status": "settled",
+        "reserved_tokens": 3050,
+        "charged_tokens": 87,
+        "started_unix": 1796130077.498073,
+        "stage": "probe-tool-continuation",
+        "provider_model": "glm-4.5-air",
+        "seconds": 0.7347889010000017,
+        "list_price_estimate_cny": 7.064e-05,
+        "finished_unix": 1796130078.237472,
+        "usage": {
+          "input_tokens": 84,
+          "output_tokens": 3,
+          "reasoning_tokens": null,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "05cc8ce90dea47118c1f59a17e60c793",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma-mvp/live-v01/protocol-probe",
+        "status": "settled",
+        "reserved_tokens": 3317,
+        "charged_tokens": 345,
+        "started_unix": 1796130078.2820957,
+        "stage": "probe-sdk-schema",
+        "provider_model": "glm-4.5-air",
+        "seconds": 0.8742338609999933,
+        "list_price_estimate_cny": 0.00027608000000000005,
+        "finished_unix": 1796130079.1603057,
+        "usage": {
+          "input_tokens": 322,
+          "output_tokens": 23,
+          "reasoning_tokens": null,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 679
+  }
+}

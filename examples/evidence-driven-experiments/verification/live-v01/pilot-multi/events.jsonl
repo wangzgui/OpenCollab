@@ -1,0 +1,23 @@
+{"mode": "multi", "split_id": "d105bb7605193b31e2ae6a2dbd94fae3995a9579cf1e683e158ae1a85e8eaf53", "time": 1796134100.0487275, "type": "initialized"}
+{"experiment": "e001", "parents": [], "proposal": "ffaa05e189aab28aab959e5d0e179dc7c0653dc05fb44bac4eb08e7fa6496fc3", "time": 1796134110.016646, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e001", "passed": false, "time": 1796134117.021226, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e001", "reason": "deterministic_verification_failed", "time": 1796134117.0257833, "type": "llm_audit_skipped"}
+{"attempt": 0, "experiment": "e001", "origin": "controller_deterministic", "time": 1796134117.0317972, "type": "audit_completed", "verdict": "REJECT"}
+{"attempt": 1, "experiment": "e001", "passed": true, "time": 1796134134.470576, "type": "experiment_executed"}
+{"attempt": 1, "experiment": "e001", "origin": "llm", "time": 1796134141.2503047, "type": "audit_completed", "verdict": "PASS"}
+{"experiment": "e001", "status": "accepted", "time": 1796134141.253925, "type": "experiment_completed", "value": 0.19484585741811175}
+{"experiment": "e002", "parents": ["e001"], "proposal": "9aeda7080a789dce2a2755145a3c0ddc5bb47fbd7125e208c40f0dcbb4e93996", "time": 1796134146.633342, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e002", "passed": false, "time": 1796134154.9896128, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e002", "reason": "deterministic_verification_failed", "time": 1796134154.9929054, "type": "llm_audit_skipped"}
+{"attempt": 0, "experiment": "e002", "origin": "controller_deterministic", "time": 1796134154.9963934, "type": "audit_completed", "verdict": "REJECT"}
+{"attempt": 1, "experiment": "e002", "passed": true, "time": 1796134173.168353, "type": "experiment_executed"}
+{"attempt": 1, "experiment": "e002", "origin": "llm", "time": 1796134180.434251, "type": "audit_completed", "verdict": "PASS"}
+{"experiment": "e002", "status": "accepted", "time": 1796134180.4390373, "type": "experiment_completed", "value": 0.8485067437379576}
+{"experiment": "e003", "parents": ["e002"], "proposal": "884ff192dc51d5d08db874f7988efc9d0b2297680c353202c5159f54956ba07e", "time": 1796134185.4384625, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e003", "passed": false, "time": 1796134202.961008, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e003", "reason": "deterministic_verification_failed", "time": 1796134202.965399, "type": "llm_audit_skipped"}
+{"attempt": 0, "experiment": "e003", "origin": "controller_deterministic", "time": 1796134202.9711733, "type": "audit_completed", "verdict": "REJECT"}
+{"attempt": 1, "experiment": "e003", "passed": true, "time": 1796134225.6206658, "type": "experiment_executed"}
+{"attempt": 1, "experiment": "e003", "origin": "llm", "time": 1796134233.898041, "type": "audit_completed", "verdict": "PASS"}
+{"experiment": "e003", "status": "accepted", "time": 1796134233.9041257, "type": "experiment_completed", "value": 0.8723506743737958}
+{"code_sha256": "f240a1cdf814dcacb9f1d74dba206144eb974fca0b029efddeb5009a5033f294", "experiment": "e003", "time": 1796134233.9086437, "type": "selection_frozen"}

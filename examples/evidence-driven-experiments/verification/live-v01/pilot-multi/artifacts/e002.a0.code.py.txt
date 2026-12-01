@@ -1,0 +1,54 @@
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder, PolynomialFeatures
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+import numpy as np
+
+def build_pipeline(frame, card, kind, seed):
+    # Separate numeric and categorical columns
+    numeric_features = frame.select_dtypes(include=['int64', 'float64']).columns.tolist()
+    categorical_features = frame.select_dtypes(include=['object', 'category']).columns.tolist()
+    
+    # Remove target column from features if present
+    if 'NObeyesdad' in numeric_features:
+        numeric_features.remove('NObeyesdad')
+    if 'NObeyesdad' in categorical_features:
+        categorical_features.remove('NObeyesdad')
+    
+    # Create numeric preprocessing pipeline
+    numeric_transformer = Pipeline(steps=[
+        ('impute', SimpleImputer(strategy=card['preprocessing']['numeric_imputation'], keep_empty_features=True)),
+        ('scale', StandardScaler() if card['preprocessing']['scaling'] == 'standard' else 'passthrough'),
+        ('features', PolynomialFeatures(degree=card['preprocessing']['polynomial_degree'], include_bias=False) 
+         if card['preprocessing']['polynomial_degree'] > 1 else 'passthrough')
+    ])
+    
+    # Create categorical preprocessing pipeline
+    categorical_transformer = Pipeline(steps=[
+        ('impute', SimpleImputer(strategy='most_frequent', keep_empty_features=True)),
+        ('encode', OneHotEncoder(handle_unknown='ignore', sparse_output=False))
+    ])
+    
+    # Create column transformer
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ('numeric', numeric_transformer, numeric_features),
+            ('categorical', categorical_transformer, categorical_features)
+        ],
+        remainder='drop'
+    )
+    
+    # Create the full pipeline
+    pipeline = Pipeline(steps=[
+        ('preprocess', preprocessor),
+        ('model', LogisticRegression(
+            C=card['parameters']['C'],
+            random_state=seed,
+            max_iter=1000,
+            n_jobs=None
+        ))
+    ])
+    
+    return pipeline

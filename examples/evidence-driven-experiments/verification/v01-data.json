@@ -1,0 +1,82 @@
+{
+  "archive_sha256": "1a98634fa7229fab51ed69f35e889385ae4e9caac16f0b47e4b585d322b1cbec",
+  "files": {
+    "sample_submission.csv": {
+      "rows": 13840,
+      "columns": [
+        "id",
+        "NObeyesdad"
+      ],
+      "bytes": 276814,
+      "sha256": "1e363d3034f9f8350c22b5efe890b37dd1869b9c5b60e75c77ff32aee9e7ee91"
+    },
+    "test.csv": {
+      "rows": 13840,
+      "columns": [
+        "id",
+        "Gender",
+        "Age",
+        "Height",
+        "Weight",
+        "family_history_with_overweight",
+        "FAVC",
+        "FCVC",
+        "NCP",
+        "CAEC",
+        "SMOKE",
+        "CH2O",
+        "SCC",
+        "FAF",
+        "TUE",
+        "CALC",
+        "MTRANS"
+      ],
+      "bytes": 1587171,
+      "sha256": "662c27acc06073c2240b91940b72d48cb3c1ebd4ff89fb22b354e46f8363cbb3"
+    },
+    "train.csv": {
+      "rows": 20758,
+      "columns": [
+        "id",
+        "Gender",
+        "Age",
+        "Height",
+        "Weight",
+        "family_history_with_overweight",
+        "FAVC",
+        "FCVC",
+        "NCP",
+        "CAEC",
+        "SMOKE",
+        "CH2O",
+        "SCC",
+        "FAF",
+        "TUE",
+        "CALC",
+        "MTRANS",
+        "NObeyesdad"
+      ],
+      "bytes": 2727634,
+      "sha256": "fec835cc642ffbc3274a026abfe465d0aaceedfe2f7b35d987029f676d7dae6d"
+    }
+  },
+  "source": "user-provided archive",
+  "raw_data_in_git": false,
+  "verification_scope": "File identity, dimensions, headers; no model results or raw CSV rows",
+  "confirmed_task": {
+    "kind": "classification",
+    "metric": "accuracy",
+    "target": "NObeyesdad",
+    "id_column": "id",
+    "features_without_id_target": 16,
+    "classes": 7,
+    "id_excluded_from_features": true,
+    "split_rows": {
+      "train": 12454,
+      "validation": 4152,
+      "holdout": 4152
+    },
+    "seed": 42,
+    "split_id": "d105bb7605193b31e2ae6a2dbd94fae3995a9579cf1e683e158ae1a85e8eaf53"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "run": "smoke-multi-005-reference",
+  "application_success": false,
+  "stop_reason": "insufficient_input_and_output_headroom",
+  "tokens": 7200,
+  "type": "real_provider_publication_extract",
+  "not_a_complete_run_repository": true,
+  "excluded": [
+    "private-data",
+    "serialized models",
+    "raw sandbox input/output",
+    "lock files"
+  ],
+  "complete_private_archive": "smoke-multi-005-reference",
+  "files": [
+    {
+      "path": "artifacts/credential-scan.json",
+      "bytes": 87,
+      "sha256": "051b5dc561f782b8102c764efffea7f50c3fb042c8da38e51ee9d0c72cbc51b6",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-manifest.json",
+      "bytes": 417,
+      "sha256": "5960b40700b283e67bcf6f9e3caac0465a251d295b61ea99f5a612b1eb01660f",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-profile.json",
+      "bytes": 2269,
+      "sha256": "81ca1d25f0579bde25a316337435bda6ae54db622c33af035b4bf36d75fcd980",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.code.py",
+      "bytes": 2126,
+      "sha256": "df9f366843c3c0d42ef7a4a083b0c437cc4f0a33b7d6111e6b543f19908ff478",
+      "parts": [],
+      "published_path": "artifacts/e001.a0.code.py.txt"
+    },
+    {
+      "path": "artifacts/e001.a0.execution.json",
+      "bytes": 2424,
+      "sha256": "74969772f8320415f2be0b1570e2e6011ca8eee8f656a6e1a74e3a0c9ef58b32",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.predictions.csv",
+      "bytes": 2182,
+      "sha256": "8bb133b70123d1d9dba9eb56eb1cbb8e2bbf2a3d8dbca1d4e948d46a21b175c3",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.runner.json",
+      "bytes": 821,
+      "sha256": "dde1806e62fdb06b652dfbb9a4ecec570554275b01e1ca51e60f26c1c22cc2c3",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.validation.json",
+      "bytes": 625,
+      "sha256": "962f57d1f8fb8528a199c8c58993dd37daac8abbb7009f2c4f392e620b8e3ab6",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.analysis.json",
+      "bytes": 464,
+      "sha256": "19e4559993df35a9973ffa72b93acf4bbcdda517f6c0284ac108634b0e6212c6",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.card.json",
+      "bytes": 994,
+      "sha256": "fe2d278a4203791925f2a6718c12e9496ed369af122be7d5e0d910f1e1d3fb72",
+      "parts": []
+    },
+    {
+      "path": "artifacts/framework-result.json",
+      "bytes": 348,
+      "sha256": "df259f6f6245c8f205ebbb858da981771aebe512c6d0bbd2fcdcae6b073aaa8e",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage-final.json",
+      "bytes": 2227,
+      "sha256": "a705e676033e4ff39fde5311c56d74cf936ef46f4c3edac7ef71fe23a2990b0a",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage.json",
+      "bytes": 2227,
+      "sha256": "a705e676033e4ff39fde5311c56d74cf936ef46f4c3edac7ef71fe23a2990b0a",
+      "parts": []
+    },
+    {
+      "path": "artifacts/run-configuration.json",
+      "bytes": 2697,
+      "sha256": "3579b38095d7554c17be70ad8bca9d80f36f23c8848f7f75b1edfbf967af1c0b",
+      "parts": []
+    },
+    {
+      "path": "artifacts/task.json",
+      "bytes": 924,
+      "sha256": "b3811a43f57d0c376f5e351f6863c3ef589a64b8d7cc393c279a1f8ed6652ddd",
+      "parts": []
+    },
+    {
+      "path": "events.jsonl",
+      "bytes": 437,
+      "sha256": "8d0829651f11d593e0f0fc79117527d3c1ed6546beef4ab3caf4da95d74b6890",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_planner.json",
+      "bytes": 8773,
+      "sha256": "9b37a59cf2cf70cc1a7915b9617d97f19b9286cdd0dd073ada6b26fb6628934b",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_planner.json.journal",
+      "bytes": 1636,
+      "sha256": "8179453cc42ee130ffe3c790aec2e07cd97d87e6737aa238592a38723a2e3ea4",
+      "parts": []
+    },
+    {
+      "path": "opencollab/001_executor.json",
+      "bytes": 12842,
+      "sha256": "503f7a8519a0d642495bf51ec29c4d645e81f209a6c643c8bbd181271b5e16b9",
+      "parts": []
+    },
+    {
+      "path": "opencollab/001_executor.json.journal",
+      "bytes": 1832,
+      "sha256": "2073a8f827d6a18c87da0aa7cd82cb1a5ccb99e7b8237227764278dbaf23dd5a",
+      "parts": []
+    },
+    {
+      "path": "opencollab/002_auditor.json",
+      "bytes": 14884,
+      "sha256": "02c657d1c4ac9b240c5bf83778fb9c8c537849c66f8fe29eda91a913ac9d5007",
+      "parts": []
+    },
+    {
+      "path": "opencollab/002_auditor.json.journal",
+      "bytes": 3005,
+      "sha256": "2b2521c573df83bac182d60388da6634817896fa478ec10b96dda33b6b09fb91",
+      "parts": []
+    },
+    {
+      "path": "opencollab/003_auditor.json",
+      "bytes": 21926,
+      "sha256": "8061f5b49f7a21c23e76667f5beceef814327505b139f2114f20824b298368ce",
+      "parts": []
+    },
+    {
+      "path": "opencollab/003_auditor.json.journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "opencollab/orchestration.jsonl",
+      "bytes": 24820,
+      "sha256": "71a212d79eb07ec7fb726cac85385a1210b2b32d0dd8c37ce8e781adb870d87b",
+      "parts": []
+    },
+    {
+      "path": "opencollab/workflow.json",
+      "bytes": 390,
+      "sha256": "f10ad90b03a6cf5d9016735ba70a2c6ac7dcd70d4ad30893b03e7af0ffe380a9",
+      "parts": []
+    },
+    {
+      "path": "registry.json",
+      "bytes": 2845,
+      "sha256": "7110c8b9168572a7c82603f236188d62e91d7aaaf46667f43369321ac3d6544e",
+      "parts": []
+    },
+    {
+      "path": "report.md",
+      "bytes": 1267,
+      "sha256": "248f85efd82d9286e583e2d066320f01b2d0db04f580a639b25af30f91fbb399",
+      "parts": []
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3976,
+      "sha256": "0ce95e9906f5e36b987ad2bcdda70bde8255dc80d79827ae1413a4e05c236183",
+      "parts": []
+    }
+  ]
+}

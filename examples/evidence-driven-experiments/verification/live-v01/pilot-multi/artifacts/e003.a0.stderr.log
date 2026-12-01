@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/input/worker.py", line 195, in <module>
+    main()
+  File "/input/worker.py", line 98, in main
+    model = module.build_pipeline(x.copy(), card, config["kind"], config["seed"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/input/candidate.py", line 10, in build_pipeline
+    categorical_features = frame.select_dtypes(include=['object', 'category', 'str']).columns.tolist()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/frame.py", line 5064, in select_dtypes
+    invalidate_string_dtypes(dtypes)
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/dtypes/cast.py", line 969, in invalidate_string_dtypes
+    raise TypeError("string dtypes are not allowed, use 'object' instead")
+TypeError: string dtypes are not allowed, use 'object' instead

@@ -1,0 +1,167 @@
+[
+  {
+    "run": "connectivity",
+    "application_success": null,
+    "stop_reason": null,
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "connectivity"
+  },
+  {
+    "run": "protocol-probe",
+    "application_success": null,
+    "stop_reason": null,
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "protocol-probe"
+  },
+  {
+    "run": "smoke-multi-001",
+    "application_success": false,
+    "stop_reason": "planning_failure_limit",
+    "tokens": 3863,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-multi-001"
+  },
+  {
+    "run": "smoke-multi-002",
+    "application_success": false,
+    "stop_reason": "max_experiments",
+    "tokens": 12730,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-multi-002"
+  },
+  {
+    "run": "smoke-multi-003",
+    "application_success": false,
+    "stop_reason": "max_experiments",
+    "tokens": 10526,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-multi-003"
+  },
+  {
+    "run": "smoke-multi-004",
+    "application_success": false,
+    "stop_reason": "max_experiments",
+    "tokens": 19592,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-multi-004"
+  },
+  {
+    "run": "smoke-multi-005-reference",
+    "application_success": false,
+    "stop_reason": "insufficient_input_and_output_headroom",
+    "tokens": 7200,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-multi-005-reference"
+  },
+  {
+    "run": "smoke-multi-006-repaired",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 10474,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-multi-006-repaired"
+  },
+  {
+    "run": "pilot-single",
+    "application_success": false,
+    "stop_reason": "budget exhausted before model call: conservative input reservation requires 20088 of 13815 remaining tokens, leaving no output headroom",
+    "tokens": 106185,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "pilot-single"
+  },
+  {
+    "run": "pilot-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 64645,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "pilot-multi"
+  },
+  {
+    "run": "thinking-probe",
+    "application_success": null,
+    "stop_reason": null,
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "thinking-probe"
+  }
+]

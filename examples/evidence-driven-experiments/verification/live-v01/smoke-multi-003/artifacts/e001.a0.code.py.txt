@@ -1,0 +1,60 @@
+import sklearn
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.linear_model import LogisticRegression
+from sklearn.base import BaseEstimator, TransformerMixin
+
+def build_pipeline(frame, card, kind, seed):
+    # Identify numeric and categorical columns
+    numeric_cols = frame.select_dtypes(include=['int64', 'float64']).columns.tolist()
+    categorical_cols = frame.select_dtypes(include=['object', 'category', 'bool']).columns.tolist()
+    
+    # Filter to only include the 'signal' feature as specified in the hypothesis
+    if 'signal' in numeric_cols:
+        numeric_cols = ['signal']
+    else:
+        # If signal is not in numeric_cols, it might be categorical or missing
+        if 'signal' in categorical_cols:
+            categorical_cols = ['signal']
+        else:
+            # If signal is not found, use available columns
+            pass
+    
+    # Create numeric preprocessing pipeline
+    numeric_pipeline = Pipeline([
+        ('impute', SimpleImputer(strategy=card['preprocessing']['numeric_imputation'], 
+                                keep_empty_features=True)),
+        ('scale', StandardScaler() if card['preprocessing']['scaling'] == 'standard' else 'passthrough'),
+        ('features', 'passthrough' if card['preprocessing']['polynomial_degree'] == 1 else 
+                    sklearn.preprocessing.PolynomialFeatures(degree=2, include_bias=False))
+    ])
+    
+    # Create categorical preprocessing pipeline
+    categorical_pipeline = Pipeline([
+        ('impute', SimpleImputer(strategy='most_frequent', keep_empty_features=True)),
+        ('encode', OneHotEncoder(handle_unknown='ignore', sparse_output=False))
+    ])
+    
+    # Create column transformer
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ('numeric', numeric_pipeline, numeric_cols),
+            ('categorical', categorical_pipeline, categorical_cols)
+        ],
+        remainder='drop'
+    )
+    
+    # Create the final pipeline
+    pipeline = Pipeline([
+        ('preprocess', preprocessor),
+        ('model', LogisticRegression(
+            C=card['parameters']['C'],
+            random_state=seed,
+            max_iter=1000,
+            n_jobs=1
+        ))
+    ])
+    
+    return pipeline

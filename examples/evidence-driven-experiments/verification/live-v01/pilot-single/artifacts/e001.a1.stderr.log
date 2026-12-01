@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/input/worker.py", line 195, in <module>
+    main()
+  File "/input/worker.py", line 98, in main
+    model = module.build_pipeline(x.copy(), card, config["kind"], config["seed"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/input/candidate.py", line 12, in build_pipeline
+    ('impute', SimpleImputer(strategy=card.preprocessing.numeric_imputation, keep_empty_features=True)),
+                                      ^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'preprocessing'

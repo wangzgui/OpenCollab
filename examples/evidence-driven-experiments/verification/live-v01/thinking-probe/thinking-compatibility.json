@@ -1,0 +1,113 @@
+{
+  "settings": {
+    "model": "glm-4.5-air",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+    "thinking": true,
+    "temperature": 0.0,
+    "max_output_tokens": 1024,
+    "timeout_seconds": 90.0,
+    "provider": "openai",
+    "wire_protocol": "chat_completions",
+    "tool_choice_policy": "auto; none requests omit tools",
+    "input_admission": "native conservative request estimate + 10% + 256 tokens",
+    "native_config": {
+      "wire_protocol": "chat_completions",
+      "thinking": true,
+      "thinking_params": {
+        "thinking": {
+          "type": "enabled"
+        }
+      },
+      "temperature": 0.0,
+      "max_output_tokens": 1024,
+      "context_window": 128000,
+      "llm_timeout": 90.0,
+      "llm_connect_timeout": 15,
+      "llm_max_retries": 0,
+      "llm_stream_chat": false,
+      "provider_error_time_budget": 0
+    },
+    "pricing": {
+      "input_per_million": 1.2,
+      "output_per_million": 8.0,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)",
+      "currency": "CNY"
+    }
+  },
+  "scope": "one simple enabled-thinking response; not a quality evaluation",
+  "passed": true,
+  "response": "5",
+  "reasoning_returned": true,
+  "provider_model": "glm-4.5-air",
+  "usage": {
+    "authorization": {
+      "smoke": 120000,
+      "pilot": 240000
+    },
+    "authorization_changes": [
+      {
+        "time_unix": 1796131219.0506032,
+        "previous": {
+          "smoke": 30000,
+          "pilot": 120000
+        },
+        "approved": {
+          "smoke": 60000,
+          "pilot": 120000
+        },
+        "basis": "Explicit user approval: preliminary 60K, pilot 120K, total 180K; retain all prior usage"
+      },
+      {
+        "time_unix": 1796133565.712758,
+        "previous": {
+          "smoke": 60000,
+          "pilot": 120000
+        },
+        "approved": {
+          "smoke": 120000,
+          "pilot": 120000
+        },
+        "basis": "Explicit user approval: Smoke 120K, Pilot 120K, total 240K; preserve all prior usage"
+      },
+      {
+        "time_unix": 1796133748.4369361,
+        "previous": {
+          "smoke": 120000,
+          "pilot": 120000
+        },
+        "approved": {
+          "smoke": 120000,
+          "pilot": 240000
+        },
+        "basis": "Explicit user approval: double Pilot to 240K, each group 120K; study total 360K"
+      }
+    ],
+    "calls": [
+      {
+        "id": "b0284d6103d54ec4b2df51aadae328b9",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma-mvp/live-v01/thinking-probe",
+        "status": "settled",
+        "reserved_tokens": 1390,
+        "charged_tokens": 211,
+        "started_unix": 1796134306.3566008,
+        "native_input_estimate": 100,
+        "input_reservation": 366,
+        "max_output_tokens": 1024,
+        "stage": "probe-thinking-enabled",
+        "provider_model": "glm-4.5-air",
+        "seconds": 5.249228742000014,
+        "list_price_estimate_cny": 0.00039784,
+        "finished_unix": 1796134311.6106663,
+        "usage": {
+          "input_tokens": 18,
+          "output_tokens": 193,
+          "reasoning_tokens": null,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 211
+  }
+}

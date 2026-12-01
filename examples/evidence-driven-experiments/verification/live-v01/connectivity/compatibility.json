@@ -1,0 +1,79 @@
+{
+  "model": "glm-4.5-air",
+  "settings": {
+    "model": "glm-4.5-air",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+    "thinking": false,
+    "temperature": 0.0,
+    "max_output_tokens": 512,
+    "timeout_seconds": 90.0,
+    "provider": "openai",
+    "wire_protocol": "chat_completions",
+    "tool_choice_policy": "auto; none requests omit tools",
+    "native_config": {
+      "wire_protocol": "chat_completions",
+      "thinking": false,
+      "thinking_params": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "temperature": 0.0,
+      "max_output_tokens": 512,
+      "context_window": 128000,
+      "llm_timeout": 90.0,
+      "llm_connect_timeout": 15,
+      "llm_max_retries": 0,
+      "llm_stream_chat": false,
+      "provider_error_time_budget": 0
+    },
+    "pricing": {
+      "input_per_million": 1.2,
+      "output_per_million": 8.0,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)",
+      "currency": "CNY"
+    }
+  },
+  "checks": [
+    {
+      "name": "plain_text",
+      "passed": true,
+      "response": "EDMA_OK",
+      "provider_model": "glm-4.5-air"
+    }
+  ],
+  "scope": "text only",
+  "thinking_enabled": "not exercised: initial pilot deliberately disables thinking",
+  "strict_json_schema_response_format": "not exercised: application uses SDK structured tool submission",
+  "completed": true,
+  "usage": {
+    "authorization": {
+      "smoke": 30000,
+      "pilot": 120000
+    },
+    "calls": [
+      {
+        "id": "293fd33c31054692850032edac787cd7",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma-mvp/live-v01/connectivity",
+        "status": "settled",
+        "reserved_tokens": 1881,
+        "charged_tokens": 20,
+        "started_unix": 1796129906.6975193,
+        "stage": "probe-text",
+        "provider_model": "glm-4.5-air",
+        "seconds": 3.0755191309999645,
+        "list_price_estimate_cny": 1.824e-05,
+        "finished_unix": 1796129909.777351,
+        "usage": {
+          "input_tokens": 16,
+          "output_tokens": 4,
+          "reasoning_tokens": null,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 20
+  }
+}

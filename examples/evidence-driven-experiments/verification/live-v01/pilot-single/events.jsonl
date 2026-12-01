@@ -1,0 +1,13 @@
+{"mode": "single", "split_id": "d105bb7605193b31e2ae6a2dbd94fae3995a9579cf1e683e158ae1a85e8eaf53", "time": 1796133995.164262, "type": "initialized"}
+{"experiment": "e001", "parents": [], "proposal": "029e1042dfbb2864cb603b10c7c1f87ff8b59315dd4edd64833a7e7429a5cf6f", "time": 1796134005.2876642, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e001", "passed": false, "time": 1796134007.547719, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e001", "reason": "deterministic_verification_failed", "time": 1796134007.5523736, "type": "llm_audit_skipped"}
+{"attempt": 0, "experiment": "e001", "origin": "controller_deterministic", "time": 1796134007.5580869, "type": "audit_completed", "verdict": "REJECT"}
+{"attempt": 1, "experiment": "e001", "passed": false, "time": 1796134021.7317824, "type": "experiment_executed"}
+{"attempt": 1, "experiment": "e001", "reason": "deterministic_verification_failed", "time": 1796134021.7350903, "type": "llm_audit_skipped"}
+{"attempt": 1, "experiment": "e001", "origin": "controller_deterministic", "time": 1796134021.7390583, "type": "audit_completed", "verdict": "REJECT"}
+{"experiment": "e001", "status": "failed", "time": 1796134021.743075, "type": "experiment_completed", "value": null}
+{"reason": "duplicate model/features/parameters already attempted", "time": 1796134032.1995387, "type": "plan_rejected"}
+{"experiment": "e002", "parents": [], "proposal": "401f782be7bbe2cffa58c3e5bb41c0063e8700fbbc502477fe197dc61813a3ab", "time": 1796134036.0081747, "type": "experiment_planned"}
+{"attempt": 0, "experiment": "e002", "passed": true, "time": 1796134054.093949, "type": "experiment_executed"}
+{"attempt": 0, "experiment": "e002", "origin": "llm", "time": 1796134063.8289773, "type": "audit_completed", "verdict": "INSUFFICIENT_EVIDENCE"}

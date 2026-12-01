@@ -1,0 +1,47 @@
+{
+  "run": "protocol-probe",
+  "application_success": null,
+  "stop_reason": null,
+  "tokens": null,
+  "type": "real_provider_publication_extract",
+  "not_a_complete_run_repository": true,
+  "excluded": [
+    "private-data",
+    "serialized models",
+    "raw sandbox input/output",
+    "lock files"
+  ],
+  "complete_private_archive": "protocol-probe",
+  "files": [
+    {
+      "path": "compatibility.json",
+      "bytes": 4961,
+      "sha256": "b465ab191d2d4ec045579012e682c797cc483e1f4c6fe6b646a9f16c81fe3195",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_structured-probe.json",
+      "bytes": 2961,
+      "sha256": "359b643e71bd217ac7f993fda842ad36a760c28c578da70a8dcb01d1a9b355a7",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_structured-probe.json.journal",
+      "bytes": 1418,
+      "sha256": "f8a422991df1ef40f456482a5517e88d73148f37ede728680599d860ef4e1672",
+      "parts": []
+    },
+    {
+      "path": "opencollab/orchestration.jsonl",
+      "bytes": 3603,
+      "sha256": "fd5cfce8cf26968a5c3aa2889252a2fc06b9b3d342429a87019643b8c953ba86",
+      "parts": []
+    },
+    {
+      "path": "opencollab/workflow.json",
+      "bytes": 391,
+      "sha256": "28335eca32cc9b34dc677da968b4cd1ec4fda99bd7a5385f0a38fc947490256b",
+      "parts": []
+    }
+  ]
+}
