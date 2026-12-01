@@ -124,6 +124,11 @@ def validate(*, execution, card: dict, card_id: str, source_path: Path, prepared
     except (ValueError, KeyError, OSError, TypeError) as exc:
         checks["readable_consistent_outputs"] = False
         warnings.append(f"{type(exc).__name__}: {str(exc)[:300]}")
+    stderr = execution.directory / "stderr.log"
+    if execution.exit_code != 0 and stderr.is_file() and not stderr.is_symlink():
+        with stderr.open("rb") as stream:
+            stream.seek(max(0, stderr.stat().st_size - 3000))
+            warnings.append("worker_stderr_tail: " + stream.read().decode("utf-8", errors="replace"))
     warnings.append(
         "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
     )

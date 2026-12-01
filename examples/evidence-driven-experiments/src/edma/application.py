@@ -6,7 +6,7 @@ import threading
 
 from .audit import verify_audit
 from .budget import Budget, BudgetStop
-from .contracts import canonical, file_hash, proposal_key, validate_card
+from .contracts import canonical, file_hash, model_parameter_contract, proposal_key, validate_card
 from .data import prepare
 from .experiments import analyze
 from .reporting import write_report
@@ -27,6 +27,8 @@ class Controller:
         self.last_validation = None
         self.failures = 0
         self.final = None
+        self.plan_rejections = []
+        self.last_controller_decision = None
 
     def initialize(self):
         self.prepared = prepare(self.task, self.repo.root / "private-data")
@@ -83,6 +85,14 @@ class Controller:
         ]
         return {
             "task": self.task.public(),
+            "model_parameter_contract": model_parameter_contract(self.task.kind),
+            "controller_fixed_parameters": {
+                "random_state": self.task.seed,
+                "tree_n_jobs": 1,
+                "logistic_max_iter": 1000,
+                "instruction": "Do not include these in card.parameters; only whitelist entries are tunable",
+            },
+            "recent_plan_rejections": self.plan_rejections[-3:],
             "data_profile": compact_profile,
             "history": history,
             "analysis": analyze(self.history, self.task.metric),
@@ -94,6 +104,12 @@ class Controller:
             "remaining_seconds": self.budget.remaining_seconds(),
             "remaining_experiments": self.task.limits.max_experiments - len(self.history),
         }
+
+    def record_plan_rejection(self, card, error):
+        feedback = {"proposal": card, "reason": str(error)[:500]}
+        self.plan_rejections.append(feedback)
+        self.repo.publish(f"plan-rejection-{len(self.plan_rejections):03d}.json", feedback)
+        self.repo.event("plan_rejected", reason=feedback["reason"])
 
     def accept_plan(self, card):
         self.budget.check()
@@ -210,11 +226,24 @@ class Controller:
         if self.last_validation is None:
             raise ValueError("execution has not produced verification evidence")
         code_id = self.current["attempts"][-1]["code"]
+        prefix = code_id.removesuffix(".code.py")
         return {
             "task": self.task.public(),
             "card": self.current["card"],
             "code": self.repo.resolve(code_id).read_text(encoding="utf-8"),
             "validation": self.last_validation,
+            "current_artifact_ids": {
+                "code": code_id,
+                "validation": f"{prefix}.validation.json",
+            },
+            "required_pass_citations": [
+                f"{prefix}.{suffix}" for suffix in ("code.py", "validation.json", "execution.json", "runner.json")
+            ],
+            "current_metadata_reads": [
+                identity
+                for identity in (f"{prefix}.execution.json", f"{prefix}.runner.json")
+                if identity in self.current_evidence
+            ],
             "history": [
                 {"id": row["id"], "status": row["status"], "value": row.get("value"), "model": row["card"]["model"]}
                 for row in self.history[-10:]
@@ -236,9 +265,46 @@ class Controller:
         self.audit_reads.add(artifact_id)
         return content
 
-    def audit(self, payload):
+    def record_missing_candidate(self, reason):
+        prefix = f"{self.current['id']}.a{self.attempt}"
+        self.last_validation = {
+            "passed": False,
+            "checks": {"candidate_submitted": False},
+            "value": None,
+            "metric": self.task.metric,
+            "error_analysis": {},
+            "warnings": [reason],
+        }
+        identity = f"{prefix}.validation.json"
+        self.repo.publish(identity, self.last_validation)
+        self.current_evidence.add(identity)
+        self.current["attempts"].append({"code": None, "validation": identity, "candidate_submitted": False})
+        self.repo.event("candidate_not_submitted", experiment=self.current["id"], attempt=self.attempt, reason=reason)
+
+    def reject_failed_execution(self):
+        if self.last_validation is None or self.last_validation["passed"]:
+            raise ValueError("deterministic rejection requires failed verification")
+        reference = self.current["attempts"][-1]["validation"]
+        self.repo.event(
+            "llm_audit_skipped",
+            experiment=self.current["id"],
+            attempt=self.attempt,
+            reason="deterministic_verification_failed",
+        )
+        return self.audit(
+            {
+                "verdict": "REJECT",
+                "findings": [{"claim": "Deterministic verification failed", "evidence": [reference]}],
+                "next_action": "Correct failed checks and the exact diagnostic warnings; retain the approved card",
+            },
+            origin="controller_deterministic",
+        )
+
+    def audit(self, payload, *, origin="llm"):
         if self.last_validation is None:
             raise ValueError("cannot audit before execution")
+        if origin != "llm" and (origin != "controller_deterministic" or payload.get("verdict") != "REJECT"):
+            raise ValueError("Controller-origin decisions may only reject; PASS requires model audit")
         for artifact_id in self.current_evidence:
             self.repo.resolve(artifact_id)
         audited = verify_audit(payload, self.current_evidence, self.last_validation["passed"])
@@ -255,11 +321,16 @@ class Controller:
                         "Read current execution/runner records and cite current code, validation and execution evidence"
                     ),
                 }
+        audited["origin"] = origin
         self.repo.publish(f"{prefix}.audit.json", audited)
         self.current["attempts"][-1]["audit"] = f"{prefix}.audit.json"
         accepted = audited["verdict"] == "PASS" and self.last_validation["passed"]
         self.repo.event(
-            "audit_completed", experiment=self.current["id"], attempt=self.attempt, verdict=audited["verdict"]
+            "audit_completed",
+            experiment=self.current["id"],
+            attempt=self.attempt,
+            verdict=audited["verdict"],
+            origin=origin,
         )
         if not accepted and self.attempt < self.task.limits.repair_attempts:
             self.attempt += 1
@@ -314,6 +385,7 @@ class Controller:
             },
         )
         result = {}
+        self.final = result
         try:
             for partition in ["holdout", "external"] if self.task.test_csv else ["holdout"]:
                 self.budget.check()
@@ -341,16 +413,15 @@ class Controller:
                     import pandas as pd
 
                     predictions = pd.read_csv(execution.directory / "output" / "predictions.csv")
-                    labels = self.prepared["protocol"]["labels"]
-                    values = (
-                        predictions["prediction"].map(lambda value: labels[int(value)])
-                        if labels
-                        else predictions["prediction"]
-                    )
-                    submission = pd.DataFrame({"__edma_row_id": predictions["__edma_row_id"], self.task.target: values})
+                    from .submission import build_submission
+
                     destination = execution.directory / "submission.csv"
-                    submission.to_csv(destination, index=False)
-                    self.repo.publish("final-external.submission.csv", source=destination)
+                    try:
+                        result["submission"] = build_submission(self.task, self.prepared, predictions, destination)
+                        self.repo.publish("final-external.submission.csv", source=destination)
+                    except (ValueError, KeyError, OSError, TypeError) as exc:
+                        result["submission"] = {"passed": False, "error_type": type(exc).__name__}
+                    self.repo.publish("final-external.submission-validation.json", result["submission"])
         finally:
             self.current = None
         self.final = result

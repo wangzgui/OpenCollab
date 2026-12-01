@@ -128,7 +128,15 @@ def main():
     if config["kind"] == "classification" and card["model"] == "linear":
         expected_parameters["max_iter"] = 1000
     if parameters != expected_parameters:
-        raise ValueError("resolved model parameters differ from declared parameters and fixed defaults")
+        differences = {
+            name: {"expected": value, "actual": parameters.get(name)}
+            for name, value in expected_parameters.items()
+            if parameters.get(name) != value
+        }
+        raise ValueError(
+            "resolved model parameters differ from declared parameters and fixed defaults: "
+            + json.dumps(differences, sort_keys=True)
+        )
     for name, value in model.get_params(deep=True).items():
         if name.endswith("n_jobs") and value not in (None, 1):
             raise ValueError("all parallelism settings must be 1 or None")
@@ -141,7 +149,11 @@ def main():
         raise ValueError("n_jobs must be 1 or None")
     if "random_state" in parameters and parameters["random_state"] != config["seed"]:
         raise ValueError("random_state must equal the declared seed")
+    import time
+
+    fit_started = time.perf_counter()
     model.fit(x, y)
+    pipeline_fit_seconds = time.perf_counter() - fit_started
     prediction = pd.DataFrame({row: evaluation[row], "prediction": model.predict(evaluation[feature_names])})
     if config["kind"] == "classification" and hasattr(model, "predict_proba"):
         proba = model.predict_proba(evaluation[feature_names])
@@ -170,6 +182,7 @@ def main():
             "sklearn": sklearn.__version__,
         },
         "resources": {
+            "pipeline_fit_seconds": pipeline_fit_seconds,
             "cpu_seconds": resource.getrusage(resource.RUSAGE_SELF).ru_utime
             + resource.getrusage(resource.RUSAGE_SELF).ru_stime,
             "max_rss_kb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,

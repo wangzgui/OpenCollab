@@ -19,10 +19,17 @@ def write_report(repository, task, history, analysis, budget, stop_reason, final
             "No claim of causal benefit from agent roles before controlled experiments",
             "Static leakage checks are incomplete",
             "Adaptive validation comparisons are exploratory",
-            "No provider API is configured by this package",
+            "Provider resource-package consumption and cash charges require billing reconciliation",
         ],
     }
-    report["application_success"] = bool(analysis["best"] and final and final.get("holdout", {}).get("passed"))
+    final = final or {}
+    report["internal_experiment_success"] = bool(analysis["best"] and final.get("holdout", {}).get("passed"))
+    report["external_prediction_required"] = bool(task.test_csv)
+    report["external_prediction_success"] = bool(final.get("external", {}).get("passed")) if task.test_csv else None
+    report["submission_success"] = bool(final.get("submission", {}).get("passed")) if task.test_csv else None
+    report["application_success"] = report["internal_experiment_success"] and (
+        not task.test_csv or bool(report["external_prediction_success"] and report["submission_success"])
+    )
     report["versions"] = {}
     for package in ("opencollab", "evidence-driven-experiments", "numpy", "pandas", "scikit-learn"):
         try:
@@ -36,6 +43,9 @@ def write_report(repository, task, history, analysis, budget, stop_reason, final
         "",
         f"Stop reason: `{stop_reason}`",
         f"Mode: `{task.mode}`; metric: `{task.metric}`",
+        f"Complete task success: `{report['application_success']}`; "
+        f"internal: `{report['internal_experiment_success']}`; "
+        f"external: `{report['external_prediction_success']}`; submission: `{report['submission_success']}`",
         "",
         "| Experiment | Status | Validation metric | Seconds |",
         "|---|---|---:|---:|",

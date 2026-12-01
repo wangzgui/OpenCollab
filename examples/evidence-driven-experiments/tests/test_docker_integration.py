@@ -170,8 +170,18 @@ def test_actual_timeout_cleanup(task, tmp_path):
 async def test_real_framework_real_sandbox_multiple_experiments(task, tmp_path, mode):
     task.mode = mode
     if mode == "multi":
+        frame = pd.read_csv(task.csv)
+        frame.insert(0, "original_id", [f"train-{i:04d}" for i in range(len(frame))])
+        frame.to_csv(task.csv, index=False)
+        task.id_column = "original_id"
         task.test_csv = str(tmp_path / "unlabeled.csv")
-        pd.read_csv(task.csv).drop(columns=task.target).head(12).to_csv(task.test_csv, index=False)
+        external = frame.drop(columns=task.target).head(12).copy()
+        external[task.id_column] = [f"test-{i:04d}" for i in range(12)]
+        external.to_csv(task.test_csv, index=False)
+        task.sample_submission = str(tmp_path / "sample.csv")
+        pd.DataFrame({task.target: [0] * 12, task.id_column: external[task.id_column].iloc[::-1].tolist()}).to_csv(
+            task.sample_submission, index=False
+        )
     result, report = await run_with_opencollab(
         task, tmp_path / "run", llm=ScriptedModel(mode), pricing=Pricing(0, 0, "TEST ONLY scripted transport")
     )
@@ -184,7 +194,42 @@ async def test_real_framework_real_sandbox_multiple_experiments(task, tmp_path, 
         assert report["final"]["external"]["passed"]
         submission = pd.read_csv(tmp_path / "run" / "artifacts" / "final-external.submission.csv")
         assert len(submission) == 12 and task.target in submission
+        assert list(submission) == [task.target, task.id_column]
+        assert submission[task.id_column].tolist() == [f"test-{i:04d}" for i in reversed(range(12))]
+        assert report["external_prediction_success"] and report["submission_success"]
         from edma.reproduction import reproduce
 
         replay = reproduce(tmp_path / "run", tmp_path / "reproduced")
         assert replay["validation"]["passed"] and replay["metric_matches"], replay
+
+
+def test_recorded_real_model_parameter_error_has_actionable_worker_diagnostics(tmp_path):
+    from edma.cli import fixtures
+
+    data = tmp_path / "fixtures"
+    fixtures(data)
+    task = Task.load(data / "synthetic.json")
+    recorded = __import__("pathlib").Path(__file__).parent / "fixtures/real_failures"
+    card = json.loads((recorded / "undeclared_logistic_n_jobs.card.json").read_text())
+    source = (recorded / "undeclared_logistic_n_jobs.py.txt").read_text()
+    prepared = prepare(task, tmp_path / "prepared")
+    runner = DockerRunner(task.image, task.limits)
+    runner.preflight()
+    for identity, candidate in (
+        ("recorded", source),
+        ("mechanical-test-fix", source.replace("n_jobs=1", "n_jobs=None")),
+    ):
+        code = tmp_path / f"{identity}.py"
+        code.write_text(candidate)
+        execution = runner.run(
+            source=candidate, card=card, card_id=identity, task=task, prepared=prepared, directory=tmp_path / identity
+        )
+        checked = validate(
+            execution=execution, card=card, card_id=identity, source_path=code, prepared=prepared, task=task
+        )
+        if identity == "recorded":
+            assert not checked["passed"] and execution.exit_code != 0
+            warning = " ".join(checked["warnings"])
+            assert '"n_jobs"' in warning and '"expected": null' in warning and '"actual": 1' in warning
+        else:
+            assert checked["passed"], checked

@@ -16,7 +16,7 @@ def inspect_code(source: str) -> list[str]:
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             names = [n.name for n in node.names] if isinstance(node, ast.Import) else [node.module or ""]
             if any(not (name == "sklearn" or name.startswith("sklearn.")) for name in names):
-                errors.append("only sklearn imports are allowed")
+                errors.append("only sklearn imports are allowed; remove import: " + ", ".join(names))
         if isinstance(node, ast.Attribute) and (
             node.attr.startswith("_")
             or node.attr in {"fit", "fit_transform", "partial_fit", "to_csv", "to_pickle", "dump", "load"}

@@ -7,16 +7,24 @@ from pathlib import Path
 from .agents import AUDITOR, EXECUTOR, PLANNER, SINGLE, ControllerTool
 from .application import Controller
 from .budget import BudgetStop
-from .contracts import AUDIT_SCHEMA, CARD_SCHEMA, canonical
+from .contracts import audit_schema, canonical, experiment_card_schema
 
 
-def make_workflow(controller: Controller):
+def make_workflow(controller: Controller, *, transport=None):
     from opencollab import RunControl, workflow
 
     @workflow(name="evidence-driven-experiments")
     async def experiment_workflow(ctx, inputs):
         c = controller
         reason = "max_experiments"
+
+        def role(name):
+            if transport is not None and hasattr(transport, "set_stage"):
+                transport.set_stage(name)
+
+        def check_transport():
+            if transport is not None and hasattr(transport, "raise_if_stopped"):
+                transport.raise_if_stopped()
 
         def observed(event):
             if event.type == "usage":
@@ -40,6 +48,7 @@ def make_workflow(controller: Controller):
                     )
                 ]
                 await ctx.phase("single-agent-experiment-loop")
+                role("single")
                 result = await ctx.agent_run(
                     canonical(c.planning_context()),
                     label="single",
@@ -51,6 +60,7 @@ def make_workflow(controller: Controller):
                     cleanup_timeout=30,
                     run_control=RunControl(on_event=observed, tool_cancellation_cleanup_timeout=30),
                 )
+                check_transport()
                 if result.status != "completed" or not result.cleanup_complete:
                     reason = result.reason or "single_session_incomplete"
                 elif len(c.history) < c.task.limits.max_experiments:
@@ -60,20 +70,22 @@ def make_workflow(controller: Controller):
                 while len(c.history) < c.task.limits.max_experiments and c.failures < c.task.limits.max_failures:
                     c.budget.check(ctx.tokens_spent())
                     await ctx.phase("planning")
+                    role("planner")
                     card = await ctx.agent(
                         PLANNER + "\n" + canonical(c.planning_context()),
-                        schema=CARD_SCHEMA,
+                        schema=experiment_card_schema(c.task.kind, c.prepared["features"]),
                         label="planner",
                         tools=[],
                         budget=c.budget.allowance(ctx.tokens_spent(), reserve=1024),
                         timeout=max(0.1, min(90, c.budget.remaining_seconds())),
                     )
+                    check_transport()
                     c.budget.check(ctx.tokens_spent())
                     try:
                         c.accept_plan(card)
                     except (ValueError, TypeError, KeyError) as exc:
                         planning_failures += 1
-                        c.repo.event("plan_rejected", reason=str(exc)[:500])
+                        c.record_plan_rejection(card, exc)
                         if planning_failures >= c.task.limits.max_failures:
                             reason = "planning_failure_limit"
                             break
@@ -81,6 +93,8 @@ def make_workflow(controller: Controller):
                     for attempt in range(c.task.limits.repair_attempts + 1):
                         c.budget.check(ctx.tokens_spent())
                         await ctx.phase("execution")
+                        role("executor")
+                        c.last_controller_decision = None
                         tool = ControllerTool(c, "run_candidate", terminal=True)
                         context = {
                             "experiment_id": c.current["id"],
@@ -90,7 +104,7 @@ def make_workflow(controller: Controller):
                             "data_profile": c.planning_context()["data_profile"],
                             "feedback": c.current.get("repair_feedback"),
                             "previous_code": c.repo.resolve(c.current["attempts"][-1]["code"]).read_text()
-                            if c.current["attempts"]
+                            if c.current["attempts"] and c.current["attempts"][-1].get("code")
                             else None,
                         }
                         executed = await ctx.agent_run(
@@ -104,21 +118,30 @@ def make_workflow(controller: Controller):
                             cleanup_timeout=30,
                             run_control=RunControl(on_event=observed, tool_cancellation_cleanup_timeout=30),
                         )
+                        check_transport()
                         c.budget.check(ctx.tokens_spent())
                         if not executed.cleanup_complete or not executed.workspace_ready:
                             raise RuntimeError("executor cleanup incomplete; subsequent audit is unsafe")
+                        if c.last_controller_decision == "repair":
+                            continue
+                        if c.last_controller_decision == "next":
+                            break
                         if c.last_validation is None:
-                            # No candidate tool call is a failure, never a successful experiment.
-                            await c.execute("# Executor did not submit a pipeline")
+                            c.record_missing_candidate(executed.reason or "Executor did not submit candidate code")
+                            if c.reject_failed_execution() == "repair":
+                                continue
+                            break
                         await ctx.phase("independent-audit")
+                        role("auditor")
                         audited = await ctx.agent(
                             AUDITOR + "\n" + canonical(c.audit_context()),
-                            schema=AUDIT_SCHEMA,
+                            schema=audit_schema(c.current_evidence),
                             label="auditor",
                             tools=[ControllerTool(c, "read_evidence")],
                             budget=c.budget.allowance(ctx.tokens_spent()),
                             timeout=max(0.1, min(90, c.budget.remaining_seconds())),
                         )
+                        check_transport()
                         c.budget.tokens = ctx.tokens_spent()
                         action = c.audit(audited)
                         if action != "repair":
@@ -146,7 +169,7 @@ def make_workflow(controller: Controller):
     return experiment_workflow
 
 
-async def run_with_opencollab(task, root: Path, *, llm, pricing, runner=None):
+async def run_with_opencollab(task, root: Path, *, llm, pricing, runner=None, model_settings=None, run_metadata=None):
     """A real OpenCollab run with an explicitly supplied transport; never creates a provider client."""
     if llm is None:
         raise ValueError("No API configured: supply an explicit transport only after model/budget approval")
@@ -162,16 +185,26 @@ async def run_with_opencollab(task, root: Path, *, llm, pricing, runner=None):
     workspace = repository.root / "agent-workspace"
     workspace.mkdir()
     c = Controller(task, repository, runner, pricing)
+    if run_metadata:
+        repository.publish("run-configuration.json", run_metadata)
+    effective_config = {
+        "llm_max_retries": 0,
+        "max_output_tokens": min(4096, task.limits.stage_tokens),
+        "thinking": False,
+    }
+    if model_settings:
+        effective_config.update(model_settings.native_config())
     client = OpenCollab(
         workspace,
-        model="explicit-transport",
+        model=model_settings.model if model_settings else "explicit-transport",
         provider="openai",
         api_key="offline-unused",
-        config={"llm_max_retries": 0, "max_output_tokens": min(4096, task.limits.stage_tokens), "thinking": False},
+        base_url=model_settings.base_url if model_settings else None,
+        config=effective_config,
     )
     try:
         result = await client.workflow(
-            make_workflow(c),
+            make_workflow(c, transport=llm),
             {},
             llm=llm,
             budget=c.budget.token_ceiling,
@@ -195,4 +228,7 @@ async def run_with_opencollab(task, root: Path, *, llm, pricing, runner=None):
         "framework-result.json",
         {"status": result.status, "reason": result.reason, "tokens": result.tokens, "metrics": result.metrics},
     )
+    if hasattr(llm, "ledger"):
+        repository.publish("provider-usage.json", llm.ledger.snapshot(llm.run_id))
+        repository.publish("credential-scan.json", llm.boundary.scan(repository.root))
     return result, report

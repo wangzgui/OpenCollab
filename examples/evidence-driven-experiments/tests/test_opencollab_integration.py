@@ -63,3 +63,49 @@ async def test_invalid_plan_stops_with_failure_evidence(task, tmp_path):
     assert report["stop_reason"] == "planning_failure_limit"
     assert not report["experiments"]
     assert report["analysis"]["best"] is None
+
+
+@pytest.mark.asyncio
+async def test_rejected_plan_feedback_and_parameter_contract_reach_next_planner(task, tmp_path):
+    class InvalidThenValid(ScriptedModel):
+        rejected = False
+
+        async def complete(self, messages, tools=None, **kwargs):
+            reply = await super().complete(messages, tools, **kwargs)
+            if "You are the Planner" in str(messages) and not self.rejected:
+                payload = json.loads(reply.tool_calls[0]["function"]["arguments"])
+                payload["parameters"] = {"random_state": 42, "max_iter": 1000}
+                reply.tool_calls[0]["function"]["arguments"] = json.dumps(payload)
+                self.plan_count = 0
+                self.rejected = True
+            return reply
+
+    task.limits.max_experiments = 1
+    model = InvalidThenValid()
+    result, report = await run_with_opencollab(
+        task, tmp_path / "run", llm=model, pricing=Pricing(0, 0, "TEST ONLY"), runner=FixtureRunner()
+    )
+    assert result.ok and report["application_success"], report
+    calls = [m for m in model.calls if "You are the Planner" in str(m)]
+    assert len(calls) == 2
+    assert "model_parameter_contract" in str(calls[0]) and "controller_fixed_parameters" in str(calls[0])
+    assert any(m.get("role") == "tool" and "random_state" in str(m.get("content")) for m in calls[1])
+    assert not (tmp_path / "run/artifacts/plan-rejection-001.json").exists()
+
+
+@pytest.mark.asyncio
+async def test_deterministic_failure_routes_one_repair_without_llm_audit(task, tmp_path):
+    task.limits.max_experiments = 1
+    model = ScriptedModel()
+    result, report = await run_with_opencollab(
+        task, tmp_path / "run", llm=model, pricing=Pricing(0, 0, "TEST ONLY"), runner=FixtureRunner(fail_first=True)
+    )
+    assert result.ok and report["application_success"], report
+    attempts = report["experiments"][0]["attempts"]
+    assert len(attempts) == 2 and model.audit_count == 1
+    directory = tmp_path / "run/artifacts"
+    rejected = json.loads((directory / attempts[0]["audit"]).read_text())
+    accepted = json.loads((directory / attempts[1]["audit"]).read_text())
+    assert rejected["verdict"] == "REJECT" and rejected["origin"] == "controller_deterministic"
+    assert accepted["verdict"] == "PASS" and accepted["origin"] == "llm"
+    assert len([messages for messages in model.calls if "independent Auditor" in str(messages)]) == 3

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import csv
 from pathlib import Path
 
 import numpy as np
@@ -121,19 +120,20 @@ def profile_frame(frame: pd.DataFrame, target: str, kind: str):
 
 
 def prepare(task: Task, directory):
+    from .submission import prepare_submission, read_table
+
     directory.mkdir(parents=True, exist_ok=True)
     directory.chmod(0o700)
-    if Path(task.csv).stat().st_size > 100 * 1024 * 1024:
-        raise ValueError("input CSV exceeds 100MiB")
-    with Path(task.csv).open(encoding="utf-8-sig", newline="") as stream:
-        header = next(csv.reader(stream), [])
-    if len(set(header)) != len(header) or any(len(name) > 100 for name in header):
-        raise ValueError("duplicate or excessively long CSV column names")
-    frame = pd.read_csv(task.csv)
+    frame = read_table(task.csv, task.id_column)
     if ROW in frame or TARGET in frame or len(set(frame.columns)) != len(frame.columns):
         raise ValueError("reserved or duplicate columns")
     if task.target not in frame:
         raise ValueError("target missing")
+    if task.id_column:
+        pd.DataFrame({ROW: np.arange(len(frame)), "original_id": frame[task.id_column]}).to_csv(
+            directory / "training-ids.csv", index=False
+        )
+        frame = frame.drop(columns=task.id_column)
     # Split before profiling: adaptive planning never observes final holdout statistics.
     y = frame[task.target]
     if y.isna().any():
@@ -175,7 +175,10 @@ def prepare(task: Task, directory):
             "Identical feature rows span training and validation; review whether repeated entities require grouping"
         )
     if task.test_csv:
-        external = pd.read_csv(task.test_csv)
+        external = read_table(task.test_csv, task.id_column)
+        prepare_submission(task, external, labels, directory)
+        if task.id_column:
+            external = external.drop(columns=task.id_column)
         if set(external.columns) != set(features.columns):
             raise ValueError("external test must contain exactly the feature columns, without target")
         profile["external_test_shift"] = distribution_shift(features.iloc[development], external)

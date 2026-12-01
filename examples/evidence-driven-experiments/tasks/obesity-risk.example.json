@@ -1,0 +1,30 @@
+{
+  "csv": "train.csv",
+  "test_csv": "test.csv",
+  "sample_submission": "sample_submission.csv",
+  "target": "NObeyesdad",
+  "id_column": "id",
+  "submission_type": "label",
+  "description": "Predict seven obesity-risk categories from physical, dietary and activity features. Compare small allowed model families using development evidence only. Do not use external training data, published solutions, competition notebooks or leaderboard feedback.",
+  "kind": "classification",
+  "metric": "accuracy",
+  "mode": "multi",
+  "seed": 42,
+  "validation_fraction": 0.2,
+  "holdout_fraction": 0.2,
+  "image": "edma-worker:0.1",
+  "limits": {
+    "max_experiments": 3,
+    "repair_attempts": 1,
+    "max_failures": 2,
+    "total_tokens": 120000,
+    "stage_tokens": 16000,
+    "max_steps": 12,
+    "max_cost": 0.96,
+    "wall_seconds": 900,
+    "execution_seconds": 120,
+    "cpus": 1,
+    "memory": "2g",
+    "pids": 64
+  }
+}

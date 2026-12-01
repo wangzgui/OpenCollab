@@ -79,6 +79,10 @@ class Task:
     kind: str = "classification"
     metric: str = "accuracy"
     test_csv: str | None = None
+    id_column: str | None = None
+    sample_submission: str | None = None
+    submission_type: str = "label"
+    probability_columns: dict[str, str] = field(default_factory=dict)
     seed: int = 42
     validation_fraction: float = 0.2
     holdout_fraction: float = 0.2
@@ -96,6 +100,18 @@ class Task:
             raise ValueError("unsupported task/metric combination")
         if self.mode not in {"single", "multi"} or self.split != "random":
             raise ValueError("only single/multi mode and random split are supported")
+        if self.id_column in {self.target, "__edma_row_id", "__edma_target"}:
+            raise ValueError("ID column cannot be target or an internal column")
+        if self.sample_submission and not self.test_csv:
+            raise ValueError("sample_submission requires test_csv")
+        if self.submission_type not in {"label", "probability"}:
+            raise ValueError("submission_type must be label or probability")
+        if self.submission_type == "probability" and self.kind != "classification":
+            raise ValueError("probability submissions require classification")
+        if not isinstance(self.probability_columns, dict) or not all(
+            isinstance(k, str) and isinstance(v, str) and v for k, v in self.probability_columns.items()
+        ):
+            raise ValueError("probability_columns must map class names to column names")
         if not self.target or not self.description.strip() or type(self.seed) is not int:
             raise ValueError("target, description and integer seed are required")
         if not (
@@ -109,13 +125,13 @@ class Task:
     def load(cls, path: Path):
         raw = json.loads(path.read_text(encoding="utf-8"))
         raw["limits"] = Limits(**raw.get("limits", {}))
-        for name in ("csv", "test_csv"):
+        for name in ("csv", "test_csv", "sample_submission"):
             if raw.get(name):
                 raw[name] = str((path.parent / raw[name]).resolve())
         return cls(**raw)
 
     def public(self):
-        return {k: v for k, v in dataclasses.asdict(self).items() if k not in {"csv", "test_csv"}}
+        return {k: v for k, v in dataclasses.asdict(self).items() if k not in {"csv", "test_csv", "sample_submission"}}
 
 
 CARD_SCHEMA = {
@@ -178,6 +194,64 @@ AUDIT_SCHEMA = {
 }
 
 
+def audit_schema(evidence_ids=None):
+    import copy
+
+    schema = copy.deepcopy(AUDIT_SCHEMA)
+    item = schema["properties"]["findings"]["items"]["properties"]["evidence"]["items"]
+    item.update(
+        pattern=r"^[A-Za-z0-9_.-]{1,100}$",
+        description="Exact artifact ID only; explanations belong in claim, never in this array",
+    )
+    if evidence_ids:
+        item["enum"] = sorted(evidence_ids)
+    return schema
+
+
+def model_parameter_contract(kind):
+    return {
+        "dummy": [],
+        "linear": ["C"] if kind == "classification" else ["alpha"] if kind == "regression" else ["C", "alpha"],
+        "random_forest": ["n_estimators", "max_depth", "min_samples_leaf"],
+        "extra_trees": ["n_estimators", "max_depth", "min_samples_leaf"],
+    }
+
+
+def experiment_card_schema(kind, columns=None):
+    import copy
+
+    schema = copy.deepcopy(CARD_SCHEMA)
+    definitions = {
+        "C": {"type": "number", "minimum": 0, "description": "Must be strictly positive; Controller rejects zero"},
+        "alpha": {"type": "number", "minimum": 0, "description": "Must be strictly positive; Controller rejects zero"},
+        "n_estimators": {"type": "integer", "minimum": 1, "maximum": 200},
+        "max_depth": {"type": ["integer", "null"], "minimum": 1},
+        "min_samples_leaf": {"type": "integer", "minimum": 1},
+    }
+    keys = set().union(*map(set, model_parameter_contract(kind).values()))
+    schema["properties"]["parameters"] = {
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {key: definitions[key] for key in sorted(keys)},
+    }
+    schema["oneOf"] = [
+        {
+            "properties": {
+                "model": {"enum": [name]},
+                "parameters": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "properties": {key: definitions[key] for key in allowed},
+                },
+            }
+        }
+        for name, allowed in model_parameter_contract(kind).items()
+    ]
+    if columns:
+        schema["properties"]["features"]["items"]["enum"] = list(columns)
+    return schema
+
+
 def validate_card(card: dict, columns: list[str], known: set[str], kind=None):
     if not isinstance(card, dict) or set(card) != set(CARD_SCHEMA["required"]):
         raise ValueError("invalid Experiment Card fields")
@@ -205,14 +279,7 @@ def validate_card(card: dict, columns: list[str], known: set[str], kind=None):
         raise ValueError("quadratic expansion requires <=40 selected features")
     if type(card["estimated_seconds"]) is not int or not 1 <= card["estimated_seconds"] <= 600:
         raise ValueError("invalid estimated_seconds")
-    allowed = {
-        "dummy": set(),
-        "linear": {"C", "alpha"},
-        "random_forest": {"n_estimators", "max_depth", "min_samples_leaf"},
-        "extra_trees": {"n_estimators", "max_depth", "min_samples_leaf"},
-    }
-    if kind in {"classification", "regression"}:
-        allowed["linear"] = {"C"} if kind == "classification" else {"alpha"}
+    allowed = {name: set(params) for name, params in model_parameter_contract(kind).items()}
     if not isinstance(card["parameters"], dict) or not set(card["parameters"]).issubset(allowed[card["model"]]):
         raise ValueError("unsupported model parameter")
     for key, value in card["parameters"].items():

@@ -6,7 +6,7 @@ OpenCollab Workflow and Session primitives**. The application lives in this fork
 `0d041faca476124d27f9e1d8ce9090decbfc166b` (OpenCollab 0.9.6).
 
 [中文说明](README.zh-CN.md) · [Design and contracts](docs/design.md) ·
-[Validation record](verification/README.md)
+[Validation record](verification/README.md) · [V0.1 real-provider pilot protocol](docs/pilot-v01.md)
 
 ## Current delivery boundary
 
@@ -16,11 +16,23 @@ deterministic verification, evidence-linked auditing, one repair per experiment,
 history-dependent planning, selection and final evaluation. Single and multi modes
 share the Controller, Runner, Validator, repository and total resource limits.
 
-**No remote model API is configured or invoked.** Offline acceptance uses a
+**V0.1 has passed real BigModel text/tool/structured-output probes and a complete
+real-model Docker smoke, including independent evidence-based auditing.**
+See [the current V0.1 record](verification/v01-status.md) for pilot results and limits.
+The real S4E2 pilot completed: Multi accepted three experiments and reached
+88.7283% final holdout accuracy with a locally validated submission; Single failed
+before acceptance. [Results and limitations](verification/v01-analysis.md) preserve
+both outcomes. This is one task and one run per group, not a general superiority claim.
+The first MVP's offline acceptance uses a
 clearly labeled scripted transport in `tests/`, while running actual OpenCollab
 sessions and actual sandboxed scikit-learn jobs. It verifies software behavior,
 not LLM planning quality, auditor reasoning quality or multi-agent superiority.
 Test doubles are never used as a production execution fallback.
+
+`edma api-probe`, `edma run`, `edma freeze-pilot` and `edma compare-pilot` are
+documented in the [pilot protocol](docs/pilot-v01.md). Only the authorized official
+GLM-4.5-Air endpoint is allowed. A newly rotated environment credential and verified
+funding confirmation are required before live requests; none are bundled here.
 
 ## Supported scope
 
@@ -122,6 +134,10 @@ Minimal task JSON, with data paths relative to the JSON file:
 ```
 
 `test_csv` is optional and must contain exactly the feature columns without target.
+If `id_column` is set, both CSVs must also contain a complete unique ID column;
+it is excluded from features and preserved separately. Optional `sample_submission`
+defines output columns and original-ID ordering. `submission_type` is `label` or
+`probability`; `probability_columns` maps class labels to named probability columns.
 Use `kind=regression, metric=rmse` for a regression task. A final holdout is kept
 separate from adaptive validation even when an external unlabeled test is supplied.
 External predictions also produce `final-external.submission.csv`, with row identity
@@ -143,8 +159,9 @@ python tests/run_offline_acceptance.py /tmp/edma-fixtures/synthetic.json \
 Output directories must not already exist. This prevents overwriting prior evidence.
 The application API is `edma.workflow.run_with_opencollab(task, root, llm=..., pricing=...)`.
 It requires an explicitly supplied transport and pricing; `llm=None` is rejected.
-Provider/endpoint setup is intentionally deferred until the user chooses a model,
-service and budget. There is no implicit paid-provider fallback or API environment file.
+The production CLI supplies the native BigModel transport after authorization.
+There is no implicit provider fallback or API environment file. Marking a task
+successful additionally requires valid external predictions and submission when requested.
 
 ## Tests
 

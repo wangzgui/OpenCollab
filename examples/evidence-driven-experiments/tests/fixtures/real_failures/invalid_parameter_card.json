@@ -1,0 +1,21 @@
+{
+  "hypothesis": "Using a linear model with feature selection (signal and group) will outperform a dummy baseline by leveraging the strong signal-target association while avoiding noise contamination.",
+  "source": "task.json",
+  "model": "linear",
+  "parameters": {
+    "random_state": 42,
+    "max_iter": 1000
+  },
+  "preprocessing": {
+    "numeric_imputation": "median",
+    "scaling": "standard",
+    "polynomial_degree": 1
+  },
+  "features": [
+    "signal",
+    "group"
+  ],
+  "rationale": "The data shows strong signal-target association (eta_squared=0.56) and group-target association (NMI=0.52), while noise has minimal association (eta_squared=0.014). Signal and missing are perfectly correlated (1.0), so including both would cause multicollinearity. The linear model serves as a reference point before exploring more complex models. Feature selection focuses on the most predictive features while avoiding redundancy.",
+  "parents": [],
+  "estimated_seconds": 60
+}
