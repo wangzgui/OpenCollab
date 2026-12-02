@@ -321,3 +321,15 @@ async def test_explicit_review_map_preserves_all_required_citations(task, tmp_pa
     assert c.audit(payload) == "next"
     assert c.history[-1]["status"] == "accepted"
     assert c.repo.read_json("e001.a0.audit.json")["reviewed_artifacts"] == reviewed
+
+
+def test_public_planning_evidence_and_live_continuation(task, tmp_path):
+    c = Controller(task, Repository(tmp_path / "run"), FixtureRunner(), Pricing(0, 0, "fixture"))
+    c.initialize()
+    assert json.loads(c.read_evidence("task.json"))["target"] == task.target
+    assert "columns" in json.loads(c.read_evidence("data-profile.json"))
+    with pytest.raises(ValueError):
+        c.read_evidence("data-manifest.json")
+    assert "submit_plan" in c.continuation_directive()
+    c.accept_plan(make_card(0))
+    assert "e001 attempt 0" in c.continuation_directive()

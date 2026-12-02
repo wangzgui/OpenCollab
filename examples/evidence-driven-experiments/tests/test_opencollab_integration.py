@@ -28,6 +28,8 @@ async def test_real_framework_multiple_experiments(task, tmp_path, mode):
     assert all(row["status"] == "accepted" for row in report["experiments"]), report
     assert report["budget"]["tokens"] == result.tokens > 0
     assert len(runner.calls) == 4
+    if mode == "single":
+        assert any("Live Controller state:" in str(messages) for messages in model.calls)
     manifests = list((tmp_path / "run" / "opencollab").rglob("workflow.json"))
     assert manifests
     record = json.loads(manifests[0].read_text())

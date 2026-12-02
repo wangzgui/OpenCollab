@@ -169,3 +169,48 @@ _request_output_limit method with the recorded budget numbers and makes no reque
 CV scores aggregate every fold. Subgroup and complementarity diagnostics currently
 refer to the first validation fold. Every fold retains predictions, execution,
 resource metadata and its model so further pooled analysis is possible.
+
+## Implementation map and regression evidence
+
+| Responsibility | Owning implementation | Executable coverage |
+|---|---|---|
+| Typed cards and early source diagnostics | contracts.py, execution/code_policy.py | test_recorded_pilot_contract_errors, contract regressions |
+| Declarative and controlled custom execution | agents.ControllerTool, execution/standard_pipeline.py, worker.py | test_workflow_uses_template_with_one_shared_tool_contract |
+| Evidence-only correction and scientific rejection | application.Controller.audit | test_evidence_only_repair_then_compute_after_token_exhaustion, test_scientific_rejection_cannot_be_evidence_repaired |
+| Completion reservation and hard admission | application.Controller, budget.Budget, workflow.py | test_audit_reserve_prevents_training, test_native_request_admission_reproduces_historical_boundary |
+| Memory, provenance and independent evidence access | application.Controller.memory_snapshot/read_evidence, memory.Repository | test_memory_preserves_active_contract_and_fixed_constraints, test_real_card_and_code_are_valid_hypothesis_provenance |
+| Model/feature construction and isolated training | execution/worker.py, DockerRunner, docker/boosting.lock | eight test_sandbox_boosters model/kind combinations |
+| Time/group/CV partitions, fold-specific fit, final refit | data.prepare, Controller.execute/final_evaluation | test_split_isolation, test_crossvalidation_and_final_refit |
+| Scientific review and explicit ablation | benchmark.py, agents.SCIENTIFIC_REVIEW, workflow.py | benchmark with normal controls; test_explicit_multi_auditor_ablation_has_no_llm_audit |
+| Provider failure and unknown accounting | provider.SafeTransport, study_budget.StudyLedger | timeout, expiry, no retry, unknown usage and account-bound tests |
+
+Source paths in this table are relative to src/edma unless otherwise stated.
+Production review includes a schema-constrained reviewed_artifacts mapping for
+current code, validation, execution and Runner IDs. PASS still requires actual
+reads of the current execution and Runner records. The mapping neither fabricates
+scientific findings nor overrides the deterministic Validator.
+
+Model-specific preprocessing currently uses the common imputation/encoding path,
+including one-hot categories for CatBoost; it does not claim native categorical
+CatBoost training. Target encoding and automatic ensembles are unavailable.
+Parameter comparison proceeds through bounded, separately recorded experiments;
+there is no hidden inner hyperparameter search. Feature recipes are deliberately
+small, hypothesis-linked and fit independently in each training fold.
+
+### Second real-run diagnosis
+
+The r2 comparison is retained as a failed development cohort. Task/profile IDs
+were advertised but read_evidence incorrectly allowed only experiment evidence.
+This caused wasted reads and stage exhaustion; it is an EDMA permission defect.
+The public task/profile whitelist now matches the advertised tools, with private
+manifests, labels, prediction CSVs and serialized models still denied.
+
+Single r2 stopped with a progress summary after one accepted reference despite
+stating an intention to continue. A plain-text completion is legal in the framework;
+this observation alone does not establish a compaction implementation defect.
+EDMA now uses the public BudgetDecision.final_prompt to append a compact live
+Controller action after native shaping. This is observable request steering, not
+a guarantee that a model cannot stop early. The model may explicitly finish with
+a justified reason, and an unrequested prose stop remains visible in stop_reason.
+The r3 cohort uses 32K stage caps in both modes, with unchanged 200K total caps,
+three experiment opportunities, split, validator, worker and model configuration.

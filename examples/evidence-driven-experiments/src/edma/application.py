@@ -499,7 +499,9 @@ class Controller:
         historical = artifact_id in self.repo.registry and any(
             artifact_id.startswith(row["id"] + ".") for row in self.history
         )
-        if (artifact_id not in self.current_evidence and not historical) or artifact_id.endswith((".joblib", ".csv")):
+        public_task = artifact_id in {"task.json", "data-profile.json"}
+        outside_scope = not public_task and artifact_id not in self.current_evidence and not historical
+        if outside_scope or artifact_id.endswith((".joblib", ".csv")):
             raise ValueError("artifact is outside the auditor's text evidence scope")
         path = self.repo.resolve(artifact_id)
         if path.stat().st_size > 32000:
@@ -507,6 +509,27 @@ class Controller:
         content = path.read_text(encoding="utf-8")
         self.audit_reads.add(artifact_id)
         return content
+
+    def continuation_directive(self):
+        """Reassert live controller state after native context shaping; no new role."""
+        if self.current is None:
+            terminal = (
+                len(self.history) >= self.task.limits.max_experiments or self.failures >= self.task.limits.max_failures
+            )
+            action = (
+                "finish_run" if terminal
+                else "submit_plan for the next distinct hypothesis, or finish_run with a justified stopping reason"
+            )
+        elif not self.last_validation or not self.last_validation["passed"]:
+            action = f"run_candidate for {self.current['id']} attempt {self.attempt}"
+        else:
+            action = "read the current required execution/Runner evidence and submit_audit"
+        return (
+            f"Live Controller state: {len(self.history)} of {self.task.limits.max_experiments} experiments closed. "
+            f"Next action: {action}. Continue through the supplied tools now. "
+            "A progress summary does not advance or finish the experiment program. "
+            "Preserve the fixed task constraints and never invent results."
+        )
 
     def record_missing_candidate(self, reason):
         prefix = f"{self.current['id']}.a{self.attempt}"

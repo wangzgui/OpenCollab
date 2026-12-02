@@ -38,7 +38,10 @@ def make_workflow(controller: Controller, *, transport=None):
                 minimum_output_tokens=snapshot.minimum_output_tokens,
                 reason=snapshot.reason,
             )
-            return BudgetDecision(snapshot.soft_budget_tokens)
+            directive = c.continuation_directive()
+            if snapshot.reason == "request":
+                c.repo.event("controller_continuation", directive=directive)
+            return BudgetDecision(snapshot.soft_budget_tokens, final_prompt=directive)
 
         def observed(event):
             c.repo.event(
