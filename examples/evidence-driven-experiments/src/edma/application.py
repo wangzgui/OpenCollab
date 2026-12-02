@@ -143,6 +143,8 @@ class Controller:
                     "transforms": row["card"].get("transforms", []),
                     "value": row.get("value"),
                     "failure": row.get("failure"),
+                    "failure_details": row.get("failure_details", [])[:3],
+                    "parents": row["parents"],
                     "evidence": f"{row['id']}.analysis.json",
                 }
                 for row in self.history
@@ -489,7 +491,10 @@ class Controller:
         }
 
     def read_evidence(self, artifact_id):
-        if artifact_id not in self.current_evidence or artifact_id.endswith((".joblib", ".csv")):
+        historical = artifact_id in self.repo.registry and any(
+            artifact_id.startswith(row["id"] + ".") for row in self.history
+        )
+        if (artifact_id not in self.current_evidence and not historical) or artifact_id.endswith((".joblib", ".csv")):
             raise ValueError("artifact is outside the auditor's text evidence scope")
         path = self.repo.resolve(artifact_id)
         if path.stat().st_size > 32000:

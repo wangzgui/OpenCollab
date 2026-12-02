@@ -103,7 +103,7 @@ def make_workflow(controller: Controller, *, transport=None):
                         PLANNER + "\n" + canonical(c.planning_context()),
                         schema=experiment_card_schema(c.task.kind, c.prepared["features"]),
                         label="planner",
-                        tools=[],
+                        tools=[ControllerTool(c, "read_evidence")],
                         budget=c.budget.allowance(ctx.tokens_spent(), reserve=1024),
                         timeout=max(0.1, min(90, c.budget.remaining_seconds())),
                     )
