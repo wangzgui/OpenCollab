@@ -1,0 +1,211 @@
+{
+  "model": "glm-4.6v",
+  "settings": {
+    "model": "glm-4.6v",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+    "thinking": false,
+    "temperature": 0.0,
+    "max_output_tokens": 512,
+    "timeout_seconds": 90.0,
+    "provider": "openai",
+    "wire_protocol": "chat_completions",
+    "tool_choice_policy": "auto; none requests omit tools",
+    "input_admission": "native conservative request estimate + 10% + 256 tokens",
+    "native_config": {
+      "wire_protocol": "chat_completions",
+      "thinking": false,
+      "thinking_params": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "temperature": 0.0,
+      "max_output_tokens": 512,
+      "context_window": 128000,
+      "llm_timeout": 90.0,
+      "llm_connect_timeout": 15,
+      "llm_max_retries": 0,
+      "llm_stream_chat": false,
+      "provider_error_time_budget": 0
+    },
+    "pricing": {
+      "input_per_million": 2.0,
+      "output_per_million": 6.0,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-02; maximum published tier)",
+      "currency": "CNY"
+    }
+  },
+  "checks": [
+    {
+      "name": "plain_text",
+      "passed": true,
+      "response": "EDMA_OK",
+      "provider_model": "glm-4.6v"
+    },
+    {
+      "name": "function_calling",
+      "passed": true,
+      "calls": [
+        {
+          "id": "call_-7023743843749064485",
+          "type": "function",
+          "function": {
+            "name": "add",
+            "arguments": "{\"a\": 2, \"b\": 3}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_round_trip",
+      "passed": true,
+      "response": "5"
+    },
+    {
+      "name": "sdk_structured_output",
+      "passed": true,
+      "output": {
+        "status": "ok",
+        "number": 5
+      }
+    }
+  ],
+  "scope": "text, function, continuation and SDK schema",
+  "thinking_enabled": "not exercised: initial pilot deliberately disables thinking",
+  "strict_json_schema_response_format": "not exercised: application uses SDK structured tool submission",
+  "completed": true,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 0
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "2a87c6aa81104fc78dbf72b12da5fbd4",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/compatibility-001",
+        "status": "settled",
+        "reserved_tokens": 876,
+        "charged_tokens": 23,
+        "started_unix": 1796187644.970473,
+        "context_characters": {
+          "system": 0,
+          "user": 58,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 98,
+        "input_reservation": 364,
+        "max_output_tokens": 512,
+        "stage": "probe-text",
+        "provider_model": "glm-4.6v",
+        "seconds": 2.8790218000000323,
+        "list_price_estimate_cny": 3.18e-05,
+        "finished_unix": 1796187647.8524122,
+        "usage": {
+          "input_tokens": 17,
+          "output_tokens": 6,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "0d13bb39deab411aaa2837feca0e754b",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/compatibility-001",
+        "status": "settled",
+        "reserved_tokens": 1018,
+        "charged_tokens": 222,
+        "started_unix": 1796187647.8664794,
+        "context_characters": {
+          "system": 0,
+          "user": 80,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 243,
+        "native_input_estimate": 227,
+        "input_reservation": 506,
+        "max_output_tokens": 512,
+        "stage": "probe-function",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.4105349010000054,
+        "list_price_estimate_cny": 0.0002596,
+        "finished_unix": 1796187649.2805793,
+        "usage": {
+          "input_tokens": 186,
+          "output_tokens": 36,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "bb093fa229594d72b9fa7b6d3869445e",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/compatibility-001",
+        "status": "settled",
+        "reserved_tokens": 1225,
+        "charged_tokens": 90,
+        "started_unix": 1796187649.2957087,
+        "context_characters": {
+          "system": 0,
+          "user": 156,
+          "assistant": 223,
+          "tool": 77
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 415,
+        "input_reservation": 713,
+        "max_output_tokens": 512,
+        "stage": "probe-tool-continuation",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.1096335329999647,
+        "list_price_estimate_cny": 9.48e-05,
+        "finished_unix": 1796187650.4105203,
+        "usage": {
+          "input_tokens": 86,
+          "output_tokens": 4,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "b2854da6ea254352a1068fe78f852581",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/compatibility-001",
+        "status": "settled",
+        "reserved_tokens": 1328,
+        "charged_tokens": 350,
+        "started_unix": 1796187650.452406,
+        "context_characters": {
+          "system": 226,
+          "user": 222,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 534,
+        "native_input_estimate": 509,
+        "input_reservation": 816,
+        "max_output_tokens": 512,
+        "stage": "probe-sdk-schema",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.0913834220000354,
+        "list_price_estimate_cny": 0.0003796,
+        "finished_unix": 1796187651.5486815,
+        "usage": {
+          "input_tokens": 318,
+          "output_tokens": 32,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 685
+  }
+}

@@ -1,0 +1,23 @@
+"""Direct native summary-component probe on synthetic constraints, not evaluation data."""
+import asyncio,json,tempfile
+from pathlib import Path
+from opencollab.application.compaction_summary import ReadTimeSummarizer
+from edma.provider import ProviderSettings,create_transport,verify_funding
+from edma.evaluation.ledger import EvaluationLedger
+async def main():
+ output=Path('/root/.cache/edma5/summary-probe-001');output.mkdir(exist_ok=False)
+ ledger=EvaluationLedger(Path('/root/.local/state/edma/edma5-glm46v.json'),total=150000,compatibility_cap=150000)
+ settings=ProviderSettings(model='glm-4.6v',max_output_tokens=2048)
+ funding=verify_funding('/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/funding-edma5.json',required_tokens=150000,model=settings.model)
+ segment=[{'role':'user','content':'Synthetic continuation constraints: EDMA_CONTEXT_FIXED_SEED_42; HOLDOUT_NOT_AVAILABLE. Compare MAE, lower is better. Keep these exact markers.'},{'role':'assistant','content':'The first reference is complete. CURRENT_BEST_LINEAR. Its validation MAE is 1.25. No holdout labels or results were available. Next investigate a declared single-factor change.'}]
+ with tempfile.TemporaryDirectory() as scratch:
+  transport=create_transport(settings,scratch,ledger,'smoke',str(output),10000,.06);transport.authorized_until=funding['valid_until'];transport.max_calls=2;transport.set_stage('native-summary-probe')
+  try:
+   summarizer=ReadTimeSummarizer(lambda messages:transport.complete(messages,max_output_tokens=2048),context_window=128000,max_output_tokens=2048)
+   summary=await summarizer.asummarize(segment);transport.raise_if_stopped()
+   markers=['EDMA_CONTEXT_FIXED_SEED_42','HOLDOUT_NOT_AVAILABLE','CURRENT_BEST_LINEAR']
+   report={'native_class':'opencollab.application.compaction_summary.ReadTimeSummarizer','model_summary_used':summarizer.last_call_cacheable,'markers_retained':{m:m in summary for m in markers},'summary':summary,'scope':'Standalone component protocol check, not proof of semantic retention in all scientific histories','usage':ledger.snapshot(str(output))}
+   (output/'summary-probe.json').write_text(json.dumps(report,indent=2));print(json.dumps({'model_summary_used':summarizer.last_call_cacheable,'markers_retained':report['markers_retained'],'tokens':report['usage']['charged_or_reserved_tokens']}))
+  finally:
+   await transport.close();(output/'usage.json').write_text(json.dumps(ledger.snapshot(str(output)),indent=2));transport.boundary.scan(output)
+asyncio.run(main())

@@ -5,6 +5,11 @@
 
 ## V0.2 开发
 
+EDMA-5 评测准备已完成，正式运行等待清单与预算的最终确认。
+见[中文准备报告](verification/edma5-evaluation.zh-CN.md)、
+[冻结协议](docs/edma5-experimental-protocol.md)及[执行命令](docs/edma5-usage.md)。
+当前没有将预检结果冒充正式五任务对照。
+
 新增声明式执行、证据修复、原生上下文控制、CPU boosting、训练折内拟合的特征操作、
 分组/时间/交叉验证及 Final Refit。详见 [架构与配置](docs/v02-architecture.md)、
 [变更记录](CHANGELOG.md) 和 [框架调查](docs/v02-framework-investigation.md)。

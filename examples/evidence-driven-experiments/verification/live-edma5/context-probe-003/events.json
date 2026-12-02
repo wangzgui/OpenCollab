@@ -1,0 +1,666 @@
+[
+  {
+    "type": "budget_decision",
+    "steps": 0,
+    "used_tokens": 0,
+    "data": {
+      "reason": "precheck",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "context_shaping",
+    "steps": 0,
+    "used_tokens": 0,
+    "data": {
+      "emergency": false,
+      "rung": "none",
+      "tokens_before": 256,
+      "tokens_after": 256
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 0,
+    "used_tokens": 0,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 1,
+    "used_tokens": 341,
+    "data": {
+      "total_tokens": 341,
+      "input_tokens": 312,
+      "output_tokens": 29,
+      "purpose": "completion",
+      "late": false,
+      "cache_read_tokens": 43,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 1,
+    "used_tokens": 341,
+    "data": {
+      "reason": "precheck",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "context_shaping",
+    "steps": 1,
+    "used_tokens": 341,
+    "data": {
+      "emergency": false,
+      "rung": "none",
+      "tokens_before": 1824,
+      "tokens_after": 1824
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 1,
+    "used_tokens": 341,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 2,
+    "used_tokens": 1360,
+    "data": {
+      "total_tokens": 1019,
+      "input_tokens": 990,
+      "output_tokens": 29,
+      "purpose": "completion",
+      "late": false,
+      "cache_read_tokens": 67,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 2,
+    "used_tokens": 1360,
+    "data": {
+      "reason": "precheck",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 2,
+    "used_tokens": 1360,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 2,
+    "used_tokens": 2455,
+    "data": {
+      "total_tokens": 1095,
+      "input_tokens": 648,
+      "output_tokens": 447,
+      "purpose": "summary",
+      "late": false,
+      "cache_read_tokens": 4,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "context_shaping",
+    "steps": 2,
+    "used_tokens": 2455,
+    "data": {
+      "emergency": false,
+      "rung": "none",
+      "tokens_before": 2497,
+      "tokens_after": 2497
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 2,
+    "used_tokens": 2455,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 3,
+    "used_tokens": 4132,
+    "data": {
+      "total_tokens": 1677,
+      "input_tokens": 1648,
+      "output_tokens": 29,
+      "purpose": "completion",
+      "late": false,
+      "cache_read_tokens": 67,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 3,
+    "used_tokens": 4132,
+    "data": {
+      "reason": "precheck",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 3,
+    "used_tokens": 4132,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 3,
+    "used_tokens": 5312,
+    "data": {
+      "total_tokens": 1180,
+      "input_tokens": 668,
+      "output_tokens": 512,
+      "purpose": "summary",
+      "late": false,
+      "cache_read_tokens": 4,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "context_shaping",
+    "steps": 3,
+    "used_tokens": 5312,
+    "data": {
+      "emergency": false,
+      "rung": "old_history_snip",
+      "tokens_before": 3135,
+      "tokens_after": 2743
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 3,
+    "used_tokens": 5312,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 4,
+    "used_tokens": 7009,
+    "data": {
+      "total_tokens": 1697,
+      "input_tokens": 1668,
+      "output_tokens": 29,
+      "purpose": "completion",
+      "late": false,
+      "cache_read_tokens": 43,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 4,
+    "used_tokens": 7009,
+    "data": {
+      "reason": "precheck",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 4,
+    "used_tokens": 7009,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 4,
+    "used_tokens": 7730,
+    "data": {
+      "total_tokens": 721,
+      "input_tokens": 688,
+      "output_tokens": 33,
+      "purpose": "summary",
+      "late": false,
+      "cache_read_tokens": 4,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "context_shaping",
+    "steps": 4,
+    "used_tokens": 7730,
+    "data": {
+      "emergency": false,
+      "rung": "old_history_snip",
+      "tokens_before": 4751,
+      "tokens_after": 2694
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 4,
+    "used_tokens": 7730,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 5,
+    "used_tokens": 9447,
+    "data": {
+      "total_tokens": 1717,
+      "input_tokens": 1688,
+      "output_tokens": 29,
+      "purpose": "completion",
+      "late": false,
+      "cache_read_tokens": 67,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 5,
+    "used_tokens": 9447,
+    "data": {
+      "reason": "precheck",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 5,
+    "used_tokens": 9447,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 5,
+    "used_tokens": 10188,
+    "data": {
+      "total_tokens": 741,
+      "input_tokens": 708,
+      "output_tokens": 33,
+      "purpose": "summary",
+      "late": false,
+      "cache_read_tokens": 87,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "context_shaping",
+    "steps": 5,
+    "used_tokens": 10188,
+    "data": {
+      "emergency": false,
+      "rung": "old_history_snip",
+      "tokens_before": 6377,
+      "tokens_after": 2738
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 5,
+    "used_tokens": 10188,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 6,
+    "used_tokens": 11925,
+    "data": {
+      "total_tokens": 1737,
+      "input_tokens": 1708,
+      "output_tokens": 29,
+      "purpose": "completion",
+      "late": false,
+      "cache_read_tokens": 67,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 6,
+    "used_tokens": 11925,
+    "data": {
+      "reason": "precheck",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 6,
+    "used_tokens": 11925,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 6,
+    "used_tokens": 12735,
+    "data": {
+      "total_tokens": 810,
+      "input_tokens": 728,
+      "output_tokens": 82,
+      "purpose": "summary",
+      "late": false,
+      "cache_read_tokens": 4,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "context_shaping",
+    "steps": 6,
+    "used_tokens": 12735,
+    "data": {
+      "emergency": false,
+      "rung": "old_history_snip",
+      "tokens_before": 8019,
+      "tokens_after": 2744
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 6,
+    "used_tokens": 12735,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 7,
+    "used_tokens": 14492,
+    "data": {
+      "total_tokens": 1757,
+      "input_tokens": 1728,
+      "output_tokens": 29,
+      "purpose": "completion",
+      "late": false,
+      "cache_read_tokens": 67,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 7,
+    "used_tokens": 14492,
+    "data": {
+      "reason": "precheck",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 7,
+    "used_tokens": 14492,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 7,
+    "used_tokens": 15321,
+    "data": {
+      "total_tokens": 829,
+      "input_tokens": 748,
+      "output_tokens": 81,
+      "purpose": "summary",
+      "late": false,
+      "cache_read_tokens": 147,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "context_shaping",
+    "steps": 7,
+    "used_tokens": 15321,
+    "data": {
+      "emergency": false,
+      "rung": "old_history_snip",
+      "tokens_before": 9667,
+      "tokens_after": 2761
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 7,
+    "used_tokens": 15321,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 8,
+    "used_tokens": 17098,
+    "data": {
+      "total_tokens": 1777,
+      "input_tokens": 1748,
+      "output_tokens": 29,
+      "purpose": "completion",
+      "late": false,
+      "cache_read_tokens": 303,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 8,
+    "used_tokens": 17098,
+    "data": {
+      "reason": "precheck",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 8,
+    "used_tokens": 17098,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 8,
+    "used_tokens": 17916,
+    "data": {
+      "total_tokens": 818,
+      "input_tokens": 766,
+      "output_tokens": 52,
+      "purpose": "summary",
+      "late": false,
+      "cache_read_tokens": 127,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "context_shaping",
+    "steps": 8,
+    "used_tokens": 17916,
+    "data": {
+      "emergency": false,
+      "rung": "old_history_snip",
+      "tokens_before": 11319,
+      "tokens_after": 2773
+    }
+  },
+  {
+    "type": "budget_decision",
+    "steps": 8,
+    "used_tokens": 17916,
+    "data": {
+      "reason": "request",
+      "accepted": true,
+      "soft_budget_tokens": 30000,
+      "hard_budget_tokens": 30000
+    }
+  },
+  {
+    "type": "usage",
+    "steps": 9,
+    "used_tokens": 19703,
+    "data": {
+      "total_tokens": 1787,
+      "input_tokens": 1766,
+      "output_tokens": 21,
+      "purpose": "completion",
+      "late": false,
+      "cache_read_tokens": 303,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "estimated": false,
+      "error_type": null
+    }
+  },
+  {
+    "type": "session_stopped",
+    "steps": 9,
+    "used_tokens": 19703,
+    "data": {
+      "phase": "done",
+      "reason": "submitted",
+      "pending_provider_requests": 0
+    }
+  },
+  {
+    "type": "cleanup_completed",
+    "steps": 9,
+    "used_tokens": 19703,
+    "data": {
+      "pending_provider_requests": 0
+    }
+  }
+]

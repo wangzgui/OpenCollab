@@ -1,0 +1,54 @@
+{
+  "authorization": {
+    "smoke": 150000,
+    "pilot": 0
+  },
+  "authorization_changes": [
+    {
+      "previous": {
+        "smoke": 50000,
+        "pilot": 0
+      },
+      "approved": {
+        "smoke": 150000,
+        "pilot": 0
+      },
+      "at": "2026-12-02T05:11:49.610722+00:00",
+      "basis": "User explicitly increased cumulative compatibility ceiling to 150K, retaining 38511 spent tokens"
+    }
+  ],
+  "calls": [
+    {
+      "id": "58db88d4ddd44f3e8c2fd4deedfe6be6",
+      "phase": "smoke",
+      "run_id": "/root/.cache/edma5/summary-probe-001",
+      "status": "settled",
+      "reserved_tokens": 3703,
+      "charged_tokens": 2126,
+      "started_unix": 1796190119.2222326,
+      "context_characters": {
+        "system": 0,
+        "user": 2986,
+        "assistant": 212,
+        "tool": 0
+      },
+      "tool_schema_characters": 4,
+      "native_input_estimate": 1271,
+      "input_reservation": 1655,
+      "max_output_tokens": 2048,
+      "stage": "native-summary-probe",
+      "provider_model": "glm-4.6v",
+      "seconds": 20.24773565500027,
+      "list_price_estimate_cny": 0.0050988000000000006,
+      "finished_unix": 1796190139.4791176,
+      "usage": {
+        "input_tokens": 638,
+        "output_tokens": 1488,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 4,
+        "cache_creation_tokens": null
+      }
+    }
+  ],
+  "charged_or_reserved_tokens": 2126
+}

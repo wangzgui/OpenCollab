@@ -1,0 +1,73 @@
+{
+  "run": "context-probe-001",
+  "application_success": null,
+  "stop_reason": null,
+  "tokens": null,
+  "type": "real_provider_publication_extract",
+  "not_a_complete_run_repository": true,
+  "excluded": [
+    "private-data",
+    "serialized models",
+    "raw sandbox input/output",
+    "lock files"
+  ],
+  "complete_private_archive": "context-probe-001",
+  "files": [
+    {
+      "path": "artifacts/probe-source.py",
+      "bytes": 3772,
+      "published_path": "artifacts/probe-source.py.txt",
+      "sha256": "be4bd02a45e6cf66a642e747840270fd81a8b03b4250404d0dd24e605b2caf60",
+      "parts": []
+    },
+    {
+      "path": "context-probe.json",
+      "bytes": 7117,
+      "published_path": "context-probe.json",
+      "sha256": "4e4f35914f47d0cb3bb41cc0dbb4a476925f6609d4ed74a92f50265e88521e0c",
+      "parts": []
+    },
+    {
+      "path": "events.json",
+      "bytes": 3834,
+      "published_path": "events.json",
+      "sha256": "1fab36593d63cc848a8d18996130ed994db7e7bffa1a598da25f9aadd0912c3f",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_synthetic-context.json",
+      "bytes": 14933,
+      "published_path": "opencollab/000_synthetic-context.json",
+      "sha256": "9252208b1cf2ca3ba6bcb378acde5f0eb459baa05f0a9d8037d9ea3c29c76b9e",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_synthetic-context.json.journal",
+      "bytes": 2101,
+      "published_path": "opencollab/000_synthetic-context.json.journal",
+      "sha256": "c6db9208d2bc2dd464347b346331a9e05cf9c66d05b3244fe6437494b4d8d2fb",
+      "parts": []
+    },
+    {
+      "path": "opencollab/orchestration.jsonl",
+      "bytes": 25464,
+      "published_path": "opencollab/orchestration.jsonl",
+      "sha256": "206c565246bbd87d284c1990abbd519c6c9915c8661ee5fa34f6622e0be3c4c1",
+      "parts": []
+    },
+    {
+      "path": "opencollab/workflow.json",
+      "bytes": 394,
+      "published_path": "opencollab/workflow.json",
+      "sha256": "a8048f0fca0172794426f011607e3a42d0565906130df1a18d77acca2a059af1",
+      "parts": []
+    },
+    {
+      "path": "usage.json",
+      "bytes": 6020,
+      "published_path": "usage.json",
+      "sha256": "45b06bf27f248b6c1b235ebad4c39233bf2cd7294cb2b581364230a1813ff704",
+      "parts": []
+    }
+  ]
+}

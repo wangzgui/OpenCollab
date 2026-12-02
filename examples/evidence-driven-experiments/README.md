@@ -10,6 +10,11 @@ OpenCollab Workflow and Session primitives**. The application lives in this fork
 
 ## V0.2 development
 
+EDMA-5 preparation is complete; formal runs await final manifest/budget approval.
+See the [preparation record](verification/edma5-evaluation.md),
+[frozen protocol](docs/edma5-experimental-protocol.md) and
+[study commands](docs/edma5-usage.md). No formal five-task outcomes are claimed yet.
+
 V0.2 adds declarative execution, bounded evidence repair, native context controls,
 CPU boosting, training-fitted feature recipes, group/time/CV evaluation and final refit.
 [Architecture and commands](docs/v02-architecture.md), [change log](CHANGELOG.md)

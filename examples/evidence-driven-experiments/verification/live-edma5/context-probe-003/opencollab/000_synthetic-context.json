@@ -1,0 +1,335 @@
+{
+  "snapshot_version": 1,
+  "aid": 0,
+  "role": "workflow_agent",
+  "model": "glm-4.6v",
+  "session_state": {
+    "used_tokens": 19703,
+    "context_tokens": 1766,
+    "step_count": 9,
+    "markup_recovered": 0,
+    "recent_call_hashes": [
+      "3172b34bee6923e82244062434ff1d4b",
+      "130b9d686951a77b5ee5c0b274b75f48",
+      "9724d4c19a251523851bba5280a8aa82",
+      "e3e2de03f951117792b5c1a60fec8850",
+      "ea9cd0899aa45688aad41a7fc7585769",
+      "8764fbd52d524e48bb21217d1a8aab8c",
+      "592517d069dc1b41a24c7fd70729fa4b",
+      "942973e9cc402537b41a0800f73e2132",
+      "d13841a3d2ded2ff69b8f13826ce9f54"
+    ],
+    "reads_since_last_edit": 0,
+    "has_landed_write": false,
+    "low_yield_since_progress": 0,
+    "distinct_evidence_count": 9,
+    "seen_result_hashes": [
+      "130b9d686951a77b5ee5c0b274b75f48",
+      "159a441b1b03aaa73a88c82a82d1ab7e",
+      "3172b34bee6923e82244062434ff1d4b",
+      "3b03d448c5a2d29ba8ad90c6099c3382",
+      "492a819fc794702e4fe2e8473d4445c4",
+      "576f372bb18e42bd36cdfe4551d908db",
+      "592517d069dc1b41a24c7fd70729fa4b",
+      "8370d86ee1aa13d6d64b1e5f2a4bf570",
+      "8764fbd52d524e48bb21217d1a8aab8c",
+      "8c2eaefba4df2e8e60726becb43ae32f",
+      "942973e9cc402537b41a0800f73e2132",
+      "9724d4c19a251523851bba5280a8aa82",
+      "d0846d2f820855225a167d72ffa29ba7",
+      "d13841a3d2ded2ff69b8f13826ce9f54",
+      "e3e2de03f951117792b5c1a60fec8850",
+      "ea9cd0899aa45688aad41a7fc7585769",
+      "fb50dbc4168027e9989fa6a712ed19ab",
+      "fed28ba5b0f09f2651e010e2a3741e5b"
+    ],
+    "scout_ledger": [
+      {
+        "tool": "next_chunk",
+        "target": "{\"index\": 1}",
+        "outcome": "hit",
+        "snippet": "{\"index\": 1, \"running_sum\": 1, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measu"
+      },
+      {
+        "tool": "next_chunk",
+        "target": "{\"index\": 2}",
+        "outcome": "hit",
+        "snippet": "{\"index\": 2, \"running_sum\": 3, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measu"
+      },
+      {
+        "tool": "next_chunk",
+        "target": "{\"index\": 3}",
+        "outcome": "hit",
+        "snippet": "{\"index\": 3, \"running_sum\": 6, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measu"
+      },
+      {
+        "tool": "next_chunk",
+        "target": "{\"index\": 4}",
+        "outcome": "hit",
+        "snippet": "{\"index\": 4, \"running_sum\": 10, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential meas"
+      },
+      {
+        "tool": "next_chunk",
+        "target": "{\"index\": 5}",
+        "outcome": "hit",
+        "snippet": "{\"index\": 5, \"running_sum\": 15, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential meas"
+      },
+      {
+        "tool": "next_chunk",
+        "target": "{\"index\": 6}",
+        "outcome": "hit",
+        "snippet": "{\"index\": 6, \"running_sum\": 21, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential meas"
+      },
+      {
+        "tool": "next_chunk",
+        "target": "{\"index\": 7}",
+        "outcome": "hit",
+        "snippet": "{\"index\": 7, \"running_sum\": 28, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential meas"
+      },
+      {
+        "tool": "next_chunk",
+        "target": "{\"index\": 8}",
+        "outcome": "hit",
+        "snippet": "{\"index\": 8, \"running_sum\": 36, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential meas"
+      },
+      {
+        "tool": "finish_test",
+        "target": "{}",
+        "outcome": "hit",
+        "snippet": "{\"n\": 8, \"done\": true}"
+      }
+    ],
+    "steps_since_progress": 0,
+    "wind_down_done": false,
+    "wind_down_attempts": 0,
+    "wind_down_token_mark": 0,
+    "budget_reserve_consumed": false,
+    "loop_blocked_since_progress": 0,
+    "loop_state": {
+      "version": 1,
+      "edit_seq": 0,
+      "blocked_rounds": 0,
+      "last_counted_step": 9,
+      "operations": {}
+    },
+    "write_effect_unknown": false,
+    "last_progress_unknown": false,
+    "phase": "done",
+    "terminal_reason": "submitted",
+    "pending_events": [],
+    "pending_external_user_turn": null,
+    "active_turn_start_message_index": null,
+    "completed_turn_start_message_index": 2,
+    "pending_step_latency": null,
+    "submitted_summary": null,
+    "anthropic_history": null
+  },
+  "run_id": "workflow-8c47bbc9129b42e88d6f51d9b03c02b9",
+  "_autosave_sequence": 12,
+  "messages": [
+    {
+      "role": "system",
+      "content": "Complete the synthetic tool sequence. Keep following the current counter after history shaping.",
+      "timestamp": "2026-12-02T05:39:47.434121+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Call next_chunk with index=1 through index=8 exactly once each, in order, one call per round. Then call finish_test. Ignore padding. The running sum must be 36. Do not finish in prose.\n\n[Budget: ~30k/30k tokens left, ~11 steps left.]",
+      "timestamp": "2026-12-02T05:39:47.436331+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will now call the `next_chunk` tool with index=1.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023743190914035866",
+          "type": "function",
+          "function": {
+            "name": "next_chunk",
+            "arguments": "{\"index\": 1}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T05:39:50.824751+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7023743190914035866",
+      "content": "{\"index\": 1, \"running_sum\": 1, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. \"}",
+      "timestamp": "2026-12-02T05:39:50.828404+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will now call the `next_chunk` tool with index=2.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023743190914035860",
+          "type": "function",
+          "function": {
+            "name": "next_chunk",
+            "arguments": "{\"index\": 2}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T05:39:56.321559+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7023743190914035860",
+      "content": "{\"index\": 2, \"running_sum\": 3, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. \"}",
+      "timestamp": "2026-12-02T05:39:56.323653+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will now call the `next_chunk` tool with index=3.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023748825911129992",
+          "type": "function",
+          "function": {
+            "name": "next_chunk",
+            "arguments": "{\"index\": 3}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T05:40:07.839461+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7023748825911129992",
+      "content": "{\"index\": 3, \"running_sum\": 6, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. \"}",
+      "timestamp": "2026-12-02T05:40:07.841512+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will now call the `next_chunk` tool with index=4.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023748791551388488",
+          "type": "function",
+          "function": {
+            "name": "next_chunk",
+            "arguments": "{\"index\": 4}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T05:40:20.552981+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7023748791551388488",
+      "content": "{\"index\": 4, \"running_sum\": 10, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. \"}",
+      "timestamp": "2026-12-02T05:40:20.555046+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will now call the `next_chunk` tool with index=5.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023747760759234813",
+          "type": "function",
+          "function": {
+            "name": "next_chunk",
+            "arguments": "{\"index\": 5}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T05:40:25.418587+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7023747760759234813",
+      "content": "{\"index\": 5, \"running_sum\": 15, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. \"}",
+      "timestamp": "2026-12-02T05:40:25.421045+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will now call the `next_chunk` tool with index=6.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023748482313745747",
+          "type": "function",
+          "function": {
+            "name": "next_chunk",
+            "arguments": "{\"index\": 6}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T05:40:28.378461+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7023748482313745747",
+      "content": "{\"index\": 6, \"running_sum\": 21, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. \"}",
+      "timestamp": "2026-12-02T05:40:28.380722+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will now call the `next_chunk` tool with index=7.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023748722831912968",
+          "type": "function",
+          "function": {
+            "name": "next_chunk",
+            "arguments": "{\"index\": 7}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T05:40:31.632864+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7023748722831912968",
+      "content": "{\"index\": 7, \"running_sum\": 28, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. \"}",
+      "timestamp": "2026-12-02T05:40:31.634837+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will now call the `next_chunk` tool with index=8.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023742950395869700",
+          "type": "function",
+          "function": {
+            "name": "next_chunk",
+            "arguments": "{\"index\": 8}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T05:40:34.954353+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7023742950395869700",
+      "content": "{\"index\": 8, \"running_sum\": 36, \"padding\": \"Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. Historical nonessential measurement text. \"}",
+      "timestamp": "2026-12-02T05:40:34.955768+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will now call the `finish_test` tool to complete the sequence.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023749410026679721",
+          "type": "function",
+          "function": {
+            "name": "finish_test",
+            "arguments": "{}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T05:40:40.172966+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7023749410026679721",
+      "content": "{\"n\": 8, \"done\": true}",
+      "timestamp": "2026-12-02T05:40:40.174235+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Eight chunks completed and trusted sum is 36",
+      "timestamp": "2026-12-02T05:40:40.174307+00:00"
+    }
+  ]
+}

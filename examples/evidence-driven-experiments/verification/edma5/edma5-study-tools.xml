@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="8" time="16.319" timestamp="2026-12-02T13:16:51.040066+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.test_evaluation" name="test_grouped_cv_preserves_subject_isolation" time="0.228" /><testcase classname="tests.test_evaluation" name="test_pair_admission_and_no_unauthorized_repetition" time="0.033" /><testcase classname="tests.test_evaluation" name="test_unknown_charge_stops_the_study" time="0.017" /><testcase classname="tests.test_evaluation" name="test_glm46v_native_wire_identity_and_pricing" time="7.662" /><testcase classname="tests.test_evaluation" name="test_empty_study_preserves_all_missing_cells" time="0.091" /><testcase classname="tests.test_evaluation" name="test_external_probability_adapter_restores_original_order" time="0.093" /><testcase classname="tests.test_evaluation" name="test_model_specific_funding_has_no_air_fallback" time="0.003" /><testcase classname="tests.test_evaluation" name="test_external_metrics_keep_zero_and_metric_direction" time="0.577"><failure message="AttributeError: 'str' object has no attribute 'open'">task = Task(csv='/tmp/pytest-of-root/pytest-70/test_external_metrics_keep_zer0/data.csv', target='label', description='Predic...s=12, max_cost=1.0, wall_seconds=900, execution_seconds=60, cpus=1.0, memory='1g', pids=64, max_output_bytes=16777216))
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-70/test_external_metrics_keep_zer0')
+
+    @pytest.mark.asyncio
+    async def test_external_metrics_keep_zero_and_metric_direction(task, tmp_path):
+        from edma.budget import Pricing
+        from edma.contracts import file_hash
+        from edma.evaluation.metrics import extract_run
+        from edma.memory import Repository
+        from edma.workflow import run_with_opencollab
+        from support import FixtureRunner, ScriptedModel
+    
+        task.kind, task.metric = "regression", "mae"
+        task.limits.max_experiments = 1
+        root = tmp_path / "fixture-run"
+        await run_with_opencollab(
+            task,
+            root,
+            llm=ScriptedModel(),
+            runner=FixtureRunner(),
+            pricing=Pricing(0, 0, "TEST ONLY"),
+            run_metadata={
+                "provider": {"model": "TEST ONLY"},
+                "source_sha256": "fixture",
+&gt;               "data_sha256": file_hash(task.csv),
+                               ^^^^^^^^^^^^^^^^^^^
+            },
+        )
+
+tests/test_evaluation.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/tmp/pytest-of-root/pytest-70/test_external_metrics_keep_zer0/data.csv'
+
+    def file_hash(path: Path) -&gt; str:
+        h = hashlib.sha256()
+&gt;       with path.open("rb") as stream:
+             ^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'open'
+
+src/edma/contracts.py:22: AttributeError</failure></testcase></testsuite></testsuites>

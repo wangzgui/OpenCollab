@@ -1,0 +1,593 @@
+{
+  "framework_ok": true,
+  "tool_count": 8,
+  "completed": true,
+  "history_changes": [
+    {
+      "type": "context_shaping",
+      "steps": 3,
+      "used_tokens": 5312,
+      "data": {
+        "emergency": false,
+        "rung": "old_history_snip",
+        "tokens_before": 3135,
+        "tokens_after": 2743
+      }
+    },
+    {
+      "type": "context_shaping",
+      "steps": 4,
+      "used_tokens": 7730,
+      "data": {
+        "emergency": false,
+        "rung": "old_history_snip",
+        "tokens_before": 4751,
+        "tokens_after": 2694
+      }
+    },
+    {
+      "type": "context_shaping",
+      "steps": 5,
+      "used_tokens": 10188,
+      "data": {
+        "emergency": false,
+        "rung": "old_history_snip",
+        "tokens_before": 6377,
+        "tokens_after": 2738
+      }
+    },
+    {
+      "type": "context_shaping",
+      "steps": 6,
+      "used_tokens": 12735,
+      "data": {
+        "emergency": false,
+        "rung": "old_history_snip",
+        "tokens_before": 8019,
+        "tokens_after": 2744
+      }
+    },
+    {
+      "type": "context_shaping",
+      "steps": 7,
+      "used_tokens": 15321,
+      "data": {
+        "emergency": false,
+        "rung": "old_history_snip",
+        "tokens_before": 9667,
+        "tokens_after": 2761
+      }
+    },
+    {
+      "type": "context_shaping",
+      "steps": 8,
+      "used_tokens": 17916,
+      "data": {
+        "emergency": false,
+        "rung": "old_history_snip",
+        "tokens_before": 11319,
+        "tokens_after": 2773
+      }
+    }
+  ],
+  "usage": {
+    "authorization": {
+      "smoke": 150000,
+      "pilot": 0
+    },
+    "authorization_changes": [
+      {
+        "previous": {
+          "smoke": 50000,
+          "pilot": 0
+        },
+        "approved": {
+          "smoke": 150000,
+          "pilot": 0
+        },
+        "at": "2026-12-02T05:11:49.610722+00:00",
+        "basis": "User explicitly increased cumulative compatibility ceiling to 150K, retaining 38511 spent tokens"
+      }
+    ],
+    "calls": [
+      {
+        "id": "3788a6b2c2fb4166842ba825c29a4caf",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 1422,
+        "charged_tokens": 341,
+        "started_unix": 1796189987.460599,
+        "context_characters": {
+          "system": 237,
+          "user": 266,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 466,
+        "native_input_estimate": 594,
+        "input_reservation": 910,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 3.33216596200009,
+        "list_price_estimate_cny": 0.0003646,
+        "finished_unix": 1796189990.800289,
+        "usage": {
+          "input_tokens": 312,
+          "output_tokens": 29,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "1f658a57f1f549cb80a69d1410308e26",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 3325,
+        "charged_tokens": 1019,
+        "started_unix": 1796189990.8553538,
+        "context_characters": {
+          "system": 237,
+          "user": 344,
+          "assistant": 229,
+          "tool": 4329
+        },
+        "tool_schema_characters": 466,
+        "native_input_estimate": 2324,
+        "input_reservation": 2813,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 5.43605102399988,
+        "list_price_estimate_cny": 0.0010234,
+        "finished_unix": 1796189996.2987611,
+        "usage": {
+          "input_tokens": 990,
+          "output_tokens": 29,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 67,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "2c6ca70cd04e46768794914c5f804a91",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 2163,
+        "charged_tokens": 1095,
+        "started_unix": 1796189996.3487473,
+        "context_characters": {
+          "system": 109,
+          "user": 3079,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 1268,
+        "input_reservation": 1651,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 9.906824443000005,
+        "list_price_estimate_cny": 0.0019858,
+        "finished_unix": 1796190006.2626343,
+        "usage": {
+          "input_tokens": 648,
+          "output_tokens": 447,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "4f38cfaa414a43abbc2a4eca6cd97257",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 5129,
+        "charged_tokens": 1677,
+        "started_unix": 1796190006.2935987,
+        "context_characters": {
+          "system": 237,
+          "user": 343,
+          "assistant": 458,
+          "tool": 8658
+        },
+        "tool_schema_characters": 466,
+        "native_input_estimate": 3964,
+        "input_reservation": 4617,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.5114996449997307,
+        "list_price_estimate_cny": 0.0016814,
+        "finished_unix": 1796190007.8121345,
+        "usage": {
+          "input_tokens": 1648,
+          "output_tokens": 29,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 67,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "a6531f4eef9640298734695c44e7e397",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 2264,
+        "charged_tokens": 1180,
+        "started_unix": 1796190007.8620305,
+        "context_characters": {
+          "system": 109,
+          "user": 3079,
+          "assistant": 89,
+          "tool": 0
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 1360,
+        "input_reservation": 1752,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 11.055416756999875,
+        "list_price_estimate_cny": 0.0022008,
+        "finished_unix": 1796190018.9279501,
+        "usage": {
+          "input_tokens": 668,
+          "output_tokens": 512,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "530ad3a22cc9478c883eb6a0f192d825",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 5230,
+        "charged_tokens": 1697,
+        "started_unix": 1796190018.9660475,
+        "context_characters": {
+          "system": 237,
+          "user": 343,
+          "assistant": 547,
+          "tool": 8658
+        },
+        "tool_schema_characters": 466,
+        "native_input_estimate": 4056,
+        "input_reservation": 4718,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.5532703720000427,
+        "list_price_estimate_cny": 0.0017205999999999999,
+        "finished_unix": 1796190020.5270936,
+        "usage": {
+          "input_tokens": 1668,
+          "output_tokens": 29,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "9bb2c659bac34770a4dba7052a177f0f",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 2366,
+        "charged_tokens": 721,
+        "started_unix": 1796190020.5905633,
+        "context_characters": {
+          "system": 109,
+          "user": 3079,
+          "assistant": 178,
+          "tool": 0
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 1452,
+        "input_reservation": 1854,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.6122477880003316,
+        "list_price_estimate_cny": 0.0007838,
+        "finished_unix": 1796190022.2134397,
+        "usage": {
+          "input_tokens": 688,
+          "output_tokens": 33,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "4b3bcba933ba44999aafa8bf2fecd93b",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 5331,
+        "charged_tokens": 1717,
+        "started_unix": 1796190022.2504094,
+        "context_characters": {
+          "system": 237,
+          "user": 343,
+          "assistant": 636,
+          "tool": 8659
+        },
+        "tool_schema_characters": 466,
+        "native_input_estimate": 4148,
+        "input_reservation": 4819,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 3.1318246949999775,
+        "list_price_estimate_cny": 0.0017214,
+        "finished_unix": 1796190025.3907573,
+        "usage": {
+          "input_tokens": 1688,
+          "output_tokens": 29,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 67,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "c78d2f7fab4547b2bdd322fee05457fe",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 2467,
+        "charged_tokens": 741,
+        "started_unix": 1796190025.4672587,
+        "context_characters": {
+          "system": 109,
+          "user": 3079,
+          "assistant": 267,
+          "tool": 0
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 1544,
+        "input_reservation": 1955,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.1851598510002077,
+        "list_price_estimate_cny": 0.0007373999999999999,
+        "finished_unix": 1796190026.6575544,
+        "usage": {
+          "input_tokens": 708,
+          "output_tokens": 33,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 87,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "84c6c46e2db142e5bbe4bc940ff44cf4",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 5432,
+        "charged_tokens": 1737,
+        "started_unix": 1796190026.6962972,
+        "context_characters": {
+          "system": 237,
+          "user": 343,
+          "assistant": 725,
+          "tool": 8660
+        },
+        "tool_schema_characters": 466,
+        "native_input_estimate": 4240,
+        "input_reservation": 4920,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.6569568449999679,
+        "list_price_estimate_cny": 0.0017414000000000002,
+        "finished_unix": 1796190028.3618464,
+        "usage": {
+          "input_tokens": 1708,
+          "output_tokens": 29,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 67,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "c610616dcd32437fb19b23b7e998927f",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 2568,
+        "charged_tokens": 810,
+        "started_unix": 1796190028.4213893,
+        "context_characters": {
+          "system": 109,
+          "user": 3079,
+          "assistant": 356,
+          "tool": 0
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 1636,
+        "input_reservation": 2056,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.8030193760000657,
+        "list_price_estimate_cny": 0.0009708,
+        "finished_unix": 1796190030.230446,
+        "usage": {
+          "input_tokens": 728,
+          "output_tokens": 82,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "93c47ba7d9244c0ea246ee101454887a",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 5534,
+        "charged_tokens": 1757,
+        "started_unix": 1796190030.2765129,
+        "context_characters": {
+          "system": 237,
+          "user": 343,
+          "assistant": 814,
+          "tool": 8660
+        },
+        "tool_schema_characters": 466,
+        "native_input_estimate": 4332,
+        "input_reservation": 5022,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.3300254720002158,
+        "list_price_estimate_cny": 0.0017614,
+        "finished_unix": 1796190031.619085,
+        "usage": {
+          "input_tokens": 1728,
+          "output_tokens": 29,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 67,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "eca6c9c9c94b400fb041d39f01804209",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 2669,
+        "charged_tokens": 829,
+        "started_unix": 1796190031.6757576,
+        "context_characters": {
+          "system": 109,
+          "user": 3079,
+          "assistant": 445,
+          "tool": 0
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 1728,
+        "input_reservation": 2157,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.7347975089996908,
+        "list_price_estimate_cny": 0.0008734,
+        "finished_unix": 1796190033.417296,
+        "usage": {
+          "input_tokens": 748,
+          "output_tokens": 81,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 147,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "d8a4ec3d1cbe408cbcb0d16a629aaaec",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 5635,
+        "charged_tokens": 1777,
+        "started_unix": 1796190033.4543703,
+        "context_characters": {
+          "system": 237,
+          "user": 343,
+          "assistant": 903,
+          "tool": 8660
+        },
+        "tool_schema_characters": 466,
+        "native_input_estimate": 4424,
+        "input_reservation": 5123,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.4724006179999378,
+        "list_price_estimate_cny": 0.0015926,
+        "finished_unix": 1796190034.9356117,
+        "usage": {
+          "input_tokens": 1748,
+          "output_tokens": 29,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 303,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "b33d78fd54cb4b32b86d853459d79371",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 2770,
+        "charged_tokens": 818,
+        "started_unix": 1796190035.000227,
+        "context_characters": {
+          "system": 108,
+          "user": 3079,
+          "assistant": 534,
+          "tool": 0
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 1820,
+        "input_reservation": 2258,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 2.2657876809998925,
+        "list_price_estimate_cny": 0.0008204,
+        "finished_unix": 1796190037.2728887,
+        "usage": {
+          "input_tokens": 766,
+          "output_tokens": 52,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 127,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "2e8e02df9b7a4c2c9d944e47b3515679",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-003",
+        "status": "settled",
+        "reserved_tokens": 5736,
+        "charged_tokens": 1787,
+        "started_unix": 1796190037.309828,
+        "context_characters": {
+          "system": 236,
+          "user": 343,
+          "assistant": 992,
+          "tool": 8660
+        },
+        "tool_schema_characters": 466,
+        "native_input_estimate": 4516,
+        "input_reservation": 5224,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 2.8343755409996447,
+        "list_price_estimate_cny": 0.0015865999999999999,
+        "finished_unix": 1796190040.1535392,
+        "usage": {
+          "input_tokens": 1766,
+          "output_tokens": 21,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 303,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 19703
+  },
+  "scope": "Synthetic context-policy probe, not an EDMA-5 task or model performance comparison"
+}

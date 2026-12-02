@@ -1,0 +1,41 @@
+"""Real synthetic context-policy compatibility probe; never a formal benchmark run."""
+import asyncio,json,tempfile
+from pathlib import Path
+from opencollab import OpenCollab,workflow,RunControl
+from edma.provider import ProviderSettings,create_transport,verify_funding
+from edma.evaluation.ledger import EvaluationLedger
+
+async def main():
+ output=Path('/root/.cache/edma5/context-probe-001');output.mkdir(exist_ok=False)
+ ledger=EvaluationLedger(Path('/root/.local/state/edma/edma5-glm46v.json'),total=150000,compatibility_cap=150000)
+ settings=ProviderSettings(model='glm-4.6v',max_output_tokens=512)
+ funding=verify_funding('/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/funding-edma5.json',required_tokens=150000,model=settings.model)
+ events=[];state={'n':0,'done':False}
+ class Tool:
+  default_timeout=None;disable_outer_timeout=False;terminal_capture_accepted=False
+  def __init__(self,name):self.name=name
+  def to_openai_schema(self):
+   return {'type':'function','function':{'name':self.name,'description':'Read next synthetic chunk' if self.name=='next_chunk' else 'Finish after eight chunks','parameters':{'type':'object','properties':{},'additionalProperties':False}}}
+  async def execute_with_runtime(self,params,runtime):
+   self.terminal_capture_accepted=False
+   if self.name=='next_chunk':
+    state['n']+=1
+    return json.dumps({'index':state['n'],'running_sum':state['n']*(state['n']+1)//2,'padding':'Historical nonessential measurement text. '*100})
+   state['done']=state['n']==8;self.terminal_capture_accepted=state['done']
+   if state['done']:runtime.observations.record_submission('Eight chunks completed and trusted sum is 36')
+   return json.dumps(state)
+ with tempfile.TemporaryDirectory() as scratch:
+  transport=create_transport(settings,scratch,ledger,'smoke',str(output),20000,.12);transport.authorized_until=funding['valid_until'];transport.max_calls=16;transport.set_stage('context-policy-probe')
+  try:
+   client=OpenCollab(scratch,model=settings.model,provider='openai',api_key='transport-owned',base_url=settings.base_url,config=settings.native_config())
+   @workflow(name='synthetic-context-compatibility')
+   async def probe(ctx,inputs):
+    return await ctx.agent_run('Call next_chunk exactly eight times, one call per round. Then call finish_test. Ignore padding. The running sum must be 36. Do not finish in prose.',system_prompt='Complete the synthetic tool sequence. Keep following the current counter after history shaping.',label='synthetic-context',tools=[Tool('next_chunk'),Tool('finish_test')],budget=20000,max_steps=12,timeout=180,run_control=RunControl(history_trigger_tokens=1500,on_event=lambda e:events.append({'type':e.type,'steps':e.steps,'used_tokens':e.used_tokens,'data':dict(e.data)})))
+   result=await client.workflow(probe,{},llm=transport,budget=20000,max_steps=12,timeout=200,artifacts=output/'opencollab',trace=True,limit_mode='explicit')
+   shaped=[e for e in events if e['type']=='context_shaping' and e['data'].get('rung')!='none']
+   report={'framework_ok':result.ok,'tool_count':state['n'],'completed':state['done'],'history_changes':shaped,'usage':ledger.snapshot(str(output)),'scope':'Synthetic context-policy probe, not an EDMA-5 task or model performance comparison'}
+   (output/'context-probe.json').write_text(json.dumps(report,indent=2));(output/'events.json').write_text(json.dumps(events,indent=2))
+   print(json.dumps({'framework_ok':result.ok,'completed':state['done'],'tool_count':state['n'],'history_changes':len(shaped),'tokens':report['usage']['charged_or_reserved_tokens']}))
+  finally:
+   await transport.close();(output/'usage.json').write_text(json.dumps(ledger.snapshot(str(output)),indent=2));transport.boundary.scan(output)
+asyncio.run(main())

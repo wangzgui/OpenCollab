@@ -1,0 +1,38 @@
+{
+  "run": "summary-probe-001",
+  "application_success": null,
+  "stop_reason": null,
+  "tokens": null,
+  "type": "real_provider_publication_extract",
+  "not_a_complete_run_repository": true,
+  "excluded": [
+    "private-data",
+    "serialized models",
+    "raw sandbox input/output",
+    "lock files"
+  ],
+  "complete_private_archive": "summary-probe-001",
+  "files": [
+    {
+      "path": "artifacts/probe-source.py",
+      "bytes": 2534,
+      "published_path": "artifacts/probe-source.py.txt",
+      "sha256": "80ef851b952fbfe109c1f902e74e7b07554e3eb804da932d5d682ff485177d53",
+      "parts": []
+    },
+    {
+      "path": "summary-probe.json",
+      "bytes": 4615,
+      "published_path": "summary-probe.json",
+      "sha256": "21febd9de062f9e9321db4fe91a8fcc86b68ce286b2e56ad26cff19e0b2358ea",
+      "parts": []
+    },
+    {
+      "path": "usage.json",
+      "bytes": 1403,
+      "published_path": "usage.json",
+      "sha256": "14af333e06dc033977a65141a5483181dd816f745b85427a0759a426708dbb41",
+      "parts": []
+    }
+  ]
+}

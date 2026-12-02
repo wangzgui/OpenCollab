@@ -1,0 +1,209 @@
+{
+  "authorization": {
+    "smoke": 150000,
+    "pilot": 0
+  },
+  "authorization_changes": [
+    {
+      "previous": {
+        "smoke": 50000,
+        "pilot": 0
+      },
+      "approved": {
+        "smoke": 150000,
+        "pilot": 0
+      },
+      "at": "2026-12-02T05:11:49.610722+00:00",
+      "basis": "User explicitly increased cumulative compatibility ceiling to 150K, retaining 38511 spent tokens"
+    }
+  ],
+  "calls": [
+    {
+      "id": "3bd9fdf54b9e4376ba46c891276d545a",
+      "phase": "smoke",
+      "run_id": "/root/.cache/edma5/context-probe-002",
+      "status": "settled",
+      "reserved_tokens": 1372,
+      "charged_tokens": 290,
+      "started_unix": 1796189931.6123667,
+      "context_characters": {
+        "system": 224,
+        "user": 229,
+        "assistant": 0,
+        "tool": 0
+      },
+      "tool_schema_characters": 371,
+      "native_input_estimate": 549,
+      "input_reservation": 860,
+      "max_output_tokens": 512,
+      "stage": "context-policy-probe",
+      "provider_model": "glm-4.6v",
+      "seconds": 4.0674180400001205,
+      "list_price_estimate_cny": 0.0003016,
+      "finished_unix": 1796189935.7002647,
+      "usage": {
+        "input_tokens": 267,
+        "output_tokens": 23,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 43,
+        "cache_creation_tokens": null
+      }
+    },
+    {
+      "id": "bf5336ac3e7544ccae9f499921b60a2c",
+      "phase": "smoke",
+      "run_id": "/root/.cache/edma5/context-probe-002",
+      "status": "settled",
+      "reserved_tokens": 3275,
+      "charged_tokens": 962,
+      "started_unix": 1796189935.798539,
+      "context_characters": {
+        "system": 224,
+        "user": 307,
+        "assistant": 231,
+        "tool": 4329
+      },
+      "tool_schema_characters": 371,
+      "native_input_estimate": 2279,
+      "input_reservation": 2763,
+      "max_output_tokens": 512,
+      "stage": "context-policy-probe",
+      "provider_model": "glm-4.6v",
+      "seconds": 1.129599029000019,
+      "list_price_estimate_cny": 0.0009736,
+      "finished_unix": 1796189936.9499426,
+      "usage": {
+        "input_tokens": 939,
+        "output_tokens": 23,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 43,
+        "cache_creation_tokens": null
+      }
+    },
+    {
+      "id": "e4f99ad22598408894738204f5a915fe",
+      "phase": "smoke",
+      "run_id": "/root/.cache/edma5/context-probe-002",
+      "status": "settled",
+      "reserved_tokens": 2146,
+      "charged_tokens": 927,
+      "started_unix": 1796189936.9910593,
+      "context_characters": {
+        "system": 96,
+        "user": 3042,
+        "assistant": 0,
+        "tool": 0
+      },
+      "tool_schema_characters": 4,
+      "native_input_estimate": 1252,
+      "input_reservation": 1634,
+      "max_output_tokens": 512,
+      "stage": "context-policy-probe",
+      "provider_model": "glm-4.6v",
+      "seconds": 5.944983402999696,
+      "list_price_estimate_cny": 0.0015118,
+      "finished_unix": 1796189942.9435468,
+      "usage": {
+        "input_tokens": 633,
+        "output_tokens": 294,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 4,
+        "cache_creation_tokens": null
+      }
+    },
+    {
+      "id": "df3cfb8902884389afbd0f700dbbb050",
+      "phase": "smoke",
+      "run_id": "/root/.cache/edma5/context-probe-002",
+      "status": "settled",
+      "reserved_tokens": 5079,
+      "charged_tokens": 1614,
+      "started_unix": 1796189942.9724638,
+      "context_characters": {
+        "system": 224,
+        "user": 306,
+        "assistant": 462,
+        "tool": 8658
+      },
+      "tool_schema_characters": 371,
+      "native_input_estimate": 3919,
+      "input_reservation": 4567,
+      "max_output_tokens": 512,
+      "stage": "context-policy-probe",
+      "provider_model": "glm-4.6v",
+      "seconds": 1.475616503999845,
+      "list_price_estimate_cny": 0.0016255999999999998,
+      "finished_unix": 1796189944.4550514,
+      "usage": {
+        "input_tokens": 1591,
+        "output_tokens": 23,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 43,
+        "cache_creation_tokens": null
+      }
+    },
+    {
+      "id": "de905949dbdd4aadacc64d400d369ef9",
+      "phase": "smoke",
+      "run_id": "/root/.cache/edma5/context-probe-002",
+      "status": "settled",
+      "reserved_tokens": 3682,
+      "charged_tokens": 1052,
+      "started_unix": 1796189944.5058153,
+      "context_characters": {
+        "system": 224,
+        "user": 306,
+        "assistant": 565,
+        "tool": 4558
+      },
+      "tool_schema_characters": 371,
+      "native_input_estimate": 2649,
+      "input_reservation": 3170,
+      "max_output_tokens": 512,
+      "stage": "context-policy-probe",
+      "provider_model": "glm-4.6v",
+      "seconds": 1.5163463769999908,
+      "list_price_estimate_cny": 0.0010635999999999998,
+      "finished_unix": 1796189946.0412512,
+      "usage": {
+        "input_tokens": 1029,
+        "output_tokens": 23,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 43,
+        "cache_creation_tokens": null
+      }
+    },
+    {
+      "id": "7a74ef164fb34488a9eb39144ed808ac",
+      "phase": "smoke",
+      "run_id": "/root/.cache/edma5/context-probe-002",
+      "status": "settled",
+      "reserved_tokens": 2285,
+      "charged_tokens": 490,
+      "started_unix": 1796189946.1665523,
+      "context_characters": {
+        "system": 224,
+        "user": 306,
+        "assistant": 668,
+        "tool": 458
+      },
+      "tool_schema_characters": 371,
+      "native_input_estimate": 1379,
+      "input_reservation": 1773,
+      "max_output_tokens": 512,
+      "stage": "context-policy-probe",
+      "provider_model": "glm-4.6v",
+      "seconds": 0.9491120319999027,
+      "list_price_estimate_cny": 0.00032480000000000003,
+      "finished_unix": 1796189947.127739,
+      "usage": {
+        "input_tokens": 467,
+        "output_tokens": 23,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 264,
+        "cache_creation_tokens": null
+      }
+    }
+  ],
+  "charged_or_reserved_tokens": 5335
+}

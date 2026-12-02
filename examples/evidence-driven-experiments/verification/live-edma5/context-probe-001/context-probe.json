@@ -1,0 +1,239 @@
+{
+  "framework_ok": true,
+  "tool_count": 2,
+  "completed": false,
+  "history_changes": [
+    {
+      "type": "context_shaping",
+      "steps": 3,
+      "used_tokens": 3950,
+      "data": {
+        "emergency": false,
+        "rung": "old_history_snip",
+        "tokens_before": 1748,
+        "tokens_after": 1387
+      }
+    },
+    {
+      "type": "context_shaping",
+      "steps": 4,
+      "used_tokens": 4984,
+      "data": {
+        "emergency": false,
+        "rung": "old_history_snip",
+        "tokens_before": 2756,
+        "tokens_after": 601
+      }
+    }
+  ],
+  "usage": {
+    "authorization": {
+      "smoke": 150000,
+      "pilot": 0
+    },
+    "authorization_changes": [
+      {
+        "previous": {
+          "smoke": 50000,
+          "pilot": 0
+        },
+        "approved": {
+          "smoke": 150000,
+          "pilot": 0
+        },
+        "at": "2026-12-02T05:11:49.610722+00:00",
+        "basis": "User explicitly increased cumulative compatibility ceiling to 150K, retaining 38511 spent tokens"
+      }
+    ],
+    "calls": [
+      {
+        "id": "0ae42a29f9e944e29c2f80c7b6379d46",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-001",
+        "status": "settled",
+        "reserved_tokens": 1268,
+        "charged_tokens": 278,
+        "started_unix": 1796189770.7452443,
+        "context_characters": {
+          "system": 128,
+          "user": 229,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 371,
+        "native_input_estimate": 454,
+        "input_reservation": 756,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 2.786718171999837,
+        "list_price_estimate_cny": 0.0003036,
+        "finished_unix": 1796189773.5363615,
+        "usage": {
+          "input_tokens": 248,
+          "output_tokens": 30,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "6d298616c3194dc6894ca688b9c39c71",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-001",
+        "status": "settled",
+        "reserved_tokens": 3186,
+        "charged_tokens": 948,
+        "started_unix": 1796189773.5972946,
+        "context_characters": {
+          "system": 128,
+          "user": 307,
+          "assistant": 273,
+          "tool": 4329
+        },
+        "tool_schema_characters": 371,
+        "native_input_estimate": 2198,
+        "input_reservation": 2674,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.4396458669998538,
+        "list_price_estimate_cny": 0.0009556,
+        "finished_unix": 1796189775.0439708,
+        "usage": {
+          "input_tokens": 927,
+          "output_tokens": 21,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "09068a0981a64ce489a16345675bbf94",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-001",
+        "status": "settled",
+        "reserved_tokens": 2041,
+        "charged_tokens": 1126,
+        "started_unix": 1796189775.0726469,
+        "context_characters": {
+          "system": 0,
+          "user": 3042,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 4,
+        "native_input_estimate": 1157,
+        "input_reservation": 1529,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 13.060923473000003,
+        "list_price_estimate_cny": 0.0021468000000000004,
+        "finished_unix": 1796189788.1387262,
+        "usage": {
+          "input_tokens": 614,
+          "output_tokens": 512,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "9f0bb11d1f5c42128119551534ba3b7e",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-001",
+        "status": "settled",
+        "reserved_tokens": 4989,
+        "charged_tokens": 1598,
+        "started_unix": 1796189788.1654053,
+        "context_characters": {
+          "system": 128,
+          "user": 306,
+          "assistant": 501,
+          "tool": 8658
+        },
+        "tool_schema_characters": 371,
+        "native_input_estimate": 3837,
+        "input_reservation": 4477,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.1587841390000904,
+        "list_price_estimate_cny": 0.0016056,
+        "finished_unix": 1796189789.330363,
+        "usage": {
+          "input_tokens": 1577,
+          "output_tokens": 21,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "e40b23915f2e45a9a3471d7f31564439",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-001",
+        "status": "settled",
+        "reserved_tokens": 3591,
+        "charged_tokens": 1034,
+        "started_unix": 1796189789.362896,
+        "context_characters": {
+          "system": 128,
+          "user": 306,
+          "assistant": 600,
+          "tool": 4558
+        },
+        "tool_schema_characters": 371,
+        "native_input_estimate": 2566,
+        "input_reservation": 3079,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 1.2494078350000564,
+        "list_price_estimate_cny": 0.0008592000000000001,
+        "finished_unix": 1796189790.6196165,
+        "usage": {
+          "input_tokens": 1013,
+          "output_tokens": 21,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 271,
+          "cache_creation_tokens": null
+        }
+      },
+      {
+        "id": "7d9109ce1ed14b509eaa241d8e2f098a",
+        "phase": "smoke",
+        "run_id": "/root/.cache/edma5/context-probe-001",
+        "status": "settled",
+        "reserved_tokens": 2193,
+        "charged_tokens": 470,
+        "started_unix": 1796189790.6884747,
+        "context_characters": {
+          "system": 128,
+          "user": 306,
+          "assistant": 700,
+          "tool": 458
+        },
+        "tool_schema_characters": 371,
+        "native_input_estimate": 1295,
+        "input_reservation": 1681,
+        "max_output_tokens": 512,
+        "stage": "context-policy-probe",
+        "provider_model": "glm-4.6v",
+        "seconds": 4.767231955999705,
+        "list_price_estimate_cny": 0.0004776,
+        "finished_unix": 1796189795.4631946,
+        "usage": {
+          "input_tokens": 449,
+          "output_tokens": 21,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 5454
+  },
+  "scope": "Synthetic context-policy probe, not an EDMA-5 task or model performance comparison"
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "run": "compatibility-001",
+    "application_success": null,
+    "stop_reason": null,
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "compatibility-001"
+  },
+  {
+    "run": "smoke-single-001",
+    "application_success": false,
+    "stop_reason": "budget exhausted before model call: conservative input reservation requires 8256 of 8003 remaining tokens, leaving no output headroom",
+    "tokens": 21997,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-single-001"
+  },
+  {
+    "run": "smoke-multi-001",
+    "application_success": false,
+    "stop_reason": "max_experiments",
+    "tokens": 15829,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-multi-001"
+  },
+  {
+    "run": "smoke-single-002",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 25501,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-single-002"
+  },
+  {
+    "run": "smoke-multi-002",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 21233,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "smoke-multi-002"
+  },
+  {
+    "run": "context-probe-001",
+    "application_success": null,
+    "stop_reason": null,
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "context-probe-001"
+  },
+  {
+    "run": "context-probe-002",
+    "application_success": null,
+    "stop_reason": null,
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "context-probe-002"
+  },
+  {
+    "run": "context-probe-003",
+    "application_success": null,
+    "stop_reason": null,
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "context-probe-003"
+  },
+  {
+    "run": "summary-probe-001",
+    "application_success": null,
+    "stop_reason": null,
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "summary-probe-001"
+  }
+]

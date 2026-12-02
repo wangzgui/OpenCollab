@@ -1,5 +1,20 @@
 # Application change log
 
+## EDMA-5 preparation
+
+- Added explicit GLM-4.6V configuration and model-specific official pricing,
+  retaining the Air defaults and all previous authorization histories.
+- Added stratified group CV needed by repeated hospital identifiers, without
+  changing scientific roles, Controller, Workflow, Runner or acceptance rules.
+- Added local archive preparation, fixed references, 30-cell/15-pair freeze,
+  explicit study authorization, paired admission and deterministic reproduction.
+- Added external auxiliary metrics, missing-aware statistics, within-task Pareto
+  analysis and original-template study adapters for binary probabilities/time IDs.
+- Passed 100 complete regression tests plus 8 final statistics tests; verified
+  real GLM-4.6V tools, independent modes, reproduction and synthetic context policy.
+- Retained all initial smoke/probe/preflight failures. Formal task runs have not
+  started; their manifest and global budget require final user confirmation.
+
 ## V0.2 development
 
 - Added trusted standard pipeline submission with optional custom source.

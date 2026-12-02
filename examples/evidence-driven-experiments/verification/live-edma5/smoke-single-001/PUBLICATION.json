@@ -1,0 +1,143 @@
+{
+  "run": "smoke-single-001",
+  "application_success": false,
+  "stop_reason": "budget exhausted before model call: conservative input reservation requires 8256 of 8003 remaining tokens, leaving no output headroom",
+  "tokens": 21997,
+  "type": "real_provider_publication_extract",
+  "not_a_complete_run_repository": true,
+  "excluded": [
+    "private-data",
+    "serialized models",
+    "raw sandbox input/output",
+    "lock files"
+  ],
+  "complete_private_archive": "smoke-single-001",
+  "files": [
+    {
+      "path": "artifacts/credential-scan.json",
+      "bytes": 87,
+      "published_path": "artifacts/credential-scan.json",
+      "sha256": "051b5dc561f782b8102c764efffea7f50c3fb042c8da38e51ee9d0c72cbc51b6",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-manifest.json",
+      "bytes": 417,
+      "published_path": "artifacts/data-manifest.json",
+      "sha256": "67d0c06340ee0feb5be6501e7df039ebb1112185ee398ef55347466757de6f34",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-profile.json",
+      "bytes": 1527,
+      "published_path": "artifacts/data-profile.json",
+      "sha256": "f9393a905fbb1f3324ca99eb27babd37d7a4b8a8dcb3f4927b9e1ea6b5942de4",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.analysis.json",
+      "bytes": 638,
+      "published_path": "artifacts/e001.analysis.json",
+      "sha256": "6a23e06692b5becf7aa66f2912bf5afb39aa4b6f601f2fae76fff657121018f1",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.card.json",
+      "bytes": 802,
+      "published_path": "artifacts/e001.card.json",
+      "sha256": "31d0d1ab28125d876da2a46da2f06e149ccc7046ef8ef3b5fe68c399f87cc29a",
+      "parts": []
+    },
+    {
+      "path": "artifacts/framework-result.json",
+      "bytes": 349,
+      "published_path": "artifacts/framework-result.json",
+      "sha256": "ff6c0ee0061519372abdf07356b3f676a22648b0abe2eb4afa97abd94ccb5ff4",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage-final.json",
+      "bytes": 3680,
+      "published_path": "artifacts/provider-usage-final.json",
+      "sha256": "00705af58749d9b2dfaf20d898c41fb101f1d38ca222e992444871c7a5d75cb3",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage.json",
+      "bytes": 3680,
+      "published_path": "artifacts/provider-usage.json",
+      "sha256": "00705af58749d9b2dfaf20d898c41fb101f1d38ca222e992444871c7a5d75cb3",
+      "parts": []
+    },
+    {
+      "path": "artifacts/run-configuration.json",
+      "bytes": 2738,
+      "published_path": "artifacts/run-configuration.json",
+      "sha256": "43e2dd897b96e1d9f01b22b34fe96acca5c50525fca22886ca17b38655f8453a",
+      "parts": []
+    },
+    {
+      "path": "artifacts/task.json",
+      "bytes": 916,
+      "published_path": "artifacts/task.json",
+      "sha256": "2d7bdacc65067d8900c4dffb0de2eed860c42b758956f49b4af1a761cb1bd943",
+      "parts": []
+    },
+    {
+      "path": "events.jsonl",
+      "bytes": 12029,
+      "published_path": "events.jsonl",
+      "sha256": "5d4009beb4205507037d17afff543cc0bab29c297bbe0252ce8338da3a973454",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_single.json",
+      "bytes": 19025,
+      "published_path": "opencollab/000_single.json",
+      "sha256": "feb304e47495d2165b1016e0266a39fe2794f4c3be69fea649aaf275bf2bd6eb",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_single.json.journal",
+      "bytes": 2610,
+      "published_path": "opencollab/000_single.json.journal",
+      "sha256": "a1f0070113e5d3400e1ccf0e97a10f745fc8008fb2df1afba54dd833758cf4e8",
+      "parts": []
+    },
+    {
+      "path": "opencollab/orchestration.jsonl",
+      "bytes": 18166,
+      "published_path": "opencollab/orchestration.jsonl",
+      "sha256": "b57ba6d52e500d67b97f54a7f6e901d3ab9a910b8e3e659fd570107222c738bb",
+      "parts": []
+    },
+    {
+      "path": "opencollab/workflow.json",
+      "bytes": 391,
+      "published_path": "opencollab/workflow.json",
+      "sha256": "6911f48927d0ad5dd6da36c6e83013591aeeaea0ca84bd91105be316d452373b",
+      "parts": []
+    },
+    {
+      "path": "registry.json",
+      "bytes": 1569,
+      "published_path": "registry.json",
+      "sha256": "20049cf47f412766ae025a10497fbb5d54631cf5c92acb14ca79b8db01be7e65",
+      "parts": []
+    },
+    {
+      "path": "report.md",
+      "bytes": 1363,
+      "published_path": "report.md",
+      "sha256": "dda85d31ded2ac7574e156505a551163c4bfcf10aa5bbf1d7282e1531fc1840a",
+      "parts": []
+    },
+    {
+      "path": "summary.json",
+      "bytes": 4128,
+      "published_path": "summary.json",
+      "sha256": "b7ef72cf9f1f7eaa17ce078b10c6d407ec113dd20880259bb5f5ac074401f7e0",
+      "parts": []
+    }
+  ]
+}
