@@ -13,8 +13,16 @@
 - Added eight training-fitted feature operations and persisted transform state.
 - Added group/time and cross-validation protocols, optional final refit and fold reproduction.
 - Added macro classification/log-loss metrics, subgroup errors and error complementarity.
-- Added independent 600K V0.2 authorization and fresh package-confirmation handling.
+- Added a durable V0.2 authorization ledger, increased by explicit user authorization to 1.2M tokens; retained all earlier usage and unknown-charge reservations.
 
 V0.1 published evidence remains at its original paths. Current development
 verification is recorded under verification/v02. New true model runs are retained
 under a separate live-v02 directory outside the source checkout.
+
+### Integration findings
+
+- Accepted registered historical cards and source artifacts as hypothesis provenance.
+- Made mandatory audit artifact coverage explicit in the production output schema,
+  while retaining independent evidence reads and scientific rejection rules.
+- Preserved an unreported provider request at its full reservation after a
+  bounded account-level observation; no per-call usage was inferred.

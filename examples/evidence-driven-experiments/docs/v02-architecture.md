@@ -118,13 +118,22 @@ normal-case rejections, abstentions, strict evidence coverage, diagnosis/remedy
 matches, tokens and latency. Exact category/action matching is a narrow metric.
 It requires qualitative examination of the retained explanations.
 
-The V0.2 total authorization is 600K tokens. Its current allocation is 200K
-preliminary work and 200K per pilot group. The separate ledger is
+The current V0.2 authorization is 1,200,000 tokens, including all earlier V0.2
+calls and reservations. Its allocation is 300K preliminary work and 900K pilot
+work. Each new frozen comparison cohort permits one independent run per mode;
+the current task ceiling remains 200K per run. The durable ledger is
 ~/.local/state/edma/glm45air-v02.json. V0.1's 236,125 tokens remain historical.
-The user confirmed sufficient package coverage and December 4 expiry on
-2026-12-02. Precise current balance is unknown. The funding record stores a
-confirmed minimum covering authorization, and separately leaves actual package
-deductions and cash invoice fields unknown.
+An authenticated resource-package observation on 2026-12-02 reported 11,397,273
+Air tokens, expiring December 4 at 17:14:40 China time. This is an account-level
+observation, not a per-request bill or confirmation of cash spending.
+
+A provider failure without usage stops further requests. A host-only recovery
+may mark one unresolved request bounded_unknown when an authenticated aggregate
+account observation bounds its possible charge. The complete request reservation
+remains charged against authorization; no input/output usage is invented. The
+original error and observation remain archived. Other unresolved reservations
+continue to block admission. Account observations cannot establish exact per-call
+cash costs or token splits.
 
 ## Running the version
 

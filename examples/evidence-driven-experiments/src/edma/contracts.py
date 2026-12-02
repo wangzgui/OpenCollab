@@ -266,12 +266,27 @@ AUDIT_SCHEMA = {
 }
 
 
-def audit_schema(evidence_ids=None, *, require_issue=False):
+def audit_schema(evidence_ids=None, *, require_issue=False, current_prefix=None):
     import copy
 
     schema = copy.deepcopy(AUDIT_SCHEMA)
     if require_issue:
-        schema["required"].append("issue")
+        schema["required"].extend(["issue", "reviewed_artifacts"])
+        suffixes = {
+            "code": "code.py",
+            "validation": "validation.json",
+            "execution": "execution.json",
+            "runner": "runner.json",
+        }
+        schema["properties"]["reviewed_artifacts"] = {
+            "type": "object",
+            "additionalProperties": False,
+            "required": list(suffixes),
+            "properties": {
+                name: {"type": "string", **({"enum": [f"{current_prefix}.{suffix}"]} if current_prefix else {})}
+                for name, suffix in suffixes.items()
+            },
+        }
     item = schema["properties"]["findings"]["items"]["properties"]["evidence"]["items"]
     item.update(
         pattern=r"^[A-Za-z0-9_.-]{1,100}$",

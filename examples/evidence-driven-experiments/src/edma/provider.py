@@ -100,7 +100,7 @@ def verify_funding(path, *, required_tokens=150000):
     """User confirmation is required; public docs cannot verify account entitlements."""
     try:
         value = json.loads(Path(path).read_text(encoding="utf-8"))
-        if required_tokens == 600000:
+        if required_tokens in {600000, 1200000}:
             if value.get("study") != "v0.2" or value.get("authorized_study_tokens") != required_tokens:
                 raise ValueError("V0.2 requires independent funding confirmation")
             observed = dt.datetime.fromisoformat(value["checked_at"])
@@ -114,7 +114,9 @@ def verify_funding(path, *, required_tokens=150000):
             value.get("resource_package_verified") is True
             and value.get("verification_source") == "authenticated BigModel resource-package console"
         )
-        user_confirmed_package = required_tokens == 600000 and value.get("resource_package_user_confirmed") is True
+        user_confirmed_package = (
+            required_tokens in {600000, 1200000} and value.get("resource_package_user_confirmed") is True
+        )
         if (
             value["model"] != MODEL
             or value["api_resource_eligible"] is not True
@@ -286,6 +288,8 @@ class SafeTransport:
                 identity,
                 None,
                 reported_partial_usage=measured_error,
+                error_type=type(exc).__name__,
+                status_code=status,
                 error=category,
                 stage=self.stage,
                 seconds=time.monotonic() - started,

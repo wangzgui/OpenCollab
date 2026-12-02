@@ -274,3 +274,50 @@ async def test_explicit_multi_auditor_ablation_has_no_llm_audit(task, tmp_path):
     assert report["organization"] == "multi-without-auditor"
     audit = json.loads((tmp_path / "run/artifacts/e001.a0.audit.json").read_text())
     assert audit["origin"] == "controller_ablation"
+
+
+def test_real_card_and_code_are_valid_hypothesis_provenance(task, tmp_path):
+    c = Controller(task, Repository(tmp_path / "run"), FixtureRunner(), Pricing(0, 0, "fixture"))
+    c.initialize()
+    c.accept_plan(make_card(0))
+    c.interrupted("injected development stop")
+    card = make_card(1)
+    card["source"] = "e001.card.json"
+    assert card["source"] in c.planning_context()["available_evidence"]
+    c.accept_plan(card)
+
+
+@pytest.mark.asyncio
+async def test_explicit_review_map_preserves_all_required_citations(task, tmp_path):
+    from edma.contracts import audit_schema
+    from support import SOURCE
+
+    from opencollab.application.schema_validate import validate
+
+    c = Controller(task, Repository(tmp_path / "run"), FixtureRunner(), Pricing(0, 0, "fixture"))
+    c.initialize()
+    c.accept_plan(make_card(0))
+    await c.execute(SOURCE)
+    reviewed = {
+        key: f"e001.a0.{suffix}"
+        for key, suffix in {
+            "code": "code.py",
+            "validation": "validation.json",
+            "execution": "execution.json",
+            "runner": "runner.json",
+        }.items()
+    }
+    payload = {
+        "verdict": "PASS",
+        "issue": "none",
+        "findings": [{"claim": "Measured execution", "evidence": ["e001.a0.code.py"]}],
+        "reviewed_artifacts": reviewed,
+        "next_action": "retain",
+    }
+    schema = audit_schema(c.current_evidence, require_issue=True, current_prefix="e001.a0")
+    assert not validate(payload, schema)
+    for key in ("execution", "runner"):
+        c.read_evidence(reviewed[key])
+    assert c.audit(payload) == "next"
+    assert c.history[-1]["status"] == "accepted"
+    assert c.repo.read_json("e001.a0.audit.json")["reviewed_artifacts"] == reviewed

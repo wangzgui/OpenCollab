@@ -150,7 +150,8 @@ class ControllerTool:
 
     def to_openai_schema(self):
         if self.action == "submit_audit":
-            self.parameters = audit_schema(self.controller.current_evidence, require_issue=True)
+            prefix = f"{self.controller.current['id']}.a{self.controller.attempt}" if self.controller.current else None
+            self.parameters = audit_schema(self.controller.current_evidence, require_issue=True, current_prefix=prefix)
         return {
             "type": "function",
             "function": {"name": self.name, "description": self.description, "parameters": self.parameters},

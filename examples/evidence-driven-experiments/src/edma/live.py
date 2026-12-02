@@ -20,8 +20,8 @@ def source_identity():
 
 
 def default_ledger():
-    # Independent V0.2 authorization: 200K behavior/audit probes, 200K per pilot group.
-    return StudyLedger(Path.home() / ".local/state/edma/glm45air-v02.json", caps={"smoke": 200000, "pilot": 400000})
+    # Independent 1.2M V0.2 authorization includes all earlier calls and reservations.
+    return StudyLedger(Path.home() / ".local/state/edma/glm45air-v02.json", caps={"smoke": 300000, "pilot": 900000})
 
 
 def controller_versions():
@@ -35,7 +35,7 @@ async def run_live(task, output, funding_file, phase, *, ledger=None, settings=N
     ledger = ledger or default_ledger()
     funding = verify_funding(funding_file, required_tokens=ledger.total_cap)
     settings = settings or ProviderSettings()
-    smoke_ceiling = 100000 if ledger.total_cap == 600000 else 30000
+    smoke_ceiling = 100000 if ledger.total_cap in {600000, 1200000} else 30000
     if phase == "smoke" and task.limits.total_tokens > smoke_ceiling:
         raise ValueError("smoke task exceeds its authorized per-run ceiling")
     if phase == "pilot" and task.limits.total_tokens > ledger.caps["pilot"] // 2:
@@ -104,9 +104,14 @@ async def run_live(task, output, funding_file, phase, *, ledger=None, settings=N
             if phase == "pilot":
                 with ledger.locked() as state:
                     groups = state.setdefault("pilot_groups", {})
-                    if task.mode in groups:
+                    group_key = (
+                        metadata["pilot_manifest_sha256"] + ":" + task.mode
+                        if ledger.total_cap in {600000, 1200000}
+                        else task.mode
+                    )
+                    if group_key in groups:
                         raise BudgetStop("pilot_group_already_authorized; no automatic repeated run")
-                    groups[task.mode] = run_id
+                    groups[group_key] = run_id
             result, report = await run_with_opencollab(
                 task,
                 output,

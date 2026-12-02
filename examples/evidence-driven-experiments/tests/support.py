@@ -91,6 +91,17 @@ class ScriptedModel:
         def response(name, payload):
             if "verdict" in payload:
                 payload.setdefault("issue", "implementation" if payload["verdict"] == "REJECT" else "none")
+                refs = [ref for finding in payload["findings"] for ref in finding["evidence"]]
+                suffixes = {
+                    "code": "code.py",
+                    "validation": "validation.json",
+                    "execution": "execution.json",
+                    "runner": "runner.json",
+                }
+                payload["reviewed_artifacts"] = {
+                    name: max((ref for ref in refs if ref.endswith("." + suffix)), default="")
+                    for name, suffix in suffixes.items()
+                }
             return LLMResponse(
                 tool_calls=[
                     {

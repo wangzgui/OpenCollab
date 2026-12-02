@@ -462,3 +462,18 @@ async def test_study_admission_stop_terminates_workflow_without_fake_candidate(m
         assert not list((tmp_path / "run/artifacts").glob("*.code.py"))
     finally:
         await transport.close()
+
+
+def test_account_bound_keeps_unknown_usage_and_full_reservation(tmp_path):
+    ledger = StudyLedger(tmp_path / "account-bound.json")
+    identity = ledger.reserve("smoke", "failed", 30000, 20000)
+    ledger.settle(identity, None, error="provider_error")
+    with pytest.raises(ValueError):
+        ledger.bound_unreported(identity, {"source": "unverified", "aggregate_unattributed_tokens": 100})
+    ledger.bound_unreported(
+        identity, {"source": "authenticated BigModel resource-package console", "aggregate_unattributed_tokens": 100}
+    )
+    call = ledger.snapshot()["calls"][0]
+    assert call["status"] == "bounded_unknown" and call["charged_tokens"] == 20000
+    assert "usage" not in call
+    ledger.reserve("smoke", "next", 30000, 5000)

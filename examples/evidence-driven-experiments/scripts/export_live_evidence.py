@@ -27,6 +27,9 @@ def main():
         # No inputs, evaluation labels, serialized models, workspace or sandbox copies.
         candidates = [p for p in source.iterdir() if p.is_file() and p.suffix in {".json", ".md", ".jsonl"}]
         candidates.extend(source.glob("reproduction*/artifacts/reproduction.json"))
+        for case in source.glob("s[0-9][0-9]"):
+            candidates.extend(path for path in case.rglob("*")
+                              if path.is_file() and path.suffix in {".json", ".jsonl", ".journal"})
         for directory in ("artifacts", "opencollab"):
             candidates.extend(
                 p for p in (source / directory).rglob("*")

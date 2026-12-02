@@ -23,6 +23,7 @@ class StudyLedger:
             {"smoke": 120000, "pilot": 240000},
             {"smoke": 120000, "pilot": 480000},
             {"smoke": 200000, "pilot": 400000},
+            {"smoke": 300000, "pilot": 900000},
         ):
             raise ValueError("unrecognized study authorization")
         self.total_cap = sum(self.caps.values())
@@ -48,7 +49,7 @@ class StudyLedger:
 
     def reserve(self, phase, run_id, ceiling, upper_tokens):
         if phase not in self.CAPS or not 0 < ceiling <= (
-            (100000 if self.total_cap == 600000 else 30000) if phase == "smoke" else self.caps["pilot"] // 2
+            (100000 if self.total_cap in {600000, 1200000} else 30000) if phase == "smoke" else self.caps["pilot"] // 2
         ):
             raise BudgetStop("invalid_study_scope")
         with self.locked() as state:
@@ -88,6 +89,26 @@ class StudyLedger:
                 )
                 if call["charged_tokens"] > call["reserved_tokens"]:
                     call["status"] = "unreconciled"
+
+    def bound_unreported(self, identity, evidence):
+        """Host-only accounting recovery. Keep the full reservation and unknown usage."""
+        delta = evidence.get("aggregate_unattributed_tokens")
+        with self.locked() as state:
+            call = next(c for c in state["calls"] if c["id"] == identity)
+            other_unknown = any(
+                c["id"] != identity and c["status"] in {"pending", "unreconciled"} for c in state["calls"]
+            )
+            if (
+                call["status"] != "unreconciled"
+                or other_unknown
+                or type(delta) is not int
+                or not 0 <= delta <= call["reserved_tokens"]
+                or evidence.get("source") != "authenticated BigModel resource-package console"
+            ):
+                raise ValueError("account observation does not bound this single unresolved reservation")
+            call["status"] = "bounded_unknown"
+            call["account_observation"] = evidence
+            call["charged_tokens"] = call["reserved_tokens"]
 
     def snapshot(self, run_id=None):
         with self.locked() as state:

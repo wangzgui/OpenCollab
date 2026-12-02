@@ -172,7 +172,11 @@ def make_workflow(controller: Controller, *, transport=None):
                         for audit_round in range(2):
                             audited = await ctx.agent(
                                 AUDITOR + "\n" + canonical(c.audit_context()),
-                                schema=audit_schema(c.current_evidence, require_issue=True),
+                                schema=audit_schema(
+                                    c.current_evidence,
+                                    require_issue=True,
+                                    current_prefix=f"{c.current['id']}.a{c.attempt}",
+                                ),
                                 label="auditor",
                                 tools=[ControllerTool(c, "read_evidence")],
                                 budget=c.budget.allowance(ctx.tokens_spent()),

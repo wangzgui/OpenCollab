@@ -107,7 +107,12 @@ class Controller:
             "available_evidence": [
                 "task.json",
                 "data-profile.json",
-                *[f"{r['id']}.analysis.json" for r in self.history],
+                *[
+                    identity
+                    for identity in self.repo.registry
+                    if any(identity.startswith(row["id"] + ".") for row in self.history)
+                    and identity.endswith((".json", ".py", ".log"))
+                ],
             ],
             "remaining_seconds": self.budget.remaining_seconds(),
             "remaining_experiments": self.task.limits.max_experiments - len(self.history),
@@ -577,6 +582,18 @@ class Controller:
             required_reads = {f"{prefix}.execution.json", f"{prefix}.runner.json"}
             required_citations = required_reads | {f"{prefix}.code.py", f"{prefix}.validation.json"}
             citations = {reference for finding in audited["findings"] for reference in finding["evidence"]}
+            reviewed = payload.get("reviewed_artifacts")
+            expected = {
+                name: f"{prefix}.{suffix}"
+                for name, suffix in {
+                    "code": "code.py",
+                    "validation": "validation.json",
+                    "execution": "execution.json",
+                    "runner": "runner.json",
+                }.items()
+            }
+            if reviewed == expected:
+                citations.update(reviewed.values())
             if not required_reads.issubset(self.audit_reads) or not required_citations.issubset(citations):
                 audited = {
                     "verdict": "INSUFFICIENT_EVIDENCE",
