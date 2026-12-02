@@ -26,6 +26,11 @@ Do not copy credentials into it. The initial ledger authorizes 50K compatibility
 only; the documented 150K revision was separately approved and retains all calls.
 A changed ledger authorization must be recorded explicitly, never reset.
 
+The user subsequently approved 200K compatibility plus 6M formal on December 2,
+2026. The approved manifest is `verification/edma5/benchmark-manifest-authorized.json`;
+the preparation manifest remains unchanged. The authorization-only source update
+preserves every scientific task, split, provider setting and scheduled cell.
+
 ```bash
 python -m edma.evaluation probe --ledger /private/edma5/study.json --funding /private/funding.json --output /private/edma5/probe
 python -m edma.evaluation smoke /private/synthetic/single.json --mode single --ledger /private/edma5/study.json --funding /private/funding.json --output /private/edma5/smoke-single
