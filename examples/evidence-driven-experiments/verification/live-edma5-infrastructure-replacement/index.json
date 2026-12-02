@@ -1,0 +1,137 @@
+[
+  {
+    "run": "T4-r1-multi-infra-replacement",
+    "application_success": false,
+    "stop_reason": "insufficient_input_and_output_headroom",
+    "tokens": 0,
+    "type": "no_model_request_workflow_startup_failure",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T4-r1-multi-infra-replacement",
+    "run_kind": "zero_request_harness_startup_failure",
+    "original_run_id": "T4-r1-multi",
+    "workflow_reported_tokens": 0,
+    "model_calls": 0,
+    "charged_or_reserved_tokens": 0,
+    "unknown_usage_calls": 0,
+    "measured_tokens": 0,
+    "provider_model_returned": null
+  },
+  {
+    "run": "T5-r1-single-infra-replacement",
+    "application_success": false,
+    "stop_reason": "insufficient_input_and_output_headroom",
+    "tokens": 0,
+    "type": "no_model_request_workflow_startup_failure",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r1-single-infra-replacement",
+    "run_kind": "zero_request_harness_startup_failure",
+    "original_run_id": "T5-r1-single",
+    "workflow_reported_tokens": 0,
+    "model_calls": 0,
+    "charged_or_reserved_tokens": 0,
+    "unknown_usage_calls": 0,
+    "measured_tokens": 0,
+    "provider_model_returned": null
+  },
+  {
+    "run": "T5-r1-multi-infra-replacement",
+    "application_success": false,
+    "stop_reason": "insufficient_input_and_output_headroom",
+    "tokens": 0,
+    "type": "no_model_request_workflow_startup_failure",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r1-multi-infra-replacement",
+    "run_kind": "zero_request_harness_startup_failure",
+    "original_run_id": "T5-r1-multi",
+    "workflow_reported_tokens": 0,
+    "model_calls": 0,
+    "charged_or_reserved_tokens": 0,
+    "unknown_usage_calls": 0,
+    "measured_tokens": 0,
+    "provider_model_returned": null
+  },
+  {
+    "run": "T4-r1-multi-infra-replacement-corrected",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 61757,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T4-r1-multi-infra-replacement-corrected",
+    "run_kind": "post_hoc_infrastructure_replacement",
+    "original_run_id": "T4-r1-multi",
+    "workflow_reported_tokens": 61757,
+    "model_calls": 13,
+    "charged_or_reserved_tokens": 61757,
+    "unknown_usage_calls": 0,
+    "measured_tokens": 61757
+  },
+  {
+    "run": "T5-r1-single-infra-replacement-corrected",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 120618,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r1-single-infra-replacement-corrected",
+    "run_kind": "post_hoc_infrastructure_replacement",
+    "original_run_id": "T5-r1-single",
+    "workflow_reported_tokens": 120618,
+    "model_calls": 17,
+    "charged_or_reserved_tokens": 120618,
+    "unknown_usage_calls": 0,
+    "measured_tokens": 120618
+  },
+  {
+    "run": "T5-r1-multi-infra-replacement-corrected",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 61956,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r1-multi-infra-replacement-corrected",
+    "run_kind": "post_hoc_infrastructure_replacement",
+    "original_run_id": "T5-r1-multi",
+    "workflow_reported_tokens": 61956,
+    "model_calls": 15,
+    "charged_or_reserved_tokens": 61956,
+    "unknown_usage_calls": 0,
+    "measured_tokens": 61956
+  }
+]

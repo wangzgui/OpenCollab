@@ -267,3 +267,5 @@ changes applied during this evaluation or manufactured upstream issues.
 | T4-r3-multi | 2/2 | 10.2649 | 8.0098 | 65,764 | 110.28 | PASS |
 | T5-r3-multi | 3/3 | 139.6012 | 140.9129 | 83,601 | 149.53 | PASS |
 | T5-r3-single | 3/3 | 81.2716 | 90.9337 | 118,744 | 145.51 | PASS |
+
+Post-hoc supplement: [infrastructure replacements and sensitivity analysis](edma5-infrastructure-replacement.md).

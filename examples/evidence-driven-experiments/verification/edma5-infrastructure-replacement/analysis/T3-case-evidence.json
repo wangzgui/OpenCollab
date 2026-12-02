@@ -1,0 +1,2927 @@
+{
+  "A-original": [
+    {
+      "run_id": "T3-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A linear model using all six process features can provide a meaningful baseline ROC AUC for predicting machine failure.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all available features to establish a reference performance. The data shows a highly imbalanced target (378 failures out of 24,000 rows) and moderate feature-target associations, with Torque showing the strongest association (eta_squared=0.024). The linear model will serve as a simple benchmark before exploring more complex models. I'm using standard scaling and mean imputation as default preprocessing, with C=1.0 as the regularization parameter. This baseline will help quantify how much improvement can be gained from more sophisticated approaches.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a polynomial interaction feature (product of Air temperature and Process temperature) will improve the linear model's ROC AUC by capturing the correlated thermal effects on machine failure.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment established a linear baseline ROC AUC of 0.817 using all six features. Air temperature and Process temperature show a strong correlation (0.856) and both have moderate association with the target (eta_squared 0.0056 and 0.0015 respectively). Adding their product as an interaction term may capture combined thermal effects that individual features miss, potentially improving predictive power without overcomplicating the model. This is a controlled comparison testing one specific feature transformation while keeping all other aspects identical to the baseline.",
+          "source": "e001.a0.code.py",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between highly correlated thermal features that may jointly influence machine failure"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.817317945688121,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 4,
+        "budget_exhaustion": 1
+      },
+      "stop_reason": "budget exhausted before model call: conservative input reservation requires 12895 of 11679 remaining tokens, leaving no output headroom",
+      "best_validation": 0.817317945688121,
+      "final_holdout": 0.8452889596587676,
+      "auxiliary_metrics": {
+        "macro_f1": 0.5740135189502779,
+        "per_class_recall": [
+          0.9998306806637318,
+          0.0851063829787234
+        ],
+        "average_precision": 0.2439341758418012,
+        "minority_recall": 0.0851063829787234,
+        "balanced_accuracy": 0.5424685318212276,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796215745.467561,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796215788.1981285,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 28,
+          "tokens": 188321
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r1-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least informative feature 'Type' will improve linear model performance by reducing noise and overfitting.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows 'Type' has the weakest association with the target (normalized mutual information = 0.00058), while 'Torque' shows the strongest association (eta_squared = 0.024). Starting with a linear model using all features establishes a baseline. The next experiment will remove 'Type' to test if eliminating the least informative feature improves ROC AUC by reducing noise and potential overfitting, while keeping other features constant. This controlled comparison isolates the effect of feature selection on linear model performance.",
+          "source": "data-profile.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a ratio transform between Air temperature and Process temperature will improve linear model performance by capturing their strong correlation and reducing multicollinearity.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear model (e001) achieved ROC AUC 0.817 using all features. The data profile reveals a strong correlation (0.856) between Air temperature and Process temperature, which can cause multicollinearity and hurt linear model performance. Creating a ratio transform (Air temperature / Process temperature) will explicitly model their relationship, potentially reducing redundancy and improving predictive power. This controlled comparison tests whether feature engineering on correlated variables improves linear model performance.",
+          "source": "data-profile.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "ratio",
+              "reason": "Capture the strong correlation (0.856) between these two temperature features to reduce multicollinearity and improve linear model performance"
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a log transform to the most informative feature 'Torque [Nm]' will improve linear model performance by reducing skewness and stabilizing variance.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous experiments (e001, e002) used a linear model with all features and a ratio transform between the two temperature features. The error analysis shows highest subgroup errors for 'Type' levels L/M/H, but feature-target association shows 'Torque [Nm]' has the highest eta-squared (0.0243), indicating it's the most informative feature. The data profile shows 'Torque [Nm]' has a standard deviation of 8.56 and 193 IQR outliers, suggesting potential skewness. Applying a log transform to 'Torque [Nm]' should reduce skewness and stabilize variance, potentially improving linear model performance. This is a targeted feature-specific transform rather than a global feature removal or ratio combination.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Torque [Nm]"
+              ],
+              "op": "log",
+              "reason": "Reduce skewness and stabilize variance in the most informative feature 'Torque [Nm]' which shows high standard deviation (8.56) and IQR outliers (193)"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8167883724448991,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8526480463430627,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.8526480463430627,
+      "final_holdout": 0.8888634709743427,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6504379236012662,
+        "per_class_recall": [
+          0.999153403318659,
+          0.19148936170212766
+        ],
+        "average_precision": 0.3345971454789759,
+        "minority_recall": 0.19148936170212766,
+        "balanced_accuracy": 0.5953213825103933,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796216000.1908793,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796216049.3702369,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796216097.1222305,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 20277
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3609
+        },
+        "auditor": {
+          "calls": 8,
+          "tokens": 39162
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least informative feature (Type) improves linear model performance by reducing noise.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows Type has the weakest association with the target (NMI=0.00058) among all features. The linear model with all features serves as a baseline. Removing Type should reduce dimensionality and potential noise, potentially improving ROC AUC if Type adds little predictive value. This ablation tests whether the categorical feature contributes meaningfully to the linear model's performance.",
+          "source": "data-profile.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a temperature-torque interaction feature improves linear model performance by capturing combined process effects.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The baseline linear model (e001) achieved ROC AUC 0.817 using all features. Feature-target analysis shows Torque has the strongest association (\u03b7\u00b2=0.024) and Air/Process temperatures are highly correlated (0.856). Adding a product transform between Air temperature and Torque creates an interaction feature that may capture combined thermal-mechanical stress effects on failure. This controlled change tests whether engineered interactions improve performance without altering the core feature set or preprocessing.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Torque [Nm]"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between temperature and torque, the two most associated features"
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a temperature ratio feature (air temperature / process temperature) improves linear model performance by capturing relative thermal balance.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on e002 which improved performance by adding a temperature-torque interaction, I now explore a temperature ratio feature. The data shows strong correlation (0.856) between air and process temperature, suggesting their relative relationship may contain predictive signal about machine thermal balance. This ratio could capture process stability better than absolute temperatures alone. I maintain the existing temperature-torque product feature while adding this new ratio transform to test complementary effects. The linear model with standard scaling provides a stable baseline for evaluating feature engineering improvements.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "ratio",
+              "reason": "Capture relative thermal balance between air and process temperatures, which are highly correlated (0.856) and may indicate process stability"
+            },
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Torque [Nm]"
+              ],
+              "op": "product",
+              "reason": "Retain the previously successful temperature-torque interaction from e002"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8174782586767154,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8169144613123329,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "evidence": 1
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 0.8174782586767154,
+      "final_holdout": 0.8448368410055407,
+      "auxiliary_metrics": {
+        "macro_f1": 0.5740135189502779,
+        "per_class_recall": [
+          0.9998306806637318,
+          0.0851063829787234
+        ],
+        "average_precision": 0.24336860965673257,
+        "minority_recall": 0.0851063829787234,
+        "balanced_accuracy": 0.5424685318212276,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221019.761894,
+          "type": "audit_completed",
+          "verdict": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "attempt": 1,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221051.2937324,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221086.8222196,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221121.447799,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 14329
+        },
+        "executor": {
+          "calls": 4,
+          "tokens": 6244
+        },
+        "auditor": {
+          "calls": 14,
+          "tokens": 68359
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A linear model using all six process features can provide a meaningful baseline ROC AUC for predicting machine failure.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all available features to establish a reference performance. The linear model will help identify which features have the strongest linear relationships with machine failure. According to the data profile, Torque has the highest feature-target association (eta_squared = 0.024), while Type has the lowest (normalized_mutual_information = 0.00058). This baseline will allow me to compare more complex models in subsequent experiments. Using standard scaling and mean imputation for numeric features, with polynomial degree 1 as this is a linear model.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 15,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding polynomial features (degree 2) to the linear model will capture non-linear relationships and improve ROC AUC beyond the linear baseline.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 2,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment established a linear baseline with ROC AUC of 0.817. The data profile shows some features have non-linear associations with the target (e.g., Torque has the highest eta-squared at 0.024). Adding polynomial features of degree 2 may capture interactions and non-linear patterns that the linear model misses, potentially improving predictive performance. This is a controlled comparison testing only the polynomial transformation while keeping the same linear model and feature set.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A histogram-based gradient boosting model (hist_gradient_boosting) with default parameters will outperform the linear baseline by capturing non-linear interactions and complex patterns in the process features.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first two experiments established a linear baseline (ROC AUC 0.817) and showed that adding polynomial features (degree 2) did not improve performance (ROC AUC 0.906, though this seems unusually high and may indicate overfitting). To explore non-linear modeling capabilities, I will test hist_gradient_boosting, which is well-suited for tabular data and can capture complex interactions. The default parameters provide a reasonable starting point to evaluate whether gradient boosting can outperform the linear approach. I'm using the same preprocessing as the baseline to ensure a fair comparison.",
+          "source": "data-profile.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.9056774214466357,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.9020361550821019,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.9056774214466357,
+      "final_holdout": 0.9257174456556982,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6725894736842105,
+        "per_class_recall": [
+          0.9984761259735861,
+          0.23404255319148937
+        ],
+        "average_precision": 0.3750762919052617,
+        "minority_recall": 0.23404255319148937,
+        "balanced_accuracy": 0.6162593395825378,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221205.8133247,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221256.9852688,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221296.36621,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 16,
+          "tokens": 108573
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A linear model using all six process features can achieve a baseline ROC AUC of approximately 0.7, serving as a reference for subsequent model improvements.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all six available features (Type, Air temperature, Process temperature, Rotational speed, Torque, and Tool wear) to establish a reference performance. The data shows a highly imbalanced target (378 failures out of 24,000 rows) and moderate feature-target associations, with Torque showing the strongest association (eta_squared = 0.024). This baseline will help quantify the improvement from more complex models or feature engineering in subsequent experiments. The linear model with standard scaling and mean imputation is appropriate for initial exploration of the feature space.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A histogram-based gradient boosting model (hist_gradient_boosting) with default parameters will outperform the linear baseline by capturing non-linear relationships and interactions between process features, achieving a ROC AUC above 0.85.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The linear baseline achieved a ROC AUC of 0.817 using all six features. Given the feature-target associations (especially Torque with \u03b7\u00b2=0.024) and potential non-linear relationships in process data, a gradient boosting model should capture complex patterns better. I'll use default hist_gradient_boosting parameters to establish a non-linear baseline, then potentially tune if needed. This controlled comparison will test whether non-linear modeling provides meaningful improvement over the linear approach.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 7,
+          "features": [
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least predictive feature (Type) will not significantly degrade performance, indicating that categorical encoding of machine type provides minimal predictive signal compared to the continuous process variables. The gradient boosting model with only continuous features will achieve a ROC AUC within 0.01 of the full-feature model.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the data profile, the Type feature has the lowest feature-target association (normalized mutual information = 0.00058) compared to other features. The gradient boosting model (e002) achieved ROC AUC of 0.902 with all features. This experiment will test whether removing the categorical Type feature significantly impacts performance, helping to determine if the categorical encoding provides meaningful signal or if the model relies primarily on continuous process variables. This feature ablation test will help identify the most informative predictors for machine failure.",
+          "source": "e002.card.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.9020361550821019,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8978689180134158,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.9020361550821019,
+      "final_holdout": 0.9140929527130722,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6616636391687063,
+        "per_class_recall": [
+          0.9971215712834406,
+          0.23404255319148937
+        ],
+        "average_precision": 0.37811313135560304,
+        "minority_recall": 0.23404255319148937,
+        "balanced_accuracy": 0.615582062237465,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222730.0176706,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222768.3867567,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222806.5931497,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 16,
+          "tokens": 109083
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least informative feature (Type) improves linear model performance by reducing noise.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The initial linear baseline uses all six available features to establish a reference ROC AUC. Feature-target associations show 'Type' has the lowest normalized mutual information (0.00058), suggesting it contributes minimal predictive signal. By comparing the full-feature linear model to one excluding 'Type', we can test whether removing this weakly associated categorical feature reduces overfitting or noise, potentially improving generalization. This controlled ablation isolates the effect of feature selection on linear model performance.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a Torque-Rotational speed interaction term improves linear model performance by capturing combined mechanical stress effects.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the previous linear model (e001), I'm testing whether adding an interaction between Torque and Rotational speed improves performance. These two features showed the strongest individual associations with the target (Torque: eta\u00b2=0.0243, Rotational speed: eta\u00b2=0.0037) and have a moderate correlation (0.8556). The interaction term may capture combined mechanical stress effects that individual features miss, potentially improving minority class detection which was limited in the baseline (recall=0.064 for class 1). This controlled comparison isolates the effect of adding one interaction while keeping other aspects constant.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Torque [Nm]",
+                "Rotational speed [rpm]"
+              ],
+              "op": "product",
+              "reason": "Capture combined mechanical stress effects between torque and rotational speed, which showed strong individual associations with machine failure and moderate correlation."
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Using a tree-based model (Extra Trees) instead of linear model captures non-linear relationships and interactions more effectively, especially for outlier-prone features like Torque.",
+          "model": "extra_trees",
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 10,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear models (e001, e002) achieved ROC AUC of 0.816-0.846. Error analysis shows persistent issues with the \"Type\" feature and suggests linear models may not capture complex relationships. Tree-based models can handle non-linear patterns and interactions without explicit feature engineering. The Torque feature has strong association with failure (\u03b7\u00b2=0.0243) and 193 outliers, which tree models handle better than linear models. Using median imputation and standard scaling provides robust preprocessing. Starting with moderate depth (6) and leaf size (10) to control overfitting while capturing interactions. This represents a fundamental shift from linear to tree-based approach while keeping all original features for comparison.",
+          "source": "task.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8465435438897335,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8991045889142667,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.8991045889142667,
+      "final_holdout": 0.913530055983457,
+      "auxiliary_metrics": {
+        "macro_f1": 0.4960524105493029,
+        "per_class_recall": [
+          1.0,
+          0.0
+        ],
+        "average_precision": 0.3665971092488538,
+        "minority_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222865.7390728,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222896.709051,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222933.97639,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 14368
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3568
+        },
+        "auditor": {
+          "calls": 9,
+          "tokens": 43222
+        }
+      },
+      "reproduction": true
+    }
+  ],
+  "B-infrastructure-adjusted": [
+    {
+      "run_id": "T3-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A linear model using all six process features can provide a meaningful baseline ROC AUC for predicting machine failure.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all available features to establish a reference performance. The data shows a highly imbalanced target (378 failures out of 24,000 rows) and moderate feature-target associations, with Torque showing the strongest association (eta_squared=0.024). The linear model will serve as a simple benchmark before exploring more complex models. I'm using standard scaling and mean imputation as default preprocessing, with C=1.0 as the regularization parameter. This baseline will help quantify how much improvement can be gained from more sophisticated approaches.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a polynomial interaction feature (product of Air temperature and Process temperature) will improve the linear model's ROC AUC by capturing the correlated thermal effects on machine failure.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment established a linear baseline ROC AUC of 0.817 using all six features. Air temperature and Process temperature show a strong correlation (0.856) and both have moderate association with the target (eta_squared 0.0056 and 0.0015 respectively). Adding their product as an interaction term may capture combined thermal effects that individual features miss, potentially improving predictive power without overcomplicating the model. This is a controlled comparison testing one specific feature transformation while keeping all other aspects identical to the baseline.",
+          "source": "e001.a0.code.py",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between highly correlated thermal features that may jointly influence machine failure"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.817317945688121,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 4,
+        "budget_exhaustion": 1
+      },
+      "stop_reason": "budget exhausted before model call: conservative input reservation requires 12895 of 11679 remaining tokens, leaving no output headroom",
+      "best_validation": 0.817317945688121,
+      "final_holdout": 0.8452889596587676,
+      "auxiliary_metrics": {
+        "macro_f1": 0.5740135189502779,
+        "per_class_recall": [
+          0.9998306806637318,
+          0.0851063829787234
+        ],
+        "average_precision": 0.2439341758418012,
+        "minority_recall": 0.0851063829787234,
+        "balanced_accuracy": 0.5424685318212276,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796215745.467561,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796215788.1981285,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 28,
+          "tokens": 188321
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r1-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least informative feature 'Type' will improve linear model performance by reducing noise and overfitting.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows 'Type' has the weakest association with the target (normalized mutual information = 0.00058), while 'Torque' shows the strongest association (eta_squared = 0.024). Starting with a linear model using all features establishes a baseline. The next experiment will remove 'Type' to test if eliminating the least informative feature improves ROC AUC by reducing noise and potential overfitting, while keeping other features constant. This controlled comparison isolates the effect of feature selection on linear model performance.",
+          "source": "data-profile.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a ratio transform between Air temperature and Process temperature will improve linear model performance by capturing their strong correlation and reducing multicollinearity.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear model (e001) achieved ROC AUC 0.817 using all features. The data profile reveals a strong correlation (0.856) between Air temperature and Process temperature, which can cause multicollinearity and hurt linear model performance. Creating a ratio transform (Air temperature / Process temperature) will explicitly model their relationship, potentially reducing redundancy and improving predictive power. This controlled comparison tests whether feature engineering on correlated variables improves linear model performance.",
+          "source": "data-profile.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "ratio",
+              "reason": "Capture the strong correlation (0.856) between these two temperature features to reduce multicollinearity and improve linear model performance"
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a log transform to the most informative feature 'Torque [Nm]' will improve linear model performance by reducing skewness and stabilizing variance.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous experiments (e001, e002) used a linear model with all features and a ratio transform between the two temperature features. The error analysis shows highest subgroup errors for 'Type' levels L/M/H, but feature-target association shows 'Torque [Nm]' has the highest eta-squared (0.0243), indicating it's the most informative feature. The data profile shows 'Torque [Nm]' has a standard deviation of 8.56 and 193 IQR outliers, suggesting potential skewness. Applying a log transform to 'Torque [Nm]' should reduce skewness and stabilize variance, potentially improving linear model performance. This is a targeted feature-specific transform rather than a global feature removal or ratio combination.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Torque [Nm]"
+              ],
+              "op": "log",
+              "reason": "Reduce skewness and stabilize variance in the most informative feature 'Torque [Nm]' which shows high standard deviation (8.56) and IQR outliers (193)"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8167883724448991,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8526480463430627,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.8526480463430627,
+      "final_holdout": 0.8888634709743427,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6504379236012662,
+        "per_class_recall": [
+          0.999153403318659,
+          0.19148936170212766
+        ],
+        "average_precision": 0.3345971454789759,
+        "minority_recall": 0.19148936170212766,
+        "balanced_accuracy": 0.5953213825103933,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796216000.1908793,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796216049.3702369,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796216097.1222305,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 20277
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3609
+        },
+        "auditor": {
+          "calls": 8,
+          "tokens": 39162
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least informative feature (Type) improves linear model performance by reducing noise.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows Type has the weakest association with the target (NMI=0.00058) among all features. The linear model with all features serves as a baseline. Removing Type should reduce dimensionality and potential noise, potentially improving ROC AUC if Type adds little predictive value. This ablation tests whether the categorical feature contributes meaningfully to the linear model's performance.",
+          "source": "data-profile.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a temperature-torque interaction feature improves linear model performance by capturing combined process effects.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The baseline linear model (e001) achieved ROC AUC 0.817 using all features. Feature-target analysis shows Torque has the strongest association (\u03b7\u00b2=0.024) and Air/Process temperatures are highly correlated (0.856). Adding a product transform between Air temperature and Torque creates an interaction feature that may capture combined thermal-mechanical stress effects on failure. This controlled change tests whether engineered interactions improve performance without altering the core feature set or preprocessing.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Torque [Nm]"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between temperature and torque, the two most associated features"
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a temperature ratio feature (air temperature / process temperature) improves linear model performance by capturing relative thermal balance.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on e002 which improved performance by adding a temperature-torque interaction, I now explore a temperature ratio feature. The data shows strong correlation (0.856) between air and process temperature, suggesting their relative relationship may contain predictive signal about machine thermal balance. This ratio could capture process stability better than absolute temperatures alone. I maintain the existing temperature-torque product feature while adding this new ratio transform to test complementary effects. The linear model with standard scaling provides a stable baseline for evaluating feature engineering improvements.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "ratio",
+              "reason": "Capture relative thermal balance between air and process temperatures, which are highly correlated (0.856) and may indicate process stability"
+            },
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Torque [Nm]"
+              ],
+              "op": "product",
+              "reason": "Retain the previously successful temperature-torque interaction from e002"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8174782586767154,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8169144613123329,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "evidence": 1
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 0.8174782586767154,
+      "final_holdout": 0.8448368410055407,
+      "auxiliary_metrics": {
+        "macro_f1": 0.5740135189502779,
+        "per_class_recall": [
+          0.9998306806637318,
+          0.0851063829787234
+        ],
+        "average_precision": 0.24336860965673257,
+        "minority_recall": 0.0851063829787234,
+        "balanced_accuracy": 0.5424685318212276,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221019.761894,
+          "type": "audit_completed",
+          "verdict": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "attempt": 1,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221051.2937324,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221086.8222196,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221121.447799,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 14329
+        },
+        "executor": {
+          "calls": 4,
+          "tokens": 6244
+        },
+        "auditor": {
+          "calls": 14,
+          "tokens": 68359
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A linear model using all six process features can provide a meaningful baseline ROC AUC for predicting machine failure.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all available features to establish a reference performance. The linear model will help identify which features have the strongest linear relationships with machine failure. According to the data profile, Torque has the highest feature-target association (eta_squared = 0.024), while Type has the lowest (normalized_mutual_information = 0.00058). This baseline will allow me to compare more complex models in subsequent experiments. Using standard scaling and mean imputation for numeric features, with polynomial degree 1 as this is a linear model.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 15,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding polynomial features (degree 2) to the linear model will capture non-linear relationships and improve ROC AUC beyond the linear baseline.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 2,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment established a linear baseline with ROC AUC of 0.817. The data profile shows some features have non-linear associations with the target (e.g., Torque has the highest eta-squared at 0.024). Adding polynomial features of degree 2 may capture interactions and non-linear patterns that the linear model misses, potentially improving predictive performance. This is a controlled comparison testing only the polynomial transformation while keeping the same linear model and feature set.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A histogram-based gradient boosting model (hist_gradient_boosting) with default parameters will outperform the linear baseline by capturing non-linear interactions and complex patterns in the process features.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first two experiments established a linear baseline (ROC AUC 0.817) and showed that adding polynomial features (degree 2) did not improve performance (ROC AUC 0.906, though this seems unusually high and may indicate overfitting). To explore non-linear modeling capabilities, I will test hist_gradient_boosting, which is well-suited for tabular data and can capture complex interactions. The default parameters provide a reasonable starting point to evaluate whether gradient boosting can outperform the linear approach. I'm using the same preprocessing as the baseline to ensure a fair comparison.",
+          "source": "data-profile.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.9056774214466357,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.9020361550821019,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.9056774214466357,
+      "final_holdout": 0.9257174456556982,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6725894736842105,
+        "per_class_recall": [
+          0.9984761259735861,
+          0.23404255319148937
+        ],
+        "average_precision": 0.3750762919052617,
+        "minority_recall": 0.23404255319148937,
+        "balanced_accuracy": 0.6162593395825378,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221205.8133247,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221256.9852688,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221296.36621,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 16,
+          "tokens": 108573
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A linear model using all six process features can achieve a baseline ROC AUC of approximately 0.7, serving as a reference for subsequent model improvements.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all six available features (Type, Air temperature, Process temperature, Rotational speed, Torque, and Tool wear) to establish a reference performance. The data shows a highly imbalanced target (378 failures out of 24,000 rows) and moderate feature-target associations, with Torque showing the strongest association (eta_squared = 0.024). This baseline will help quantify the improvement from more complex models or feature engineering in subsequent experiments. The linear model with standard scaling and mean imputation is appropriate for initial exploration of the feature space.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A histogram-based gradient boosting model (hist_gradient_boosting) with default parameters will outperform the linear baseline by capturing non-linear relationships and interactions between process features, achieving a ROC AUC above 0.85.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The linear baseline achieved a ROC AUC of 0.817 using all six features. Given the feature-target associations (especially Torque with \u03b7\u00b2=0.024) and potential non-linear relationships in process data, a gradient boosting model should capture complex patterns better. I'll use default hist_gradient_boosting parameters to establish a non-linear baseline, then potentially tune if needed. This controlled comparison will test whether non-linear modeling provides meaningful improvement over the linear approach.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 7,
+          "features": [
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least predictive feature (Type) will not significantly degrade performance, indicating that categorical encoding of machine type provides minimal predictive signal compared to the continuous process variables. The gradient boosting model with only continuous features will achieve a ROC AUC within 0.01 of the full-feature model.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the data profile, the Type feature has the lowest feature-target association (normalized mutual information = 0.00058) compared to other features. The gradient boosting model (e002) achieved ROC AUC of 0.902 with all features. This experiment will test whether removing the categorical Type feature significantly impacts performance, helping to determine if the categorical encoding provides meaningful signal or if the model relies primarily on continuous process variables. This feature ablation test will help identify the most informative predictors for machine failure.",
+          "source": "e002.card.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.9020361550821019,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8978689180134158,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.9020361550821019,
+      "final_holdout": 0.9140929527130722,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6616636391687063,
+        "per_class_recall": [
+          0.9971215712834406,
+          0.23404255319148937
+        ],
+        "average_precision": 0.37811313135560304,
+        "minority_recall": 0.23404255319148937,
+        "balanced_accuracy": 0.615582062237465,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222730.0176706,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222768.3867567,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222806.5931497,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 16,
+          "tokens": 109083
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least informative feature (Type) improves linear model performance by reducing noise.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The initial linear baseline uses all six available features to establish a reference ROC AUC. Feature-target associations show 'Type' has the lowest normalized mutual information (0.00058), suggesting it contributes minimal predictive signal. By comparing the full-feature linear model to one excluding 'Type', we can test whether removing this weakly associated categorical feature reduces overfitting or noise, potentially improving generalization. This controlled ablation isolates the effect of feature selection on linear model performance.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a Torque-Rotational speed interaction term improves linear model performance by capturing combined mechanical stress effects.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the previous linear model (e001), I'm testing whether adding an interaction between Torque and Rotational speed improves performance. These two features showed the strongest individual associations with the target (Torque: eta\u00b2=0.0243, Rotational speed: eta\u00b2=0.0037) and have a moderate correlation (0.8556). The interaction term may capture combined mechanical stress effects that individual features miss, potentially improving minority class detection which was limited in the baseline (recall=0.064 for class 1). This controlled comparison isolates the effect of adding one interaction while keeping other aspects constant.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Torque [Nm]",
+                "Rotational speed [rpm]"
+              ],
+              "op": "product",
+              "reason": "Capture combined mechanical stress effects between torque and rotational speed, which showed strong individual associations with machine failure and moderate correlation."
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Using a tree-based model (Extra Trees) instead of linear model captures non-linear relationships and interactions more effectively, especially for outlier-prone features like Torque.",
+          "model": "extra_trees",
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 10,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear models (e001, e002) achieved ROC AUC of 0.816-0.846. Error analysis shows persistent issues with the \"Type\" feature and suggests linear models may not capture complex relationships. Tree-based models can handle non-linear patterns and interactions without explicit feature engineering. The Torque feature has strong association with failure (\u03b7\u00b2=0.0243) and 193 outliers, which tree models handle better than linear models. Using median imputation and standard scaling provides robust preprocessing. Starting with moderate depth (6) and leaf size (10) to control overfitting while capturing interactions. This represents a fundamental shift from linear to tree-based approach while keeping all original features for comparison.",
+          "source": "task.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8465435438897335,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8991045889142667,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.8991045889142667,
+      "final_holdout": 0.913530055983457,
+      "auxiliary_metrics": {
+        "macro_f1": 0.4960524105493029,
+        "per_class_recall": [
+          1.0,
+          0.0
+        ],
+        "average_precision": 0.3665971092488538,
+        "minority_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222865.7390728,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222896.709051,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222933.97639,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 14368
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3568
+        },
+        "auditor": {
+          "calls": 9,
+          "tokens": 43222
+        }
+      },
+      "reproduction": true
+    }
+  ],
+  "C-full-operational": [
+    {
+      "run_id": "T3-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A linear model using all six process features can provide a meaningful baseline ROC AUC for predicting machine failure.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all available features to establish a reference performance. The data shows a highly imbalanced target (378 failures out of 24,000 rows) and moderate feature-target associations, with Torque showing the strongest association (eta_squared=0.024). The linear model will serve as a simple benchmark before exploring more complex models. I'm using standard scaling and mean imputation as default preprocessing, with C=1.0 as the regularization parameter. This baseline will help quantify how much improvement can be gained from more sophisticated approaches.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a polynomial interaction feature (product of Air temperature and Process temperature) will improve the linear model's ROC AUC by capturing the correlated thermal effects on machine failure.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment established a linear baseline ROC AUC of 0.817 using all six features. Air temperature and Process temperature show a strong correlation (0.856) and both have moderate association with the target (eta_squared 0.0056 and 0.0015 respectively). Adding their product as an interaction term may capture combined thermal effects that individual features miss, potentially improving predictive power without overcomplicating the model. This is a controlled comparison testing one specific feature transformation while keeping all other aspects identical to the baseline.",
+          "source": "e001.a0.code.py",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between highly correlated thermal features that may jointly influence machine failure"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.817317945688121,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 4,
+        "budget_exhaustion": 1
+      },
+      "stop_reason": "budget exhausted before model call: conservative input reservation requires 12895 of 11679 remaining tokens, leaving no output headroom",
+      "best_validation": 0.817317945688121,
+      "final_holdout": 0.8452889596587676,
+      "auxiliary_metrics": {
+        "macro_f1": 0.5740135189502779,
+        "per_class_recall": [
+          0.9998306806637318,
+          0.0851063829787234
+        ],
+        "average_precision": 0.2439341758418012,
+        "minority_recall": 0.0851063829787234,
+        "balanced_accuracy": 0.5424685318212276,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796215745.467561,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796215788.1981285,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 28,
+          "tokens": 188321
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r1-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least informative feature 'Type' will improve linear model performance by reducing noise and overfitting.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows 'Type' has the weakest association with the target (normalized mutual information = 0.00058), while 'Torque' shows the strongest association (eta_squared = 0.024). Starting with a linear model using all features establishes a baseline. The next experiment will remove 'Type' to test if eliminating the least informative feature improves ROC AUC by reducing noise and potential overfitting, while keeping other features constant. This controlled comparison isolates the effect of feature selection on linear model performance.",
+          "source": "data-profile.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a ratio transform between Air temperature and Process temperature will improve linear model performance by capturing their strong correlation and reducing multicollinearity.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear model (e001) achieved ROC AUC 0.817 using all features. The data profile reveals a strong correlation (0.856) between Air temperature and Process temperature, which can cause multicollinearity and hurt linear model performance. Creating a ratio transform (Air temperature / Process temperature) will explicitly model their relationship, potentially reducing redundancy and improving predictive power. This controlled comparison tests whether feature engineering on correlated variables improves linear model performance.",
+          "source": "data-profile.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "ratio",
+              "reason": "Capture the strong correlation (0.856) between these two temperature features to reduce multicollinearity and improve linear model performance"
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a log transform to the most informative feature 'Torque [Nm]' will improve linear model performance by reducing skewness and stabilizing variance.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous experiments (e001, e002) used a linear model with all features and a ratio transform between the two temperature features. The error analysis shows highest subgroup errors for 'Type' levels L/M/H, but feature-target association shows 'Torque [Nm]' has the highest eta-squared (0.0243), indicating it's the most informative feature. The data profile shows 'Torque [Nm]' has a standard deviation of 8.56 and 193 IQR outliers, suggesting potential skewness. Applying a log transform to 'Torque [Nm]' should reduce skewness and stabilize variance, potentially improving linear model performance. This is a targeted feature-specific transform rather than a global feature removal or ratio combination.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Torque [Nm]"
+              ],
+              "op": "log",
+              "reason": "Reduce skewness and stabilize variance in the most informative feature 'Torque [Nm]' which shows high standard deviation (8.56) and IQR outliers (193)"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8167883724448991,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8526480463430627,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.8526480463430627,
+      "final_holdout": 0.8888634709743427,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6504379236012662,
+        "per_class_recall": [
+          0.999153403318659,
+          0.19148936170212766
+        ],
+        "average_precision": 0.3345971454789759,
+        "minority_recall": 0.19148936170212766,
+        "balanced_accuracy": 0.5953213825103933,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796216000.1908793,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796216049.3702369,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796216097.1222305,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 20277
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3609
+        },
+        "auditor": {
+          "calls": 8,
+          "tokens": 39162
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least informative feature (Type) improves linear model performance by reducing noise.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows Type has the weakest association with the target (NMI=0.00058) among all features. The linear model with all features serves as a baseline. Removing Type should reduce dimensionality and potential noise, potentially improving ROC AUC if Type adds little predictive value. This ablation tests whether the categorical feature contributes meaningfully to the linear model's performance.",
+          "source": "data-profile.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a temperature-torque interaction feature improves linear model performance by capturing combined process effects.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The baseline linear model (e001) achieved ROC AUC 0.817 using all features. Feature-target analysis shows Torque has the strongest association (\u03b7\u00b2=0.024) and Air/Process temperatures are highly correlated (0.856). Adding a product transform between Air temperature and Torque creates an interaction feature that may capture combined thermal-mechanical stress effects on failure. This controlled change tests whether engineered interactions improve performance without altering the core feature set or preprocessing.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Torque [Nm]"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between temperature and torque, the two most associated features"
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a temperature ratio feature (air temperature / process temperature) improves linear model performance by capturing relative thermal balance.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on e002 which improved performance by adding a temperature-torque interaction, I now explore a temperature ratio feature. The data shows strong correlation (0.856) between air and process temperature, suggesting their relative relationship may contain predictive signal about machine thermal balance. This ratio could capture process stability better than absolute temperatures alone. I maintain the existing temperature-torque product feature while adding this new ratio transform to test complementary effects. The linear model with standard scaling provides a stable baseline for evaluating feature engineering improvements.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "ratio",
+              "reason": "Capture relative thermal balance between air and process temperatures, which are highly correlated (0.856) and may indicate process stability"
+            },
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Torque [Nm]"
+              ],
+              "op": "product",
+              "reason": "Retain the previously successful temperature-torque interaction from e002"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8174782586767154,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8169144613123329,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "evidence": 1
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 0.8174782586767154,
+      "final_holdout": 0.8448368410055407,
+      "auxiliary_metrics": {
+        "macro_f1": 0.5740135189502779,
+        "per_class_recall": [
+          0.9998306806637318,
+          0.0851063829787234
+        ],
+        "average_precision": 0.24336860965673257,
+        "minority_recall": 0.0851063829787234,
+        "balanced_accuracy": 0.5424685318212276,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221019.761894,
+          "type": "audit_completed",
+          "verdict": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "attempt": 1,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221051.2937324,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221086.8222196,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221121.447799,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 14329
+        },
+        "executor": {
+          "calls": 4,
+          "tokens": 6244
+        },
+        "auditor": {
+          "calls": 14,
+          "tokens": 68359
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A linear model using all six process features can provide a meaningful baseline ROC AUC for predicting machine failure.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all available features to establish a reference performance. The linear model will help identify which features have the strongest linear relationships with machine failure. According to the data profile, Torque has the highest feature-target association (eta_squared = 0.024), while Type has the lowest (normalized_mutual_information = 0.00058). This baseline will allow me to compare more complex models in subsequent experiments. Using standard scaling and mean imputation for numeric features, with polynomial degree 1 as this is a linear model.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 15,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding polynomial features (degree 2) to the linear model will capture non-linear relationships and improve ROC AUC beyond the linear baseline.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 2,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment established a linear baseline with ROC AUC of 0.817. The data profile shows some features have non-linear associations with the target (e.g., Torque has the highest eta-squared at 0.024). Adding polynomial features of degree 2 may capture interactions and non-linear patterns that the linear model misses, potentially improving predictive performance. This is a controlled comparison testing only the polynomial transformation while keeping the same linear model and feature set.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A histogram-based gradient boosting model (hist_gradient_boosting) with default parameters will outperform the linear baseline by capturing non-linear interactions and complex patterns in the process features.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first two experiments established a linear baseline (ROC AUC 0.817) and showed that adding polynomial features (degree 2) did not improve performance (ROC AUC 0.906, though this seems unusually high and may indicate overfitting). To explore non-linear modeling capabilities, I will test hist_gradient_boosting, which is well-suited for tabular data and can capture complex interactions. The default parameters provide a reasonable starting point to evaluate whether gradient boosting can outperform the linear approach. I'm using the same preprocessing as the baseline to ensure a fair comparison.",
+          "source": "data-profile.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.9056774214466357,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.9020361550821019,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.9056774214466357,
+      "final_holdout": 0.9257174456556982,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6725894736842105,
+        "per_class_recall": [
+          0.9984761259735861,
+          0.23404255319148937
+        ],
+        "average_precision": 0.3750762919052617,
+        "minority_recall": 0.23404255319148937,
+        "balanced_accuracy": 0.6162593395825378,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221205.8133247,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221256.9852688,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221296.36621,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 16,
+          "tokens": 108573
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A linear model using all six process features can achieve a baseline ROC AUC of approximately 0.7, serving as a reference for subsequent model improvements.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all six available features (Type, Air temperature, Process temperature, Rotational speed, Torque, and Tool wear) to establish a reference performance. The data shows a highly imbalanced target (378 failures out of 24,000 rows) and moderate feature-target associations, with Torque showing the strongest association (eta_squared = 0.024). This baseline will help quantify the improvement from more complex models or feature engineering in subsequent experiments. The linear model with standard scaling and mean imputation is appropriate for initial exploration of the feature space.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "A histogram-based gradient boosting model (hist_gradient_boosting) with default parameters will outperform the linear baseline by capturing non-linear relationships and interactions between process features, achieving a ROC AUC above 0.85.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The linear baseline achieved a ROC AUC of 0.817 using all six features. Given the feature-target associations (especially Torque with \u03b7\u00b2=0.024) and potential non-linear relationships in process data, a gradient boosting model should capture complex patterns better. I'll use default hist_gradient_boosting parameters to establish a non-linear baseline, then potentially tune if needed. This controlled comparison will test whether non-linear modeling provides meaningful improvement over the linear approach.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 7,
+          "features": [
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least predictive feature (Type) will not significantly degrade performance, indicating that categorical encoding of machine type provides minimal predictive signal compared to the continuous process variables. The gradient boosting model with only continuous features will achieve a ROC AUC within 0.01 of the full-feature model.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the data profile, the Type feature has the lowest feature-target association (normalized mutual information = 0.00058) compared to other features. The gradient boosting model (e002) achieved ROC AUC of 0.902 with all features. This experiment will test whether removing the categorical Type feature significantly impacts performance, helping to determine if the categorical encoding provides meaningful signal or if the model relies primarily on continuous process variables. This feature ablation test will help identify the most informative predictors for machine failure.",
+          "source": "e002.card.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.9020361550821019,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8978689180134158,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.9020361550821019,
+      "final_holdout": 0.9140929527130722,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6616636391687063,
+        "per_class_recall": [
+          0.9971215712834406,
+          0.23404255319148937
+        ],
+        "average_precision": 0.37811313135560304,
+        "minority_recall": 0.23404255319148937,
+        "balanced_accuracy": 0.615582062237465,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222730.0176706,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222768.3867567,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222806.5931497,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 16,
+          "tokens": 109083
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T3-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Removing the least informative feature (Type) improves linear model performance by reducing noise.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The initial linear baseline uses all six available features to establish a reference ROC AUC. Feature-target associations show 'Type' has the lowest normalized mutual information (0.00058), suggesting it contributes minimal predictive signal. By comparing the full-feature linear model to one excluding 'Type', we can test whether removing this weakly associated categorical feature reduces overfitting or noise, potentially improving generalization. This controlled ablation isolates the effect of feature selection on linear model performance.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Adding a Torque-Rotational speed interaction term improves linear model performance by capturing combined mechanical stress effects.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the previous linear model (e001), I'm testing whether adding an interaction between Torque and Rotational speed improves performance. These two features showed the strongest individual associations with the target (Torque: eta\u00b2=0.0243, Rotational speed: eta\u00b2=0.0037) and have a moderate correlation (0.8556). The interaction term may capture combined mechanical stress effects that individual features miss, potentially improving minority class detection which was limited in the baseline (recall=0.064 for class 1). This controlled comparison isolates the effect of adding one interaction while keeping other aspects constant.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "Torque [Nm]",
+                "Rotational speed [rpm]"
+              ],
+              "op": "product",
+              "reason": "Capture combined mechanical stress effects between torque and rotational speed, which showed strong individual associations with machine failure and moderate correlation."
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "hypothesis": "Using a tree-based model (Extra Trees) instead of linear model captures non-linear relationships and interactions more effectively, especially for outlier-prone features like Torque.",
+          "model": "extra_trees",
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 10,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear models (e001, e002) achieved ROC AUC of 0.816-0.846. Error analysis shows persistent issues with the \"Type\" feature and suggests linear models may not capture complex relationships. Tree-based models can handle non-linear patterns and interactions without explicit feature engineering. The Torque feature has strong association with failure (\u03b7\u00b2=0.0243) and 193 outliers, which tree models handle better than linear models. Using median imputation and standard scaling provides robust preprocessing. Starting with moderate depth (6) and leaf size (10) to control overfitting while capturing interactions. This represents a fundamental shift from linear to tree-based approach while keeping all original features for comparison.",
+          "source": "task.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8169955184413975,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8465435438897335,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8991045889142667,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.8991045889142667,
+      "final_holdout": 0.913530055983457,
+      "auxiliary_metrics": {
+        "macro_f1": 0.4960524105493029,
+        "per_class_recall": [
+          1.0,
+          0.0
+        ],
+        "average_precision": 0.3665971092488538,
+        "minority_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "threshold_policy": "native predicted labels; no holdout threshold selection"
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222865.7390728,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222896.709051,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222933.97639,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 14368
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3568
+        },
+        "auditor": {
+          "calls": 9,
+          "tokens": 43222
+        }
+      },
+      "reproduction": true
+    }
+  ]
+}

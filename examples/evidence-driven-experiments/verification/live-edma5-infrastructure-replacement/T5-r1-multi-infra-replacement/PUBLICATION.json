@@ -1,0 +1,151 @@
+{
+  "run": "T5-r1-multi-infra-replacement",
+  "application_success": false,
+  "stop_reason": "insufficient_input_and_output_headroom",
+  "tokens": 0,
+  "type": "no_model_request_workflow_startup_failure",
+  "not_a_complete_run_repository": true,
+  "excluded": [
+    "private-data",
+    "serialized models",
+    "raw sandbox input/output",
+    "lock files"
+  ],
+  "complete_private_archive": "T5-r1-multi-infra-replacement",
+  "files": [
+    {
+      "path": "artifacts/credential-scan.json",
+      "bytes": 87,
+      "published_path": "artifacts/credential-scan.json",
+      "sha256": "051b5dc561f782b8102c764efffea7f50c3fb042c8da38e51ee9d0c72cbc51b6",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-manifest.json",
+      "bytes": 772,
+      "published_path": "artifacts/data-manifest.json",
+      "sha256": "cc8219a3196fd7624e04949c1eb4718b3e553a37943f2211d87eaa842e12659c",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-profile.json",
+      "bytes": 7162,
+      "published_path": "artifacts/data-profile.json",
+      "sha256": "341be8548ae7957bd3f6080ae4d50b72a0f484a7e4808ab09dfde43275cf7b04",
+      "parts": []
+    },
+    {
+      "path": "artifacts/framework-result.json",
+      "bytes": 345,
+      "published_path": "artifacts/framework-result.json",
+      "sha256": "353229b0ef7942660815a6093e55c631a91e81c745dd4b31f78d8c16e4be1bc5",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage-final.json",
+      "bytes": 788,
+      "published_path": "artifacts/provider-usage-final.json",
+      "sha256": "f2bada56e99f0d2ccf2859754659f333299c4c991191775f7f0f379b725ccd44",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage.json",
+      "bytes": 788,
+      "published_path": "artifacts/provider-usage.json",
+      "sha256": "f2bada56e99f0d2ccf2859754659f333299c4c991191775f7f0f379b725ccd44",
+      "parts": []
+    },
+    {
+      "path": "artifacts/run-configuration.json",
+      "bytes": 3474,
+      "published_path": "artifacts/run-configuration.json",
+      "sha256": "2453f10247ab5f22a4c172bd7e89821bb0ecf310f9b554a11100e0a59d7d3475",
+      "parts": []
+    },
+    {
+      "path": "artifacts/task.json",
+      "bytes": 1349,
+      "published_path": "artifacts/task.json",
+      "sha256": "863ae6911cc71e6f125003652c4e94dbeaae5cfb0f9e97ce534c0efe8bd6bf93",
+      "parts": []
+    },
+    {
+      "path": "events.jsonl",
+      "bytes": 520,
+      "published_path": "events.jsonl",
+      "sha256": "8a10f109d50d3bf600351231e971f72aaef1926a5ee10890f50698452d070cb3",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_planner.json",
+      "bytes": 13421,
+      "published_path": "opencollab/000_planner.json",
+      "sha256": "9c7130cd27e5befb8ef466f9c79dfed103d64a0da458117e1b1ae9a5e2992588",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_planner.json.journal",
+      "bytes": 0,
+      "published_path": "opencollab/000_planner.json.journal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "opencollab/001_planner.json",
+      "bytes": 25468,
+      "published_path": "opencollab/001_planner.json",
+      "sha256": "43f527597b2e0b3fbbb4dc9bad7af29924a1fe7f3b075e40d134c50751c9db77",
+      "parts": []
+    },
+    {
+      "path": "opencollab/001_planner.json.journal",
+      "bytes": 0,
+      "published_path": "opencollab/001_planner.json.journal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "opencollab/orchestration.jsonl",
+      "bytes": 5040,
+      "published_path": "opencollab/orchestration.jsonl",
+      "sha256": "4ae02b540dfd6859506d9a08d87a462a5496be528ec690956c0c63243047feb5",
+      "parts": []
+    },
+    {
+      "path": "opencollab/workflow.json",
+      "bytes": 388,
+      "published_path": "opencollab/workflow.json",
+      "sha256": "a1be87d79c6a4cb923cf5a7e8dcea7002edda6eda7790c7c8e6617151cad09aa",
+      "parts": []
+    },
+    {
+      "path": "registry.json",
+      "bytes": 1264,
+      "published_path": "registry.json",
+      "sha256": "c7097e1fc00ab2bdcca5a6877fc7428bb2a1c9ae886fe74045debf5ef01907bc",
+      "parts": []
+    },
+    {
+      "path": "report.md",
+      "bytes": 1206,
+      "published_path": "report.md",
+      "sha256": "7d9df5189e0ab916f8fd7eec41d7409825dc4ef1f17e3f33b74803ed7d9d434b",
+      "parts": []
+    },
+    {
+      "path": "summary.json",
+      "bytes": 2941,
+      "published_path": "summary.json",
+      "sha256": "c84630af6347d0c8fb53225d729e87732bb5ff12bd479d280218ba376384ea90",
+      "parts": []
+    }
+  ],
+  "run_kind": "zero_request_harness_startup_failure",
+  "original_run_id": "T5-r1-multi",
+  "workflow_reported_tokens": 0,
+  "model_calls": 0,
+  "charged_or_reserved_tokens": 0,
+  "unknown_usage_calls": 0,
+  "measured_tokens": 0,
+  "provider_model_returned": null
+}

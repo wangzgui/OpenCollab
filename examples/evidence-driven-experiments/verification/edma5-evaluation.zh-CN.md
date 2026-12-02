@@ -220,3 +220,5 @@ Auditor 占 Multi 计账 Token 的 60.77%，是明显的资源分析重点，但
 | T4-r3-multi | 2/2 | 10.2649 | 8.0098 | 65,764 | 110.28 | PASS |
 | T5-r3-multi | 3/3 | 139.6012 | 140.9129 | 83,601 | 149.53 | PASS |
 | T5-r3-single | 3/3 | 81.2716 | 90.9337 | 118,744 | 145.51 | PASS |
+
+事后补充：[基础设施故障补偿与敏感性分析](edma5-infrastructure-replacement.zh-CN.md)。

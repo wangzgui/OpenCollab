@@ -1,0 +1,22 @@
+param([Parameter(ValueFromRemainingArguments = $true)][string[]] $EdmaArgs)
+$ErrorActionPreference = 'Stop'
+$credential = [Environment]::GetEnvironmentVariable('OPENCOLLAB_API_KEY', 'User')
+if ([string]::IsNullOrWhiteSpace($credential)) { throw 'Protected local credential is absent.' }
+$previousKey = $env:OPENCOLLAB_API_KEY
+$previousWslEnv = $env:WSLENV
+try {
+    $env:OPENCOLLAB_API_KEY = $credential
+    $credential = $null
+    $entries = @($env:WSLENV -split ':' | Where-Object { $_ -and $_ -notmatch '^OPENCOLLAB_API_KEY(?:/|$)' })
+    $env:WSLENV = ($entries + 'OPENCOLLAB_API_KEY/u') -join ':'
+    $ErrorActionPreference = 'Continue'
+    & wsl.exe -e env PATH=/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/docker:/usr/sbin:/usr/bin:/sbin:/bin DOCKER_HOST=unix:///tmp/edma-mvp-docker.sock /root/.cache/edma-mvp/locked-venv/bin/python benchmarks/edma5/infrastructure_replacement.py run --manifest /root/.cache/edma5/infrastructure-replacement-20261203/manifest.json --ledger /root/.local/state/edma/edma5-glm46v.json --funding /mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/funding-edma5-replacement.json @EdmaArgs
+    $resultCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+} finally {
+    $env:OPENCOLLAB_API_KEY = $previousKey
+    $env:WSLENV = $previousWslEnv
+    $credential = $null
+    $previousKey = $null
+}
+exit $resultCode

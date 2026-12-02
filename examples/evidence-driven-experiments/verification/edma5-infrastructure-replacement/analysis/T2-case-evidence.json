@@ -1,0 +1,3404 @@
+{
+  "A-original": [
+    {
+      "run_id": "T2-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A linear model using all available clinical features can achieve a baseline accuracy of approximately 0.65 on horse outcome prediction.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear baseline with all features to quantify initial predictive performance and identify which features contribute most to outcome prediction. This serves as a reference point for future experiments comparing more complex models or feature subsets. The linear model is appropriate as a first step due to its interpretability and computational efficiency.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Removing low-information features (those with normalized mutual information < 0.02) will improve linear model accuracy by reducing noise and overfitting, while maintaining or improving the baseline performance of 0.6466.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the data profile, features with very low normalized mutual information (NMI < 0.02) such as nasogastric_reflux (0.0158), nasogastric_tube (0.0184), and age (0.0243) likely contribute minimal predictive value and may introduce noise. Removing these low-information features should simplify the model, reduce overfitting, and potentially improve accuracy. The remaining 16 features have higher NMI values and are expected to provide more meaningful signal for predicting horse outcomes. This experiment tests whether feature selection can improve upon the baseline linear model performance.",
+          "source": "data-profile.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "interrupted",
+          "value": null,
+          "failure": "loop block limit reached: 3 unproductive tool batches"
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "loop block limit reached: 3 unproductive tool batches",
+      "best_validation": 0.6670783114891877,
+      "final_holdout": 0.6473029045643154,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6414983985517337,
+        "per_class_recall": [
+          0.76,
+          0.5555555555555556,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796215214.5137641,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 19,
+          "tokens": 131893
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r1-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Removing the highest-correlation feature (total_protein) will reduce model accuracy, indicating its predictive value.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The task is multi-class classification of horse outcomes. I first establish a linear baseline using all features to measure overall performance. According to the data profile, total_protein has the highest normalized mutual information (0.211) with the target. To test its contribution, I will compare this baseline against a model that excludes total_protein. If accuracy drops significantly, it confirms total_protein's predictive value; if not, it suggests redundancy or that other features capture similar information. This controlled comparison isolates the effect of one high-correlation feature.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Using a non-linear model (hist_gradient_boosting) will improve accuracy by better capturing interactions among high-error categorical features like pain and mucous_membrane compared to the linear baseline.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment (e001) showed high error rates for categorical features like pain (depressed), mucous_membrane (dark_cyanotic/bright_red), and nasogastric_reflux (none). These features have strong target associations (pain: 0.138 NMI, mucous_membrane: 0.054 NMI). The linear model may miss complex interactions. A hist_gradient_boosting model with controlled depth (3) and iterations (100) should capture non-linear patterns while maintaining interpretability. Using the same features as e001 ensures a direct comparison of model architecture impact.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for the high-error categorical feature \"pain\" will improve accuracy by helping the model distinguish between true \"depressed\" pain levels and missing values, reducing confusion in the highest-error subgroup.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The error analysis of e002 shows the highest subgroup errors involve \"pain\" (depressed, 50.7% error) and \"mucous_membrane\" (dark_cyanotic, 50% error). Since \"pain\" has 34 missing values and the \"depressed\" level is the most error-prone, adding a missing indicator for \"pain\" could help the model differentiate between actual depressed pain and missing data, potentially reducing errors in this critical subgroup. This builds on the non-linear hist_gradient_boosting model (e002) which already improved accuracy over the linear baseline by capturing interactions. The transform is targeted to address the most problematic categorical feature without changing the model or other features.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Add missing indicator for 'pain' to help model distinguish missing values from true 'depressed' levels, addressing the highest-error subgroup identified in e002."
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6489663516853849,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6630833525093344,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6610934471961664,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6630833525093344,
+      "final_holdout": 0.6307053941908713,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6271512525033652,
+        "per_class_recall": [
+          0.68,
+          0.5925925925925926,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796215490.2967453,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796215552.6746616,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796215626.2529898,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 19070
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 4124
+        },
+        "auditor": {
+          "calls": 7,
+          "tokens": 39795
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for nasogastric_tube improves linear model accuracy by capturing systematic missingness patterns.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I start with a linear baseline using all features to establish a reference point. Nasogastric_tube has 60 missing values (6% of data) and shows moderate association with outcome (NMI=0.018). The missingness may be informative (e.g., whether a tube was placed could correlate with severity). Adding a missing indicator transforms the categorical feature into two binary features: one for observed categories and one for missingness, allowing the model to learn separate weights for missing vs. observed cases. This controlled comparison tests whether explicit missingness handling improves performance beyond standard imputation.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for pain improves linear model accuracy by capturing systematic missingness patterns in this high-error subgroup.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The error analysis of e001 identified \"pain=depressed\" as the second highest error subgroup (47.8% error rate, n=136). The pain feature has 34 missing values and shows strong association with outcome (NMI=0.138). Adding a missing indicator for pain specifically targets this high-error subgroup by capturing systematic missingness patterns that may correlate with outcome. This controlled comparison keeps all other preprocessing and modeling choices identical to the reference linear model (e001) to isolate the effect of the missing indicator.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Capture systematic missingness patterns in the pain feature, which showed high error rates for 'depressed' level and has 34 missing values"
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for abdominal_distention improves linear model accuracy by capturing systematic missingness patterns in this high-error subgroup.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on error analysis from previous experiments, the 'abdominal_distention' feature has 17 missing values and showed high error rates in subgroups. The previous experiments (e001 and e002) successfully improved accuracy by adding missing indicators for nasogastric_tube and pain. Following this pattern, adding a missing indicator for abdominal_distention should capture systematic missingness patterns that may be contributing to prediction errors, particularly given its moderate feature-target association (NMI=0.0597) and the presence of missing values that could indicate important clinical information. This builds on the established linear model baseline with standard preprocessing.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "abdominal_distention"
+              ],
+              "op": "missing",
+              "reason": "Capture systematic missingness patterns in the abdominal_distention feature, which has 17 missing values and showed high error rates in previous experiments"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6640328051204184,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6640571084679846,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "evidence": 1
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6670783114891877,
+      "final_holdout": 0.6473029045643154,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6414983985517337,
+        "per_class_recall": [
+          0.76,
+          0.5555555555555556,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220547.2668486,
+          "type": "audit_completed",
+          "verdict": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "attempt": 1,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220592.260796,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220644.4364617,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220691.6373584,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 19405
+        },
+        "executor": {
+          "calls": 4,
+          "tokens": 7225
+        },
+        "auditor": {
+          "calls": 13,
+          "tokens": 73602
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A linear model using all available clinical features can achieve a baseline accuracy of approximately 60% for predicting horse outcomes.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all available features to establish a reference performance level. The linear model with standard scaling and mean imputation provides a simple, interpretable starting point. This will help me understand the basic predictive capability of the dataset before exploring more complex models or feature engineering. The baseline will serve as a comparison point for future experiments.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A gradient boosting model (hist_gradient_boosting) will outperform the linear baseline by capturing non-linear relationships in the clinical features, achieving higher accuracy for predicting horse outcomes.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The linear baseline achieved 62.8% accuracy using all features. Gradient boosting models like hist_gradient_boosting are known to capture non-linear patterns and interactions that linear models miss. By using the same feature set and preprocessing as the baseline, I can isolate the effect of the model architecture. The chosen parameters (learning_rate=0.1, max_depth=3, max_iter=100) provide a good balance between model complexity and training time, allowing me to test whether non-linear modeling improves predictive performance.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "packed_cell_volume",
+            "total_protein"
+          ],
+          "hypothesis": "Creating clinically meaningful derived features from numeric clinical measurements will improve gradient boosting model performance by capturing physiological relationships, potentially increasing accuracy beyond the current 68% baseline.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the successful gradient boosting baseline (68% accuracy), I want to test whether feature engineering can further improve performance. The clinical measurements likely contain physiological relationships that can be captured through derived features. I'll create clinically meaningful features using only truly numeric measurements: 1) pulse-respiratory rate ratio (heart rate relative to breathing rate), 2) packed cell volume to total protein ratio (hematocrit to protein ratio indicating blood concentration), and 3) temperature-related physiological indicators. These transforms should help the model capture more complex physiological patterns that individual measurements alone cannot reveal. The gradient boosting model has already shown it can capture non-linear relationships, so adding meaningful derived features should further enhance its predictive capability. I'm selecting a subset of truly numeric features to ensure the transforms work correctly.",
+          "source": "e002.analysis.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pulse",
+                "respiratory_rate"
+              ],
+              "op": "ratio",
+              "reason": "Pulse to respiratory rate ratio is a key physiological indicator of cardiovascular and respiratory stress"
+            },
+            {
+              "inputs": [
+                "packed_cell_volume",
+                "total_protein"
+              ],
+              "op": "ratio",
+              "reason": "Hematocrit to protein ratio indicates blood concentration and dehydration status"
+            },
+            {
+              "inputs": [
+                "rectal_temp",
+                "pulse"
+              ],
+              "op": "product",
+              "reason": "Temperature-pulse interaction captures combined physiological stress response"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6559882871061119,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6197675841180373,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 2
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6670783114891877,
+      "final_holdout": 0.6473029045643154,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6414983985517337,
+        "per_class_recall": [
+          0.76,
+          0.5555555555555556,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220792.4411643,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220855.3225873,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220957.2948072,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 19,
+          "tokens": 119478
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Excluding the highest-correlation feature (total_protein) will not significantly degrade linear model accuracy, indicating redundancy or overfitting risk.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I will first establish a linear baseline using all available features to establish a reference accuracy. The data profile shows total_protein has the highest normalized mutual information (0.211) with the outcome, suggesting it may be highly predictive but also potentially redundant or prone to overfitting. By comparing the full-feature linear model to one excluding total_protein, I can assess whether this feature provides unique predictive value or if its contribution is already captured by other features. This ablation test will help identify if removing a high-correlation feature improves generalization or reveals redundancy.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "pain",
+            "packed_cell_volume",
+            "pulse",
+            "total_protein",
+            "nasogastric_reflux_ph",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "temp_of_extremities"
+          ],
+          "hypothesis": "Using a non-linear model (extra_trees) on a reduced feature set (top 8 features by target association) will improve accuracy by capturing non-linear interactions in categorical features where the linear model showed high error rates.",
+          "model": "extra_trees",
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 5,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment (e001) showed high error rates in categorical features like mucous_membrane (dark_cyanotic: 54.5% error), pain (depressed: 52.2%), and temp_of_extremities (missing: 50%). The linear model may struggle with non-linear interactions in these features. The data profile identifies pain (NMI=0.138), packed_cell_volume (eta\u00b2=0.109), pulse (eta\u00b2=0.128), total_protein (eta\u00b2=0.211), nasogastric_reflux_ph (eta\u00b2=0.104), peripheral_pulse (NMI=0.077), mucous_membrane (NMI=0.054), and temp_of_extremities (NMI=0.064) as the most informative features. Testing extra_trees on this reduced set will isolate the impact of non-linearity while controlling for feature selection.",
+          "source": "e001.analysis.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "pain",
+            "packed_cell_volume",
+            "pulse",
+            "total_protein",
+            "nasogastric_reflux_ph",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "temp_of_extremities"
+          ],
+          "hypothesis": "Adding a missing indicator for the 'pain' feature (which showed high error rates in prior experiments) will improve accuracy by capturing systematic differences in missingness patterns that the model may otherwise misinterpret.",
+          "model": "extra_trees",
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 5,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous extra_trees model (e002) achieved 0.665 accuracy using the top 8 features by target association. Error analysis revealed high error rates for the 'pain' feature (0.522 error for 'depressed' level, n=136). The 'pain' feature has 34 missing values (3.4% of data). Adding a missing indicator could help the model distinguish between true 'depressed' pain and missing values, potentially reducing misclassifications. This controlled comparison tests whether explicit missingness handling improves performance on a feature that previously showed systematic errors.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Add missing indicator for 'pain' feature to capture systematic differences in missingness patterns that may be associated with outcome"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6489663516853849,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6650277577770026,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6730387624647444,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6730387624647444,
+      "final_holdout": 0.5809128630705395,
+      "auxiliary_metrics": {
+        "macro_f1": 0.5623787976729153,
+        "per_class_recall": [
+          0.6666666666666666,
+          0.4074074074074074,
+          0.6071428571428571
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222366.3823526,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222412.1927276,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222471.177238,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 18917
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 4028
+        },
+        "auditor": {
+          "calls": 8,
+          "tokens": 44078
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A linear model using all available clinical features can achieve baseline accuracy for predicting horse outcomes.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "This experiment establishes a linear baseline using all available features to quantify the basic predictive capability of the dataset. The linear model with standard scaling and mean imputation provides a simple reference point before exploring more complex models or feature selection. The full feature set ensures we capture all potential signals from the clinical measurements and categorical assessments.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A gradient boosting model (hist_gradient_boosting) can achieve higher accuracy than the linear baseline by capturing non-linear relationships in the clinical features.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the successful linear baseline (accuracy 0.6467), I will test a gradient boosting model to see if non-linear relationships in the clinical data can improve prediction accuracy. The hist_gradient_boosting model is well-suited for tabular data and can capture complex interactions. I'm using conservative parameters (learning_rate=0.1, max_depth=3, max_iter=100) to start and will use the same preprocessing pipeline and feature set to isolate the effect of model complexity rather than feature selection. This controlled comparison will help determine if more complex models provide meaningful improvements for this task.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "pulse",
+            "packed_cell_volume",
+            "total_protein",
+            "rectal_temp",
+            "pain",
+            "abdominal_distention",
+            "abdomo_appearance",
+            "abdomen",
+            "peristalsis",
+            "rectal_exam_feces"
+          ],
+          "hypothesis": "A gradient boosting model using only the top 10 most important features from the previous experiment can maintain or improve accuracy while reducing model complexity and potentially improving generalization.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the feature importance analysis from the second experiment (e002), the top 10 most important features are: pulse, packed_cell_volume, total_protein, rectal_temp, pain, abdominal_distention, abdomo_appearance, abdomen, peristalsis, and rectal_exam_feces. These features showed the highest contribution to the model's predictions. By testing a model with only these top features, I can evaluate whether feature selection can maintain or improve performance while reducing complexity. This approach may help identify the minimal feature set needed for accurate predictions and potentially improve generalization by reducing overfitting. The same preprocessing and model parameters will be used to isolate the effect of feature selection.",
+          "source": "e002.a0.execution.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6559882871061119,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.670120601238426,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.670120601238426,
+      "final_holdout": 0.6431535269709544,
+      "auxiliary_metrics": {
+        "macro_f1": 0.644903450459006,
+        "per_class_recall": [
+          0.6933333333333334,
+          0.6296296296296297,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222560.374213,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222614.2285583,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222660.6794271,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 110840
+        }
+      },
+      "reproduction": true
+    }
+  ],
+  "B-infrastructure-adjusted": [
+    {
+      "run_id": "T2-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A linear model using all available clinical features can achieve a baseline accuracy of approximately 0.65 on horse outcome prediction.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear baseline with all features to quantify initial predictive performance and identify which features contribute most to outcome prediction. This serves as a reference point for future experiments comparing more complex models or feature subsets. The linear model is appropriate as a first step due to its interpretability and computational efficiency.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Removing low-information features (those with normalized mutual information < 0.02) will improve linear model accuracy by reducing noise and overfitting, while maintaining or improving the baseline performance of 0.6466.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the data profile, features with very low normalized mutual information (NMI < 0.02) such as nasogastric_reflux (0.0158), nasogastric_tube (0.0184), and age (0.0243) likely contribute minimal predictive value and may introduce noise. Removing these low-information features should simplify the model, reduce overfitting, and potentially improve accuracy. The remaining 16 features have higher NMI values and are expected to provide more meaningful signal for predicting horse outcomes. This experiment tests whether feature selection can improve upon the baseline linear model performance.",
+          "source": "data-profile.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "interrupted",
+          "value": null,
+          "failure": "loop block limit reached: 3 unproductive tool batches"
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "loop block limit reached: 3 unproductive tool batches",
+      "best_validation": 0.6670783114891877,
+      "final_holdout": 0.6473029045643154,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6414983985517337,
+        "per_class_recall": [
+          0.76,
+          0.5555555555555556,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796215214.5137641,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 19,
+          "tokens": 131893
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r1-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Removing the highest-correlation feature (total_protein) will reduce model accuracy, indicating its predictive value.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The task is multi-class classification of horse outcomes. I first establish a linear baseline using all features to measure overall performance. According to the data profile, total_protein has the highest normalized mutual information (0.211) with the target. To test its contribution, I will compare this baseline against a model that excludes total_protein. If accuracy drops significantly, it confirms total_protein's predictive value; if not, it suggests redundancy or that other features capture similar information. This controlled comparison isolates the effect of one high-correlation feature.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Using a non-linear model (hist_gradient_boosting) will improve accuracy by better capturing interactions among high-error categorical features like pain and mucous_membrane compared to the linear baseline.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment (e001) showed high error rates for categorical features like pain (depressed), mucous_membrane (dark_cyanotic/bright_red), and nasogastric_reflux (none). These features have strong target associations (pain: 0.138 NMI, mucous_membrane: 0.054 NMI). The linear model may miss complex interactions. A hist_gradient_boosting model with controlled depth (3) and iterations (100) should capture non-linear patterns while maintaining interpretability. Using the same features as e001 ensures a direct comparison of model architecture impact.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for the high-error categorical feature \"pain\" will improve accuracy by helping the model distinguish between true \"depressed\" pain levels and missing values, reducing confusion in the highest-error subgroup.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The error analysis of e002 shows the highest subgroup errors involve \"pain\" (depressed, 50.7% error) and \"mucous_membrane\" (dark_cyanotic, 50% error). Since \"pain\" has 34 missing values and the \"depressed\" level is the most error-prone, adding a missing indicator for \"pain\" could help the model differentiate between actual depressed pain and missing data, potentially reducing errors in this critical subgroup. This builds on the non-linear hist_gradient_boosting model (e002) which already improved accuracy over the linear baseline by capturing interactions. The transform is targeted to address the most problematic categorical feature without changing the model or other features.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Add missing indicator for 'pain' to help model distinguish missing values from true 'depressed' levels, addressing the highest-error subgroup identified in e002."
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6489663516853849,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6630833525093344,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6610934471961664,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6630833525093344,
+      "final_holdout": 0.6307053941908713,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6271512525033652,
+        "per_class_recall": [
+          0.68,
+          0.5925925925925926,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796215490.2967453,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796215552.6746616,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796215626.2529898,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 19070
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 4124
+        },
+        "auditor": {
+          "calls": 7,
+          "tokens": 39795
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for nasogastric_tube improves linear model accuracy by capturing systematic missingness patterns.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I start with a linear baseline using all features to establish a reference point. Nasogastric_tube has 60 missing values (6% of data) and shows moderate association with outcome (NMI=0.018). The missingness may be informative (e.g., whether a tube was placed could correlate with severity). Adding a missing indicator transforms the categorical feature into two binary features: one for observed categories and one for missingness, allowing the model to learn separate weights for missing vs. observed cases. This controlled comparison tests whether explicit missingness handling improves performance beyond standard imputation.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for pain improves linear model accuracy by capturing systematic missingness patterns in this high-error subgroup.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The error analysis of e001 identified \"pain=depressed\" as the second highest error subgroup (47.8% error rate, n=136). The pain feature has 34 missing values and shows strong association with outcome (NMI=0.138). Adding a missing indicator for pain specifically targets this high-error subgroup by capturing systematic missingness patterns that may correlate with outcome. This controlled comparison keeps all other preprocessing and modeling choices identical to the reference linear model (e001) to isolate the effect of the missing indicator.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Capture systematic missingness patterns in the pain feature, which showed high error rates for 'depressed' level and has 34 missing values"
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for abdominal_distention improves linear model accuracy by capturing systematic missingness patterns in this high-error subgroup.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on error analysis from previous experiments, the 'abdominal_distention' feature has 17 missing values and showed high error rates in subgroups. The previous experiments (e001 and e002) successfully improved accuracy by adding missing indicators for nasogastric_tube and pain. Following this pattern, adding a missing indicator for abdominal_distention should capture systematic missingness patterns that may be contributing to prediction errors, particularly given its moderate feature-target association (NMI=0.0597) and the presence of missing values that could indicate important clinical information. This builds on the established linear model baseline with standard preprocessing.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "abdominal_distention"
+              ],
+              "op": "missing",
+              "reason": "Capture systematic missingness patterns in the abdominal_distention feature, which has 17 missing values and showed high error rates in previous experiments"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6640328051204184,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6640571084679846,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "evidence": 1
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6670783114891877,
+      "final_holdout": 0.6473029045643154,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6414983985517337,
+        "per_class_recall": [
+          0.76,
+          0.5555555555555556,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220547.2668486,
+          "type": "audit_completed",
+          "verdict": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "attempt": 1,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220592.260796,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220644.4364617,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220691.6373584,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 19405
+        },
+        "executor": {
+          "calls": 4,
+          "tokens": 7225
+        },
+        "auditor": {
+          "calls": 13,
+          "tokens": 73602
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A linear model using all available clinical features can achieve a baseline accuracy of approximately 60% for predicting horse outcomes.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all available features to establish a reference performance level. The linear model with standard scaling and mean imputation provides a simple, interpretable starting point. This will help me understand the basic predictive capability of the dataset before exploring more complex models or feature engineering. The baseline will serve as a comparison point for future experiments.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A gradient boosting model (hist_gradient_boosting) will outperform the linear baseline by capturing non-linear relationships in the clinical features, achieving higher accuracy for predicting horse outcomes.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The linear baseline achieved 62.8% accuracy using all features. Gradient boosting models like hist_gradient_boosting are known to capture non-linear patterns and interactions that linear models miss. By using the same feature set and preprocessing as the baseline, I can isolate the effect of the model architecture. The chosen parameters (learning_rate=0.1, max_depth=3, max_iter=100) provide a good balance between model complexity and training time, allowing me to test whether non-linear modeling improves predictive performance.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "packed_cell_volume",
+            "total_protein"
+          ],
+          "hypothesis": "Creating clinically meaningful derived features from numeric clinical measurements will improve gradient boosting model performance by capturing physiological relationships, potentially increasing accuracy beyond the current 68% baseline.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the successful gradient boosting baseline (68% accuracy), I want to test whether feature engineering can further improve performance. The clinical measurements likely contain physiological relationships that can be captured through derived features. I'll create clinically meaningful features using only truly numeric measurements: 1) pulse-respiratory rate ratio (heart rate relative to breathing rate), 2) packed cell volume to total protein ratio (hematocrit to protein ratio indicating blood concentration), and 3) temperature-related physiological indicators. These transforms should help the model capture more complex physiological patterns that individual measurements alone cannot reveal. The gradient boosting model has already shown it can capture non-linear relationships, so adding meaningful derived features should further enhance its predictive capability. I'm selecting a subset of truly numeric features to ensure the transforms work correctly.",
+          "source": "e002.analysis.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pulse",
+                "respiratory_rate"
+              ],
+              "op": "ratio",
+              "reason": "Pulse to respiratory rate ratio is a key physiological indicator of cardiovascular and respiratory stress"
+            },
+            {
+              "inputs": [
+                "packed_cell_volume",
+                "total_protein"
+              ],
+              "op": "ratio",
+              "reason": "Hematocrit to protein ratio indicates blood concentration and dehydration status"
+            },
+            {
+              "inputs": [
+                "rectal_temp",
+                "pulse"
+              ],
+              "op": "product",
+              "reason": "Temperature-pulse interaction captures combined physiological stress response"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6559882871061119,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6197675841180373,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 2
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6670783114891877,
+      "final_holdout": 0.6473029045643154,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6414983985517337,
+        "per_class_recall": [
+          0.76,
+          0.5555555555555556,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220792.4411643,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220855.3225873,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220957.2948072,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 19,
+          "tokens": 119478
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Excluding the highest-correlation feature (total_protein) will not significantly degrade linear model accuracy, indicating redundancy or overfitting risk.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I will first establish a linear baseline using all available features to establish a reference accuracy. The data profile shows total_protein has the highest normalized mutual information (0.211) with the outcome, suggesting it may be highly predictive but also potentially redundant or prone to overfitting. By comparing the full-feature linear model to one excluding total_protein, I can assess whether this feature provides unique predictive value or if its contribution is already captured by other features. This ablation test will help identify if removing a high-correlation feature improves generalization or reveals redundancy.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "pain",
+            "packed_cell_volume",
+            "pulse",
+            "total_protein",
+            "nasogastric_reflux_ph",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "temp_of_extremities"
+          ],
+          "hypothesis": "Using a non-linear model (extra_trees) on a reduced feature set (top 8 features by target association) will improve accuracy by capturing non-linear interactions in categorical features where the linear model showed high error rates.",
+          "model": "extra_trees",
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 5,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment (e001) showed high error rates in categorical features like mucous_membrane (dark_cyanotic: 54.5% error), pain (depressed: 52.2%), and temp_of_extremities (missing: 50%). The linear model may struggle with non-linear interactions in these features. The data profile identifies pain (NMI=0.138), packed_cell_volume (eta\u00b2=0.109), pulse (eta\u00b2=0.128), total_protein (eta\u00b2=0.211), nasogastric_reflux_ph (eta\u00b2=0.104), peripheral_pulse (NMI=0.077), mucous_membrane (NMI=0.054), and temp_of_extremities (NMI=0.064) as the most informative features. Testing extra_trees on this reduced set will isolate the impact of non-linearity while controlling for feature selection.",
+          "source": "e001.analysis.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "pain",
+            "packed_cell_volume",
+            "pulse",
+            "total_protein",
+            "nasogastric_reflux_ph",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "temp_of_extremities"
+          ],
+          "hypothesis": "Adding a missing indicator for the 'pain' feature (which showed high error rates in prior experiments) will improve accuracy by capturing systematic differences in missingness patterns that the model may otherwise misinterpret.",
+          "model": "extra_trees",
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 5,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous extra_trees model (e002) achieved 0.665 accuracy using the top 8 features by target association. Error analysis revealed high error rates for the 'pain' feature (0.522 error for 'depressed' level, n=136). The 'pain' feature has 34 missing values (3.4% of data). Adding a missing indicator could help the model distinguish between true 'depressed' pain and missing values, potentially reducing misclassifications. This controlled comparison tests whether explicit missingness handling improves performance on a feature that previously showed systematic errors.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Add missing indicator for 'pain' feature to capture systematic differences in missingness patterns that may be associated with outcome"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6489663516853849,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6650277577770026,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6730387624647444,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6730387624647444,
+      "final_holdout": 0.5809128630705395,
+      "auxiliary_metrics": {
+        "macro_f1": 0.5623787976729153,
+        "per_class_recall": [
+          0.6666666666666666,
+          0.4074074074074074,
+          0.6071428571428571
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222366.3823526,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222412.1927276,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222471.177238,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 18917
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 4028
+        },
+        "auditor": {
+          "calls": 8,
+          "tokens": 44078
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A linear model using all available clinical features can achieve baseline accuracy for predicting horse outcomes.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "This experiment establishes a linear baseline using all available features to quantify the basic predictive capability of the dataset. The linear model with standard scaling and mean imputation provides a simple reference point before exploring more complex models or feature selection. The full feature set ensures we capture all potential signals from the clinical measurements and categorical assessments.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A gradient boosting model (hist_gradient_boosting) can achieve higher accuracy than the linear baseline by capturing non-linear relationships in the clinical features.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the successful linear baseline (accuracy 0.6467), I will test a gradient boosting model to see if non-linear relationships in the clinical data can improve prediction accuracy. The hist_gradient_boosting model is well-suited for tabular data and can capture complex interactions. I'm using conservative parameters (learning_rate=0.1, max_depth=3, max_iter=100) to start and will use the same preprocessing pipeline and feature set to isolate the effect of model complexity rather than feature selection. This controlled comparison will help determine if more complex models provide meaningful improvements for this task.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "pulse",
+            "packed_cell_volume",
+            "total_protein",
+            "rectal_temp",
+            "pain",
+            "abdominal_distention",
+            "abdomo_appearance",
+            "abdomen",
+            "peristalsis",
+            "rectal_exam_feces"
+          ],
+          "hypothesis": "A gradient boosting model using only the top 10 most important features from the previous experiment can maintain or improve accuracy while reducing model complexity and potentially improving generalization.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the feature importance analysis from the second experiment (e002), the top 10 most important features are: pulse, packed_cell_volume, total_protein, rectal_temp, pain, abdominal_distention, abdomo_appearance, abdomen, peristalsis, and rectal_exam_feces. These features showed the highest contribution to the model's predictions. By testing a model with only these top features, I can evaluate whether feature selection can maintain or improve performance while reducing complexity. This approach may help identify the minimal feature set needed for accurate predictions and potentially improve generalization by reducing overfitting. The same preprocessing and model parameters will be used to isolate the effect of feature selection.",
+          "source": "e002.a0.execution.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6559882871061119,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.670120601238426,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.670120601238426,
+      "final_holdout": 0.6431535269709544,
+      "auxiliary_metrics": {
+        "macro_f1": 0.644903450459006,
+        "per_class_recall": [
+          0.6933333333333334,
+          0.6296296296296297,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222560.374213,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222614.2285583,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222660.6794271,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 110840
+        }
+      },
+      "reproduction": true
+    }
+  ],
+  "C-full-operational": [
+    {
+      "run_id": "T2-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A linear model using all available clinical features can achieve a baseline accuracy of approximately 0.65 on horse outcome prediction.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear baseline with all features to quantify initial predictive performance and identify which features contribute most to outcome prediction. This serves as a reference point for future experiments comparing more complex models or feature subsets. The linear model is appropriate as a first step due to its interpretability and computational efficiency.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Removing low-information features (those with normalized mutual information < 0.02) will improve linear model accuracy by reducing noise and overfitting, while maintaining or improving the baseline performance of 0.6466.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the data profile, features with very low normalized mutual information (NMI < 0.02) such as nasogastric_reflux (0.0158), nasogastric_tube (0.0184), and age (0.0243) likely contribute minimal predictive value and may introduce noise. Removing these low-information features should simplify the model, reduce overfitting, and potentially improve accuracy. The remaining 16 features have higher NMI values and are expected to provide more meaningful signal for predicting horse outcomes. This experiment tests whether feature selection can improve upon the baseline linear model performance.",
+          "source": "data-profile.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "interrupted",
+          "value": null,
+          "failure": "loop block limit reached: 3 unproductive tool batches"
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "loop block limit reached: 3 unproductive tool batches",
+      "best_validation": 0.6670783114891877,
+      "final_holdout": 0.6473029045643154,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6414983985517337,
+        "per_class_recall": [
+          0.76,
+          0.5555555555555556,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796215214.5137641,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 19,
+          "tokens": 131893
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r1-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Removing the highest-correlation feature (total_protein) will reduce model accuracy, indicating its predictive value.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The task is multi-class classification of horse outcomes. I first establish a linear baseline using all features to measure overall performance. According to the data profile, total_protein has the highest normalized mutual information (0.211) with the target. To test its contribution, I will compare this baseline against a model that excludes total_protein. If accuracy drops significantly, it confirms total_protein's predictive value; if not, it suggests redundancy or that other features capture similar information. This controlled comparison isolates the effect of one high-correlation feature.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Using a non-linear model (hist_gradient_boosting) will improve accuracy by better capturing interactions among high-error categorical features like pain and mucous_membrane compared to the linear baseline.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment (e001) showed high error rates for categorical features like pain (depressed), mucous_membrane (dark_cyanotic/bright_red), and nasogastric_reflux (none). These features have strong target associations (pain: 0.138 NMI, mucous_membrane: 0.054 NMI). The linear model may miss complex interactions. A hist_gradient_boosting model with controlled depth (3) and iterations (100) should capture non-linear patterns while maintaining interpretability. Using the same features as e001 ensures a direct comparison of model architecture impact.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for the high-error categorical feature \"pain\" will improve accuracy by helping the model distinguish between true \"depressed\" pain levels and missing values, reducing confusion in the highest-error subgroup.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The error analysis of e002 shows the highest subgroup errors involve \"pain\" (depressed, 50.7% error) and \"mucous_membrane\" (dark_cyanotic, 50% error). Since \"pain\" has 34 missing values and the \"depressed\" level is the most error-prone, adding a missing indicator for \"pain\" could help the model differentiate between actual depressed pain and missing data, potentially reducing errors in this critical subgroup. This builds on the non-linear hist_gradient_boosting model (e002) which already improved accuracy over the linear baseline by capturing interactions. The transform is targeted to address the most problematic categorical feature without changing the model or other features.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Add missing indicator for 'pain' to help model distinguish missing values from true 'depressed' levels, addressing the highest-error subgroup identified in e002."
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6489663516853849,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6630833525093344,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6610934471961664,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6630833525093344,
+      "final_holdout": 0.6307053941908713,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6271512525033652,
+        "per_class_recall": [
+          0.68,
+          0.5925925925925926,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796215490.2967453,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796215552.6746616,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796215626.2529898,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 19070
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 4124
+        },
+        "auditor": {
+          "calls": 7,
+          "tokens": 39795
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for nasogastric_tube improves linear model accuracy by capturing systematic missingness patterns.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I start with a linear baseline using all features to establish a reference point. Nasogastric_tube has 60 missing values (6% of data) and shows moderate association with outcome (NMI=0.018). The missingness may be informative (e.g., whether a tube was placed could correlate with severity). Adding a missing indicator transforms the categorical feature into two binary features: one for observed categories and one for missingness, allowing the model to learn separate weights for missing vs. observed cases. This controlled comparison tests whether explicit missingness handling improves performance beyond standard imputation.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for pain improves linear model accuracy by capturing systematic missingness patterns in this high-error subgroup.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The error analysis of e001 identified \"pain=depressed\" as the second highest error subgroup (47.8% error rate, n=136). The pain feature has 34 missing values and shows strong association with outcome (NMI=0.138). Adding a missing indicator for pain specifically targets this high-error subgroup by capturing systematic missingness patterns that may correlate with outcome. This controlled comparison keeps all other preprocessing and modeling choices identical to the reference linear model (e001) to isolate the effect of the missing indicator.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Capture systematic missingness patterns in the pain feature, which showed high error rates for 'depressed' level and has 34 missing values"
+            }
+          ]
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Adding a missing indicator for abdominal_distention improves linear model accuracy by capturing systematic missingness patterns in this high-error subgroup.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on error analysis from previous experiments, the 'abdominal_distention' feature has 17 missing values and showed high error rates in subgroups. The previous experiments (e001 and e002) successfully improved accuracy by adding missing indicators for nasogastric_tube and pain. Following this pattern, adding a missing indicator for abdominal_distention should capture systematic missingness patterns that may be contributing to prediction errors, particularly given its moderate feature-target association (NMI=0.0597) and the presence of missing values that could indicate important clinical information. This builds on the established linear model baseline with standard preprocessing.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "abdominal_distention"
+              ],
+              "op": "missing",
+              "reason": "Capture systematic missingness patterns in the abdominal_distention feature, which has 17 missing values and showed high error rates in previous experiments"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6640328051204184,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6640571084679846,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "evidence": 1
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6670783114891877,
+      "final_holdout": 0.6473029045643154,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6414983985517337,
+        "per_class_recall": [
+          0.76,
+          0.5555555555555556,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220547.2668486,
+          "type": "audit_completed",
+          "verdict": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "attempt": 1,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220592.260796,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220644.4364617,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220691.6373584,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 19405
+        },
+        "executor": {
+          "calls": 4,
+          "tokens": 7225
+        },
+        "auditor": {
+          "calls": 13,
+          "tokens": 73602
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A linear model using all available clinical features can achieve a baseline accuracy of approximately 60% for predicting horse outcomes.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear baseline using all available features to establish a reference performance level. The linear model with standard scaling and mean imputation provides a simple, interpretable starting point. This will help me understand the basic predictive capability of the dataset before exploring more complex models or feature engineering. The baseline will serve as a comparison point for future experiments.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A gradient boosting model (hist_gradient_boosting) will outperform the linear baseline by capturing non-linear relationships in the clinical features, achieving higher accuracy for predicting horse outcomes.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The linear baseline achieved 62.8% accuracy using all features. Gradient boosting models like hist_gradient_boosting are known to capture non-linear patterns and interactions that linear models miss. By using the same feature set and preprocessing as the baseline, I can isolate the effect of the model architecture. The chosen parameters (learning_rate=0.1, max_depth=3, max_iter=100) provide a good balance between model complexity and training time, allowing me to test whether non-linear modeling improves predictive performance.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "packed_cell_volume",
+            "total_protein"
+          ],
+          "hypothesis": "Creating clinically meaningful derived features from numeric clinical measurements will improve gradient boosting model performance by capturing physiological relationships, potentially increasing accuracy beyond the current 68% baseline.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the successful gradient boosting baseline (68% accuracy), I want to test whether feature engineering can further improve performance. The clinical measurements likely contain physiological relationships that can be captured through derived features. I'll create clinically meaningful features using only truly numeric measurements: 1) pulse-respiratory rate ratio (heart rate relative to breathing rate), 2) packed cell volume to total protein ratio (hematocrit to protein ratio indicating blood concentration), and 3) temperature-related physiological indicators. These transforms should help the model capture more complex physiological patterns that individual measurements alone cannot reveal. The gradient boosting model has already shown it can capture non-linear relationships, so adding meaningful derived features should further enhance its predictive capability. I'm selecting a subset of truly numeric features to ensure the transforms work correctly.",
+          "source": "e002.analysis.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pulse",
+                "respiratory_rate"
+              ],
+              "op": "ratio",
+              "reason": "Pulse to respiratory rate ratio is a key physiological indicator of cardiovascular and respiratory stress"
+            },
+            {
+              "inputs": [
+                "packed_cell_volume",
+                "total_protein"
+              ],
+              "op": "ratio",
+              "reason": "Hematocrit to protein ratio indicates blood concentration and dehydration status"
+            },
+            {
+              "inputs": [
+                "rectal_temp",
+                "pulse"
+              ],
+              "op": "product",
+              "reason": "Temperature-pulse interaction captures combined physiological stress response"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6559882871061119,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6197675841180373,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 2
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6670783114891877,
+      "final_holdout": 0.6473029045643154,
+      "auxiliary_metrics": {
+        "macro_f1": 0.6414983985517337,
+        "per_class_recall": [
+          0.76,
+          0.5555555555555556,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220792.4411643,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220855.3225873,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220957.2948072,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 19,
+          "tokens": 119478
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "Excluding the highest-correlation feature (total_protein) will not significantly degrade linear model accuracy, indicating redundancy or overfitting risk.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I will first establish a linear baseline using all available features to establish a reference accuracy. The data profile shows total_protein has the highest normalized mutual information (0.211) with the outcome, suggesting it may be highly predictive but also potentially redundant or prone to overfitting. By comparing the full-feature linear model to one excluding total_protein, I can assess whether this feature provides unique predictive value or if its contribution is already captured by other features. This ablation test will help identify if removing a high-correlation feature improves generalization or reveals redundancy.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "pain",
+            "packed_cell_volume",
+            "pulse",
+            "total_protein",
+            "nasogastric_reflux_ph",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "temp_of_extremities"
+          ],
+          "hypothesis": "Using a non-linear model (extra_trees) on a reduced feature set (top 8 features by target association) will improve accuracy by capturing non-linear interactions in categorical features where the linear model showed high error rates.",
+          "model": "extra_trees",
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 5,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The first experiment (e001) showed high error rates in categorical features like mucous_membrane (dark_cyanotic: 54.5% error), pain (depressed: 52.2%), and temp_of_extremities (missing: 50%). The linear model may struggle with non-linear interactions in these features. The data profile identifies pain (NMI=0.138), packed_cell_volume (eta\u00b2=0.109), pulse (eta\u00b2=0.128), total_protein (eta\u00b2=0.211), nasogastric_reflux_ph (eta\u00b2=0.104), peripheral_pulse (NMI=0.077), mucous_membrane (NMI=0.054), and temp_of_extremities (NMI=0.064) as the most informative features. Testing extra_trees on this reduced set will isolate the impact of non-linearity while controlling for feature selection.",
+          "source": "e001.analysis.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "pain",
+            "packed_cell_volume",
+            "pulse",
+            "total_protein",
+            "nasogastric_reflux_ph",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "temp_of_extremities"
+          ],
+          "hypothesis": "Adding a missing indicator for the 'pain' feature (which showed high error rates in prior experiments) will improve accuracy by capturing systematic differences in missingness patterns that the model may otherwise misinterpret.",
+          "model": "extra_trees",
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 5,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous extra_trees model (e002) achieved 0.665 accuracy using the top 8 features by target association. Error analysis revealed high error rates for the 'pain' feature (0.522 error for 'depressed' level, n=136). The 'pain' feature has 34 missing values (3.4% of data). Adding a missing indicator could help the model distinguish between true 'depressed' pain and missing values, potentially reducing misclassifications. This controlled comparison tests whether explicit missingness handling improves performance on a feature that previously showed systematic errors.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Add missing indicator for 'pain' feature to capture systematic differences in missingness patterns that may be associated with outcome"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6489663516853849,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6650277577770026,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.6730387624647444,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.6730387624647444,
+      "final_holdout": 0.5809128630705395,
+      "auxiliary_metrics": {
+        "macro_f1": 0.5623787976729153,
+        "per_class_recall": [
+          0.6666666666666666,
+          0.4074074074074074,
+          0.6071428571428571
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222366.3823526,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222412.1927276,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222471.177238,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 18917
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 4028
+        },
+        "auditor": {
+          "calls": 8,
+          "tokens": 44078
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T2-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A linear model using all available clinical features can achieve baseline accuracy for predicting horse outcomes.",
+          "model": "linear",
+          "parameters": {
+            "C": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "This experiment establishes a linear baseline using all available features to quantify the basic predictive capability of the dataset. The linear model with standard scaling and mean imputation provides a simple reference point before exploring more complex models or feature selection. The full feature set ensures we capture all potential signals from the clinical measurements and categorical assessments.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "hypothesis": "A gradient boosting model (hist_gradient_boosting) can achieve higher accuracy than the linear baseline by capturing non-linear relationships in the clinical features.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the successful linear baseline (accuracy 0.6467), I will test a gradient boosting model to see if non-linear relationships in the clinical data can improve prediction accuracy. The hist_gradient_boosting model is well-suited for tabular data and can capture complex interactions. I'm using conservative parameters (learning_rate=0.1, max_depth=3, max_iter=100) to start and will use the same preprocessing pipeline and feature set to isolate the effect of model complexity rather than feature selection. This controlled comparison will help determine if more complex models provide meaningful improvements for this task.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "pulse",
+            "packed_cell_volume",
+            "total_protein",
+            "rectal_temp",
+            "pain",
+            "abdominal_distention",
+            "abdomo_appearance",
+            "abdomen",
+            "peristalsis",
+            "rectal_exam_feces"
+          ],
+          "hypothesis": "A gradient boosting model using only the top 10 most important features from the previous experiment can maintain or improve accuracy while reducing model complexity and potentially improving generalization.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the feature importance analysis from the second experiment (e002), the top 10 most important features are: pulse, packed_cell_volume, total_protein, rectal_temp, pain, abdominal_distention, abdomo_appearance, abdomen, peristalsis, and rectal_exam_feces. These features showed the highest contribution to the model's predictions. By testing a model with only these top features, I can evaluate whether feature selection can maintain or improve performance while reducing complexity. This approach may help identify the minimal feature set needed for accurate predictions and potentially improve generalization by reducing overfitting. The same preprocessing and model parameters will be used to isolate the effect of feature selection.",
+          "source": "e002.a0.execution.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6670783114891877,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.6559882871061119,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.670120601238426,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 0.670120601238426,
+      "final_holdout": 0.6431535269709544,
+      "auxiliary_metrics": {
+        "macro_f1": 0.644903450459006,
+        "per_class_recall": [
+          0.6933333333333334,
+          0.6296296296296297,
+          0.6160714285714286
+        ]
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222560.374213,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222614.2285583,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222660.6794271,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 110840
+        }
+      },
+      "reproduction": true
+    }
+  ]
+}

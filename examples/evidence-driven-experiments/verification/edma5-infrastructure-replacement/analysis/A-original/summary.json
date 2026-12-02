@@ -1,0 +1,2952 @@
+{
+  "overall": {
+    "rows": 30,
+    "deliveries": 27,
+    "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+    "delivery_rate": 0.9,
+    "valid_experiments": 73,
+    "planned_experiments": 77,
+    "experiment_opportunities": 90,
+    "valid_experiment_completion_rate": 0.8111111111111111,
+    "experiment_acceptance_rate": 0.948051948051948,
+    "full_searches": 21,
+    "search_completion_rate": 0.7,
+    "charged_or_reserved_tokens": 2665811,
+    "wall_seconds": 4980.305843537999,
+    "tokens_per_valid_experiment": 36517.95890410959,
+    "time_per_valid_experiment": 68.22336771969862,
+    "model_calls": 476,
+    "zero_request_records": 0,
+    "model_admitted_records": 30,
+    "reproduction_eligible": 27,
+    "reproductions_passed": 27,
+    "code_repairs": 4,
+    "evidence_repairs": 12,
+    "recovery_successes": 16,
+    "recovery_distinct_experiments": 16,
+    "recovery_success_rate": 1.0,
+    "identical_validated_retraining_count": 4,
+    "duplicate_proposals": 0,
+    "proposal_attempts": 90,
+    "duplicate_proposal_rate": 0.0,
+    "failures": {
+      "planning": 13,
+      "budget_exhaustion": 1,
+      "infrastructure": 3,
+      "evidence": 3
+    },
+    "stops": {
+      "max_experiments": 21,
+      "loop block limit reached: 3 unproductive tool batches": 2,
+      "budget exhausted before model call: conservative input reservation requires 12895 of 11679 remaining tokens, leaving no output headroom": 1,
+      "workflow_error:ProviderFailure": 3,
+      "planning_failure_limit": 3
+    },
+    "role_usage": {
+      "single": {
+        "calls": 261,
+        "tokens": 1669469
+      },
+      "planner": {
+        "calls": 53,
+        "tokens": 331749
+      },
+      "executor": {
+        "calls": 42,
+        "tokens": 59118
+      },
+      "auditor": {
+        "calls": 120,
+        "tokens": 605475
+      }
+    },
+    "native_sessions": 150,
+    "context_checks": 395,
+    "context_length_changes": 313,
+    "scientific_detection_accuracy": null,
+    "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+    "metrics": {
+      "final_holdout": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "not_pooled_across_tasks": true
+      },
+      "best_validation": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "not_pooled_across_tasks": true
+      },
+      "generalization_gap": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "not_pooled_across_tasks": true
+      },
+      "valid_experiment_completion_rate": {
+        "n": 30,
+        "mean": 0.8111111111111111,
+        "std": 0.32381032872819243,
+        "median": 1.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "experiment_acceptance_rate": {
+        "n": 29,
+        "mean": 0.9137931034482759,
+        "std": 0.23410031111688986,
+        "median": 1.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 30,
+        "mean": 88860.36666666667,
+        "std": 37113.89430730791,
+        "median": 89901.5,
+        "min": 13262,
+        "max": 188321
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 166.01019478459997,
+        "std": 63.86022964941157,
+        "median": 165.3053636425002,
+        "min": 16.542034689000047,
+        "max": 325.624713876
+      },
+      "training_seconds": {
+        "n": 29,
+        "mean": 0.8968622262760915,
+        "std": 0.9823033800034555,
+        "median": 0.5399715880021176,
+        "min": 0.010786783999947147,
+        "max": 4.190343707000125
+      },
+      "execution_seconds": {
+        "n": 30,
+        "mean": 43.94403025256666,
+        "std": 25.430148053335323,
+        "median": 38.097914284000126,
+        "min": 0.0,
+        "max": 100.60118100700129
+      },
+      "llm_seconds": {
+        "n": 30,
+        "mean": 112.48892857679971,
+        "std": 46.69264269338713,
+        "median": 103.45836470999893,
+        "min": 15.74155056199993,
+        "max": 225.44952563599998
+      },
+      "tokens_per_valid_experiment": {
+        "n": 28,
+        "mean": 42604.755952380954,
+        "std": 32247.058213882887,
+        "median": 33939.5,
+        "min": 19381.666666666668,
+        "max": 154602.0
+      },
+      "seconds_per_valid_experiment": {
+        "n": 28,
+        "mean": 78.90360601584523,
+        "std": 57.702321699399924,
+        "median": 58.23309586616658,
+        "min": 41.64515614433336,
+        "max": 325.624713876
+      },
+      "input_tokens": {
+        "n": 27,
+        "mean": 92771.77777777778,
+        "std": 30235.455569367223,
+        "median": 87726,
+        "min": 55120,
+        "max": 181826
+      },
+      "output_tokens": {
+        "n": 27,
+        "mean": 3486.925925925926,
+        "std": 963.6355409803314,
+        "median": 3476,
+        "min": 1153,
+        "max": 6495
+      },
+      "mean_input_tokens": {
+        "n": 29,
+        "mean": 5202.360349464688,
+        "std": 1079.6296825169643,
+        "median": 5142.941176470588,
+        "min": 3458.5,
+        "max": 6865.681818181818
+      },
+      "max_input_tokens": {
+        "n": 29,
+        "mean": 7303.3448275862065,
+        "std": 1007.9322637339585,
+        "median": 7658,
+        "min": 5179,
+        "max": 8730
+      },
+      "citation_correctness": {
+        "n": 28,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "n": 28,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "handoff_success_rate": {
+        "n": 15,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "plan_execution_consistency": {
+        "n": 29,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "exact_duplicate_tool_result_character_fraction": {
+        "n": 29,
+        "mean": 0.05278077268724515,
+        "std": 0.09128217075265589,
+        "median": 0.01590583744234134,
+        "min": 0.0,
+        "max": 0.3995779318661441
+      }
+    }
+  },
+  "organizations": {
+    "single": {
+      "rows": 15,
+      "deliveries": 14,
+      "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+      "delivery_rate": 0.9333333333333333,
+      "valid_experiments": 37,
+      "planned_experiments": 39,
+      "experiment_opportunities": 45,
+      "valid_experiment_completion_rate": 0.8222222222222222,
+      "experiment_acceptance_rate": 0.9487179487179487,
+      "full_searches": 11,
+      "search_completion_rate": 0.7333333333333333,
+      "charged_or_reserved_tokens": 1669469,
+      "wall_seconds": 2785.332210277,
+      "tokens_per_valid_experiment": 45120.78378378379,
+      "time_per_valid_experiment": 75.2792489264054,
+      "model_calls": 261,
+      "zero_request_records": 0,
+      "model_admitted_records": 15,
+      "reproduction_eligible": 14,
+      "reproductions_passed": 14,
+      "code_repairs": 0,
+      "evidence_repairs": 12,
+      "recovery_successes": 12,
+      "recovery_distinct_experiments": 12,
+      "recovery_success_rate": 1.0,
+      "identical_validated_retraining_count": 0,
+      "duplicate_proposals": 0,
+      "proposal_attempts": 46,
+      "duplicate_proposal_rate": 0.0,
+      "failures": {
+        "planning": 7,
+        "budget_exhaustion": 1,
+        "infrastructure": 1
+      },
+      "stops": {
+        "max_experiments": 11,
+        "loop block limit reached: 3 unproductive tool batches": 2,
+        "budget exhausted before model call: conservative input reservation requires 12895 of 11679 remaining tokens, leaving no output headroom": 1,
+        "workflow_error:ProviderFailure": 1
+      },
+      "role_usage": {
+        "single": {
+          "calls": 261,
+          "tokens": 1669469
+        }
+      },
+      "native_sessions": 15,
+      "context_checks": 353,
+      "context_length_changes": 313,
+      "scientific_detection_accuracy": null,
+      "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+      "metrics": {
+        "final_holdout": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "not_pooled_across_tasks": true
+        },
+        "best_validation": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "not_pooled_across_tasks": true
+        },
+        "generalization_gap": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "not_pooled_across_tasks": true
+        },
+        "valid_experiment_completion_rate": {
+          "n": 15,
+          "mean": 0.8222222222222222,
+          "std": 0.330143467290675,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "experiment_acceptance_rate": {
+          "n": 14,
+          "mean": 0.9285714285714286,
+          "std": 0.18156825980064073,
+          "median": 1.0,
+          "min": 0.5,
+          "max": 1.0
+        },
+        "charged_or_reserved_tokens": {
+          "n": 15,
+          "mean": 111297.93333333333,
+          "std": 37037.28162746803,
+          "median": 109083,
+          "min": 13262,
+          "max": 188321
+        },
+        "wall_seconds": {
+          "n": 15,
+          "mean": 185.68881401846664,
+          "std": 70.0023405945327,
+          "median": 175.97739217700018,
+          "min": 16.542034689000047,
+          "max": 325.624713876
+        },
+        "training_seconds": {
+          "n": 14,
+          "mean": 1.013300725928957,
+          "std": 0.777543680908033,
+          "median": 0.9329239645003184,
+          "min": 0.10120981799991569,
+          "max": 2.5163673480001307
+        },
+        "execution_seconds": {
+          "n": 15,
+          "mean": 42.96919419713343,
+          "std": 24.31718560626957,
+          "median": 36.02624664599898,
+          "min": 0.0,
+          "max": 89.87524382400079
+        },
+        "llm_seconds": {
+          "n": 15,
+          "mean": 132.95414593039953,
+          "std": 52.69965186681305,
+          "median": 127.95291030699946,
+          "min": 15.74155056199993,
+          "max": 225.44952563599998
+        },
+        "tokens_per_valid_experiment": {
+          "n": 14,
+          "mean": 55318.03571428572,
+          "std": 40717.6882733481,
+          "median": 36653.83333333333,
+          "min": 30290.333333333332,
+          "max": 154602.0
+        },
+        "seconds_per_valid_experiment": {
+          "n": 14,
+          "mean": 93.92731587775002,
+          "std": 78.30201729295256,
+          "median": 60.09125734333338,
+          "min": 47.938184475999755,
+          "max": 325.624713876
+        },
+        "input_tokens": {
+          "n": 14,
+          "mean": 114343.64285714286,
+          "std": 25549.627580025935,
+          "median": 106528.0,
+          "min": 87430,
+          "max": 181826
+        },
+        "output_tokens": {
+          "n": 14,
+          "mean": 3956.8571428571427,
+          "std": 978.8243228205228,
+          "median": 3589.5,
+          "min": 2682,
+          "max": 6495
+        },
+        "mean_input_tokens": {
+          "n": 14,
+          "mean": 6135.446483964399,
+          "std": 602.6603829195606,
+          "median": 6155.854489164087,
+          "min": 5142.941176470588,
+          "max": 6865.681818181818
+        },
+        "max_input_tokens": {
+          "n": 14,
+          "mean": 8035.642857142857,
+          "std": 365.3414855979281,
+          "median": 7904.0,
+          "min": 7595,
+          "max": 8730
+        },
+        "citation_correctness": {
+          "n": 14,
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "evidence_coverage": {
+          "n": 14,
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "handoff_success_rate": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "median": null,
+          "min": null,
+          "max": null
+        },
+        "plan_execution_consistency": {
+          "n": 14,
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "exact_duplicate_tool_result_character_fraction": {
+          "n": 14,
+          "mean": 0.025177073168867414,
+          "std": 0.05858926189071021,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.2025553438875386
+        }
+      }
+    },
+    "multi": {
+      "rows": 15,
+      "deliveries": 13,
+      "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+      "delivery_rate": 0.8666666666666667,
+      "valid_experiments": 36,
+      "planned_experiments": 38,
+      "experiment_opportunities": 45,
+      "valid_experiment_completion_rate": 0.8,
+      "experiment_acceptance_rate": 0.9473684210526315,
+      "full_searches": 10,
+      "search_completion_rate": 0.6666666666666666,
+      "charged_or_reserved_tokens": 996342,
+      "wall_seconds": 2194.9736332609996,
+      "tokens_per_valid_experiment": 27676.166666666668,
+      "time_per_valid_experiment": 60.971489812805544,
+      "model_calls": 215,
+      "zero_request_records": 0,
+      "model_admitted_records": 15,
+      "reproduction_eligible": 13,
+      "reproductions_passed": 13,
+      "code_repairs": 4,
+      "evidence_repairs": 0,
+      "recovery_successes": 4,
+      "recovery_distinct_experiments": 4,
+      "recovery_success_rate": 1.0,
+      "identical_validated_retraining_count": 4,
+      "duplicate_proposals": 0,
+      "proposal_attempts": 44,
+      "duplicate_proposal_rate": 0.0,
+      "failures": {
+        "infrastructure": 2,
+        "evidence": 3,
+        "planning": 6
+      },
+      "stops": {
+        "max_experiments": 10,
+        "workflow_error:ProviderFailure": 2,
+        "planning_failure_limit": 3
+      },
+      "role_usage": {
+        "planner": {
+          "calls": 53,
+          "tokens": 331749
+        },
+        "executor": {
+          "calls": 42,
+          "tokens": 59118
+        },
+        "auditor": {
+          "calls": 120,
+          "tokens": 605475
+        }
+      },
+      "native_sessions": 135,
+      "context_checks": 42,
+      "context_length_changes": 0,
+      "scientific_detection_accuracy": null,
+      "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+      "metrics": {
+        "final_holdout": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "not_pooled_across_tasks": true
+        },
+        "best_validation": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "not_pooled_across_tasks": true
+        },
+        "generalization_gap": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "not_pooled_across_tasks": true
+        },
+        "valid_experiment_completion_rate": {
+          "n": 15,
+          "mean": 0.8,
+          "std": 0.3285369202030541,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "experiment_acceptance_rate": {
+          "n": 15,
+          "mean": 0.9,
+          "std": 0.2803059552906941,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "charged_or_reserved_tokens": {
+          "n": 15,
+          "mean": 66422.8,
+          "std": 20067.41887879811,
+          "median": 67023,
+          "min": 17339,
+          "max": 100232
+        },
+        "wall_seconds": {
+          "n": 15,
+          "mean": 146.3315755507333,
+          "std": 52.128762080657616,
+          "median": 152.58965701900001,
+          "min": 25.026976432000083,
+          "max": 231.97777307
+        },
+        "training_seconds": {
+          "n": 15,
+          "mean": 0.7881862932667503,
+          "std": 1.1585497692880122,
+          "median": 0.22162933600066026,
+          "min": 0.010786783999947147,
+          "max": 4.190343707000125
+        },
+        "execution_seconds": {
+          "n": 15,
+          "mean": 44.91886630799989,
+          "std": 27.316941484617455,
+          "median": 40.83937320399855,
+          "min": 4.825884207999934,
+          "max": 100.60118100700129
+        },
+        "llm_seconds": {
+          "n": 15,
+          "mean": 92.0237112231999,
+          "std": 29.006875580022456,
+          "median": 94.13044790800268,
+          "min": 18.186035746000016,
+          "max": 135.54083214999991
+        },
+        "tokens_per_valid_experiment": {
+          "n": 14,
+          "mean": 29891.47619047619,
+          "std": 12396.970195547943,
+          "median": 27246.333333333336,
+          "min": 19381.666666666668,
+          "max": 67965.0
+        },
+        "seconds_per_valid_experiment": {
+          "n": 14,
+          "mean": 63.87989615394043,
+          "std": 17.259234349317655,
+          "median": 56.47429817133313,
+          "min": 41.64515614433336,
+          "max": 97.64666709199992
+        },
+        "input_tokens": {
+          "n": 13,
+          "mean": 69540.53846153847,
+          "std": 12082.203452567366,
+          "median": 66812,
+          "min": 55120,
+          "max": 96736
+        },
+        "output_tokens": {
+          "n": 13,
+          "mean": 2980.846153846154,
+          "std": 662.5050749684672,
+          "median": 3004,
+          "min": 1153,
+          "max": 3975
+        },
+        "mean_input_tokens": {
+          "n": 15,
+          "mean": 4331.479957264957,
+          "std": 557.3936100452181,
+          "median": 4240.0,
+          "min": 3458.5,
+          "max": 5567.666666666667
+        },
+        "max_input_tokens": {
+          "n": 15,
+          "mean": 6619.866666666667,
+          "std": 933.3510950690885,
+          "median": 6924,
+          "min": 5179,
+          "max": 8076
+        },
+        "citation_correctness": {
+          "n": 14,
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "evidence_coverage": {
+          "n": 14,
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "handoff_success_rate": {
+          "n": 15,
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "plan_execution_consistency": {
+          "n": 15,
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "exact_duplicate_tool_result_character_fraction": {
+          "n": 15,
+          "mean": 0.07854422557106437,
+          "std": 0.10956381664919432,
+          "median": 0.017323016514609078,
+          "min": 0.0,
+          "max": 0.3995779318661441
+        }
+      }
+    }
+  },
+  "tasks": {
+    "T1": {
+      "single": {
+        "rows": 3,
+        "deliveries": 3,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 1.0,
+        "valid_experiments": 9,
+        "planned_experiments": 9,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 1.0,
+        "experiment_acceptance_rate": 1.0,
+        "full_searches": 3,
+        "search_completion_rate": 1.0,
+        "charged_or_reserved_tokens": 287178,
+        "wall_seconds": 522.7962954319999,
+        "tokens_per_valid_experiment": 31908.666666666668,
+        "time_per_valid_experiment": 58.08847727022221,
+        "model_calls": 53,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 3,
+        "reproductions_passed": 3,
+        "code_repairs": 0,
+        "evidence_repairs": 3,
+        "recovery_successes": 3,
+        "recovery_distinct_experiments": 3,
+        "recovery_success_rate": 1.0,
+        "identical_validated_retraining_count": 0,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 10,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {
+          "planning": 1
+        },
+        "stops": {
+          "max_experiments": 3
+        },
+        "role_usage": {
+          "single": {
+            "calls": 53,
+            "tokens": 287178
+          }
+        },
+        "native_sessions": 3,
+        "context_checks": 91,
+        "context_length_changes": 85,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 3,
+            "mean": 355.0795618802317,
+            "std": 4.523955628254019,
+            "median": 352.7490415330213,
+            "min": 352.19603449336404,
+            "max": 360.2936096143098
+          },
+          "best_validation": {
+            "n": 3,
+            "mean": 371.71044544876423,
+            "std": 3.0313962037432276,
+            "median": 370.4883359929897,
+            "min": 369.4808665672874,
+            "max": 375.16213378601554
+          },
+          "generalization_gap": {
+            "n": 3,
+            "mean": -16.63088356853251,
+            "std": 1.5430706392677225,
+            "median": -17.284832073923383,
+            "min": -17.73929445996839,
+            "max": -14.868524171705758
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 95726,
+            "std": 8121.571338109393,
+            "median": 91205,
+            "min": 90871,
+            "max": 105102
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 174.26543181066663,
+            "std": 29.00532330162827,
+            "median": 167.19083927100002,
+            "min": 149.45186592200025,
+            "max": 206.15359023899964
+          },
+          "training_seconds": {
+            "n": 3,
+            "mean": 1.1369571173342383,
+            "std": 0.7186838411549524,
+            "median": 0.9362378310006534,
+            "min": 0.5399715880021176,
+            "max": 1.9346619329999442
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 41.49193847833382,
+            "std": 5.514008148772305,
+            "median": 40.554204475000915,
+            "min": 36.50692822900055,
+            "max": 47.414682731
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 122.88191517133268,
+            "std": 28.68646049288268,
+            "median": 109.46782552900007,
+            "min": 103.35997478699937,
+            "max": 155.8179451979986
+          },
+          "tokens_per_valid_experiment": {
+            "n": 3,
+            "mean": 31908.666666666668,
+            "std": 2707.1904460364644,
+            "median": 30401.666666666668,
+            "min": 30290.333333333332,
+            "max": 35034.0
+          },
+          "seconds_per_valid_experiment": {
+            "n": 3,
+            "mean": 58.088477270222214,
+            "std": 9.668441100542752,
+            "median": 55.730279757000005,
+            "min": 49.81728864066675,
+            "max": 68.71786341299988
+          },
+          "input_tokens": {
+            "n": 3,
+            "mean": 91768,
+            "std": 7258.801829503269,
+            "median": 87726,
+            "min": 87430,
+            "max": 100148
+          },
+          "output_tokens": {
+            "n": 3,
+            "mean": 3958,
+            "std": 862.7705372809157,
+            "median": 3479,
+            "min": 3441,
+            "max": 4954
+          },
+          "mean_input_tokens": {
+            "n": 3,
+            "mean": 5191.41382868937,
+            "std": 69.42607827201206,
+            "median": 5160.35294117647,
+            "min": 5142.941176470588,
+            "max": 5270.9473684210525
+          },
+          "max_input_tokens": {
+            "n": 3,
+            "mean": 7835,
+            "std": 36.373066958946424,
+            "median": 7841,
+            "min": 7796,
+            "max": 7868
+          },
+          "citation_correctness": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "plan_execution_consistency": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "multi": {
+        "rows": 3,
+        "deliveries": 3,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 1.0,
+        "valid_experiments": 7,
+        "planned_experiments": 7,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 0.7777777777777778,
+        "experiment_acceptance_rate": 1.0,
+        "full_searches": 2,
+        "search_completion_rate": 0.6666666666666666,
+        "charged_or_reserved_tokens": 205987,
+        "wall_seconds": 423.4078940699993,
+        "tokens_per_valid_experiment": 29426.714285714286,
+        "time_per_valid_experiment": 60.486842009999904,
+        "model_calls": 41,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 3,
+        "reproductions_passed": 3,
+        "code_repairs": 0,
+        "evidence_repairs": 0,
+        "recovery_successes": 0,
+        "recovery_distinct_experiments": 0,
+        "recovery_success_rate": null,
+        "identical_validated_retraining_count": 0,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 9,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {
+          "planning": 2
+        },
+        "stops": {
+          "max_experiments": 2,
+          "planning_failure_limit": 1
+        },
+        "role_usage": {
+          "planner": {
+            "calls": 15,
+            "tokens": 103935
+          },
+          "executor": {
+            "calls": 7,
+            "tokens": 8912
+          },
+          "auditor": {
+            "calls": 19,
+            "tokens": 93140
+          }
+        },
+        "native_sessions": 25,
+        "context_checks": 7,
+        "context_length_changes": 0,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 3,
+            "mean": 366.1526532993175,
+            "std": 8.791124598753,
+            "median": 371.15553994263075,
+            "min": 356.00188218782085,
+            "max": 371.3005377675008
+          },
+          "best_validation": {
+            "n": 3,
+            "mean": 381.3137649213794,
+            "std": 9.308994817233152,
+            "median": 386.0753270890822,
+            "min": 370.58714482640397,
+            "max": 387.27882284865206
+          },
+          "generalization_gap": {
+            "n": 3,
+            "mean": -15.161111622061924,
+            "std": 0.8386359613378783,
+            "median": -14.774789321581352,
+            "min": -16.123282906021302,
+            "max": -14.585262638583117
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 0.7777777777777778,
+            "std": 0.3849001794597505,
+            "median": 1.0,
+            "min": 0.3333333333333333,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 68662.33333333333,
+            "std": 10882.769010382115,
+            "median": 67965,
+            "min": 58145,
+            "max": 79877
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 141.13596468999978,
+            "std": 49.88506641905139,
+            "median": 144.015818,
+            "min": 89.87335559699932,
+            "max": 189.51872047300003
+          },
+          "training_seconds": {
+            "n": 3,
+            "mean": 0.44894591133378486,
+            "std": 0.5526046621681526,
+            "median": 0.22162933600066026,
+            "min": 0.04625422700064519,
+            "max": 1.0789541710000492
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 37.89458934366658,
+            "std": 14.956301611790149,
+            "median": 44.49341292700046,
+            "min": 20.773723091999273,
+            "max": 48.41663201200001
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 94.43391295533337,
+            "std": 37.25920576048498,
+            "median": 84.87655765200005,
+            "min": 62.88434906400016,
+            "max": 135.54083214999991
+          },
+          "tokens_per_valid_experiment": {
+            "n": 3,
+            "mean": 37990.77777777778,
+            "std": 26209.910003095592,
+            "median": 26625.666666666668,
+            "min": 19381.666666666668,
+            "max": 67965.0
+          },
+          "seconds_per_valid_experiment": {
+            "n": 3,
+            "mean": 67.01717836266644,
+            "std": 21.197120318822357,
+            "median": 63.172906824333346,
+            "min": 48.00527266666666,
+            "max": 89.87335559699932
+          },
+          "input_tokens": {
+            "n": 3,
+            "mean": 65944.66666666667,
+            "std": 10418.113136904078,
+            "median": 66812,
+            "min": 55120,
+            "max": 75902
+          },
+          "output_tokens": {
+            "n": 3,
+            "mean": 2717.6666666666665,
+            "std": 1435.8834678807793,
+            "median": 3025,
+            "min": 1153,
+            "max": 3975
+          },
+          "mean_input_tokens": {
+            "n": 3,
+            "mean": 4850.513888888889,
+            "std": 670.2265168672732,
+            "median": 4743.875,
+            "min": 4240.0,
+            "max": 5567.666666666667
+          },
+          "max_input_tokens": {
+            "n": 3,
+            "mean": 7514.666666666667,
+            "std": 494.02462826597355,
+            "median": 7442,
+            "min": 7061,
+            "max": 8041
+          },
+          "citation_correctness": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "plan_execution_consistency": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 3,
+            "mean": 0.19964861112007232,
+            "std": 0.19221444830707937,
+            "median": 0.1831560668547862,
+            "min": 0.01621183463928668,
+            "max": 0.3995779318661441
+          }
+        }
+      }
+    },
+    "T2": {
+      "single": {
+        "rows": 3,
+        "deliveries": 3,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 1.0,
+        "valid_experiments": 7,
+        "planned_experiments": 8,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 0.7777777777777778,
+        "experiment_acceptance_rate": 0.875,
+        "full_searches": 2,
+        "search_completion_rate": 0.6666666666666666,
+        "charged_or_reserved_tokens": 362211,
+        "wall_seconds": 776.8553426889994,
+        "tokens_per_valid_experiment": 51744.42857142857,
+        "time_per_valid_experiment": 110.97933466985705,
+        "model_calls": 55,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 3,
+        "reproductions_passed": 3,
+        "code_repairs": 0,
+        "evidence_repairs": 3,
+        "recovery_successes": 3,
+        "recovery_distinct_experiments": 3,
+        "recovery_success_rate": 1.0,
+        "identical_validated_retraining_count": 0,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 10,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {
+          "planning": 2
+        },
+        "stops": {
+          "loop block limit reached: 3 unproductive tool batches": 1,
+          "max_experiments": 2
+        },
+        "role_usage": {
+          "single": {
+            "calls": 55,
+            "tokens": 362211
+          }
+        },
+        "native_sessions": 3,
+        "context_checks": 79,
+        "context_length_changes": 70,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 3,
+            "mean": 0.6459197786998617,
+            "std": 0.0023956442704963637,
+            "median": 0.6473029045643154,
+            "min": 0.6431535269709544,
+            "max": 0.6473029045643154
+          },
+          "best_validation": {
+            "n": 3,
+            "mean": 0.6680924080722671,
+            "std": 0.0017564668056755475,
+            "median": 0.6670783114891877,
+            "min": 0.6670783114891877,
+            "max": 0.670120601238426
+          },
+          "generalization_gap": {
+            "n": 3,
+            "mean": 0.02217262937240542,
+            "std": 0.004152111076171912,
+            "median": 0.01977540692487234,
+            "min": 0.01977540692487234,
+            "max": 0.02696707426747158
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 0.7777777777777778,
+            "std": 0.3849001794597505,
+            "median": 1.0,
+            "min": 0.3333333333333333,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 3,
+            "mean": 0.8333333333333334,
+            "std": 0.28867513459481287,
+            "median": 1.0,
+            "min": 0.5,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 120737,
+            "std": 10582.816874537704,
+            "median": 119478,
+            "min": 110840,
+            "max": 131893
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 258.9517808963331,
+            "std": 70.84253920254311,
+            "median": 266.6604769299993,
+            "min": 184.5701518830001,
+            "max": 325.624713876
+          },
+          "training_seconds": {
+            "n": 3,
+            "mean": 1.9138107033337803,
+            "std": 0.8594700269017291,
+            "median": 2.2954546640012268,
+            "min": 0.9296100979999835,
+            "max": 2.5163673480001307
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 85.13119338800084,
+            "std": 6.833512722718546,
+            "median": 88.21969792699997,
+            "min": 77.29863841300175,
+            "max": 89.87524382400079
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 159.60146266266625,
+            "std": 64.68665339893197,
+            "median": 160.96153541700096,
+            "min": 94.24549738199767,
+            "max": 223.5973551890001
+          },
+          "tokens_per_valid_experiment": {
+            "n": 3,
+            "mean": 69555.22222222222,
+            "std": 54005.291813069714,
+            "median": 39826.0,
+            "min": 36946.666666666664,
+            "max": 131893.0
+          },
+          "seconds_per_valid_experiment": {
+            "n": 3,
+            "mean": 158.6783078267777,
+            "std": 145.22574274122155,
+            "median": 88.8868256433331,
+            "min": 61.523383961000036,
+            "max": 325.624713876
+          },
+          "input_tokens": {
+            "n": 3,
+            "mean": 116368.33333333333,
+            "std": 10566.36064751404,
+            "median": 114465,
+            "min": 106883,
+            "max": 127757
+          },
+          "output_tokens": {
+            "n": 3,
+            "mean": 4368.666666666667,
+            "std": 565.1409853597006,
+            "median": 4136,
+            "min": 3957,
+            "max": 5013
+          },
+          "mean_input_tokens": {
+            "n": 3,
+            "mean": 6345.25386996904,
+            "std": 353.37981303145324,
+            "median": 6287.235294117647,
+            "min": 6024.473684210527,
+            "max": 6724.0526315789475
+          },
+          "max_input_tokens": {
+            "n": 3,
+            "mean": 8201.333333333334,
+            "std": 190.32165755198048,
+            "median": 8276,
+            "min": 7985,
+            "max": 8343
+          },
+          "citation_correctness": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "plan_execution_consistency": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 3,
+            "mean": 0.06751844796251287,
+            "std": 0.11694538231926763,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.2025553438875386
+          }
+        }
+      },
+      "multi": {
+        "rows": 3,
+        "deliveries": 3,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 1.0,
+        "valid_experiments": 9,
+        "planned_experiments": 9,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 1.0,
+        "experiment_acceptance_rate": 1.0,
+        "full_searches": 3,
+        "search_completion_rate": 1.0,
+        "charged_or_reserved_tokens": 230244,
+        "wall_seconds": 623.9557930359999,
+        "tokens_per_valid_experiment": 25582.666666666668,
+        "time_per_valid_experiment": 69.32842144844443,
+        "model_calls": 47,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 3,
+        "reproductions_passed": 3,
+        "code_repairs": 1,
+        "evidence_repairs": 0,
+        "recovery_successes": 1,
+        "recovery_distinct_experiments": 1,
+        "recovery_success_rate": 1.0,
+        "identical_validated_retraining_count": 1,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 9,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {
+          "evidence": 1
+        },
+        "stops": {
+          "max_experiments": 3
+        },
+        "role_usage": {
+          "planner": {
+            "calls": 9,
+            "tokens": 57392
+          },
+          "executor": {
+            "calls": 10,
+            "tokens": 15377
+          },
+          "auditor": {
+            "calls": 28,
+            "tokens": 157475
+          }
+        },
+        "native_sessions": 30,
+        "context_checks": 10,
+        "context_length_changes": 0,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 3,
+            "mean": 0.6196403872752421,
+            "std": 0.03455047302018476,
+            "median": 0.6307053941908713,
+            "min": 0.5809128630705395,
+            "max": 0.6473029045643154
+          },
+          "best_validation": {
+            "n": 3,
+            "mean": 0.6677334754877555,
+            "std": 0.005009937798399657,
+            "median": 0.6670783114891877,
+            "min": 0.6630833525093344,
+            "max": 0.6730387624647444
+          },
+          "generalization_gap": {
+            "n": 3,
+            "mean": 0.04809308821251342,
+            "std": 0.038650645800929306,
+            "median": 0.03237795831846302,
+            "min": 0.01977540692487234,
+            "max": 0.0921258993942049
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 76748,
+            "std": 20437.514061157242,
+            "median": 67023,
+            "min": 62989,
+            "max": 100232
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 207.98526434533332,
+            "std": 30.676329148210467,
+            "median": 218.55683694600066,
+            "min": 173.42118301999926,
+            "max": 231.97777307
+          },
+          "training_seconds": {
+            "n": 3,
+            "mean": 2.314081955666135,
+            "std": 1.660398596577094,
+            "median": 1.7174988510005278,
+            "min": 1.034403308997753,
+            "max": 4.190343707000125
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 91.06420757266626,
+            "std": 11.9178485268582,
+            "median": 94.88756098400017,
+            "min": 77.70388072699734,
+            "max": 100.60118100700129
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 102.13456003266712,
+            "std": 19.34385759678497,
+            "median": 101.87703442500151,
+            "min": 82.92075095099972,
+            "max": 121.60589472200013
+          },
+          "tokens_per_valid_experiment": {
+            "n": 3,
+            "mean": 25582.666666666664,
+            "std": 6812.504687052413,
+            "median": 22341.0,
+            "min": 20996.333333333332,
+            "max": 33410.666666666664
+          },
+          "seconds_per_valid_experiment": {
+            "n": 3,
+            "mean": 69.32842144844443,
+            "std": 10.22544304940349,
+            "median": 72.85227898200021,
+            "min": 57.80706100666642,
+            "max": 77.32592435666668
+          },
+          "input_tokens": {
+            "n": 3,
+            "mean": 73693.33333333333,
+            "std": 20069.951801968367,
+            "median": 64312,
+            "min": 60032,
+            "max": 96736
+          },
+          "output_tokens": {
+            "n": 3,
+            "mean": 3054.6666666666665,
+            "std": 401.5100662914111,
+            "median": 2957,
+            "min": 2711,
+            "max": 3496
+          },
+          "mean_input_tokens": {
+            "n": 3,
+            "mean": 4682.786813186814,
+            "std": 133.9239823524849,
+            "median": 4617.846153846154,
+            "min": 4593.714285714285,
+            "max": 4836.8
+          },
+          "max_input_tokens": {
+            "n": 3,
+            "mean": 7024.333333333333,
+            "std": 134.37385658428255,
+            "median": 6972,
+            "min": 6924,
+            "max": 7177
+          },
+          "citation_correctness": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "plan_execution_consistency": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 3,
+            "mean": 0.050747457975633604,
+            "std": 0.06374508129599316,
+            "median": 0.014386419220256078,
+            "min": 0.013503781058696434,
+            "max": 0.1243521736479483
+          }
+        }
+      }
+    },
+    "T3": {
+      "single": {
+        "rows": 3,
+        "deliveries": 3,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 1.0,
+        "valid_experiments": 8,
+        "planned_experiments": 8,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 0.8888888888888888,
+        "experiment_acceptance_rate": 1.0,
+        "full_searches": 2,
+        "search_completion_rate": 0.6666666666666666,
+        "charged_or_reserved_tokens": 405977,
+        "wall_seconds": 582.2655682539993,
+        "tokens_per_valid_experiment": 50747.125,
+        "time_per_valid_experiment": 72.78319603174991,
+        "model_calls": 60,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 3,
+        "reproductions_passed": 3,
+        "code_repairs": 0,
+        "evidence_repairs": 3,
+        "recovery_successes": 3,
+        "recovery_distinct_experiments": 3,
+        "recovery_success_rate": 1.0,
+        "identical_validated_retraining_count": 0,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 12,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {
+          "planning": 4,
+          "budget_exhaustion": 1
+        },
+        "stops": {
+          "budget exhausted before model call: conservative input reservation requires 12895 of 11679 remaining tokens, leaving no output headroom": 1,
+          "max_experiments": 2
+        },
+        "role_usage": {
+          "single": {
+            "calls": 60,
+            "tokens": 405977
+          }
+        },
+        "native_sessions": 3,
+        "context_checks": 61,
+        "context_length_changes": 49,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 3,
+            "mean": 0.8950331193425127,
+            "std": 0.0434700273294685,
+            "median": 0.9140929527130722,
+            "min": 0.8452889596587676,
+            "max": 0.9257174456556982
+          },
+          "best_validation": {
+            "n": 3,
+            "mean": 0.8750105074056195,
+            "std": 0.049996384502580815,
+            "median": 0.9020361550821019,
+            "min": 0.817317945688121,
+            "max": 0.9056774214466357
+          },
+          "generalization_gap": {
+            "n": 3,
+            "mean": -0.02002261193689318,
+            "std": 0.007957122458333877,
+            "median": -0.02004002420906259,
+            "min": -0.027971013970646608,
+            "max": -0.01205679763097034
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 0.8888888888888888,
+            "std": 0.1924500897298753,
+            "median": 1.0,
+            "min": 0.6666666666666666,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 135325.66666666666,
+            "std": 45896.013349019035,
+            "median": 109083,
+            "min": 108573,
+            "max": 188321
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 194.0885227513331,
+            "std": 66.90402502609885,
+            "median": 168.426446683,
+            "min": 143.81455342799927,
+            "max": 270.024568143
+          },
+          "training_seconds": {
+            "n": 3,
+            "mean": 0.8126765160000863,
+            "std": 0.4423652578642072,
+            "median": 0.9719717000007222,
+            "min": 0.3127245049997782,
+            "max": 1.1533333429997583
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 36.969914071333086,
+            "std": 4.791969022328712,
+            "median": 36.02624664599898,
+            "min": 32.71998053499999,
+            "max": 42.163515033000294
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 145.54501164799888,
+            "std": 69.66473525596638,
+            "median": 113.63183554299849,
+            "min": 97.55367376499817,
+            "max": 225.44952563599998
+          },
+          "tokens_per_valid_experiment": {
+            "n": 3,
+            "mean": 55570.833333333336,
+            "std": 33419.73975187918,
+            "median": 36361.0,
+            "min": 36191.0,
+            "max": 94160.5
+          },
+          "seconds_per_valid_experiment": {
+            "n": 3,
+            "mean": 79.6975391472777,
+            "std": 48.07927841147529,
+            "median": 56.14214889433333,
+            "min": 47.938184475999755,
+            "max": 135.0122840715
+          },
+          "input_tokens": {
+            "n": 3,
+            "mean": 131296.66666666666,
+            "std": 43759.91346350371,
+            "median": 106173,
+            "min": 105891,
+            "max": 181826
+          },
+          "output_tokens": {
+            "n": 3,
+            "mean": 4029,
+            "std": 2138.6591593800076,
+            "median": 2910,
+            "min": 2682,
+            "max": 6495
+          },
+          "mean_input_tokens": {
+            "n": 3,
+            "mean": 6582.5952380952385,
+            "std": 77.4145257410116,
+            "median": 6618.1875,
+            "min": 6493.785714285715,
+            "max": 6635.8125
+          },
+          "max_input_tokens": {
+            "n": 3,
+            "mean": 7653,
+            "std": 55.66866263886712,
+            "median": 7658,
+            "min": 7595,
+            "max": 7706
+          },
+          "citation_correctness": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "plan_execution_consistency": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 3,
+            "mean": 0.010395316749052232,
+            "std": 0.018005216770130193,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.031185950247156695
+          }
+        }
+      },
+      "multi": {
+        "rows": 3,
+        "deliveries": 3,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 1.0,
+        "valid_experiments": 9,
+        "planned_experiments": 9,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 1.0,
+        "experiment_acceptance_rate": 1.0,
+        "full_searches": 3,
+        "search_completion_rate": 1.0,
+        "charged_or_reserved_tokens": 213138,
+        "wall_seconds": 436.72660492599994,
+        "tokens_per_valid_experiment": 23682.0,
+        "time_per_valid_experiment": 48.525178325111106,
+        "model_calls": 51,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 3,
+        "reproductions_passed": 3,
+        "code_repairs": 1,
+        "evidence_repairs": 0,
+        "recovery_successes": 1,
+        "recovery_distinct_experiments": 1,
+        "recovery_success_rate": 1.0,
+        "identical_validated_retraining_count": 1,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 9,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {
+          "evidence": 1
+        },
+        "stops": {
+          "max_experiments": 3
+        },
+        "role_usage": {
+          "planner": {
+            "calls": 10,
+            "tokens": 48974
+          },
+          "executor": {
+            "calls": 10,
+            "tokens": 13421
+          },
+          "auditor": {
+            "calls": 31,
+            "tokens": 150743
+          }
+        },
+        "native_sessions": 30,
+        "context_checks": 10,
+        "context_length_changes": 0,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 3,
+            "mean": 0.8824101226544468,
+            "std": 0.03479832933351809,
+            "median": 0.8888634709743427,
+            "min": 0.8448368410055407,
+            "max": 0.913530055983457
+          },
+          "best_validation": {
+            "n": 3,
+            "mean": 0.8564102979780149,
+            "std": 0.04094301344595889,
+            "median": 0.8526480463430627,
+            "min": 0.8174782586767154,
+            "max": 0.8991045889142667
+          },
+          "generalization_gap": {
+            "n": 3,
+            "mean": -0.025999824676431877,
+            "std": 0.010958340632042356,
+            "median": -0.027358582328825265,
+            "min": -0.036215424631280024,
+            "max": -0.014425467069190345
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 71046,
+            "std": 15518.529956152419,
+            "median": 63048,
+            "min": 61158,
+            "max": 88932
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 145.5755349753333,
+            "std": 18.177962184966365,
+            "median": 152.58965701900001,
+            "min": 124.9354684330001,
+            "max": 159.20147947399983
+          },
+          "training_seconds": {
+            "n": 3,
+            "mean": 1.0135838790007863,
+            "std": 1.0445772543396392,
+            "median": 0.4840854970016153,
+            "min": 0.3397888580002473,
+            "max": 2.216877282000496
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 43.89121431766686,
+            "std": 6.990334159083917,
+            "median": 41.62408240200011,
+            "min": 38.31584173699957,
+            "max": 51.733718814000895
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 90.702480725334,
+            "std": 12.22831265593259,
+            "median": 94.13044790800268,
+            "min": 77.126018001999,
+            "max": 100.85097626600032
+          },
+          "tokens_per_valid_experiment": {
+            "n": 3,
+            "mean": 23682.0,
+            "std": 5172.843318717473,
+            "median": 21016.0,
+            "min": 20386.0,
+            "max": 29644.0
+          },
+          "seconds_per_valid_experiment": {
+            "n": 3,
+            "mean": 48.525178325111106,
+            "std": 6.059320728322124,
+            "median": 50.86321900633334,
+            "min": 41.64515614433336,
+            "max": 53.06715982466661
+          },
+          "input_tokens": {
+            "n": 3,
+            "mean": 68135,
+            "std": 15242.304681379388,
+            "median": 60113,
+            "min": 58579,
+            "max": 85713
+          },
+          "output_tokens": {
+            "n": 3,
+            "mean": 2911,
+            "std": 320.67428958368333,
+            "median": 2935,
+            "min": 2579,
+            "max": 3219
+          },
+          "mean_input_tokens": {
+            "n": 3,
+            "mean": 3998.1238095238095,
+            "std": 88.52822499810533,
+            "median": 4007.5333333333333,
+            "min": 3905.266666666667,
+            "max": 4081.5714285714284
+          },
+          "max_input_tokens": {
+            "n": 3,
+            "mean": 5725,
+            "std": 235.48248342498854,
+            "median": 5657,
+            "min": 5531,
+            "max": 5987
+          },
+          "citation_correctness": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "plan_execution_consistency": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 3,
+            "mean": 0.059403613902282534,
+            "std": 0.07524033397484832,
+            "median": 0.01602136181575434,
+            "min": 0.01590583744234134,
+            "max": 0.14628364244875192
+          }
+        }
+      }
+    },
+    "T4": {
+      "single": {
+        "rows": 3,
+        "deliveries": 3,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 1.0,
+        "valid_experiments": 9,
+        "planned_experiments": 9,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 1.0,
+        "experiment_acceptance_rate": 1.0,
+        "full_searches": 3,
+        "search_completion_rate": 1.0,
+        "charged_or_reserved_tokens": 327495,
+        "wall_seconds": 546.4167723390001,
+        "tokens_per_valid_experiment": 36388.333333333336,
+        "time_per_valid_experiment": 60.71297470433334,
+        "model_calls": 53,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 3,
+        "reproductions_passed": 3,
+        "code_repairs": 0,
+        "evidence_repairs": 1,
+        "recovery_successes": 1,
+        "recovery_distinct_experiments": 1,
+        "recovery_success_rate": 1.0,
+        "identical_validated_retraining_count": 0,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 9,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {},
+        "stops": {
+          "max_experiments": 3
+        },
+        "role_usage": {
+          "single": {
+            "calls": 53,
+            "tokens": 327495
+          }
+        },
+        "native_sessions": 3,
+        "context_checks": 80,
+        "context_length_changes": 74,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 3,
+            "mean": 7.8756964079572676,
+            "std": 0.12477777457386181,
+            "median": 7.916006232961652,
+            "min": 7.735746539243671,
+            "max": 7.975336451666481
+          },
+          "best_validation": {
+            "n": 3,
+            "mean": 10.335232887177693,
+            "std": 0.08072121385590852,
+            "median": 10.306357189273658,
+            "min": 10.272920752942172,
+            "max": 10.42642071931725
+          },
+          "generalization_gap": {
+            "n": 3,
+            "mean": -2.4595364792204255,
+            "std": 0.10709850096917059,
+            "median": -2.451084267650769,
+            "min": -2.5706106500299875,
+            "max": -2.3569145199805197
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 109165,
+            "std": 13298.976802746894,
+            "median": 103405,
+            "min": 99717,
+            "max": 124373
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 182.13892411300003,
+            "std": 20.954558317335046,
+            "median": 175.97739217700018,
+            "min": 164.9559254400001,
+            "max": 205.4834547219998
+          },
+          "training_seconds": {
+            "n": 3,
+            "mean": 0.5393759573334288,
+            "std": 0.6457146217908417,
+            "median": 0.1828773380000257,
+            "min": 0.1505018910011131,
+            "max": 1.2847486429991477
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 29.91280243266662,
+            "std": 3.337854547074934,
+            "median": 29.750531410999884,
+            "min": 26.65904303300067,
+            "max": 33.3288328539993
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 144.6877205583337,
+            "std": 18.202758063596793,
+            "median": 142.04149796599995,
+            "min": 127.95291030699946,
+            "max": 164.06875340200168
+          },
+          "tokens_per_valid_experiment": {
+            "n": 3,
+            "mean": 36388.333333333336,
+            "std": 4432.992267582296,
+            "median": 34468.333333333336,
+            "min": 33239.0,
+            "max": 41457.666666666664
+          },
+          "seconds_per_valid_experiment": {
+            "n": 3,
+            "mean": 60.71297470433335,
+            "std": 6.984852772445017,
+            "median": 58.65913072566673,
+            "min": 54.985308480000036,
+            "max": 68.49448490733327
+          },
+          "input_tokens": {
+            "n": 3,
+            "mean": 105422,
+            "std": 12993.166704079495,
+            "median": 99783,
+            "min": 96201,
+            "max": 120282
+          },
+          "output_tokens": {
+            "n": 3,
+            "mean": 3743,
+            "std": 306.0016339825655,
+            "median": 3622,
+            "min": 3516,
+            "max": 4091
+          },
+          "mean_input_tokens": {
+            "n": 3,
+            "mean": 5965.416911764706,
+            "std": 82.99362868401998,
+            "median": 6012.5625,
+            "min": 5869.588235294118,
+            "max": 6014.1
+          },
+          "max_input_tokens": {
+            "n": 3,
+            "mean": 8579.666666666666,
+            "std": 130.40833306707563,
+            "median": 8512,
+            "min": 8497,
+            "max": 8730
+          },
+          "citation_correctness": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "plan_execution_consistency": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 3,
+            "mean": 0.03551107905597628,
+            "std": 0.06150699315654596,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.10653323716792884
+          }
+        }
+      },
+      "multi": {
+        "rows": 3,
+        "deliveries": 2,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 0.6666666666666666,
+        "valid_experiments": 5,
+        "planned_experiments": 6,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 0.5555555555555556,
+        "experiment_acceptance_rate": 0.8333333333333334,
+        "full_searches": 1,
+        "search_completion_rate": 0.3333333333333333,
+        "charged_or_reserved_tokens": 156793,
+        "wall_seconds": 298.0539549089999,
+        "tokens_per_valid_experiment": 31358.6,
+        "time_per_valid_experiment": 59.61079098179998,
+        "model_calls": 32,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 2,
+        "reproductions_passed": 2,
+        "code_repairs": 0,
+        "evidence_repairs": 0,
+        "recovery_successes": 0,
+        "recovery_distinct_experiments": 0,
+        "recovery_success_rate": null,
+        "identical_validated_retraining_count": 0,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 8,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {
+          "infrastructure": 1,
+          "planning": 2
+        },
+        "stops": {
+          "workflow_error:ProviderFailure": 1,
+          "max_experiments": 1,
+          "planning_failure_limit": 1
+        },
+        "role_usage": {
+          "planner": {
+            "calls": 10,
+            "tokens": 70046
+          },
+          "executor": {
+            "calls": 6,
+            "tokens": 7625
+          },
+          "auditor": {
+            "calls": 16,
+            "tokens": 79122
+          }
+        },
+        "native_sessions": 21,
+        "context_checks": 6,
+        "context_length_changes": 0,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 2,
+            "mean": 7.923744508956222,
+            "std": 0.12176641259139255,
+            "median": 7.923744508956222,
+            "min": 7.8376426528920895,
+            "max": 8.009846365020355
+          },
+          "best_validation": {
+            "n": 2,
+            "mean": 10.274039217788292,
+            "std": 0.01289168066731017,
+            "median": 10.274039217788292,
+            "min": 10.264923422967545,
+            "max": 10.283155012609038
+          },
+          "generalization_gap": {
+            "n": 2,
+            "mean": -2.3502947088320694,
+            "std": 0.1346580932587027,
+            "median": -2.3502947088320694,
+            "min": -2.4455123597169486,
+            "max": -2.25507705794719
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 0.5555555555555556,
+            "std": 0.5091750772173156,
+            "median": 0.6666666666666666,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 3,
+            "mean": 0.6666666666666666,
+            "std": 0.5773502691896257,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 52264.333333333336,
+            "std": 30504.74635746597,
+            "median": 65764,
+            "min": 17339,
+            "max": 73690
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 99.35131830299997,
+            "std": 69.50622780795798,
+            "median": 110.28307067199967,
+            "min": 25.026976432000083,
+            "max": 162.74390780500016
+          },
+          "training_seconds": {
+            "n": 3,
+            "mean": 0.050844925666221265,
+            "std": 0.03902258387226738,
+            "median": 0.053005839998149895,
+            "min": 0.010786783999947147,
+            "max": 0.08874215300056676
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 18.75038307433336,
+            "std": 13.228186181884455,
+            "median": 20.275155321000057,
+            "min": 4.825884207999934,
+            "max": 31.150109694000093
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 75.63834978766378,
+            "std": 53.40066831631439,
+            "median": 84.97236703299495,
+            "min": 18.186035746000016,
+            "max": 123.75664658399637
+          },
+          "tokens_per_valid_experiment": {
+            "n": 2,
+            "mean": 28722.666666666664,
+            "std": 5882.185610430494,
+            "median": 28722.666666666664,
+            "min": 24563.333333333332,
+            "max": 32882.0
+          },
+          "seconds_per_valid_experiment": {
+            "n": 2,
+            "mean": 54.694752302166606,
+            "std": 0.631846625885143,
+            "median": 54.694752302166606,
+            "min": 54.247969268333385,
+            "max": 55.14153533599983
+          },
+          "input_tokens": {
+            "n": 2,
+            "mean": 66780,
+            "std": 5523.918174629309,
+            "median": 66780.0,
+            "min": 62874,
+            "max": 70686
+          },
+          "output_tokens": {
+            "n": 2,
+            "mean": 2947,
+            "std": 80.61017305526642,
+            "median": 2947.0,
+            "min": 2890,
+            "max": 3004
+          },
+          "mean_input_tokens": {
+            "n": 3,
+            "mean": 4237.61217948718,
+            "std": 706.4456905624453,
+            "median": 4417.875,
+            "min": 3458.5,
+            "max": 4836.461538461538
+          },
+          "max_input_tokens": {
+            "n": 3,
+            "mean": 7018,
+            "std": 1236.9656422067671,
+            "median": 7320,
+            "min": 5658,
+            "max": 8076
+          },
+          "citation_correctness": {
+            "n": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "plan_execution_consistency": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 3,
+            "mean": 0.014487417168777219,
+            "std": 0.0132983220454945,
+            "median": 0.017323016514609078,
+            "min": 0.0,
+            "max": 0.026139234991722576
+          }
+        }
+      }
+    },
+    "T5": {
+      "single": {
+        "rows": 3,
+        "deliveries": 2,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 0.6666666666666666,
+        "valid_experiments": 4,
+        "planned_experiments": 5,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 0.4444444444444444,
+        "experiment_acceptance_rate": 0.8,
+        "full_searches": 1,
+        "search_completion_rate": 0.3333333333333333,
+        "charged_or_reserved_tokens": 286608,
+        "wall_seconds": 356.9982315630009,
+        "tokens_per_valid_experiment": 71652.0,
+        "time_per_valid_experiment": 89.24955789075022,
+        "model_calls": 40,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 2,
+        "reproductions_passed": 2,
+        "code_repairs": 0,
+        "evidence_repairs": 2,
+        "recovery_successes": 2,
+        "recovery_distinct_experiments": 2,
+        "recovery_success_rate": 1.0,
+        "identical_validated_retraining_count": 0,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 5,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {
+          "infrastructure": 1
+        },
+        "stops": {
+          "workflow_error:ProviderFailure": 1,
+          "loop block limit reached: 3 unproductive tool batches": 1,
+          "max_experiments": 1
+        },
+        "role_usage": {
+          "single": {
+            "calls": 40,
+            "tokens": 286608
+          }
+        },
+        "native_sessions": 3,
+        "context_checks": 42,
+        "context_length_changes": 35,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 2,
+            "mean": 116.84367708103936,
+            "std": 36.64227731628538,
+            "median": 116.84367708103936,
+            "min": 90.93367431257596,
+            "max": 142.75367984950276
+          },
+          "best_validation": {
+            "n": 2,
+            "mean": 111.94888535372357,
+            "std": 43.38426311767262,
+            "median": 111.94888535372357,
+            "min": 81.27157870643583,
+            "max": 142.6261920010113
+          },
+          "generalization_gap": {
+            "n": 2,
+            "mean": 4.894791727315791,
+            "std": 6.741985801387238,
+            "median": 4.894791727315791,
+            "min": 0.12748784849145522,
+            "max": 9.662095606140127
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 0.4444444444444444,
+            "std": 0.5091750772173156,
+            "median": 0.3333333333333333,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 2,
+            "mean": 0.75,
+            "std": 0.3535533905932738,
+            "median": 0.75,
+            "min": 0.5,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 95536,
+            "std": 73472.49381911574,
+            "median": 118744,
+            "min": 13262,
+            "max": 154602
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 118.9994105210003,
+            "std": 92.10968239186076,
+            "median": 145.50850714700027,
+            "min": 16.542034689000047,
+            "max": 194.94768972700058
+          },
+          "training_seconds": {
+            "n": 2,
+            "mean": 0.4888746405003985,
+            "std": 0.5482408496351414,
+            "median": 0.4888746405003985,
+            "min": 0.10120981799991569,
+            "max": 0.8765394630008814
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 21.340122615332803,
+            "std": 18.62611876105592,
+            "median": 29.69034014099998,
+            "min": 0.0,
+            "max": 34.33002770499843
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 92.05461961166618,
+            "std": 71.26163339221584,
+            "median": 103.55675463299849,
+            "min": 15.74155056199993,
+            "max": 156.86555364000014
+          },
+          "tokens_per_valid_experiment": {
+            "n": 2,
+            "mean": 97091.66666666667,
+            "std": 81331.89337659748,
+            "median": 97091.66666666667,
+            "min": 39581.333333333336,
+            "max": 154602.0
+          },
+          "seconds_per_valid_experiment": {
+            "n": 2,
+            "mean": 121.72526272133366,
+            "std": 103.55214934128813,
+            "median": 121.72526272133366,
+            "min": 48.502835715666755,
+            "max": 194.94768972700058
+          },
+          "input_tokens": {
+            "n": 2,
+            "mean": 133123,
+            "std": 25345.53546485061,
+            "median": 133123.0,
+            "min": 115201,
+            "max": 151045
+          },
+          "output_tokens": {
+            "n": 2,
+            "mean": 3550,
+            "std": 9.899494936611665,
+            "median": 3550.0,
+            "min": 3543,
+            "max": 3557
+          },
+          "mean_input_tokens": {
+            "n": 2,
+            "mean": 6821.105614973262,
+            "std": 63.040271136638765,
+            "median": 6821.105614973262,
+            "min": 6776.529411764706,
+            "max": 6865.681818181818
+          },
+          "max_input_tokens": {
+            "n": 2,
+            "mean": 7846,
+            "std": 132.93607486307093,
+            "median": 7846.0,
+            "min": 7752,
+            "max": 7940
+          },
+          "citation_correctness": {
+            "n": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "plan_execution_consistency": {
+            "n": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 2,
+            "mean": 0.006102246530759843,
+            "std": 0.008629879804744738,
+            "median": 0.006102246530759843,
+            "min": 0.0,
+            "max": 0.012204493061519685
+          }
+        }
+      },
+      "multi": {
+        "rows": 3,
+        "deliveries": 2,
+        "delivery_denominator": "included operational records; B is a post-hoc adjusted view",
+        "delivery_rate": 0.6666666666666666,
+        "valid_experiments": 6,
+        "planned_experiments": 7,
+        "experiment_opportunities": 9,
+        "valid_experiment_completion_rate": 0.6666666666666666,
+        "experiment_acceptance_rate": 0.8571428571428571,
+        "full_searches": 1,
+        "search_completion_rate": 0.3333333333333333,
+        "charged_or_reserved_tokens": 190180,
+        "wall_seconds": 412.8293863200006,
+        "tokens_per_valid_experiment": 31696.666666666668,
+        "time_per_valid_experiment": 68.8048977200001,
+        "model_calls": 44,
+        "zero_request_records": 0,
+        "model_admitted_records": 3,
+        "reproduction_eligible": 2,
+        "reproductions_passed": 2,
+        "code_repairs": 2,
+        "evidence_repairs": 0,
+        "recovery_successes": 2,
+        "recovery_distinct_experiments": 2,
+        "recovery_success_rate": 1.0,
+        "identical_validated_retraining_count": 2,
+        "duplicate_proposals": 0,
+        "proposal_attempts": 9,
+        "duplicate_proposal_rate": 0.0,
+        "failures": {
+          "infrastructure": 1,
+          "planning": 2,
+          "evidence": 1
+        },
+        "stops": {
+          "workflow_error:ProviderFailure": 1,
+          "planning_failure_limit": 1,
+          "max_experiments": 1
+        },
+        "role_usage": {
+          "planner": {
+            "calls": 9,
+            "tokens": 51402
+          },
+          "executor": {
+            "calls": 9,
+            "tokens": 13783
+          },
+          "auditor": {
+            "calls": 26,
+            "tokens": 124995
+          }
+        },
+        "native_sessions": 29,
+        "context_checks": 9,
+        "context_length_changes": 0,
+        "scientific_detection_accuracy": null,
+        "scientific_detection_note": "No new ground-truth audit benchmark; rejection counts are not accuracy",
+        "metrics": {
+          "final_holdout": {
+            "n": 2,
+            "mean": 141.95802512083247,
+            "std": 1.4780966101120558,
+            "median": 141.95802512083247,
+            "min": 140.9128529845734,
+            "max": 143.00319725709156
+          },
+          "best_validation": {
+            "n": 3,
+            "mean": 141.74930485027343,
+            "std": 1.8603290984053162,
+            "median": 142.81565542323074,
+            "min": 139.60120024768253,
+            "max": 142.831058879907
+          },
+          "generalization_gap": {
+            "n": 2,
+            "mean": 0.7495972853758417,
+            "std": 0.7948664423382774,
+            "median": 0.7495972853758417,
+            "min": 0.1875418338608199,
+            "max": 1.3116527368908635
+          },
+          "valid_experiment_completion_rate": {
+            "n": 3,
+            "mean": 0.6666666666666666,
+            "std": 0.33333333333333337,
+            "median": 0.6666666666666666,
+            "min": 0.3333333333333333,
+            "max": 1.0
+          },
+          "experiment_acceptance_rate": {
+            "n": 3,
+            "mean": 0.8333333333333334,
+            "std": 0.28867513459481287,
+            "median": 1.0,
+            "min": 0.5,
+            "max": 1.0
+          },
+          "charged_or_reserved_tokens": {
+            "n": 3,
+            "mean": 63393.333333333336,
+            "std": 24442.984767276957,
+            "median": 70354,
+            "min": 36225,
+            "max": 83601
+          },
+          "wall_seconds": {
+            "n": 3,
+            "mean": 137.6097954400002,
+            "std": 35.536007388728,
+            "median": 149.52791738300039,
+            "min": 97.64666709199992,
+            "max": 165.6548018450003
+          },
+          "training_seconds": {
+            "n": 3,
+            "mean": 0.11347479466682368,
+            "std": 0.03118960509832522,
+            "median": 0.09631659900060185,
+            "min": 0.09463148000031651,
+            "max": 0.14947630499955267
+          },
+          "execution_seconds": {
+            "n": 3,
+            "mean": 32.99393723166637,
+            "std": 11.124636424276307,
+            "median": 37.87998683100068,
+            "min": 20.262451659999897,
+            "max": 40.83937320399855
+          },
+          "llm_seconds": {
+            "n": 3,
+            "mean": 97.20925261500118,
+            "std": 22.769820515089364,
+            "median": 99.71702227400237,
+            "min": 73.28935700300008,
+            "max": 118.62137856800109
+          },
+          "tokens_per_valid_experiment": {
+            "n": 3,
+            "mean": 33089.666666666664,
+            "std": 4553.214395713575,
+            "median": 35177.0,
+            "min": 27867.0,
+            "max": 36225.0
+          },
+          "seconds_per_valid_experiment": {
+            "n": 3,
+            "mean": 76.77223571405563,
+            "std": 24.470493286402167,
+            "median": 82.82740092250015,
+            "min": 49.84263912766679,
+            "max": 97.64666709199992
+          },
+          "input_tokens": {
+            "n": 2,
+            "mean": 73574,
+            "std": 9469.574013650245,
+            "median": 73574.0,
+            "min": 66878,
+            "max": 80270
+          },
+          "output_tokens": {
+            "n": 2,
+            "mean": 3403.5,
+            "std": 102.5304832720494,
+            "median": 3403.5,
+            "min": 3331,
+            "max": 3476
+          },
+          "mean_input_tokens": {
+            "n": 3,
+            "mean": 3888.3630952380954,
+            "std": 370.2935767934083,
+            "median": 4013.5,
+            "min": 3471.714285714286,
+            "max": 4179.875
+          },
+          "max_input_tokens": {
+            "n": 3,
+            "mean": 5817.333333333333,
+            "std": 631.610903431324,
+            "median": 5831,
+            "min": 5179,
+            "max": 6442
+          },
+          "citation_correctness": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "evidence_coverage": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "handoff_success_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "plan_execution_consistency": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "exact_duplicate_tool_result_character_fraction": {
+            "n": 3,
+            "mean": 0.06843402768855619,
+            "std": 0.08465014599800305,
+            "median": 0.021864561190403888,
+            "min": 0.01729355814958928,
+            "max": 0.16614396372567541
+          }
+        }
+      }
+    }
+  },
+  "paired_wins": {
+    "multi": 3,
+    "single": 9,
+    "tie": 1,
+    "missing": 2
+  }
+}

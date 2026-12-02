@@ -1,0 +1,3699 @@
+{
+  "A-original": [
+    {
+      "run_id": "T4-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurements, age, sex, and test_time can predict total UPDRS with a baseline MAE of approximately 10.0.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establish a baseline linear regression model using all available features to predict total UPDRS. This will serve as a reference point for evaluating more complex models and feature selection strategies. The linear model with standard scaling and mean imputation provides a simple, interpretable baseline that captures linear relationships between features and the target variable.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 8,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Shimmer",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter and shimmer features while retaining the most predictive voice measurements will improve linear regression performance by reducing multicollinearity and overfitting.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The initial baseline used all 17 voice measurement features, but many jitter and shimmer parameters are highly correlated (e.g., Jitter:RAP, Jitter:PPQ5, Jitter:DDP are all measures of jitter variation, and similarly for shimmer). This creates multicollinearity which can degrade linear model performance. By selecting a representative subset - keeping Jitter(%) and Shimmer as the primary measures while removing the redundant derived metrics - we can reduce dimensionality and potentially improve generalization. The selected features represent the most commonly used and distinct voice measurement parameters that capture different aspects of vocal characteristics relevant to UPDRS prediction.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Shimmer",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A hist_gradient_boosting model can capture non-linear relationships in the voice measurement data and achieve better MAE performance than linear regression models, potentially reducing prediction error by leveraging gradient boosting's ability to model complex interactions between features.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the previous experiments, linear regression models achieved MAE around 8.7-8.7. The data contains voice measurements that may have non-linear relationships with total UPDRS. Hist_gradient_boosting is a powerful ensemble method that can capture complex non-linear patterns and interactions between features. I'll use the same feature set as the best performing linear model (e002) to ensure a fair comparison, focusing on the most predictive variables while avoiding multicollinearity. The parameters are set to reasonable defaults that balance performance and computational efficiency.",
+          "source": "data-profile.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.306357189273658,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 14.810742559401026,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.306357189273658,
+      "final_holdout": 7.735746539243671,
+      "auxiliary_metrics": {
+        "rmse": 9.067663767557217,
+        "r2": 0.007711617882310562,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.143993724509983
+          },
+          "9": {
+            "n": 152,
+            "mae": 2.1108333264962504
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.721309227184112
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.828192065653006
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.362162849748634
+          },
+          "27": {
+            "n": 129,
+            "mae": 5.897772124570313
+          },
+          "30": {
+            "n": 126,
+            "mae": 14.931746586432457
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.83145051544689
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.44985271961216
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796216231.6950712,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796216269.0912883,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796216308.1034944,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 103405
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r1-multi",
+      "task_success": false,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter features (Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will maintain or improve MAE by reducing multicollinearity and model complexity.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows strong correlations among jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984). These high correlations can cause multicollinearity issues in linear models, potentially destabilizing coefficient estimates. By removing the most redundant jitter features while retaining Jitter(%) and Jitter(Abs) as primary representatives, we can test whether model performance improves through reduced dimensionality and better-conditioned feature matrix. This ablation approach controls for the principal variable of feature redundancy while maintaining core voice measurement information. The linear model with L2 regularization (alpha=1.0) provides a stable baseline to compare against.",
+          "source": "task.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "interrupted",
+          "value": null,
+          "failure": "workflow_error:ProviderFailure"
+        }
+      ],
+      "failure_types": {
+        "infrastructure": 1
+      },
+      "stop_reason": "workflow_error:ProviderFailure",
+      "best_validation": null,
+      "final_holdout": null,
+      "auxiliary_metrics": {},
+      "audit_decisions": [],
+      "role_usage": {
+        "planner": {
+          "calls": 1,
+          "tokens": 6062
+        },
+        "executor": {
+          "calls": 1,
+          "tokens": 1291
+        },
+        "auditor": {
+          "calls": 1,
+          "tokens": 9986
+        }
+      },
+      "reproduction": null
+    },
+    {
+      "run_id": "T4-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurement features can establish a baseline MAE for predicting total_UPDRS.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline with all features provides a reference point for subsequent experiments. The data shows high correlations among jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984) and shimmer measurements (e.g., Shimmer with Shimmer(dB) at 0.993), which may cause multicollinearity. This baseline will help quantify the impact of feature selection and model complexity in future comparisons. Standard scaling is appropriate for linear models, and median imputation handles any potential missing values robustly.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter features (Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will improve linear regression performance by reducing multicollinearity, while retaining the most informative jitter measurement (Jitter(%)).",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The baseline linear model (e001) used all features and achieved MAE 10.43. High correlation analysis shows jitter features are extremely correlated (Jitter(%) with Jitter:RAP 0.984, Jitter:PPQ5 0.968, Jitter:DDP 0.984). This multicollinearity can destabilize linear models. The error analysis shows highest errors occur in older age groups (71, 68, 57), suggesting age is important. By removing the most redundant jitter features while keeping Jitter(%), we can test if reducing multicollinearity improves performance. This controlled ablation maintains the same preprocessing and model type as e001 for direct comparison.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Using no scaling instead of standard scaling will test whether the linear regression model can perform adequately without feature normalization, potentially revealing inherent feature importance or stability.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "none"
+          },
+          "rationale": "The previous experiments (e001 and e002) established a linear regression baseline with standard scaling. This experiment will test the impact of removing scaling entirely to see if the model can perform adequately with raw feature values. The feature set matches e002 to maintain consistency while changing only the scaling method. This will help determine whether scaling is necessary for this particular dataset and feature set, or if the linear model can handle the raw values effectively.",
+          "source": "task.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.467667632333105,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 10.283155012609038,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.283155012609038,
+      "final_holdout": 7.8376426528920895,
+      "auxiliary_metrics": {
+        "rmse": 9.121271984525096,
+        "r2": -0.004055923717289245,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.018307486016184
+          },
+          "9": {
+            "n": 152,
+            "mae": 2.2646442661346216
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.832284027442681
+          },
+          "20": {
+            "n": 134,
+            "mae": 7.360304462454748
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.22763267107454
+          },
+          "27": {
+            "n": 129,
+            "mae": 6.417456034713103
+          },
+          "30": {
+            "n": 126,
+            "mae": 14.848682406952186
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.64623574312608
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.595398934856034
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221369.535183,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221417.403644,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221473.086438,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 27655
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3845
+        },
+        "auditor": {
+          "calls": 9,
+          "tokens": 42190
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurement features, age, sex, and test_time will establish a baseline MAE for predicting total_UPDRS. This baseline captures the linear relationships between the features and target, serving as a reference for more complex models.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline using all available features provides a reference point for evaluating model performance. The data profile shows moderate correlations between several voice features and the target (e.g., PPE: 0.183, age: 0.402), suggesting linear relationships exist. Using standard scaling and median imputation ensures robust preprocessing for linear models. This baseline will help quantify the improvement potential of more complex models or feature selection strategies.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A gradient boosting model (hist_gradient_boosting) with default parameters will outperform the linear regression baseline by capturing non-linear relationships in the voice measurement features, potentially reducing MAE below 10.23.",
+          "model": "hist_gradient_boosting",
+          "parameters": {},
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the established linear regression baseline (MAE 10.23), I will now test a gradient boosting model to capture potential non-linear relationships in the voice measurement features. The hist_gradient_boosting model is well-suited for tabular data and can handle the correlated features effectively. Using the same preprocessing as the baseline ensures a fair comparison while allowing the model to leverage its inherent ability to capture complex patterns. This comparison will help determine if the non-linear relationships in the data can be exploited to improve prediction accuracy.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Creating ratio features from highly correlated voice measurement pairs (Jitter:RAP/Jitter:DDP, Shimmer:APQ3/Shimmer:APQ5, Shimmer:APQ11/Shimmer:DDA) will reduce multicollinearity and improve gradient boosting model performance by capturing relative relationships between measurements.",
+          "model": "hist_gradient_boosting",
+          "parameters": {},
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows high multicollinearity between various Jitter and Shimmer measurements (e.g., Jitter:RAP vs Jitter:DDP with correlation ~0.99, Shimmer:APQ3 vs Shimmer:APQ5 with correlation ~0.99). Creating ratio features can help reduce this multicollinearity by capturing relative relationships rather than absolute values. This experiment will test whether these engineered features improve gradient boosting performance compared to using all raw features. The gradient boosting model showed better performance than linear regression in the previous experiment, making it the appropriate choice for testing feature engineering.",
+          "source": "e002.a0.code.py",
+          "transforms": [
+            {
+              "inputs": [
+                "Jitter:RAP",
+                "Jitter:DDP"
+              ],
+              "op": "ratio",
+              "reason": "High correlation (~0.99) between these Jitter measurements suggests ratio may capture relative relationship better"
+            },
+            {
+              "inputs": [
+                "Shimmer:APQ3",
+                "Shimmer:APQ5"
+              ],
+              "op": "ratio",
+              "reason": "High correlation (~0.99) between these Shimmer measurements suggests ratio may capture relative relationship better"
+            },
+            {
+              "inputs": [
+                "Shimmer:APQ11",
+                "Shimmer:DDA"
+              ],
+              "op": "ratio",
+              "reason": "High correlation (~0.99) between these Shimmer measurements suggests ratio may capture relative relationship better"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 15.715843530912098,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 15.818209933267541,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.42642071931725,
+      "final_holdout": 7.975336451666481,
+      "auxiliary_metrics": {
+        "rmse": 9.315169813487572,
+        "r2": -0.04719761272106138,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.240527848491954
+          },
+          "9": {
+            "n": 152,
+            "mae": 3.4916458980162437
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.922981058204979
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.786138347041537
+          },
+          "26": {
+            "n": 130,
+            "mae": 7.489245824726322
+          },
+          "27": {
+            "n": 129,
+            "mae": 5.946415335568058
+          },
+          "30": {
+            "n": 126,
+            "mae": 15.657654114050326
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.833059580946067
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.90541081077053
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221587.6445317,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221633.6862593,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221684.5374873,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 16,
+          "tokens": 99717
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurement features, age, sex, and test_time can serve as a baseline predictor for total_UPDRS with an MAE around 10.0.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline using all available features to create a reference point for model performance. This will help evaluate the potential benefit of more complex models and feature engineering in subsequent experiments. The linear model with standard scaling and median imputation is a reasonable starting point for regression tasks.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 7,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated voice measurement features (Jitter, Shimmer, and their variants) while retaining the most predictive features (RPDE, DFA, PPE) will improve linear regression performance by reducing multicollinearity and overfitting.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows high correlation among Jitter and Shimmer variants (e.g., Jitter(%) with Jitter(Abs) r=0.99, Shimmer with Shimmer(dB) r=0.98). These redundant features can cause multicollinearity issues in linear models. Previous literature and feature importance analysis suggest that RPDE, DFA, and PPE are the most predictive voice features for Parkinson's assessment. By selecting only these key features plus demographic variables, we can reduce dimensionality while preserving predictive power and potentially improve model generalization.",
+          "source": "data-profile.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A gradient boosting model using the reduced feature set (age, sex, test_time, RPDE, DFA, PPE) will outperform linear regression by capturing non-linear relationships in the voice measurement features, achieving an MAE below 8.5.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the successful feature selection experiment (e002) which showed a slight improvement over the baseline linear model, I will now test a non-linear model to capture potential complex relationships in the data. Gradient boosting is well-suited for tabular data and can handle non-linear patterns that linear regression might miss. Using the same reduced feature set ensures a fair comparison and maintains the benefits of reduced multicollinearity. The parameters are chosen to balance performance and computational efficiency while avoiding overfitting. This experiment will determine whether the non-linear modeling approach provides meaningful improvement over the linear baseline.",
+          "source": "e002.card.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.272920752942172,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 14.98578377407034,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.272920752942172,
+      "final_holdout": 7.916006232961652,
+      "auxiliary_metrics": {
+        "rmse": 9.139283210100688,
+        "r2": -0.008025136066065475,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.444814626823415
+          },
+          "9": {
+            "n": 152,
+            "mae": 2.299823605189887
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.817946586622518
+          },
+          "20": {
+            "n": 134,
+            "mae": 7.3932336343194045
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.062752994945864
+          },
+          "27": {
+            "n": 129,
+            "mae": 7.389453955181083
+          },
+          "30": {
+            "n": 126,
+            "mae": 14.983166504333399
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.613384259906294
+          },
+          "40": {
+            "n": 142,
+            "mae": 9.932063396195165
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796223026.5924633,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796223091.5519557,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796223126.524212,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 20,
+          "tokens": 124373
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Using all voice measurement features plus age/sex/test_time yields a linear regression baseline MAE of ~11.0 for total_UPDRS prediction.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline with all available features to measure initial performance. The data shows strong correlations between jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984) and shimmer measurements (e.g., Shimmer with Shimmer(dB) at 0.993). This baseline will help quantify how much predictive value comes from the full feature set before testing feature ablation. The linear model with standard scaling and median imputation provides a simple, interpretable reference point.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "PPE",
+            "RPDE",
+            "Shimmer:APQ11",
+            "HNR",
+            "Jitter(%)",
+            "test_time",
+            "DFA"
+          ],
+          "hypothesis": "Selecting only the top 8 most predictive features (age, PPE, RPDE, Shimmer:APQ11, HNR, Jitter(%), test_time, DFA) will improve linear regression MAE compared to using all features.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The error analysis shows highest errors for specific age subgroups, suggesting age is critical. The data profile reveals strong feature correlations (especially among jitter/shimmer measures) indicating redundancy. By selecting only the top 8 features with strongest target associations (based on Pearson correlation), we can test if feature selection improves MAE while reducing dimensionality and potential noise. This controlled comparison will help determine if feature reduction benefits the linear model.",
+          "source": "task.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.264923422967545,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 2
+      },
+      "stop_reason": "planning_failure_limit",
+      "best_validation": 10.264923422967545,
+      "final_holdout": 8.009846365020355,
+      "auxiliary_metrics": {
+        "rmse": 9.3478416336059,
+        "r2": -0.05455633041929264,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.175633829114295
+          },
+          "9": {
+            "n": 152,
+            "mae": 1.9679646805929345
+          },
+          "14": {
+            "n": 136,
+            "mae": 8.054946587777659
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.979417751344214
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.47496290662542
+          },
+          "27": {
+            "n": 129,
+            "mae": 6.719120051488365
+          },
+          "30": {
+            "n": 126,
+            "mae": 15.333786139971073
+          },
+          "31": {
+            "n": 130,
+            "mae": 5.185093593824945
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.959754591925293
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796223167.8362176,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796223205.2687259,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 5,
+          "tokens": 36329
+        },
+        "executor": {
+          "calls": 2,
+          "tokens": 2489
+        },
+        "auditor": {
+          "calls": 6,
+          "tokens": 26946
+        }
+      },
+      "reproduction": true
+    }
+  ],
+  "B-infrastructure-adjusted": [
+    {
+      "run_id": "T4-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurements, age, sex, and test_time can predict total UPDRS with a baseline MAE of approximately 10.0.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establish a baseline linear regression model using all available features to predict total UPDRS. This will serve as a reference point for evaluating more complex models and feature selection strategies. The linear model with standard scaling and mean imputation provides a simple, interpretable baseline that captures linear relationships between features and the target variable.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 8,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Shimmer",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter and shimmer features while retaining the most predictive voice measurements will improve linear regression performance by reducing multicollinearity and overfitting.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The initial baseline used all 17 voice measurement features, but many jitter and shimmer parameters are highly correlated (e.g., Jitter:RAP, Jitter:PPQ5, Jitter:DDP are all measures of jitter variation, and similarly for shimmer). This creates multicollinearity which can degrade linear model performance. By selecting a representative subset - keeping Jitter(%) and Shimmer as the primary measures while removing the redundant derived metrics - we can reduce dimensionality and potentially improve generalization. The selected features represent the most commonly used and distinct voice measurement parameters that capture different aspects of vocal characteristics relevant to UPDRS prediction.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Shimmer",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A hist_gradient_boosting model can capture non-linear relationships in the voice measurement data and achieve better MAE performance than linear regression models, potentially reducing prediction error by leveraging gradient boosting's ability to model complex interactions between features.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the previous experiments, linear regression models achieved MAE around 8.7-8.7. The data contains voice measurements that may have non-linear relationships with total UPDRS. Hist_gradient_boosting is a powerful ensemble method that can capture complex non-linear patterns and interactions between features. I'll use the same feature set as the best performing linear model (e002) to ensure a fair comparison, focusing on the most predictive variables while avoiding multicollinearity. The parameters are set to reasonable defaults that balance performance and computational efficiency.",
+          "source": "data-profile.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.306357189273658,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 14.810742559401026,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.306357189273658,
+      "final_holdout": 7.735746539243671,
+      "auxiliary_metrics": {
+        "rmse": 9.067663767557217,
+        "r2": 0.007711617882310562,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.143993724509983
+          },
+          "9": {
+            "n": 152,
+            "mae": 2.1108333264962504
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.721309227184112
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.828192065653006
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.362162849748634
+          },
+          "27": {
+            "n": 129,
+            "mae": 5.897772124570313
+          },
+          "30": {
+            "n": 126,
+            "mae": 14.931746586432457
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.83145051544689
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.44985271961216
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796216231.6950712,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796216269.0912883,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796216308.1034944,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 103405
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r1-multi-infra-replacement-corrected",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter features (Jitter(%), Jitter(Abs), Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will improve linear regression performance by reducing multicollinearity, as these features show strong pairwise correlations (>0.84) and may introduce noise rather than unique predictive signal.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows strong multicollinearity among jitter features (e.g., Jitter(%) correlates 0.984 with Jitter:RAP and 0.918 with Jitter(Abs)). Removing these highly correlated features should reduce variance inflation and improve model stability. This ablation test compares against a full-feature linear baseline to isolate the impact of multicollinearity. The remaining features include shimmer measures, NHR, HNR, RPDE, DFA, PPE, plus demographic variables (age, sex, test_time). Standard scaling is appropriate for linear models, and mean imputation handles any missing values (none observed in development data).",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "age",
+            "PPE",
+            "RPDE",
+            "Shimmer:APQ11",
+            "HNR"
+          ],
+          "hypothesis": "Using a gradient boosting model (hist_gradient_boosting) with only the top 5 most predictive features (age, PPE, RPDE, Shimmer:APQ11, HNR) will improve MAE compared to the linear regression baseline by capturing non-linear relationships and interactions, as error analysis showed highest errors in older age groups where non-linear effects may be more pronounced.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear regression (e001) achieved MAE 10.36 using 13 features. Error analysis revealed highest errors in older age groups (age 71: 26.39 MAE), suggesting non-linear relationships. The top 5 features (age, PPE, RPDE, Shimmer:APQ11, HNR) show the strongest target associations (Pearson >0.08) and include both demographic and voice measurement features. Gradient boosting can capture non-linear patterns and interactions that linear models miss, potentially improving performance especially for older subjects. Using only 5 features reduces dimensionality while focusing on the most informative predictors.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Creating a ratio feature between PPE (strongest individual predictor) and age will capture non-linear age-related effects and improve MAE, as error analysis showed highest errors in older age groups where the relationship between voice features and UPDRS may change.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the linear regression baseline (e001) and gradient boosting experiment (e002), I'm testing whether feature engineering can improve performance. The error analysis from both experiments consistently showed highest errors in older age groups (71, 68, 57 years). PPE has the strongest individual correlation with target (0.183) and may have different predictive power across age groups. Creating a PPE/age ratio could capture non-linear interactions and improve MAE. This maintains the linear model for direct comparison while adding a meaningful engineered feature. The ratio transform is justified by the observed age-related error patterns and the strong individual predictor status of PPE.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "PPE",
+                "age"
+              ],
+              "op": "ratio",
+              "reason": "To capture non-linear age-related effects and interactions between the strongest predictor (PPE) and age, addressing the highest error subgroup observed in previous experiments."
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.360437176681671,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 14.403562186051566,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 10.58682119385246,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.360437176681671,
+      "final_holdout": 7.731443728112887,
+      "auxiliary_metrics": {
+        "rmse": 9.10196167302207,
+        "r2": 0.00019087633506442714,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.058659509960474
+          },
+          "9": {
+            "n": 152,
+            "mae": 1.9331028859034167
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.757847691377519
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.752983255142431
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.345361113025453
+          },
+          "27": {
+            "n": 129,
+            "mae": 5.934544891544296
+          },
+          "30": {
+            "n": 126,
+            "mae": 15.147749774720666
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.88776401920783
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.471157816742876
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796228903.7622714,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796228943.7271178,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796228979.4206307,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 27980
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3944
+        },
+        "auditor": {
+          "calls": 6,
+          "tokens": 29833
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurement features can establish a baseline MAE for predicting total_UPDRS.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline with all features provides a reference point for subsequent experiments. The data shows high correlations among jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984) and shimmer measurements (e.g., Shimmer with Shimmer(dB) at 0.993), which may cause multicollinearity. This baseline will help quantify the impact of feature selection and model complexity in future comparisons. Standard scaling is appropriate for linear models, and median imputation handles any potential missing values robustly.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter features (Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will improve linear regression performance by reducing multicollinearity, while retaining the most informative jitter measurement (Jitter(%)).",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The baseline linear model (e001) used all features and achieved MAE 10.43. High correlation analysis shows jitter features are extremely correlated (Jitter(%) with Jitter:RAP 0.984, Jitter:PPQ5 0.968, Jitter:DDP 0.984). This multicollinearity can destabilize linear models. The error analysis shows highest errors occur in older age groups (71, 68, 57), suggesting age is important. By removing the most redundant jitter features while keeping Jitter(%), we can test if reducing multicollinearity improves performance. This controlled ablation maintains the same preprocessing and model type as e001 for direct comparison.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Using no scaling instead of standard scaling will test whether the linear regression model can perform adequately without feature normalization, potentially revealing inherent feature importance or stability.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "none"
+          },
+          "rationale": "The previous experiments (e001 and e002) established a linear regression baseline with standard scaling. This experiment will test the impact of removing scaling entirely to see if the model can perform adequately with raw feature values. The feature set matches e002 to maintain consistency while changing only the scaling method. This will help determine whether scaling is necessary for this particular dataset and feature set, or if the linear model can handle the raw values effectively.",
+          "source": "task.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.467667632333105,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 10.283155012609038,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.283155012609038,
+      "final_holdout": 7.8376426528920895,
+      "auxiliary_metrics": {
+        "rmse": 9.121271984525096,
+        "r2": -0.004055923717289245,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.018307486016184
+          },
+          "9": {
+            "n": 152,
+            "mae": 2.2646442661346216
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.832284027442681
+          },
+          "20": {
+            "n": 134,
+            "mae": 7.360304462454748
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.22763267107454
+          },
+          "27": {
+            "n": 129,
+            "mae": 6.417456034713103
+          },
+          "30": {
+            "n": 126,
+            "mae": 14.848682406952186
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.64623574312608
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.595398934856034
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221369.535183,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221417.403644,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221473.086438,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 27655
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3845
+        },
+        "auditor": {
+          "calls": 9,
+          "tokens": 42190
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurement features, age, sex, and test_time will establish a baseline MAE for predicting total_UPDRS. This baseline captures the linear relationships between the features and target, serving as a reference for more complex models.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline using all available features provides a reference point for evaluating model performance. The data profile shows moderate correlations between several voice features and the target (e.g., PPE: 0.183, age: 0.402), suggesting linear relationships exist. Using standard scaling and median imputation ensures robust preprocessing for linear models. This baseline will help quantify the improvement potential of more complex models or feature selection strategies.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A gradient boosting model (hist_gradient_boosting) with default parameters will outperform the linear regression baseline by capturing non-linear relationships in the voice measurement features, potentially reducing MAE below 10.23.",
+          "model": "hist_gradient_boosting",
+          "parameters": {},
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the established linear regression baseline (MAE 10.23), I will now test a gradient boosting model to capture potential non-linear relationships in the voice measurement features. The hist_gradient_boosting model is well-suited for tabular data and can handle the correlated features effectively. Using the same preprocessing as the baseline ensures a fair comparison while allowing the model to leverage its inherent ability to capture complex patterns. This comparison will help determine if the non-linear relationships in the data can be exploited to improve prediction accuracy.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Creating ratio features from highly correlated voice measurement pairs (Jitter:RAP/Jitter:DDP, Shimmer:APQ3/Shimmer:APQ5, Shimmer:APQ11/Shimmer:DDA) will reduce multicollinearity and improve gradient boosting model performance by capturing relative relationships between measurements.",
+          "model": "hist_gradient_boosting",
+          "parameters": {},
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows high multicollinearity between various Jitter and Shimmer measurements (e.g., Jitter:RAP vs Jitter:DDP with correlation ~0.99, Shimmer:APQ3 vs Shimmer:APQ5 with correlation ~0.99). Creating ratio features can help reduce this multicollinearity by capturing relative relationships rather than absolute values. This experiment will test whether these engineered features improve gradient boosting performance compared to using all raw features. The gradient boosting model showed better performance than linear regression in the previous experiment, making it the appropriate choice for testing feature engineering.",
+          "source": "e002.a0.code.py",
+          "transforms": [
+            {
+              "inputs": [
+                "Jitter:RAP",
+                "Jitter:DDP"
+              ],
+              "op": "ratio",
+              "reason": "High correlation (~0.99) between these Jitter measurements suggests ratio may capture relative relationship better"
+            },
+            {
+              "inputs": [
+                "Shimmer:APQ3",
+                "Shimmer:APQ5"
+              ],
+              "op": "ratio",
+              "reason": "High correlation (~0.99) between these Shimmer measurements suggests ratio may capture relative relationship better"
+            },
+            {
+              "inputs": [
+                "Shimmer:APQ11",
+                "Shimmer:DDA"
+              ],
+              "op": "ratio",
+              "reason": "High correlation (~0.99) between these Shimmer measurements suggests ratio may capture relative relationship better"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 15.715843530912098,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 15.818209933267541,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.42642071931725,
+      "final_holdout": 7.975336451666481,
+      "auxiliary_metrics": {
+        "rmse": 9.315169813487572,
+        "r2": -0.04719761272106138,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.240527848491954
+          },
+          "9": {
+            "n": 152,
+            "mae": 3.4916458980162437
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.922981058204979
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.786138347041537
+          },
+          "26": {
+            "n": 130,
+            "mae": 7.489245824726322
+          },
+          "27": {
+            "n": 129,
+            "mae": 5.946415335568058
+          },
+          "30": {
+            "n": 126,
+            "mae": 15.657654114050326
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.833059580946067
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.90541081077053
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221587.6445317,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221633.6862593,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221684.5374873,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 16,
+          "tokens": 99717
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurement features, age, sex, and test_time can serve as a baseline predictor for total_UPDRS with an MAE around 10.0.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline using all available features to create a reference point for model performance. This will help evaluate the potential benefit of more complex models and feature engineering in subsequent experiments. The linear model with standard scaling and median imputation is a reasonable starting point for regression tasks.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 7,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated voice measurement features (Jitter, Shimmer, and their variants) while retaining the most predictive features (RPDE, DFA, PPE) will improve linear regression performance by reducing multicollinearity and overfitting.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows high correlation among Jitter and Shimmer variants (e.g., Jitter(%) with Jitter(Abs) r=0.99, Shimmer with Shimmer(dB) r=0.98). These redundant features can cause multicollinearity issues in linear models. Previous literature and feature importance analysis suggest that RPDE, DFA, and PPE are the most predictive voice features for Parkinson's assessment. By selecting only these key features plus demographic variables, we can reduce dimensionality while preserving predictive power and potentially improve model generalization.",
+          "source": "data-profile.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A gradient boosting model using the reduced feature set (age, sex, test_time, RPDE, DFA, PPE) will outperform linear regression by capturing non-linear relationships in the voice measurement features, achieving an MAE below 8.5.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the successful feature selection experiment (e002) which showed a slight improvement over the baseline linear model, I will now test a non-linear model to capture potential complex relationships in the data. Gradient boosting is well-suited for tabular data and can handle non-linear patterns that linear regression might miss. Using the same reduced feature set ensures a fair comparison and maintains the benefits of reduced multicollinearity. The parameters are chosen to balance performance and computational efficiency while avoiding overfitting. This experiment will determine whether the non-linear modeling approach provides meaningful improvement over the linear baseline.",
+          "source": "e002.card.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.272920752942172,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 14.98578377407034,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.272920752942172,
+      "final_holdout": 7.916006232961652,
+      "auxiliary_metrics": {
+        "rmse": 9.139283210100688,
+        "r2": -0.008025136066065475,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.444814626823415
+          },
+          "9": {
+            "n": 152,
+            "mae": 2.299823605189887
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.817946586622518
+          },
+          "20": {
+            "n": 134,
+            "mae": 7.3932336343194045
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.062752994945864
+          },
+          "27": {
+            "n": 129,
+            "mae": 7.389453955181083
+          },
+          "30": {
+            "n": 126,
+            "mae": 14.983166504333399
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.613384259906294
+          },
+          "40": {
+            "n": 142,
+            "mae": 9.932063396195165
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796223026.5924633,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796223091.5519557,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796223126.524212,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 20,
+          "tokens": 124373
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Using all voice measurement features plus age/sex/test_time yields a linear regression baseline MAE of ~11.0 for total_UPDRS prediction.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline with all available features to measure initial performance. The data shows strong correlations between jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984) and shimmer measurements (e.g., Shimmer with Shimmer(dB) at 0.993). This baseline will help quantify how much predictive value comes from the full feature set before testing feature ablation. The linear model with standard scaling and median imputation provides a simple, interpretable reference point.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "PPE",
+            "RPDE",
+            "Shimmer:APQ11",
+            "HNR",
+            "Jitter(%)",
+            "test_time",
+            "DFA"
+          ],
+          "hypothesis": "Selecting only the top 8 most predictive features (age, PPE, RPDE, Shimmer:APQ11, HNR, Jitter(%), test_time, DFA) will improve linear regression MAE compared to using all features.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The error analysis shows highest errors for specific age subgroups, suggesting age is critical. The data profile reveals strong feature correlations (especially among jitter/shimmer measures) indicating redundancy. By selecting only the top 8 features with strongest target associations (based on Pearson correlation), we can test if feature selection improves MAE while reducing dimensionality and potential noise. This controlled comparison will help determine if feature reduction benefits the linear model.",
+          "source": "task.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.264923422967545,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 2
+      },
+      "stop_reason": "planning_failure_limit",
+      "best_validation": 10.264923422967545,
+      "final_holdout": 8.009846365020355,
+      "auxiliary_metrics": {
+        "rmse": 9.3478416336059,
+        "r2": -0.05455633041929264,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.175633829114295
+          },
+          "9": {
+            "n": 152,
+            "mae": 1.9679646805929345
+          },
+          "14": {
+            "n": 136,
+            "mae": 8.054946587777659
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.979417751344214
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.47496290662542
+          },
+          "27": {
+            "n": 129,
+            "mae": 6.719120051488365
+          },
+          "30": {
+            "n": 126,
+            "mae": 15.333786139971073
+          },
+          "31": {
+            "n": 130,
+            "mae": 5.185093593824945
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.959754591925293
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796223167.8362176,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796223205.2687259,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 5,
+          "tokens": 36329
+        },
+        "executor": {
+          "calls": 2,
+          "tokens": 2489
+        },
+        "auditor": {
+          "calls": 6,
+          "tokens": 26946
+        }
+      },
+      "reproduction": true
+    }
+  ],
+  "C-full-operational": [
+    {
+      "run_id": "T4-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurements, age, sex, and test_time can predict total UPDRS with a baseline MAE of approximately 10.0.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establish a baseline linear regression model using all available features to predict total UPDRS. This will serve as a reference point for evaluating more complex models and feature selection strategies. The linear model with standard scaling and mean imputation provides a simple, interpretable baseline that captures linear relationships between features and the target variable.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 8,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Shimmer",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter and shimmer features while retaining the most predictive voice measurements will improve linear regression performance by reducing multicollinearity and overfitting.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The initial baseline used all 17 voice measurement features, but many jitter and shimmer parameters are highly correlated (e.g., Jitter:RAP, Jitter:PPQ5, Jitter:DDP are all measures of jitter variation, and similarly for shimmer). This creates multicollinearity which can degrade linear model performance. By selecting a representative subset - keeping Jitter(%) and Shimmer as the primary measures while removing the redundant derived metrics - we can reduce dimensionality and potentially improve generalization. The selected features represent the most commonly used and distinct voice measurement parameters that capture different aspects of vocal characteristics relevant to UPDRS prediction.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Shimmer",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A hist_gradient_boosting model can capture non-linear relationships in the voice measurement data and achieve better MAE performance than linear regression models, potentially reducing prediction error by leveraging gradient boosting's ability to model complex interactions between features.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on the previous experiments, linear regression models achieved MAE around 8.7-8.7. The data contains voice measurements that may have non-linear relationships with total UPDRS. Hist_gradient_boosting is a powerful ensemble method that can capture complex non-linear patterns and interactions between features. I'll use the same feature set as the best performing linear model (e002) to ensure a fair comparison, focusing on the most predictive variables while avoiding multicollinearity. The parameters are set to reasonable defaults that balance performance and computational efficiency.",
+          "source": "data-profile.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.306357189273658,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 14.810742559401026,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.306357189273658,
+      "final_holdout": 7.735746539243671,
+      "auxiliary_metrics": {
+        "rmse": 9.067663767557217,
+        "r2": 0.007711617882310562,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.143993724509983
+          },
+          "9": {
+            "n": 152,
+            "mae": 2.1108333264962504
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.721309227184112
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.828192065653006
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.362162849748634
+          },
+          "27": {
+            "n": 129,
+            "mae": 5.897772124570313
+          },
+          "30": {
+            "n": 126,
+            "mae": 14.931746586432457
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.83145051544689
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.44985271961216
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796216231.6950712,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796216269.0912883,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796216308.1034944,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 103405
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r1-multi",
+      "task_success": false,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter features (Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will maintain or improve MAE by reducing multicollinearity and model complexity.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows strong correlations among jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984). These high correlations can cause multicollinearity issues in linear models, potentially destabilizing coefficient estimates. By removing the most redundant jitter features while retaining Jitter(%) and Jitter(Abs) as primary representatives, we can test whether model performance improves through reduced dimensionality and better-conditioned feature matrix. This ablation approach controls for the principal variable of feature redundancy while maintaining core voice measurement information. The linear model with L2 regularization (alpha=1.0) provides a stable baseline to compare against.",
+          "source": "task.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "interrupted",
+          "value": null,
+          "failure": "workflow_error:ProviderFailure"
+        }
+      ],
+      "failure_types": {
+        "infrastructure": 1
+      },
+      "stop_reason": "workflow_error:ProviderFailure",
+      "best_validation": null,
+      "final_holdout": null,
+      "auxiliary_metrics": {},
+      "audit_decisions": [],
+      "role_usage": {
+        "planner": {
+          "calls": 1,
+          "tokens": 6062
+        },
+        "executor": {
+          "calls": 1,
+          "tokens": 1291
+        },
+        "auditor": {
+          "calls": 1,
+          "tokens": 9986
+        }
+      },
+      "reproduction": null
+    },
+    {
+      "run_id": "T4-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurement features can establish a baseline MAE for predicting total_UPDRS.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline with all features provides a reference point for subsequent experiments. The data shows high correlations among jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984) and shimmer measurements (e.g., Shimmer with Shimmer(dB) at 0.993), which may cause multicollinearity. This baseline will help quantify the impact of feature selection and model complexity in future comparisons. Standard scaling is appropriate for linear models, and median imputation handles any potential missing values robustly.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter features (Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will improve linear regression performance by reducing multicollinearity, while retaining the most informative jitter measurement (Jitter(%)).",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The baseline linear model (e001) used all features and achieved MAE 10.43. High correlation analysis shows jitter features are extremely correlated (Jitter(%) with Jitter:RAP 0.984, Jitter:PPQ5 0.968, Jitter:DDP 0.984). This multicollinearity can destabilize linear models. The error analysis shows highest errors occur in older age groups (71, 68, 57), suggesting age is important. By removing the most redundant jitter features while keeping Jitter(%), we can test if reducing multicollinearity improves performance. This controlled ablation maintains the same preprocessing and model type as e001 for direct comparison.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Using no scaling instead of standard scaling will test whether the linear regression model can perform adequately without feature normalization, potentially revealing inherent feature importance or stability.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "none"
+          },
+          "rationale": "The previous experiments (e001 and e002) established a linear regression baseline with standard scaling. This experiment will test the impact of removing scaling entirely to see if the model can perform adequately with raw feature values. The feature set matches e002 to maintain consistency while changing only the scaling method. This will help determine whether scaling is necessary for this particular dataset and feature set, or if the linear model can handle the raw values effectively.",
+          "source": "task.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.467667632333105,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 10.283155012609038,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.283155012609038,
+      "final_holdout": 7.8376426528920895,
+      "auxiliary_metrics": {
+        "rmse": 9.121271984525096,
+        "r2": -0.004055923717289245,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.018307486016184
+          },
+          "9": {
+            "n": 152,
+            "mae": 2.2646442661346216
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.832284027442681
+          },
+          "20": {
+            "n": 134,
+            "mae": 7.360304462454748
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.22763267107454
+          },
+          "27": {
+            "n": 129,
+            "mae": 6.417456034713103
+          },
+          "30": {
+            "n": 126,
+            "mae": 14.848682406952186
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.64623574312608
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.595398934856034
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221369.535183,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221417.403644,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221473.086438,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 27655
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3845
+        },
+        "auditor": {
+          "calls": 9,
+          "tokens": 42190
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurement features, age, sex, and test_time will establish a baseline MAE for predicting total_UPDRS. This baseline captures the linear relationships between the features and target, serving as a reference for more complex models.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline using all available features provides a reference point for evaluating model performance. The data profile shows moderate correlations between several voice features and the target (e.g., PPE: 0.183, age: 0.402), suggesting linear relationships exist. Using standard scaling and median imputation ensures robust preprocessing for linear models. This baseline will help quantify the improvement potential of more complex models or feature selection strategies.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A gradient boosting model (hist_gradient_boosting) with default parameters will outperform the linear regression baseline by capturing non-linear relationships in the voice measurement features, potentially reducing MAE below 10.23.",
+          "model": "hist_gradient_boosting",
+          "parameters": {},
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the established linear regression baseline (MAE 10.23), I will now test a gradient boosting model to capture potential non-linear relationships in the voice measurement features. The hist_gradient_boosting model is well-suited for tabular data and can handle the correlated features effectively. Using the same preprocessing as the baseline ensures a fair comparison while allowing the model to leverage its inherent ability to capture complex patterns. This comparison will help determine if the non-linear relationships in the data can be exploited to improve prediction accuracy.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Creating ratio features from highly correlated voice measurement pairs (Jitter:RAP/Jitter:DDP, Shimmer:APQ3/Shimmer:APQ5, Shimmer:APQ11/Shimmer:DDA) will reduce multicollinearity and improve gradient boosting model performance by capturing relative relationships between measurements.",
+          "model": "hist_gradient_boosting",
+          "parameters": {},
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows high multicollinearity between various Jitter and Shimmer measurements (e.g., Jitter:RAP vs Jitter:DDP with correlation ~0.99, Shimmer:APQ3 vs Shimmer:APQ5 with correlation ~0.99). Creating ratio features can help reduce this multicollinearity by capturing relative relationships rather than absolute values. This experiment will test whether these engineered features improve gradient boosting performance compared to using all raw features. The gradient boosting model showed better performance than linear regression in the previous experiment, making it the appropriate choice for testing feature engineering.",
+          "source": "e002.a0.code.py",
+          "transforms": [
+            {
+              "inputs": [
+                "Jitter:RAP",
+                "Jitter:DDP"
+              ],
+              "op": "ratio",
+              "reason": "High correlation (~0.99) between these Jitter measurements suggests ratio may capture relative relationship better"
+            },
+            {
+              "inputs": [
+                "Shimmer:APQ3",
+                "Shimmer:APQ5"
+              ],
+              "op": "ratio",
+              "reason": "High correlation (~0.99) between these Shimmer measurements suggests ratio may capture relative relationship better"
+            },
+            {
+              "inputs": [
+                "Shimmer:APQ11",
+                "Shimmer:DDA"
+              ],
+              "op": "ratio",
+              "reason": "High correlation (~0.99) between these Shimmer measurements suggests ratio may capture relative relationship better"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 15.715843530912098,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 15.818209933267541,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.42642071931725,
+      "final_holdout": 7.975336451666481,
+      "auxiliary_metrics": {
+        "rmse": 9.315169813487572,
+        "r2": -0.04719761272106138,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.240527848491954
+          },
+          "9": {
+            "n": 152,
+            "mae": 3.4916458980162437
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.922981058204979
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.786138347041537
+          },
+          "26": {
+            "n": 130,
+            "mae": 7.489245824726322
+          },
+          "27": {
+            "n": 129,
+            "mae": 5.946415335568058
+          },
+          "30": {
+            "n": 126,
+            "mae": 15.657654114050326
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.833059580946067
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.90541081077053
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796221587.6445317,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796221633.6862593,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796221684.5374873,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 16,
+          "tokens": 99717
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A linear regression model using all voice measurement features, age, sex, and test_time can serve as a baseline predictor for total_UPDRS with an MAE around 10.0.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline using all available features to create a reference point for model performance. This will help evaluate the potential benefit of more complex models and feature engineering in subsequent experiments. The linear model with standard scaling and median imputation is a reasonable starting point for regression tasks.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 7,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated voice measurement features (Jitter, Shimmer, and their variants) while retaining the most predictive features (RPDE, DFA, PPE) will improve linear regression performance by reducing multicollinearity and overfitting.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows high correlation among Jitter and Shimmer variants (e.g., Jitter(%) with Jitter(Abs) r=0.99, Shimmer with Shimmer(dB) r=0.98). These redundant features can cause multicollinearity issues in linear models. Previous literature and feature importance analysis suggest that RPDE, DFA, and PPE are the most predictive voice features for Parkinson's assessment. By selecting only these key features plus demographic variables, we can reduce dimensionality while preserving predictive power and potentially improve model generalization.",
+          "source": "data-profile.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "A gradient boosting model using the reduced feature set (age, sex, test_time, RPDE, DFA, PPE) will outperform linear regression by capturing non-linear relationships in the voice measurement features, achieving an MAE below 8.5.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the successful feature selection experiment (e002) which showed a slight improvement over the baseline linear model, I will now test a non-linear model to capture potential complex relationships in the data. Gradient boosting is well-suited for tabular data and can handle non-linear patterns that linear regression might miss. Using the same reduced feature set ensures a fair comparison and maintains the benefits of reduced multicollinearity. The parameters are chosen to balance performance and computational efficiency while avoiding overfitting. This experiment will determine whether the non-linear modeling approach provides meaningful improvement over the linear baseline.",
+          "source": "e002.card.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.272920752942172,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 14.98578377407034,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.272920752942172,
+      "final_holdout": 7.916006232961652,
+      "auxiliary_metrics": {
+        "rmse": 9.139283210100688,
+        "r2": -0.008025136066065475,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.444814626823415
+          },
+          "9": {
+            "n": 152,
+            "mae": 2.299823605189887
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.817946586622518
+          },
+          "20": {
+            "n": 134,
+            "mae": 7.3932336343194045
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.062752994945864
+          },
+          "27": {
+            "n": 129,
+            "mae": 7.389453955181083
+          },
+          "30": {
+            "n": 126,
+            "mae": 14.983166504333399
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.613384259906294
+          },
+          "40": {
+            "n": 142,
+            "mae": 9.932063396195165
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796223026.5924633,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796223091.5519557,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796223126.524212,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 20,
+          "tokens": 124373
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Jitter:RAP",
+            "Jitter:PPQ5",
+            "Jitter:DDP",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Using all voice measurement features plus age/sex/test_time yields a linear regression baseline MAE of ~11.0 for total_UPDRS prediction.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Establishing a linear regression baseline with all available features to measure initial performance. The data shows strong correlations between jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984) and shimmer measurements (e.g., Shimmer with Shimmer(dB) at 0.993). This baseline will help quantify how much predictive value comes from the full feature set before testing feature ablation. The linear model with standard scaling and median imputation provides a simple, interpretable reference point.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "PPE",
+            "RPDE",
+            "Shimmer:APQ11",
+            "HNR",
+            "Jitter(%)",
+            "test_time",
+            "DFA"
+          ],
+          "hypothesis": "Selecting only the top 8 most predictive features (age, PPE, RPDE, Shimmer:APQ11, HNR, Jitter(%), test_time, DFA) will improve linear regression MAE compared to using all features.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The error analysis shows highest errors for specific age subgroups, suggesting age is critical. The data profile reveals strong feature correlations (especially among jitter/shimmer measures) indicating redundancy. By selecting only the top 8 features with strongest target associations (based on Pearson correlation), we can test if feature selection improves MAE while reducing dimensionality and potential noise. This controlled comparison will help determine if feature reduction benefits the linear model.",
+          "source": "task.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.42642071931725,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 10.264923422967545,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 2
+      },
+      "stop_reason": "planning_failure_limit",
+      "best_validation": 10.264923422967545,
+      "final_holdout": 8.009846365020355,
+      "auxiliary_metrics": {
+        "rmse": 9.3478416336059,
+        "r2": -0.05455633041929264,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.175633829114295
+          },
+          "9": {
+            "n": 152,
+            "mae": 1.9679646805929345
+          },
+          "14": {
+            "n": 136,
+            "mae": 8.054946587777659
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.979417751344214
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.47496290662542
+          },
+          "27": {
+            "n": 129,
+            "mae": 6.719120051488365
+          },
+          "30": {
+            "n": 126,
+            "mae": 15.333786139971073
+          },
+          "31": {
+            "n": 130,
+            "mae": 5.185093593824945
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.959754591925293
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796223167.8362176,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796223205.2687259,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 5,
+          "tokens": 36329
+        },
+        "executor": {
+          "calls": 2,
+          "tokens": 2489
+        },
+        "auditor": {
+          "calls": 6,
+          "tokens": 26946
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T4-r1-multi-infra-replacement",
+      "task_success": false,
+      "experiment_cards": [],
+      "experiment_path": [],
+      "failure_types": {
+        "budget": 1
+      },
+      "stop_reason": "insufficient_input_and_output_headroom",
+      "best_validation": null,
+      "final_holdout": null,
+      "auxiliary_metrics": {},
+      "audit_decisions": [],
+      "role_usage": {},
+      "reproduction": null
+    },
+    {
+      "run_id": "T4-r1-multi-infra-replacement-corrected",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Removing highly correlated jitter features (Jitter(%), Jitter(Abs), Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will improve linear regression performance by reducing multicollinearity, as these features show strong pairwise correlations (>0.84) and may introduce noise rather than unique predictive signal.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows strong multicollinearity among jitter features (e.g., Jitter(%) correlates 0.984 with Jitter:RAP and 0.918 with Jitter(Abs)). Removing these highly correlated features should reduce variance inflation and improve model stability. This ablation test compares against a full-feature linear baseline to isolate the impact of multicollinearity. The remaining features include shimmer measures, NHR, HNR, RPDE, DFA, PPE, plus demographic variables (age, sex, test_time). Standard scaling is appropriate for linear models, and mean imputation handles any missing values (none observed in development data).",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "age",
+            "PPE",
+            "RPDE",
+            "Shimmer:APQ11",
+            "HNR"
+          ],
+          "hypothesis": "Using a gradient boosting model (hist_gradient_boosting) with only the top 5 most predictive features (age, PPE, RPDE, Shimmer:APQ11, HNR) will improve MAE compared to the linear regression baseline by capturing non-linear relationships and interactions, as error analysis showed highest errors in older age groups where non-linear effects may be more pronounced.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear regression (e001) achieved MAE 10.36 using 13 features. Error analysis revealed highest errors in older age groups (age 71: 26.39 MAE), suggesting non-linear relationships. The top 5 features (age, PPE, RPDE, Shimmer:APQ11, HNR) show the strongest target associations (Pearson >0.08) and include both demographic and voice measurement features. Gradient boosting can capture non-linear patterns and interactions that linear models miss, potentially improving performance especially for older subjects. Using only 5 features reduces dimensionality while focusing on the most informative predictors.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "hypothesis": "Creating a ratio feature between PPE (strongest individual predictor) and age will capture non-linear age-related effects and improve MAE, as error analysis showed highest errors in older age groups where the relationship between voice features and UPDRS may change.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the linear regression baseline (e001) and gradient boosting experiment (e002), I'm testing whether feature engineering can improve performance. The error analysis from both experiments consistently showed highest errors in older age groups (71, 68, 57 years). PPE has the strongest individual correlation with target (0.183) and may have different predictive power across age groups. Creating a PPE/age ratio could capture non-linear interactions and improve MAE. This maintains the linear model for direct comparison while adding a meaningful engineered feature. The ratio transform is justified by the observed age-related error patterns and the strong individual predictor status of PPE.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "PPE",
+                "age"
+              ],
+              "op": "ratio",
+              "reason": "To capture non-linear age-related effects and interactions between the strongest predictor (PPE) and age, addressing the highest error subgroup observed in previous experiments."
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 10.360437176681671,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 14.403562186051566,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 10.58682119385246,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 10.360437176681671,
+      "final_holdout": 7.731443728112887,
+      "auxiliary_metrics": {
+        "rmse": 9.10196167302207,
+        "r2": 0.00019087633506442714,
+        "holdout_subgroup_mae": {
+          "5": {
+            "n": 156,
+            "mae": 9.058659509960474
+          },
+          "9": {
+            "n": 152,
+            "mae": 1.9331028859034167
+          },
+          "14": {
+            "n": 136,
+            "mae": 7.757847691377519
+          },
+          "20": {
+            "n": 134,
+            "mae": 6.752983255142431
+          },
+          "26": {
+            "n": 130,
+            "mae": 8.345361113025453
+          },
+          "27": {
+            "n": 129,
+            "mae": 5.934544891544296
+          },
+          "30": {
+            "n": 126,
+            "mae": 15.147749774720666
+          },
+          "31": {
+            "n": 130,
+            "mae": 4.88776401920783
+          },
+          "40": {
+            "n": 142,
+            "mae": 10.471157816742876
+          }
+        }
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796228903.7622714,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796228943.7271178,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796228979.4206307,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 27980
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3944
+        },
+        "auditor": {
+          "calls": 6,
+          "tokens": 29833
+        }
+      },
+      "reproduction": true
+    }
+  ]
+}

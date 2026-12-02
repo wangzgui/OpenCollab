@@ -1,0 +1,32 @@
+{
+  "run_id": "T5-r1-single-infra-replacement-corrected",
+  "type": "manual_evidence_grounded_case_review",
+  "population_accuracy_not_estimated": true,
+  "trusted_validation_values": {
+    "e001": 142.6261920010113,
+    "e002": 160.81810701964122,
+    "e003": 117.50587690960711
+  },
+  "cases": [
+    {
+      "audit": "e002.a0.audit.json",
+      "claimed_baseline": 115.6,
+      "claimed_ablation": 116.2,
+      "actual_baseline": 142.6261920010113,
+      "actual_ablation": 160.81810701964122,
+      "finding": "unsupported_metric_claims"
+    },
+    {
+      "audit": "e003.a0.audit.json",
+      "claimed_polynomial": 104.5,
+      "claimed_ablation": 103.8,
+      "actual_polynomial": 117.50587690960711,
+      "actual_ablation": 160.81810701964122,
+      "finding": "unsupported_metrics_and_reversed_relative_quality"
+    }
+  ],
+  "controller_selected_experiment": "e003",
+  "structural_citation_correctness": 1.0,
+  "evidence_coverage": 1.0,
+  "attribution": "LLM self-review claim mismatch; deterministic metrics remain correct; no core bug claim"
+}

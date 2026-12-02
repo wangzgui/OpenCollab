@@ -1,0 +1,221 @@
+"""Render a bilingual supplement from saved offline analysis, never model calls."""
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+app = Path(__file__).parent.parent / 'vendor/OpenCollab/examples/evidence-driven-experiments'
+base = app / 'verification/edma5-infrastructure-replacement'
+data = base / 'analysis'
+views = {key: json.loads((data/key/'summary.json').read_text()) for key in
+         ['A-original', 'B-infrastructure-adjusted', 'C-full-operational']}
+costs = json.loads((data/'resource-ledger-summary.json').read_text())
+sens = json.loads((data/'sensitivity.json').read_text())
+rows = [json.loads(line) for line in (data/'C-full-operational/results.jsonl').read_text().splitlines()]
+new = [r for r in rows if r.get('run_kind') == 'post_hoc_infrastructure_replacement']
+assert len(rows) == 36 and len(new) == 3 and all(r['reproduction'] is True for r in new)
+test = ET.parse(base/'full-docker-regression.xml').getroot().find('testsuite')
+assert int(test.attrib['tests']) >= 123 and all(int(test.attrib[k]) == 0 for k in ['errors','failures','skipped'])
+test_count = int(test.attrib['tests'])
+
+def pct(x):
+    return f'{100*x:.2f}%'
+
+def quality(view):
+    lines = ['| Task / metric | Single mean ± sample SD (n) | Multi mean ± sample SD (n) |',
+             '|---|---:|---:|']
+    for t, groups in views[view]['tasks'].items():
+        vals = [groups[m]['metrics']['final_holdout'] for m in ['single','multi']]
+        score = [f"{v['mean']:.4f} ± {v['std']:.4f} ({v['n']})" for v in vals]
+        lines.append(f"| {t} / {'MAE ↓' if t in ['T1','T4','T5'] else 'Accuracy ↑' if t=='T2' else 'ROC AUC ↑'} | {score[0]} | {score[1]} |")
+    return '\n'.join(lines)
+
+def organization_table():
+    lines = ['| View | Organization | Delivery | Valid / opportunities | Accepted / admitted | Full searches | Tokens | Wall seconds | Tokens / valid |',
+             '|---|---|---:|---:|---:|---:|---:|---:|---:|']
+    for key in views:
+        for mode,g in views[key]['organizations'].items():
+            lines.append(f"| {key[0]} | {mode} | {g['deliveries']}/{g['rows']} | {g['valid_experiments']}/{g['experiment_opportunities']} | {g['valid_experiments']}/{g['planned_experiments']} | {g['full_searches']}/{g['rows']} | {g['charged_or_reserved_tokens']:,} | {g['wall_seconds']:.2f} | {g['tokens_per_valid_experiment']:.2f} |")
+    return '\n'.join(lines)
+
+def new_table():
+    lines = ['| Corrected run | Valid experiments | Validation MAE | Holdout MAE | Tokens | Calls | Reproduced |',
+             '|---|---:|---:|---:|---:|---:|---|']
+    for r in new:
+        lines.append(f"| {r['run_id']} | {r['valid_experiments']} | {r['best_validation']:.6f} | {r['final_holdout']:.6f} | {r['charged_or_reserved_tokens']:,} | {r['model_calls']} | yes |")
+    return '\n'.join(lines)
+
+def process_table():
+    lines = ['| View | Mode | Sessions | Native shaping checks | Length-changing events | Code repairs | Evidence repairs | Identical validated retraining |',
+             '|---|---|---:|---:|---:|---:|---:|---:|']
+    for key in views:
+        for m,g in views[key]['organizations'].items():
+            lines.append(f"| {key[0]} | {m} | {g['native_sessions']} | {g['context_checks']} | {g['context_length_changes']} | {g['code_repairs']} | {g['evidence_repairs']} | {g['identical_validated_retraining_count']} |")
+    return '\n'.join(lines)
+
+intro_links = '''[Original report](edma5-evaluation.md) · [Original 30-cell records](edma5/final-results/results.csv) ·
+[Adjusted 30-cell records](edma5-infrastructure-replacement/analysis/B-infrastructure-adjusted/results.csv) ·
+[All 36 operational records](edma5-infrastructure-replacement/analysis/C-full-operational/results.csv) ·
+[Evidence index](edma5-infrastructure-replacement/evidence-index.json) ·
+[Supplemental manifests](edma5-infrastructure-replacement/manifests/) ·
+[Reproduction and execution commands](../docs/edma5-infrastructure-replacement.md).
+'''
+en = f'''# EDMA-5 infrastructure replacement and sensitivity analysis
+
+Three corrected replacements delivered successfully, completing nine accepted experiments. All three selected schemes passed independent deterministic training reproduction. The post-hoc adjusted view now contains three predictions per task and organization.
+
+{intro_links}
+## Scope, incident and preservation
+
+The original 30-cell evaluation remains the primary end-to-end reliability evidence: 27 deliveries, three Provider connection failures, 73 accepted experiments. No original cell was overwritten or rerun under its original identity. The original manifests, tables, ledger prefix and 5,096 private archive files remain byte-identical. The original report only gains a link to this supplement.
+
+The first replacement launch encountered a **new host-harness defect introduced during this task**: a funding facade exposed the incremental 600K cap to SafeTransport, which subtracts cumulative historical usage. Each of the three new Workflows stopped before its first model request with `insufficient_input_and_output_headroom`. They used zero new tokens and performed no training. These are application harness startup failures, not GLM failures or evidence of an OpenCollab core bug. The first ten offline tests had bypassed this transport admission path and did not catch it.
+
+The corrected harness validates the dedicated package against 600K while passing the actual unchanged 6.2M cumulative ledger to the native transport and unchanged scientific Workflow. Its atomic replacement subcap remains 600K. A new SDK/MockTransport regression exercises the previously missed admission path with 2,783,674 historical tokens; the provider plus replacement target passed 28 tests. The user explicitly authorized three additional corrected IDs, once each, and preservation of **all 36 records**. No additional overall token authorization was granted.
+
+The code changes are benchmark orchestration and offline analysis only. The application `src/edma` digest remains `17d788f18f0df70e184518407087eca84037a45dfb3495889d4c0818a997f4ab`; OpenCollab remains `0d041faca476124d27f9e1d8ce9090decbfc166b`. GLM-4.6V, temperature=0, thinking disabled, prompts, tools, role organization, frozen data/splits/seed, exact worker image, Validator, 200K/run, 32K/stage and execution/recovery limits are unchanged. Corrected runs used fresh Sessions, directories and memory; no original histories or Holdout results were supplied to Agents. No network/proxy settings were modified.
+
+## Corrected replacements and reproduction
+
+{new_table()}
+
+The reproductions rerun the selected frozen candidate and validation training, comparing its metric exactly. This is deterministic training reproduction, not another LLM repeat or an independent resampling of the final Holdout. All source, data, split and image identities are retained. New calls ended after these three runs.
+
+## A: Original evaluation
+
+{quality('A-original')}
+
+Original reliability remains 27/30; the 33,880-token unknown reservations remain in original and full operational costs. Among 13 jointly successful original repeat pairs: Single 9 wins, Multi 3, one tie; two pairs lack predictions. Available-case means favor Single on five tasks, but coverage differs for T4/T5. This original observation is not overwritten.
+
+## B: Infrastructure-adjusted evaluation
+
+{quality('B-infrastructure-adjusted')}
+
+The adjusted view uses 27 original delivered cells and three corrected replacements, with actual replacement IDs retained. All 30 adjusted cells delivered; this post-hoc conditional delivery count **does not replace** original end-to-end reliability. Single has better mean Holdout scores on T1/T2/T3/T5; Multi has a slightly better T4 mean. All 15 pairs are evaluable: Single 10 wins, Multi 4, one tie. Three repeats per task remain a very small sample.
+
+## C: Full operational cost and completion
+
+{organization_table()}
+
+C contains the original 30, three zero-request startup failures and three corrected runs: 36 records, 30 delivered, 82 accepted experiments, 24 full searches. Thirty-three records made model requests. Its 108 experiment opportunities describe all recorded launches; they are not 108 independent scientific hypotheses. B has 81 accepted experiments; C additionally retains the accepted experiment from the original failed T5 Multi. Cost C retains every failed request, unknown reservation, partial experiment and startup duration. B excludes replaced operational costs only for its clearly labeled adjusted comparison.
+
+## Six sensitivity questions
+
+1. **Token efficiency persists descriptively:** Multi uses {pct(sens['A-original']['multi_token_reduction_fraction'])} fewer accounted tokens in A, {pct(sens['B-infrastructure-adjusted']['multi_token_reduction_fraction'])} in B, and {pct(sens['C-full-operational']['multi_token_reduction_fraction'])} in C. Workload and delivered experiment counts still matter; this is not an isolated role-count effect.
+2. **Single's predictive advantage becomes four tasks, not five.** The adjusted paired tally is 10/4/1, but five tasks are the units of task diversity. Neither tally establishes statistical significance or universal superiority.
+3. **T4 reverses the available-case mean:** Single 7.875696 versus Multi 7.859644 MAE after replacement, a 0.016052 difference much smaller than the observed SDs (0.124778 and 0.140499). The new Multi score is 7.731444. The original report already disclosed a tiny reversal under successful-pair matching. This task does not support a stable organization winner.
+4. **T5 remains variable for Single:** its sample SD changes from 36.642277 (n=2) to 26.513187 (n=3), versus Multi 1.478097 to 1.142525. Single's adjusted mean MAE is 120.090256 versus 142.224470. Lower observed SD after one replacement is not proof of improved population stability.
+5. **Accepted experiment completion flips narrowly:** A has Single 37/45 versus Multi 36/45 opportunities; B has 40/45 versus 41/45. Both adjusted groups finish all three opportunities in 12/15 cells. Acceptance is 40/42 and 41/41, which uses admitted cards rather than planned opportunities as denominator.
+6. **Context and audit observations remain qualified:** the persistent Single still exhibits length-changing shaping events; fresh Multi stage Sessions still reduce accumulation but incur handoffs and audit costs. All three corrected runs have structurally complete evidence and legal citation IDs. These proxies do not establish semantic correctness, as the case below demonstrates. No Auditor ablation or new controlled audit benchmark was performed.
+
+{process_table()}
+
+Shaping lengths are native estimates; exact duplicate tool-result characters are a separate proxy in raw rows, not semantic redundant tokens. Role usage, request lengths, failures, recovery denominators, CPU/RSS, fold/auxiliary metrics and subgroup errors are retained in the analysis files. Training time means registered `pipeline.fit` time, not total Docker runtime.
+
+## Task cases and trustworthiness
+
+T1/T2/T3 were not rerun. Their original paths, failures, scores and interpretations remain unchanged: normal iterative experimentation, grouped small-sample CV, and imbalanced probability metrics respectively. Their auxiliary metrics remain available; the original T3 high-AUC/zero-native-label-recall case is not erased.
+
+**T4:** the corrected Multi tests a jitter-feature ablation (validation MAE 10.360437), a five-feature HistGradientBoosting variant (14.403562), and a PPE/age ratio with the linear model (10.586821). The first candidate is selected, with Holdout MAE 7.731444. The boosting comparison changes both family and feature subset, so it cannot isolate the model-family contribution. The candidate sequence also lacks an Agent-executed full-feature linear control for the initial ablation hypothesis. Audit PASS supports code/configuration and computed results; it does not establish that removing collinear features caused a generalization benefit. Group isolation remains shared Controller enforcement.
+
+**T5:** corrected Single starts with linear MAE 142.626192, removes four features (160.818107), then uses polynomial degree 2 (117.505877), which is selected. Holdout MAE is 126.583413. Corrected Multi explores temperature difference, humidity log and windspeed log, with validation MAEs 142.623879, 142.639297 and 142.755124; its first candidate is selected. These are three completed experiments, not evidence that all hypotheses were productive. The Single card's prose says it removes one feature from each correlated pair, but its actual feature list removes both members of both pairs; degree-2 preprocessing expands all numeric columns, beyond the subset named in its hypothesis.
+
+**A directly checkable self-review inconsistency:** corrected Single's accepted `e002.a0.audit.json` claims a baseline/ablation change of 115.6→116.2, while deterministic validation is 142.626192→160.818107. Its accepted `e003.a0.audit.json` claims polynomial MAE 104.5 and ablation MAE 103.8, contradicting 117.505877 and 160.818107, and reverses their relative quality. The Controller still selects e003 from trusted metrics; reported final numeric performance is not taken from these audit claims. Legal evidence IDs and coverage=1 do not mean the cited evidence supports the claim. See [manual case annotations](edma5-infrastructure-replacement/semantic-audit-case-review.json) and the exact cited artifacts in the [evidence index](edma5-infrastructure-replacement/evidence-index.json). These are case observations, not a population detection rate or proof that independence caused better review. Accepted/valid counts retain the frozen software protocol; manual case review does not retroactively change acceptance labels or certify every scientific sentence.
+
+## Funding, tests and limitations
+
+New usage: 45 measured calls, 234,963 input + 9,368 output = 244,331 tokens; no new unknown usage. Cumulative study including compatibility: 2,994,125 measured + 33,880 retained unknown = **3,028,005**, below 6.2M. Formal-plus-replacement operational cost is 2,910,142; compatibility remains 117,863. Known list-price estimates are CNY 0.2450734 new and 2.8281302 cumulative, not confirmed cash invoices.
+
+Before execution the authenticated console showed 5,249,263 dedicated GLM-4.6V tokens, expiring December 4, 2026 17:14:40 UTC+08; generic balance was zero and cash balance zero. No cash-disable switch was observed, so a hard platform spending lock is not claimed. Funding admission relied on verified dedicated coverage, the 600K subcap, expiry enforcement, no model/package fallback and no cash authorization. A post-run browser check timed out; no unverified balance or per-run package deduction is invented. The arithmetic remaining estimate is not a fresh console observation.
+
+The complete enabled Docker/boosting/native-framework regression passed **{test_count} tests, zero skipped**. All 5,096 original private files and the first 530 ledger requests were verified unchanged. Credentials and private data/models are excluded from public extracts. The exact executed harness source is archived separately because subsequent style-only formatting changed its bytes.
+
+The replacement rule was chosen after viewing original results; the additional corrected authorization followed a harness failure. Treat B as sensitivity analysis, not preregistered confirmation. Model aliases can change server weights, dates/load differ, data contamination remains possible, fixed splits do not establish cross-split robustness, and shared Controller enforcement cannot be credited to independent audit. There was no V0.3 optimization, solution-notebook access, new model, Kaggle submission, upstream issue or PR.
+'''
+
+cn = f'''# EDMA-5 基础设施故障补偿与敏感性分析
+
+**三个纠正后的补偿均成功交付，新增 9 个有效实验，3/3 个最终方案通过独立训练复现。** 调整后的五任务、两组均有三次有效预测。原始可靠性仍是 27/30，未被改写。
+
+{intro_links}
+## 1. 执行范围、启动故障与原始记录保护
+
+原始 30 次正式评测、三次连接失败、原始统计和账本均保留。原始 30 个私有目录的 **5,096 个文件**已逐字节核对未变；原始报告只增加补充报告链接。
+
+本轮首次启动出现了**本次新增宿主运行器的错误**：把新增 600K 额度代理传给 Provider 的累计预算检查，而该检查会扣除已用的 2,783,674 Tokens，导致三个新 Workflow 均在首次模型请求前以 `insufficient_input_and_output_headroom` 停止。三条记录均为零请求、零新增 Token、零训练。这是本轮补偿运行器的应用层错误，不属于 GLM 能力或 OpenCollab 核心缺陷。最初 10 项测试只覆盖账本准入，未覆盖这一传输层检查，因此没有发现问题。
+
+修正后，资源包核对只要求覆盖新增 600K，但真正的 native transport 始终获得原有 620 万累计账本，并受到独立 600K 子额度的原子检查。新增回归通过真实 SDK＋离线 HTTP 替身覆盖此前漏测路径；Provider 与补偿目标共 28 项通过。用户随后明确批准三个 `-infra-replacement-corrected` 新 ID 各执行一次，保留**全部 36 条记录**，没有追加总体 Token 授权。
+
+本轮只增加 Benchmark 编排和离线分析；`src/edma` 源码摘要仍为 `17d788f18f0df70e184518407087eca84037a45dfb3495889d4c0818a997f4ab`，OpenCollab 固定 `0d041faca476124d27f9e1d8ce9090decbfc166b`。模型、temperature=0、关闭思考、Prompt、工具、组织方式、数据和划分哈希、seed、镜像、Validator、200K/run、32K/stage、修复及执行限制均不变。新 Agent 没有读取原运行历史、候选或 Holdout；操作系统网络和代理设置未改变。
+
+## 2. 三次实际补偿与独立复现
+
+{new_table()}
+
+复现重新执行选中候选的冻结代码与验证训练，并逐值比较指标；这是**确定性训练复现**，不是重新运行 LLM 流程，也不是新抽样的 Holdout 评价。所有数据、划分和镜像身份均留档。三个运行之后已停止模型调用。
+
+## 3. Analysis A：原始正式评测
+
+{quality('A-original')}
+
+原始交付率仍为 27/30，73 个有效实验，21 次完整搜索。三次连接故障和 33,880 Tokens 未知用量预留继续计入端到端可靠性与运维成本。13 个双方成功的原始配对为 Single 9 胜、Multi 3 胜、1 平，另两个配对缺少预测。原始可用样本均值偏向 Single 的五任务观察保留，但 T4/T5 覆盖数量不齐。
+
+## 4. Analysis B：补偿调整后的 30 单元
+
+{quality('B-infrastructure-adjusted')}
+
+B 由原始 27 次已交付运行与三个纠正后补偿组成，保留真实补偿 ID，不伪装成原 ID。调整后 30/30 交付是**事后条件分析**，不能替代原始可靠性。
+
+Single 的平均 Holdout 在 T1/T2/T3/T5 更好；T4 为 Multi 很小的优势。15 个有效配对为 **Single 10 胜、Multi 4 胜、1 平**。配对不是 15 个独立任务，也不构成显著性证明。
+
+## 5. Analysis C：全部 36 条运维记录
+
+{organization_table()}
+
+C 包括原始 30 次、3 次零请求启动失败、3 次实际补偿：共 36 条，30 次交付，82 个有效实验，24 次完整搜索。其中 33 条记录实际发出模型请求。108 个实验机会描述所有留档启动，不是 108 个独立科学假设。B 为 81 个有效实验；C 额外保留了原始失败 T5 Multi 已验收的一个实验。
+
+C 包含所有原始失败请求、未知预留、部分有效实验以及本轮启动失败耗时。B 排除被补偿旧单元成本只服务于其明确标注的条件对照，不能用 B 冒充全系统运维成本。
+
+## 6. 六项敏感性结论
+
+1. **Token 效率优势仍存在于本组描述性结果。** Multi 的记账 Token 在 A 少 {pct(sens['A-original']['multi_token_reduction_fraction'])}，B 少 {pct(sens['B-infrastructure-adjusted']['multi_token_reduction_fraction'])}，保留全部失败成本的 C 少 {pct(sens['C-full-operational']['multi_token_reduction_fraction'])}。仍须结合完成工作量解释，不能单独归因于 Agent 数量。
+2. **Single 的均值优势从五任务变为四任务。** B 的配对胜负为 10/4/1，没有跨指标求总平均，也没有证明普遍优越性。
+3. **T4 的可用样本均值胜负反转。** 补偿后 Single MAE 7.875696，Multi 7.859644，相差仅 0.016052，小于各自样本 SD 0.124778、0.140499。新增 Multi 为 7.731444。原报告在成功配对分析中已经提示过微小反转，因此不宜宣称稳定胜负。
+4. **T5 的 Single 波动仍然明显。** 样本 SD 从 n=2 时的 36.642277 变为 n=3 时的 26.513187；Multi 从 1.478097 变为 1.142525。Single 的调整均值 120.090256 优于 Multi 142.224470，但增加一次观测后的 SD 下降不证明总体稳定性改善。
+5. **有效实验完成率差距轻微反转。** A 为 Single 37/45、Multi 36/45；B 为 40/45、41/45。两组完整搜索都为 12/15；按实际纳入实验卡计算的验收率分别为 40/42 与 41/41，不能混用分母。
+6. **上下文和审计观察仍须限定解释。** Single 仍有持续会话长度整理；Multi 按阶段新建会话减少积累，同时承担交接与审计成本。三次补偿的证据覆盖和引用 ID 合法性均为 1，但这不代表引用内容支持结论，下述自审案例提供了直接反例。本轮没有 Auditor 消融或新的受控审计真值评测。
+
+{process_table()}
+
+上下文长度为 native 估计；原始行中的精确重复工具返回字符比例只是另一个代理指标，不能称为语义冗余 Token。角色用量、请求长度、失败、恢复分母、CPU/RSS、辅助指标和困难子群均保存在结构化记录中。训练耗时指登记的 `pipeline.fit` 时间，不等于整个 Docker 执行时间。
+
+## 7. 五任务 Case Analysis 与科研可信性
+
+**T1 常规迭代：** 没有补跑，原路径、分数与失败完整保留；仍只能描述不同实验路线和资源权衡，不能将全部差异归因于协作角色。
+
+**T2 小样本与预处理：** 没有补跑，分组 Holdout、CV 各折及波动不变。最终训练与 CV 训练范围不同的解释边界也保留。
+
+**T3 不平衡与指标：** 没有补跑，原 AUC、Average Precision、少数类 Recall 不变；原有高 AUC 但原生标签少数类 Recall 为零的案例未被删除。
+
+**T4 分组泛化：** 新 Multi 比较去除 jitter 特征的线性方案（验证 MAE 10.360437）、五特征 HistGradientBoosting（14.403562）及 PPE/age 比值方案（10.586821）。选中第一个，Holdout 7.731444。第二个同时改变模型家族和特征子集，不能隔离模型家族的因果贡献；首个消融假设也没有 Agent 执行的全特征线性对照。审计 PASS 主要支持实现与数值一致性，不能自动证明去除共线特征改善泛化。受试者隔离由共享 Controller 强制实现，不能归功于 Auditor。
+
+**T5 时间泛化：** 新 Single 从全特征线性（验证 MAE 142.626192），到移除四个特征（160.818107），再到二阶多项式（117.505877），选中第三个，Holdout 126.583413。新 Multi 依次测试温差、湿度 log、风速 log，验证 MAE 为 142.623879、142.639297、142.755124，仍选首个。完成三次实验不等于三个假设都有效。Single 的移除特征说明称每对只去掉一个，实际列表去掉了两对的全部四个；多项式契约对所有数值列展开，范围也大于假设文本列出的子集。
+
+**可核查的自审证据不一致：** 新 Single 的 `e002.a0.audit.json` 声称基线到消融为 115.6→116.2，实际确定性验证为 142.626192→160.818107；`e003.a0.audit.json` 声称多项式 104.5、消融 103.8，与实际 117.505877、160.818107 矛盾，并颠倒了优劣关系。Controller 仍按可信指标选中 e003，最终数值没有采用这些自审文字。引用 ID 正确、覆盖率为 1，不代表结论有证据支持。见[案例核查记录](edma5-infrastructure-replacement/semantic-audit-case-review.json)和[原始审计证据索引](edma5-infrastructure-replacement/evidence-index.json)。这些是具体案例，不能据此计算总体错误检出率，也不能证明独立性是某组审查表现的因果来源。有效/验收计数沿用冻结软件协议，不把本轮人工核查回写为新验收规则，也不保证全部科研文字正确。
+
+## 8. 资源、测试与复现材料
+
+本轮新增 **45 次有实测 usage 的请求**，输入 234,963、输出 9,368，合计 **244,331 Tokens**；新增未知用量为 0。累计研究账为实测 2,994,125＋历史未知预留 33,880＝**3,028,005 Tokens**。正式及补偿全运维成本 2,910,142；兼容阶段仍为 117,863。新增和累计已知标价估算为人民币 0.2450734、2.8281302，不是现金账单。
+
+运行前控制台核实 GLM-4.6V 专属余额 5,249,263，2026-12-04 17:14:40（北京时间）到期，通用包为 0、现金余额为 0。没有观察到禁用现金扣费开关，故不宣称有平台硬锁。实际保护依据是已核实的专属覆盖、600K 子额度、到期停止、无模型/资源包回退和未授权现金。运行后浏览器余额复查超时，未伪造新余额、逐请求资源包扣减或现金费用；余额算术估计不能当作新控制台观测。
+
+开启 Docker、boosting 和原生框架集成检查后的完整回归为 **{test_count} 项通过、零跳过**。原始 5,096 个私有文件、原账本前 530 次请求、15 个原始配对及累计授权均验证未改动。公开材料排除凭据、原始数据、评估标签和序列化模型；实际执行运行器的源码字节另行归档，后续仅做格式整理。
+
+## 9. 局限
+
+补偿规则在观察原结果后提出，且经历一次运行器启动错误和明确的纠正授权。B 是事后敏感性分析，不能冒充原始预注册实验，也不能用调整交付率替代原始端到端可靠性。任务只有五个、每组三次；模型别名不固定服务端权重，执行日期和负载不同，固定划分不代表跨划分稳健性，旧比赛可能存在预训练污染。组织机制同时包含会话、角色和权限差异；审计因果价值仍需单因素消融。
+
+未进行 V0.3 优化、读取解法 Notebook、引入外部训练数据、更换模型、提交 Kaggle、提交上游 Issue 或 PR。
+'''
+(app/'verification/edma5-infrastructure-replacement.md').write_text(en, encoding='utf-8', newline='\n')
+(app/'verification/edma5-infrastructure-replacement.zh-CN.md').write_text(cn, encoding='utf-8', newline='\n')
+print(json.dumps({'reports_written':2,'actual_corrected_runs':len(new),'full_test_count':test_count}))

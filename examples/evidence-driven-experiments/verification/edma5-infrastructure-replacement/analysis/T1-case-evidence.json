@@ -1,0 +1,2894 @@
+{
+  "A-original": [
+    {
+      "run_id": "T1-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A linear regression model using all available features will provide a reasonable baseline MAE for blueberry yield prediction.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all features to establish a reference MAE. The data profile shows strong correlations between fruitset, fruitmass, and seeds with the target yield (Pearson correlations >0.82), suggesting these will be important predictors. I'm using standard scaling and mean imputation as preprocessing, with default alpha=1.0 for regularization. This baseline will help evaluate the impact of subsequent feature selection or model changes.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A gradient boosting model (CatBoost) will outperform the linear regression baseline by capturing non-linear relationships and interactions between features, potentially reducing MAE below 0.0995.",
+          "model": "catboost",
+          "parameters": {},
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the linear regression baseline (MAE 0.0995), I want to test if a more sophisticated gradient boosting model can capture non-linear patterns in the data. CatBoost is particularly well-suited for tabular data and can handle feature interactions automatically. Using the same feature set allows for a direct comparison of model complexity benefits. The data shows correlations between temperature features and between fruit measurements, suggesting potential non-linear relationships that linear models might miss.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays"
+          ],
+          "hypothesis": "A reduced feature set excluding highly correlated variables (temperature ranges and fruit measurements) will improve CatBoost performance by reducing multicollinearity and overfitting, potentially achieving MAE below 0.0995.",
+          "model": "catboost",
+          "parameters": {},
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile reveals high multicollinearity: temperature range features (Max/Min/Average of Upper/Lower TRange) show strong correlations (0.85-0.99), and fruit measurements (fruitset, fruitmass, seeds) are highly correlated (0.85-0.99). These redundant features can cause overfitting and instability. By selecting only the most informative features (clonesize, pollinators, and rainfall), I can reduce dimensionality while preserving predictive power. This experiment tests whether feature selection improves model generalization compared to using all 15 features.",
+          "source": "data-profile.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 375.16213378601554,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 828.1143986743032,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 375.16213378601554,
+      "final_holdout": 360.2936096143098,
+      "auxiliary_metrics": {
+        "rmse": 565.325054093186,
+        "r2": 0.8182001709083222
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796194161.4341953,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796194202.1908867,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796194238.3398488,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 90871
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r1-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear regression performance by reducing multicollinearity, as these features show near-perfect correlations (>0.998) and weak individual associations with yield (|pearson| < 0.03).",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows extremely high correlations (>0.998) among all six temperature range features, indicating severe multicollinearity. Linear models are sensitive to this, which can destabilize coefficient estimates and hurt generalization. These temperature features also have very weak individual associations with yield (|pearson| < 0.03), suggesting they contribute little unique information. By removing them, we test whether reducing multicollinearity improves MAE. This ablation experiment controls for feature count by keeping the same number of remaining features as the baseline.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Switching from linear regression to HistGradientBoosting on the same feature set (excluding highly correlated temperature features) will improve performance by capturing non-linear relationships and interactions, as the error analysis shows residual patterns suggesting linear model limitations.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear regression (e001) excluded highly correlated temperature features but retained other agronomic and fruit measurements. Error analysis showed higher residuals for specific clonesize, RainingDays, and temperature levels, suggesting linear limitations. The data profile reveals strong non-linear potential in fruitset/fruitmass/seeds (high target correlations >0.82) and interactions. HistGradientBoosting can capture these non-linear patterns better than linear regression, potentially reducing MAE. Using the same features and preprocessing isolates the model effect.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Adding interaction features between fruit characteristics (fruitset, fruitmass, seeds) and bee pollinator variables (honeybee, bumbles, andrena, osmia) will improve HistGradientBoosting performance by capturing non-linear relationships that the model might miss with main effects alone.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the successful e002 experiment (MAE 370.59) that used HistGradientBoosting on the reduced feature set, I observe that fruitset, fruitmass, and seeds have very strong correlations with yield (0.885, 0.827, 0.869 respectively), while bee pollinators show moderate associations. The error analysis shows subgroup errors for clonesize and RainingDays, suggesting room for improvement. Adding interaction terms between these key fruit characteristics and bee variables could capture important biological relationships (e.g., how pollinator abundance affects fruit development) that might be missed by the main effects model. This controlled experiment tests whether explicit interaction features can further improve performance beyond what the gradient boosting model can learn from main effects alone.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "fruitset",
+                "honeybee"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between fruit set and honeybee pollination"
+            },
+            {
+              "inputs": [
+                "fruitset",
+                "bumbles"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between fruit set and bumblebee pollination"
+            },
+            {
+              "inputs": [
+                "fruitmass",
+                "andrena"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between fruit mass and andrena bee pollination"
+            },
+            {
+              "inputs": [
+                "seeds",
+                "osmia"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between seed count and osmia bee pollination"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.27882284865206,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 370.58714482640397,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 371.85596108022537,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 370.58714482640397,
+      "final_holdout": 356.00188218782085,
+      "auxiliary_metrics": {
+        "rmse": 561.378042612766,
+        "r2": 0.8207299050508838
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796214690.8976912,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796214732.9030645,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796214772.1240802,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 20751
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3869
+        },
+        "auditor": {
+          "calls": 7,
+          "tokens": 33525
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Linear regression using all features can predict blueberry yield with reasonable accuracy, establishing a baseline MAE.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all available features to measure predictive performance before testing more complex models. The baseline will help quantify how well simple linear relationships capture yield variation and provide a reference point for subsequent experiments. The data shows strong correlations between fruit characteristics (fruitset, fruitmass, seeds) and yield (Pearson >0.82), suggesting linear models may capture meaningful patterns. I'll use standard scaling and median imputation as preprocessing, with alpha=1.0 for L2 regularization. This experiment will establish the minimum performance threshold for more sophisticated models to improve upon.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will reduce multicollinearity and potentially improve linear regression performance by simplifying the model while retaining predictive power from other agronomic variables.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The initial linear model (e001) used all features and achieved MAE 387.51. High correlations exist among temperature features (e.g., MaxOfUpperTRange with AverageOfUpperTRange: 0.9998, MaxOfUpperTRange with MinOfLowerTRange: 0.9998). These strong correlations can cause multicollinearity, potentially destabilizing coefficient estimates. The error analysis showed highest errors for clonesize (20.0) and RainingDays (3.77), suggesting temperature features may not be the primary drivers of error. By removing the six highly correlated temperature features, we test whether a simpler model with remaining agronomic variables (clonesize, pollinators, rainfall, and fruit measurements) can maintain or improve performance. This ablation controls for feature redundancy while focusing on variables with stronger target associations (fruitset: 0.885, fruitmass: 0.827, seeds: 0.869).",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Creating interaction terms between clonesize and the strong fruit variables (fruitset, fruitmass, seeds) will capture important agronomic relationships that linear models miss, potentially improving prediction accuracy by addressing non-linear effects observed in high-error subgroups.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on error analysis showing high errors in clonesize subgroups and strong correlations between fruit variables and yield, I hypothesize that interaction terms between clonesize and fruit variables will capture non-linear agronomic relationships. The previous experiments (e001, e002) established linear baselines with and without temperature features. This experiment adds interaction terms to the feature set from e002 (which removed highly correlated temperature features) to test if these engineered features improve MAE. The interaction terms will be created as ratio features: clonesize_fruitset, clonesize_fruitmass, and clonesize_seeds, which represent how the effect of clonesize on yield might depend on fruit development metrics.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "clonesize",
+                "fruitset"
+              ],
+              "op": "ratio",
+              "reason": "Capture interaction between planting density and fruit set percentage"
+            },
+            {
+              "inputs": [
+                "clonesize",
+                "fruitmass"
+              ],
+              "op": "ratio",
+              "reason": "Capture interaction between planting density and average fruit mass"
+            },
+            {
+              "inputs": [
+                "clonesize",
+                "seeds"
+              ],
+              "op": "ratio",
+              "reason": "Capture interaction between planting density and seed count per fruit"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 387.27882284865206,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 386.0753270890822,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 386.0753270890822,
+      "final_holdout": 371.3005377675008,
+      "auxiliary_metrics": {
+        "rmse": 577.231877385555,
+        "r2": 0.8104614218813594
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220122.4269538,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220175.4101396,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220255.5583243,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 29265
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3856
+        },
+        "auditor": {
+          "calls": 9,
+          "tokens": 46756
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A linear regression model using all available features will provide a reasonable baseline MAE for blueberry yield prediction. This baseline will help quantify the potential improvement from more sophisticated models or feature selection.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all 15 available features to create a reference point for future experiments. The data profile shows strong correlations between fruit-related features (fruitset, fruitmass, seeds) and the target yield, as well as some correlation with clonesize and pollinator variables. This baseline will help quantify how much improvement can be achieved with more complex models or feature engineering. The linear model with standard scaling and mean imputation (though no missing values are present) provides a simple, interpretable starting point.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A gradient boosting model (LightGBM) with all features will outperform the linear regression baseline by capturing non-linear relationships and interactions between agronomic variables, potentially reducing MAE below 387.5.",
+          "model": "lightgbm",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the linear regression baseline (MAE 387.5), I will test LightGBM as it's known for handling tabular data effectively and capturing complex patterns. The high correlations observed in the data profile (e.g., temperature ranges >0.998, fruit measurements 0.928-0.937) suggest potential non-linear relationships that gradient boosting could leverage. Using the same preprocessing as the baseline ensures fair comparison.",
+          "source": "e001.a0.validation.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "AverageOfUpperTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset"
+          ],
+          "hypothesis": "Feature selection to reduce multicollinearity will improve model performance by creating a more stable feature set. I will select a subset of features that show lower correlation with each other while maintaining predictive power: clonesize, honeybee, bumbles, andrena, osmia, AverageOfUpperTRange, AverageOfLowerTRange, RainingDays, AverageRainingDays, and fruitset. This reduces the redundancy from highly correlated temperature range features (>0.998 correlation) and fruit measurements (0.928-0.937 correlation) while preserving the most informative predictors. The LightGBM model performed best in the previous experiment (MAE 0.096), so I'll use it again to isolate the effect of feature selection.",
+          "model": "lightgbm",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows problematic multicollinearity: temperature range features have near-perfect correlations (>0.998) and fruit measurements show high correlations (0.928-0.937). This can destabilize models and reduce generalization. By selecting a subset of features that maintain predictive power while reducing redundancy, I aim to create a more stable feature set. The LightGBM model performed best in the previous experiment (MAE 0.096), so I'll use it again to isolate the effect of feature selection. This controlled comparison will test whether reducing multicollinearity through feature selection improves performance beyond the baseline LightGBM model. I'm selecting features that show moderate correlations with yield and lower inter-feature correlations.",
+          "source": "e002.a0.validation.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 369.4808665672874,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 404.0061936307524,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 1
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 369.4808665672874,
+      "final_holdout": 352.19603449336404,
+      "auxiliary_metrics": {
+        "rmse": 558.787526092193,
+        "r2": 0.8223805953168644
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220362.3992872,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220396.581537,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220466.3682141,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 19,
+          "tokens": 105102
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A linear regression model using all available features will provide a baseline MAE for blueberry yield prediction.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all features to create a reference point for future experiments. The data profile shows strong correlations between fruitset, fruitmass, and seeds with the target yield (Pearson coefficients 0.885, 0.827, and 0.869 respectively), suggesting these will be important predictors. I'm using standard scaling and mean imputation as preprocessing, with default alpha=1.0 for L2 regularization. This baseline will help quantify the improvement from more complex models or feature selection in subsequent experiments.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A hist_gradient_boosting model using only the three most predictive fruit measurements (fruitset, fruitmass, seeds) will outperform the linear regression baseline by capturing non-linear relationships in the data.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows strong correlations between fruit measurements (fruitset, fruitmass, seeds) and yield (r=0.96, 0.93, 0.93 respectively). The linear baseline used all features and achieved MAE 378.5. By focusing on these three highly predictive features and using a gradient boosting model, I expect to capture non-linear relationships that linear regression cannot, potentially improving performance. This controlled experiment isolates the effect of model complexity and feature selection.",
+          "source": "e001.a0.execution.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Adding agronomic features (clonesize, honeybee, bumbles, andrena, osmia) to the hist_gradient_boosting model will further improve yield prediction beyond the fruit measurements alone, by capturing environmental and pollinator effects that influence fruit development.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The second experiment showed that hist_gradient_boosting with just fruit measurements (fruitset, fruitmass, seeds) achieved MAE 0.097, significantly better than the linear baseline (MAE 0.127). This third experiment tests whether adding agronomic features (clonesize, honeybee, bumbles, andrena, osmia) can capture additional environmental and pollinator effects that influence fruit development and yield. These features represent important agricultural factors that could provide complementary information to the fruit measurements. By comparing this experiment to e002, we can determine if the additional agronomic features provide meaningful predictive value beyond the core fruit measurements.",
+          "source": "e002.a0.execution.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 370.4883359929897,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 372.5979041192651,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 370.4883359929897,
+      "final_holdout": 352.7490415330213,
+      "auxiliary_metrics": {
+        "rmse": 563.9371778117425,
+        "r2": 0.8190917144573859
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222129.2649426,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222162.5371385,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222200.9454858,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 91205
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear model performance by reducing multicollinearity.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows extremely high correlations (0.998-1.0) among all six temperature range features. These strong inter-correlations can cause multicollinearity in linear models, potentially destabilizing coefficient estimates and harming generalization. By removing these redundant temperature features while retaining other agronomic variables (pollinators, rainfall, and fruit measurements), we can test whether a simpler feature set improves MAE. This ablation experiment controls for feature redundancy while keeping the model type constant.",
+          "source": "task.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.27882284865206,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 2
+      },
+      "stop_reason": "planning_failure_limit",
+      "best_validation": 387.27882284865206,
+      "final_holdout": 371.15553994263075,
+      "auxiliary_metrics": {
+        "rmse": 577.4665145867812,
+        "r2": 0.8103073006623394
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222265.3140423,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 8,
+          "tokens": 53919
+        },
+        "executor": {
+          "calls": 1,
+          "tokens": 1187
+        },
+        "auditor": {
+          "calls": 3,
+          "tokens": 12859
+        }
+      },
+      "reproduction": true
+    }
+  ],
+  "B-infrastructure-adjusted": [
+    {
+      "run_id": "T1-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A linear regression model using all available features will provide a reasonable baseline MAE for blueberry yield prediction.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all features to establish a reference MAE. The data profile shows strong correlations between fruitset, fruitmass, and seeds with the target yield (Pearson correlations >0.82), suggesting these will be important predictors. I'm using standard scaling and mean imputation as preprocessing, with default alpha=1.0 for regularization. This baseline will help evaluate the impact of subsequent feature selection or model changes.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A gradient boosting model (CatBoost) will outperform the linear regression baseline by capturing non-linear relationships and interactions between features, potentially reducing MAE below 0.0995.",
+          "model": "catboost",
+          "parameters": {},
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the linear regression baseline (MAE 0.0995), I want to test if a more sophisticated gradient boosting model can capture non-linear patterns in the data. CatBoost is particularly well-suited for tabular data and can handle feature interactions automatically. Using the same feature set allows for a direct comparison of model complexity benefits. The data shows correlations between temperature features and between fruit measurements, suggesting potential non-linear relationships that linear models might miss.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays"
+          ],
+          "hypothesis": "A reduced feature set excluding highly correlated variables (temperature ranges and fruit measurements) will improve CatBoost performance by reducing multicollinearity and overfitting, potentially achieving MAE below 0.0995.",
+          "model": "catboost",
+          "parameters": {},
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile reveals high multicollinearity: temperature range features (Max/Min/Average of Upper/Lower TRange) show strong correlations (0.85-0.99), and fruit measurements (fruitset, fruitmass, seeds) are highly correlated (0.85-0.99). These redundant features can cause overfitting and instability. By selecting only the most informative features (clonesize, pollinators, and rainfall), I can reduce dimensionality while preserving predictive power. This experiment tests whether feature selection improves model generalization compared to using all 15 features.",
+          "source": "data-profile.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 375.16213378601554,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 828.1143986743032,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 375.16213378601554,
+      "final_holdout": 360.2936096143098,
+      "auxiliary_metrics": {
+        "rmse": 565.325054093186,
+        "r2": 0.8182001709083222
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796194161.4341953,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796194202.1908867,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796194238.3398488,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 90871
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r1-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear regression performance by reducing multicollinearity, as these features show near-perfect correlations (>0.998) and weak individual associations with yield (|pearson| < 0.03).",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows extremely high correlations (>0.998) among all six temperature range features, indicating severe multicollinearity. Linear models are sensitive to this, which can destabilize coefficient estimates and hurt generalization. These temperature features also have very weak individual associations with yield (|pearson| < 0.03), suggesting they contribute little unique information. By removing them, we test whether reducing multicollinearity improves MAE. This ablation experiment controls for feature count by keeping the same number of remaining features as the baseline.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Switching from linear regression to HistGradientBoosting on the same feature set (excluding highly correlated temperature features) will improve performance by capturing non-linear relationships and interactions, as the error analysis shows residual patterns suggesting linear model limitations.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear regression (e001) excluded highly correlated temperature features but retained other agronomic and fruit measurements. Error analysis showed higher residuals for specific clonesize, RainingDays, and temperature levels, suggesting linear limitations. The data profile reveals strong non-linear potential in fruitset/fruitmass/seeds (high target correlations >0.82) and interactions. HistGradientBoosting can capture these non-linear patterns better than linear regression, potentially reducing MAE. Using the same features and preprocessing isolates the model effect.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Adding interaction features between fruit characteristics (fruitset, fruitmass, seeds) and bee pollinator variables (honeybee, bumbles, andrena, osmia) will improve HistGradientBoosting performance by capturing non-linear relationships that the model might miss with main effects alone.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the successful e002 experiment (MAE 370.59) that used HistGradientBoosting on the reduced feature set, I observe that fruitset, fruitmass, and seeds have very strong correlations with yield (0.885, 0.827, 0.869 respectively), while bee pollinators show moderate associations. The error analysis shows subgroup errors for clonesize and RainingDays, suggesting room for improvement. Adding interaction terms between these key fruit characteristics and bee variables could capture important biological relationships (e.g., how pollinator abundance affects fruit development) that might be missed by the main effects model. This controlled experiment tests whether explicit interaction features can further improve performance beyond what the gradient boosting model can learn from main effects alone.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "fruitset",
+                "honeybee"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between fruit set and honeybee pollination"
+            },
+            {
+              "inputs": [
+                "fruitset",
+                "bumbles"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between fruit set and bumblebee pollination"
+            },
+            {
+              "inputs": [
+                "fruitmass",
+                "andrena"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between fruit mass and andrena bee pollination"
+            },
+            {
+              "inputs": [
+                "seeds",
+                "osmia"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between seed count and osmia bee pollination"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.27882284865206,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 370.58714482640397,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 371.85596108022537,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 370.58714482640397,
+      "final_holdout": 356.00188218782085,
+      "auxiliary_metrics": {
+        "rmse": 561.378042612766,
+        "r2": 0.8207299050508838
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796214690.8976912,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796214732.9030645,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796214772.1240802,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 20751
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3869
+        },
+        "auditor": {
+          "calls": 7,
+          "tokens": 33525
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Linear regression using all features can predict blueberry yield with reasonable accuracy, establishing a baseline MAE.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all available features to measure predictive performance before testing more complex models. The baseline will help quantify how well simple linear relationships capture yield variation and provide a reference point for subsequent experiments. The data shows strong correlations between fruit characteristics (fruitset, fruitmass, seeds) and yield (Pearson >0.82), suggesting linear models may capture meaningful patterns. I'll use standard scaling and median imputation as preprocessing, with alpha=1.0 for L2 regularization. This experiment will establish the minimum performance threshold for more sophisticated models to improve upon.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will reduce multicollinearity and potentially improve linear regression performance by simplifying the model while retaining predictive power from other agronomic variables.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The initial linear model (e001) used all features and achieved MAE 387.51. High correlations exist among temperature features (e.g., MaxOfUpperTRange with AverageOfUpperTRange: 0.9998, MaxOfUpperTRange with MinOfLowerTRange: 0.9998). These strong correlations can cause multicollinearity, potentially destabilizing coefficient estimates. The error analysis showed highest errors for clonesize (20.0) and RainingDays (3.77), suggesting temperature features may not be the primary drivers of error. By removing the six highly correlated temperature features, we test whether a simpler model with remaining agronomic variables (clonesize, pollinators, rainfall, and fruit measurements) can maintain or improve performance. This ablation controls for feature redundancy while focusing on variables with stronger target associations (fruitset: 0.885, fruitmass: 0.827, seeds: 0.869).",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Creating interaction terms between clonesize and the strong fruit variables (fruitset, fruitmass, seeds) will capture important agronomic relationships that linear models miss, potentially improving prediction accuracy by addressing non-linear effects observed in high-error subgroups.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on error analysis showing high errors in clonesize subgroups and strong correlations between fruit variables and yield, I hypothesize that interaction terms between clonesize and fruit variables will capture non-linear agronomic relationships. The previous experiments (e001, e002) established linear baselines with and without temperature features. This experiment adds interaction terms to the feature set from e002 (which removed highly correlated temperature features) to test if these engineered features improve MAE. The interaction terms will be created as ratio features: clonesize_fruitset, clonesize_fruitmass, and clonesize_seeds, which represent how the effect of clonesize on yield might depend on fruit development metrics.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "clonesize",
+                "fruitset"
+              ],
+              "op": "ratio",
+              "reason": "Capture interaction between planting density and fruit set percentage"
+            },
+            {
+              "inputs": [
+                "clonesize",
+                "fruitmass"
+              ],
+              "op": "ratio",
+              "reason": "Capture interaction between planting density and average fruit mass"
+            },
+            {
+              "inputs": [
+                "clonesize",
+                "seeds"
+              ],
+              "op": "ratio",
+              "reason": "Capture interaction between planting density and seed count per fruit"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 387.27882284865206,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 386.0753270890822,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 386.0753270890822,
+      "final_holdout": 371.3005377675008,
+      "auxiliary_metrics": {
+        "rmse": 577.231877385555,
+        "r2": 0.8104614218813594
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220122.4269538,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220175.4101396,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220255.5583243,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 29265
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3856
+        },
+        "auditor": {
+          "calls": 9,
+          "tokens": 46756
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A linear regression model using all available features will provide a reasonable baseline MAE for blueberry yield prediction. This baseline will help quantify the potential improvement from more sophisticated models or feature selection.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all 15 available features to create a reference point for future experiments. The data profile shows strong correlations between fruit-related features (fruitset, fruitmass, seeds) and the target yield, as well as some correlation with clonesize and pollinator variables. This baseline will help quantify how much improvement can be achieved with more complex models or feature engineering. The linear model with standard scaling and mean imputation (though no missing values are present) provides a simple, interpretable starting point.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A gradient boosting model (LightGBM) with all features will outperform the linear regression baseline by capturing non-linear relationships and interactions between agronomic variables, potentially reducing MAE below 387.5.",
+          "model": "lightgbm",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the linear regression baseline (MAE 387.5), I will test LightGBM as it's known for handling tabular data effectively and capturing complex patterns. The high correlations observed in the data profile (e.g., temperature ranges >0.998, fruit measurements 0.928-0.937) suggest potential non-linear relationships that gradient boosting could leverage. Using the same preprocessing as the baseline ensures fair comparison.",
+          "source": "e001.a0.validation.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "AverageOfUpperTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset"
+          ],
+          "hypothesis": "Feature selection to reduce multicollinearity will improve model performance by creating a more stable feature set. I will select a subset of features that show lower correlation with each other while maintaining predictive power: clonesize, honeybee, bumbles, andrena, osmia, AverageOfUpperTRange, AverageOfLowerTRange, RainingDays, AverageRainingDays, and fruitset. This reduces the redundancy from highly correlated temperature range features (>0.998 correlation) and fruit measurements (0.928-0.937 correlation) while preserving the most informative predictors. The LightGBM model performed best in the previous experiment (MAE 0.096), so I'll use it again to isolate the effect of feature selection.",
+          "model": "lightgbm",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows problematic multicollinearity: temperature range features have near-perfect correlations (>0.998) and fruit measurements show high correlations (0.928-0.937). This can destabilize models and reduce generalization. By selecting a subset of features that maintain predictive power while reducing redundancy, I aim to create a more stable feature set. The LightGBM model performed best in the previous experiment (MAE 0.096), so I'll use it again to isolate the effect of feature selection. This controlled comparison will test whether reducing multicollinearity through feature selection improves performance beyond the baseline LightGBM model. I'm selecting features that show moderate correlations with yield and lower inter-feature correlations.",
+          "source": "e002.a0.validation.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 369.4808665672874,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 404.0061936307524,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 1
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 369.4808665672874,
+      "final_holdout": 352.19603449336404,
+      "auxiliary_metrics": {
+        "rmse": 558.787526092193,
+        "r2": 0.8223805953168644
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220362.3992872,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220396.581537,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220466.3682141,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 19,
+          "tokens": 105102
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A linear regression model using all available features will provide a baseline MAE for blueberry yield prediction.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all features to create a reference point for future experiments. The data profile shows strong correlations between fruitset, fruitmass, and seeds with the target yield (Pearson coefficients 0.885, 0.827, and 0.869 respectively), suggesting these will be important predictors. I'm using standard scaling and mean imputation as preprocessing, with default alpha=1.0 for L2 regularization. This baseline will help quantify the improvement from more complex models or feature selection in subsequent experiments.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A hist_gradient_boosting model using only the three most predictive fruit measurements (fruitset, fruitmass, seeds) will outperform the linear regression baseline by capturing non-linear relationships in the data.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows strong correlations between fruit measurements (fruitset, fruitmass, seeds) and yield (r=0.96, 0.93, 0.93 respectively). The linear baseline used all features and achieved MAE 378.5. By focusing on these three highly predictive features and using a gradient boosting model, I expect to capture non-linear relationships that linear regression cannot, potentially improving performance. This controlled experiment isolates the effect of model complexity and feature selection.",
+          "source": "e001.a0.execution.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Adding agronomic features (clonesize, honeybee, bumbles, andrena, osmia) to the hist_gradient_boosting model will further improve yield prediction beyond the fruit measurements alone, by capturing environmental and pollinator effects that influence fruit development.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The second experiment showed that hist_gradient_boosting with just fruit measurements (fruitset, fruitmass, seeds) achieved MAE 0.097, significantly better than the linear baseline (MAE 0.127). This third experiment tests whether adding agronomic features (clonesize, honeybee, bumbles, andrena, osmia) can capture additional environmental and pollinator effects that influence fruit development and yield. These features represent important agricultural factors that could provide complementary information to the fruit measurements. By comparing this experiment to e002, we can determine if the additional agronomic features provide meaningful predictive value beyond the core fruit measurements.",
+          "source": "e002.a0.execution.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 370.4883359929897,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 372.5979041192651,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 370.4883359929897,
+      "final_holdout": 352.7490415330213,
+      "auxiliary_metrics": {
+        "rmse": 563.9371778117425,
+        "r2": 0.8190917144573859
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222129.2649426,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222162.5371385,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222200.9454858,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 91205
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear model performance by reducing multicollinearity.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows extremely high correlations (0.998-1.0) among all six temperature range features. These strong inter-correlations can cause multicollinearity in linear models, potentially destabilizing coefficient estimates and harming generalization. By removing these redundant temperature features while retaining other agronomic variables (pollinators, rainfall, and fruit measurements), we can test whether a simpler feature set improves MAE. This ablation experiment controls for feature redundancy while keeping the model type constant.",
+          "source": "task.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.27882284865206,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 2
+      },
+      "stop_reason": "planning_failure_limit",
+      "best_validation": 387.27882284865206,
+      "final_holdout": 371.15553994263075,
+      "auxiliary_metrics": {
+        "rmse": 577.4665145867812,
+        "r2": 0.8103073006623394
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222265.3140423,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 8,
+          "tokens": 53919
+        },
+        "executor": {
+          "calls": 1,
+          "tokens": 1187
+        },
+        "auditor": {
+          "calls": 3,
+          "tokens": 12859
+        }
+      },
+      "reproduction": true
+    }
+  ],
+  "C-full-operational": [
+    {
+      "run_id": "T1-r1-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A linear regression model using all available features will provide a reasonable baseline MAE for blueberry yield prediction.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all features to establish a reference MAE. The data profile shows strong correlations between fruitset, fruitmass, and seeds with the target yield (Pearson correlations >0.82), suggesting these will be important predictors. I'm using standard scaling and mean imputation as preprocessing, with default alpha=1.0 for regularization. This baseline will help evaluate the impact of subsequent feature selection or model changes.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A gradient boosting model (CatBoost) will outperform the linear regression baseline by capturing non-linear relationships and interactions between features, potentially reducing MAE below 0.0995.",
+          "model": "catboost",
+          "parameters": {},
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the linear regression baseline (MAE 0.0995), I want to test if a more sophisticated gradient boosting model can capture non-linear patterns in the data. CatBoost is particularly well-suited for tabular data and can handle feature interactions automatically. Using the same feature set allows for a direct comparison of model complexity benefits. The data shows correlations between temperature features and between fruit measurements, suggesting potential non-linear relationships that linear models might miss.",
+          "source": "e001.a0.code.py"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays"
+          ],
+          "hypothesis": "A reduced feature set excluding highly correlated variables (temperature ranges and fruit measurements) will improve CatBoost performance by reducing multicollinearity and overfitting, potentially achieving MAE below 0.0995.",
+          "model": "catboost",
+          "parameters": {},
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile reveals high multicollinearity: temperature range features (Max/Min/Average of Upper/Lower TRange) show strong correlations (0.85-0.99), and fruit measurements (fruitset, fruitmass, seeds) are highly correlated (0.85-0.99). These redundant features can cause overfitting and instability. By selecting only the most informative features (clonesize, pollinators, and rainfall), I can reduce dimensionality while preserving predictive power. This experiment tests whether feature selection improves model generalization compared to using all 15 features.",
+          "source": "data-profile.json",
+          "transforms": []
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 375.16213378601554,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 828.1143986743032,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 375.16213378601554,
+      "final_holdout": 360.2936096143098,
+      "auxiliary_metrics": {
+        "rmse": 565.325054093186,
+        "r2": 0.8182001709083222
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796194161.4341953,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796194202.1908867,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796194238.3398488,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 90871
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r1-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear regression performance by reducing multicollinearity, as these features show near-perfect correlations (>0.998) and weak individual associations with yield (|pearson| < 0.03).",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data shows extremely high correlations (>0.998) among all six temperature range features, indicating severe multicollinearity. Linear models are sensitive to this, which can destabilize coefficient estimates and hurt generalization. These temperature features also have very weak individual associations with yield (|pearson| < 0.03), suggesting they contribute little unique information. By removing them, we test whether reducing multicollinearity improves MAE. This ablation experiment controls for feature count by keeping the same number of remaining features as the baseline.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 120,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Switching from linear regression to HistGradientBoosting on the same feature set (excluding highly correlated temperature features) will improve performance by capturing non-linear relationships and interactions, as the error analysis shows residual patterns suggesting linear model limitations.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The previous linear regression (e001) excluded highly correlated temperature features but retained other agronomic and fruit measurements. Error analysis showed higher residuals for specific clonesize, RainingDays, and temperature levels, suggesting linear limitations. The data profile reveals strong non-linear potential in fruitset/fruitmass/seeds (high target correlations >0.82) and interactions. HistGradientBoosting can capture these non-linear patterns better than linear regression, potentially reducing MAE. Using the same features and preprocessing isolates the model effect.",
+          "source": "task.json",
+          "transforms": []
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Adding interaction features between fruit characteristics (fruitset, fruitmass, seeds) and bee pollinator variables (honeybee, bumbles, andrena, osmia) will improve HistGradientBoosting performance by capturing non-linear relationships that the model might miss with main effects alone.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the successful e002 experiment (MAE 370.59) that used HistGradientBoosting on the reduced feature set, I observe that fruitset, fruitmass, and seeds have very strong correlations with yield (0.885, 0.827, 0.869 respectively), while bee pollinators show moderate associations. The error analysis shows subgroup errors for clonesize and RainingDays, suggesting room for improvement. Adding interaction terms between these key fruit characteristics and bee variables could capture important biological relationships (e.g., how pollinator abundance affects fruit development) that might be missed by the main effects model. This controlled experiment tests whether explicit interaction features can further improve performance beyond what the gradient boosting model can learn from main effects alone.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "fruitset",
+                "honeybee"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between fruit set and honeybee pollination"
+            },
+            {
+              "inputs": [
+                "fruitset",
+                "bumbles"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between fruit set and bumblebee pollination"
+            },
+            {
+              "inputs": [
+                "fruitmass",
+                "andrena"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between fruit mass and andrena bee pollination"
+            },
+            {
+              "inputs": [
+                "seeds",
+                "osmia"
+              ],
+              "op": "product",
+              "reason": "Capture interaction between seed count and osmia bee pollination"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.27882284865206,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 370.58714482640397,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 371.85596108022537,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 370.58714482640397,
+      "final_holdout": 356.00188218782085,
+      "auxiliary_metrics": {
+        "rmse": 561.378042612766,
+        "r2": 0.8207299050508838
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796214690.8976912,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796214732.9030645,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796214772.1240802,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 3,
+          "tokens": 20751
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3869
+        },
+        "auditor": {
+          "calls": 7,
+          "tokens": 33525
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r2-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Linear regression using all features can predict blueberry yield with reasonable accuracy, establishing a baseline MAE.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all available features to measure predictive performance before testing more complex models. The baseline will help quantify how well simple linear relationships capture yield variation and provide a reference point for subsequent experiments. The data shows strong correlations between fruit characteristics (fruitset, fruitmass, seeds) and yield (Pearson >0.82), suggesting linear models may capture meaningful patterns. I'll use standard scaling and median imputation as preprocessing, with alpha=1.0 for L2 regularization. This experiment will establish the minimum performance threshold for more sophisticated models to improve upon.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will reduce multicollinearity and potentially improve linear regression performance by simplifying the model while retaining predictive power from other agronomic variables.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The initial linear model (e001) used all features and achieved MAE 387.51. High correlations exist among temperature features (e.g., MaxOfUpperTRange with AverageOfUpperTRange: 0.9998, MaxOfUpperTRange with MinOfLowerTRange: 0.9998). These strong correlations can cause multicollinearity, potentially destabilizing coefficient estimates. The error analysis showed highest errors for clonesize (20.0) and RainingDays (3.77), suggesting temperature features may not be the primary drivers of error. By removing the six highly correlated temperature features, we test whether a simpler model with remaining agronomic variables (clonesize, pollinators, rainfall, and fruit measurements) can maintain or improve performance. This ablation controls for feature redundancy while focusing on variables with stronger target associations (fruitset: 0.885, fruitmass: 0.827, seeds: 0.869).",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Creating interaction terms between clonesize and the strong fruit variables (fruitset, fruitmass, seeds) will capture important agronomic relationships that linear models miss, potentially improving prediction accuracy by addressing non-linear effects observed in high-error subgroups.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Based on error analysis showing high errors in clonesize subgroups and strong correlations between fruit variables and yield, I hypothesize that interaction terms between clonesize and fruit variables will capture non-linear agronomic relationships. The previous experiments (e001, e002) established linear baselines with and without temperature features. This experiment adds interaction terms to the feature set from e002 (which removed highly correlated temperature features) to test if these engineered features improve MAE. The interaction terms will be created as ratio features: clonesize_fruitset, clonesize_fruitmass, and clonesize_seeds, which represent how the effect of clonesize on yield might depend on fruit development metrics.",
+          "source": "task.json",
+          "transforms": [
+            {
+              "inputs": [
+                "clonesize",
+                "fruitset"
+              ],
+              "op": "ratio",
+              "reason": "Capture interaction between planting density and fruit set percentage"
+            },
+            {
+              "inputs": [
+                "clonesize",
+                "fruitmass"
+              ],
+              "op": "ratio",
+              "reason": "Capture interaction between planting density and average fruit mass"
+            },
+            {
+              "inputs": [
+                "clonesize",
+                "seeds"
+              ],
+              "op": "ratio",
+              "reason": "Capture interaction between planting density and seed count per fruit"
+            }
+          ]
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 387.27882284865206,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 386.0753270890822,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 386.0753270890822,
+      "final_holdout": 371.3005377675008,
+      "auxiliary_metrics": {
+        "rmse": 577.231877385555,
+        "r2": 0.8104614218813594
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220122.4269538,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220175.4101396,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220255.5583243,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 4,
+          "tokens": 29265
+        },
+        "executor": {
+          "calls": 3,
+          "tokens": 3856
+        },
+        "auditor": {
+          "calls": 9,
+          "tokens": 46756
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r2-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A linear regression model using all available features will provide a reasonable baseline MAE for blueberry yield prediction. This baseline will help quantify the potential improvement from more sophisticated models or feature selection.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all 15 available features to create a reference point for future experiments. The data profile shows strong correlations between fruit-related features (fruitset, fruitmass, seeds) and the target yield, as well as some correlation with clonesize and pollinator variables. This baseline will help quantify how much improvement can be achieved with more complex models or feature engineering. The linear model with standard scaling and mean imputation (though no missing values are present) provides a simple, interpretable starting point.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A gradient boosting model (LightGBM) with all features will outperform the linear regression baseline by capturing non-linear relationships and interactions between agronomic variables, potentially reducing MAE below 387.5.",
+          "model": "lightgbm",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "Building on the linear regression baseline (MAE 387.5), I will test LightGBM as it's known for handling tabular data effectively and capturing complex patterns. The high correlations observed in the data profile (e.g., temperature ranges >0.998, fruit measurements 0.928-0.937) suggest potential non-linear relationships that gradient boosting could leverage. Using the same preprocessing as the baseline ensures fair comparison.",
+          "source": "e001.a0.validation.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "AverageOfUpperTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset"
+          ],
+          "hypothesis": "Feature selection to reduce multicollinearity will improve model performance by creating a more stable feature set. I will select a subset of features that show lower correlation with each other while maintaining predictive power: clonesize, honeybee, bumbles, andrena, osmia, AverageOfUpperTRange, AverageOfLowerTRange, RainingDays, AverageRainingDays, and fruitset. This reduces the redundancy from highly correlated temperature range features (>0.998 correlation) and fruit measurements (0.928-0.937 correlation) while preserving the most informative predictors. The LightGBM model performed best in the previous experiment (MAE 0.096), so I'll use it again to isolate the effect of feature selection.",
+          "model": "lightgbm",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "n_estimators": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows problematic multicollinearity: temperature range features have near-perfect correlations (>0.998) and fruit measurements show high correlations (0.928-0.937). This can destabilize models and reduce generalization. By selecting a subset of features that maintain predictive power while reducing redundancy, I aim to create a more stable feature set. The LightGBM model performed best in the previous experiment (MAE 0.096), so I'll use it again to isolate the effect of feature selection. This controlled comparison will test whether reducing multicollinearity through feature selection improves performance beyond the baseline LightGBM model. I'm selecting features that show moderate correlations with yield and lower inter-feature correlations.",
+          "source": "e002.a0.validation.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 369.4808665672874,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 404.0061936307524,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 1
+      },
+      "stop_reason": "max_experiments",
+      "best_validation": 369.4808665672874,
+      "final_holdout": 352.19603449336404,
+      "auxiliary_metrics": {
+        "rmse": 558.787526092193,
+        "r2": 0.8223805953168644
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796220362.3992872,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796220396.581537,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796220466.3682141,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 19,
+          "tokens": 105102
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r3-single",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "MaxOfUpperTRange",
+            "MinOfUpperTRange",
+            "AverageOfUpperTRange",
+            "MaxOfLowerTRange",
+            "MinOfLowerTRange",
+            "AverageOfLowerTRange",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A linear regression model using all available features will provide a baseline MAE for blueberry yield prediction.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "I'm establishing a linear regression baseline using all features to create a reference point for future experiments. The data profile shows strong correlations between fruitset, fruitmass, and seeds with the target yield (Pearson coefficients 0.885, 0.827, and 0.869 respectively), suggesting these will be important predictors. I'm using standard scaling and mean imputation as preprocessing, with default alpha=1.0 for L2 regularization. This baseline will help quantify the improvement from more complex models or feature selection in subsequent experiments.",
+          "source": "task.json"
+        },
+        {
+          "estimated_seconds": 60,
+          "features": [
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "A hist_gradient_boosting model using only the three most predictive fruit measurements (fruitset, fruitmass, seeds) will outperform the linear regression baseline by capturing non-linear relationships in the data.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e001"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows strong correlations between fruit measurements (fruitset, fruitmass, seeds) and yield (r=0.96, 0.93, 0.93 respectively). The linear baseline used all features and achieved MAE 378.5. By focusing on these three highly predictive features and using a gradient boosting model, I expect to capture non-linear relationships that linear regression cannot, potentially improving performance. This controlled experiment isolates the effect of model complexity and feature selection.",
+          "source": "e001.a0.execution.json"
+        },
+        {
+          "estimated_seconds": 10,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Adding agronomic features (clonesize, honeybee, bumbles, andrena, osmia) to the hist_gradient_boosting model will further improve yield prediction beyond the fruit measurements alone, by capturing environmental and pollinator effects that influence fruit development.",
+          "model": "hist_gradient_boosting",
+          "parameters": {
+            "max_depth": 3,
+            "max_iter": 100
+          },
+          "parents": [
+            "e002"
+          ],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The second experiment showed that hist_gradient_boosting with just fruit measurements (fruitset, fruitmass, seeds) achieved MAE 0.097, significantly better than the linear baseline (MAE 0.127). This third experiment tests whether adding agronomic features (clonesize, honeybee, bumbles, andrena, osmia) can capture additional environmental and pollinator effects that influence fruit development and yield. These features represent important agricultural factors that could provide complementary information to the fruit measurements. By comparing this experiment to e002, we can determine if the additional agronomic features provide meaningful predictive value beyond the core fruit measurements.",
+          "source": "e002.a0.execution.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.50624943132505,
+          "failure": null
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 370.4883359929897,
+          "failure": null
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 372.5979041192651,
+          "failure": null
+        }
+      ],
+      "failure_types": {},
+      "stop_reason": "max_experiments",
+      "best_validation": 370.4883359929897,
+      "final_holdout": 352.7490415330213,
+      "auxiliary_metrics": {
+        "rmse": 563.9371778117425,
+        "r2": 0.8190917144573859
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222129.2649426,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e002",
+          "origin": "llm",
+          "time": 1796222162.5371385,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        },
+        {
+          "attempt": 0,
+          "experiment": "e003",
+          "origin": "llm",
+          "time": 1796222200.9454858,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "single": {
+          "calls": 17,
+          "tokens": 91205
+        }
+      },
+      "reproduction": true
+    },
+    {
+      "run_id": "T1-r3-multi",
+      "task_success": true,
+      "experiment_cards": [
+        {
+          "estimated_seconds": 30,
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear model performance by reducing multicollinearity.",
+          "model": "linear",
+          "parameters": {
+            "alpha": 1.0
+          },
+          "parents": [],
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "rationale": "The data profile shows extremely high correlations (0.998-1.0) among all six temperature range features. These strong inter-correlations can cause multicollinearity in linear models, potentially destabilizing coefficient estimates and harming generalization. By removing these redundant temperature features while retaining other agronomic variables (pollinators, rainfall, and fruit measurements), we can test whether a simpler feature set improves MAE. This ablation experiment controls for feature redundancy while keeping the model type constant.",
+          "source": "task.json"
+        }
+      ],
+      "experiment_path": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 387.27882284865206,
+          "failure": null
+        }
+      ],
+      "failure_types": {
+        "planning": 2
+      },
+      "stop_reason": "planning_failure_limit",
+      "best_validation": 387.27882284865206,
+      "final_holdout": 371.15553994263075,
+      "auxiliary_metrics": {
+        "rmse": 577.4665145867812,
+        "r2": 0.8103073006623394
+      },
+      "audit_decisions": [
+        {
+          "attempt": 0,
+          "experiment": "e001",
+          "origin": "llm",
+          "time": 1796222265.3140423,
+          "type": "audit_completed",
+          "verdict": "PASS"
+        }
+      ],
+      "role_usage": {
+        "planner": {
+          "calls": 8,
+          "tokens": 53919
+        },
+        "executor": {
+          "calls": 1,
+          "tokens": 1187
+        },
+        "auditor": {
+          "calls": 3,
+          "tokens": 12859
+        }
+      },
+      "reproduction": true
+    }
+  ]
+}

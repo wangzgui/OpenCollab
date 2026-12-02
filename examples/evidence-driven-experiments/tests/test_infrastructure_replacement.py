@@ -1,14 +1,13 @@
 """Offline tests of post-hoc admission; no model or network requests."""
 
-import importlib.util
 import dataclasses
 import datetime as dt
+import importlib.util
 import json
 import sys
 from pathlib import Path
 
 import pytest
-
 from edma.budget import BudgetStop
 from edma.evaluation.ledger import EvaluationLedger
 
@@ -27,10 +26,21 @@ def prepared(tmp_path):
     with original.locked() as state:
         state.update(formal_approved=True, manifest_sha256="original-frozen")
         state["pairs"] = {"original-pair": {"finished": {"a": "completed", "b": "failed"}}}
-        state["calls"].append({"id": "historical", "phase": "pilot", "run_id": "original",
-                               "charged_tokens": harness.HISTORICAL_TOKENS, "status": "settled"})
-    manifest = {"batch_id": "replacement", "run_root": str(tmp_path / "new-runs"), "baseline_calls": 1,
-                "runs": [{"run_id": r + "-infra-replacement"} for r in harness.ORIGINAL_IDS]}
+        state["calls"].append(
+            {
+                "id": "historical",
+                "phase": "pilot",
+                "run_id": "original",
+                "charged_tokens": harness.HISTORICAL_TOKENS,
+                "status": "settled",
+            }
+        )
+    manifest = {
+        "batch_id": "replacement",
+        "run_root": str(tmp_path / "new-runs"),
+        "baseline_calls": 1,
+        "runs": [{"run_id": r + "-infra-replacement"} for r in harness.ORIGINAL_IDS],
+    }
     before = json.loads(path.read_text())
     ledger = harness.ReplacementLedger(path, manifest)
     ledger.admit("supplemental-manifest")
@@ -96,28 +106,51 @@ async def test_incremental_funding_reaches_native_admission_with_historic_usage(
     ledger, runs, before = prepared
     now = dt.datetime.now(dt.timezone.utc)
     funding = tmp_path / "funding.json"
-    funding.write_text(json.dumps({
-        "study": "edma5", "model": "glm-4.6v", "authorized_study_tokens": 600000,
-        "checked_at": now.isoformat(), "valid_until": (now + dt.timedelta(days=1)).isoformat(),
-        "remaining_tokens": 5249263, "api_resource_eligible": True,
-        "resource_package_verified": True,
-        "verification_source": "authenticated BigModel resource-package console"}))
+    funding.write_text(
+        json.dumps(
+            {
+                "study": "edma5",
+                "model": "glm-4.6v",
+                "authorized_study_tokens": 600000,
+                "checked_at": now.isoformat(),
+                "valid_until": (now + dt.timedelta(days=1)).isoformat(),
+                "remaining_tokens": 5249263,
+                "api_resource_eligible": True,
+                "resource_package_verified": True,
+                "verification_source": "authenticated BigModel resource-package console",
+            }
+        )
+    )
     seen = []
 
     def handle(request):
         body = json.loads(request.content)
         assert body["model"] == "glm-4.6v" and body["thinking"] == {"type": "disabled"}
         seen.append(body)
-        return httpx.Response(200, json={
-            "id": "offline-admission-test", "created": 1, "object": "chat.completion", "model": "glm-4.6v",
-            "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "OK"}}],
-            "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120,
-                      "prompt_tokens_details": {"cached_tokens": 0},
-                      "completion_tokens_details": {"reasoning_tokens": 0}}})
+        return httpx.Response(
+            200,
+            json={
+                "id": "offline-admission-test",
+                "created": 1,
+                "object": "chat.completion",
+                "model": "glm-4.6v",
+                "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "OK"}}],
+                "usage": {
+                    "prompt_tokens": 100,
+                    "completion_tokens": 20,
+                    "total_tokens": 120,
+                    "prompt_tokens_details": {"cached_tokens": 0},
+                    "completion_tokens_details": {"reasoning_tokens": 0},
+                },
+            },
+        )
 
     native = openai.AsyncOpenAI
-    monkeypatch.setattr(openai, "AsyncOpenAI", lambda **kwargs: native(
-        **kwargs, http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle))))
+    monkeypatch.setattr(
+        openai,
+        "AsyncOpenAI",
+        lambda **kwargs: native(**kwargs, http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle))),
+    )
     monkeypatch.setenv("OPENCOLLAB_API_KEY", "offline-test-credential-only")
     monkeypatch.setattr(harness.DockerRunner, "preflight", lambda _: "sha256:offline-test-image")
 
@@ -165,7 +198,9 @@ def test_resolves_image_tag_without_changing_scientific_contract(task, monkeypat
     frozen = dataclasses.asdict(task)
     frozen["image"] = "sha256:frozen"
     monkeypatch.setattr(harness.Task, "load", lambda _: task)
-    monkeypatch.setattr(harness.DockerRunner, "preflight", lambda _: "sha256:frozen" if image_matches else "sha256:other")
+    monkeypatch.setattr(
+        harness.DockerRunner, "preflight", lambda _: "sha256:frozen" if image_matches else "sha256:other"
+    )
     manifest = {"tasks": {"T4": {"task_path": "unused.json", "configuration": frozen}}}
     cell = {"task": "T4", "mode": frozen["mode"]}
     if image_matches:

@@ -26,7 +26,6 @@ from edma.memory import Repository
 from edma.provider import ProviderSettings, create_transport, verify_funding
 from edma.workflow import run_with_opencollab
 
-
 ORIGINAL_IDS = ("T4-r1-multi", "T5-r1-single", "T5-r1-multi")
 EXTRA_CAP = 600000
 HISTORICAL_TOKENS = 2783674
@@ -55,9 +54,14 @@ class ReplacementLedger(EvaluationLedger):
                 batch = state.get("replacement_batches", {}).get(self.manifest["batch_id"], {})
                 active = state.get("active_pair") or {}
                 scope = self._request.get()
-                if (not batch or active.get("id") != self.manifest["batch_id"]
-                        or not scope or scope[0] != "pilot" or scope[1] not in batch["runs"]
-                        or batch["attempts"].get(scope[1]) != "started"):
+                if (
+                    not batch
+                    or active.get("id") != self.manifest["batch_id"]
+                    or not scope
+                    or scope[0] != "pilot"
+                    or scope[1] not in batch["runs"]
+                    or batch["attempts"].get(scope[1]) != "started"
+                ):
                     raise BudgetStop("replacement_request_not_authorized")
                 extra = sum(c["charged_tokens"] for c in state["calls"] if c["run_id"] in batch["runs"])
                 if extra + upper > EXTRA_CAP:
@@ -80,13 +84,24 @@ class ReplacementLedger(EvaluationLedger):
                 raise BudgetStop("ledger_changed_since_replacement_freeze")
             spent = sum(c["charged_tokens"] for c in state["calls"])
             formal = sum(c["charged_tokens"] for c in state["calls"] if c["phase"] == "pilot")
-            if spent != HISTORICAL_TOKENS or spent + EXTRA_CAP > self.total_cap or formal + EXTRA_CAP > self.caps["pilot"]:
+            if (
+                spent != HISTORICAL_TOKENS
+                or spent + EXTRA_CAP > self.total_cap
+                or formal + EXTRA_CAP > self.caps["pilot"]
+            ):
                 raise BudgetStop("replacement_or_global_authorization_insufficient")
             if any(c["status"] in {"pending", "unreconciled"} for c in state["calls"]):
                 raise BudgetStop("unresolved_original_provider_charge")
-            batch = {"id": self.manifest["batch_id"], "kind": "post_hoc_infrastructure_replacement",
-                     "runs": identities, "finished": {}, "attempts": {}, "reserved_ceiling": EXTRA_CAP,
-                     "manifest_sha256": manifest_hash, "baseline_tokens": spent}
+            batch = {
+                "id": self.manifest["batch_id"],
+                "kind": "post_hoc_infrastructure_replacement",
+                "runs": identities,
+                "finished": {},
+                "attempts": {},
+                "reserved_ceiling": EXTRA_CAP,
+                "manifest_sha256": manifest_hash,
+                "baseline_tokens": spent,
+            }
             state.setdefault("replacement_batches", {})[batch["id"]] = batch
             # The existing native request guard reads this field. Original pairs
             # remain untouched; this group is explicitly three post-hoc units.
@@ -128,26 +143,41 @@ async def execute_scoped(task, output, funding_path, ledger, metadata):
     runner = DockerRunner(task.image, task.limits)
     task = dataclasses.replace(task, image=runner.preflight())
     configuration = {
-        "study": "edma5", "provider": settings.public(), "funding": funding, "phase": "pilot",
-        "source_sha256": source_identity(), "image_id": task.image,
-        "data_sha256": file_hash(Path(task.csv)), "controller_versions": controller_versions(),
+        "study": "edma5",
+        "provider": settings.public(),
+        "funding": funding,
+        "phase": "pilot",
+        "source_sha256": source_identity(),
+        "image_id": task.image,
+        "data_sha256": file_hash(Path(task.csv)),
+        "controller_versions": controller_versions(),
         "organization": task.mode,
         "organization_limits": {
             "shared_max_model_calls": task.limits.max_steps * task.limits.max_experiments,
             "single_session_max_steps": task.limits.max_steps * task.limits.max_experiments,
-            "multi_session_max_steps": task.limits.max_steps, "multi_stage_tokens": task.limits.stage_tokens,
-            "note": "Session structure and stage caps remain organizational differences"},
+            "multi_session_max_steps": task.limits.max_steps,
+            "multi_stage_tokens": task.limits.stage_tokens,
+            "note": "Session structure and stage caps remain organizational differences",
+        },
         **metadata,
     }
     with tempfile.TemporaryDirectory(prefix="edma5-replacement-provider-") as workspace:
-        transport = create_transport(settings, workspace, ledger, "pilot", str(output),
-                                     task.limits.total_tokens, task.limits.max_cost)
+        transport = create_transport(
+            settings, workspace, ledger, "pilot", str(output), task.limits.total_tokens, task.limits.max_cost
+        )
         transport.max_calls = task.limits.max_steps * task.limits.max_experiments
         transport.authorized_until = funding["valid_until"]
         configuration["effective_configuration"] = transport.effective_configuration
         try:
-            return await run_with_opencollab(task, output, llm=transport, pricing=settings.pricing,
-                                            runner=runner, model_settings=settings, run_metadata=configuration)
+            return await run_with_opencollab(
+                task,
+                output,
+                llm=transport,
+                pricing=settings.pricing,
+                runner=runner,
+                model_settings=settings,
+                run_metadata=configuration,
+            )
         finally:
             await transport.close()
             if (output / "registry.json").exists():
@@ -160,18 +190,30 @@ def retain_connection_unknowns(ledger, run_id, manifest_hash):
     with ledger.locked() as state:
         unknown = [c for c in state["calls"] if c["run_id"] == run_id and c["status"] in {"pending", "unreconciled"}]
         for call in unknown:
-            if (call["status"] != "unreconciled" or call.get("error_type") not in CONNECTION_ERRORS
-                    or call.get("status_code") is not None or call.get("usage") is not None
-                    or call["charged_tokens"] != call["reserved_tokens"]):
+            if (
+                call["status"] != "unreconciled"
+                or call.get("error_type") not in CONNECTION_ERRORS
+                or call.get("status_code") is not None
+                or call.get("usage") is not None
+                or call["charged_tokens"] != call["reserved_tokens"]
+            ):
                 raise BudgetStop("unknown_usage_outside_approved_connection_policy")
         for call in unknown:
-            call.update(status="user_authorized_unknown", accounting_basis="Full reservation retained; actual usage unknown",
-                        replacement_manifest_sha256=manifest_hash)
-            state.setdefault("unknown_usage_reviews", []).append({
-                "call_id": call["id"], "charged_or_reserved_tokens": call["reserved_tokens"],
-                "actual_tokens": None, "cash_charge_cny": None,
-                "source": "explicit infrastructure replacement authorization and prior standing policy",
-                "manifest_sha256": manifest_hash})
+            call.update(
+                status="user_authorized_unknown",
+                accounting_basis="Full reservation retained; actual usage unknown",
+                replacement_manifest_sha256=manifest_hash,
+            )
+            state.setdefault("unknown_usage_reviews", []).append(
+                {
+                    "call_id": call["id"],
+                    "charged_or_reserved_tokens": call["reserved_tokens"],
+                    "actual_tokens": None,
+                    "cash_charge_cny": None,
+                    "source": "explicit infrastructure replacement authorization and prior standing policy",
+                    "manifest_sha256": manifest_hash,
+                }
+            )
         return len(unknown)
 
 
@@ -200,8 +242,16 @@ def load_frozen_task(cell, manifest):
     return task
 
 
-def prepare(original_manifest, ledger_path, funding_path, output, *, suffix="-infra-replacement",
-            batch_id="edma5-infra-replacement-20261203", authorized=False):
+def prepare(
+    original_manifest,
+    ledger_path,
+    funding_path,
+    output,
+    *,
+    suffix="-infra-replacement",
+    batch_id="edma5-infra-replacement-20261203",
+    authorized=False,
+):
     output = Path(output).resolve()
     original_path = Path(original_manifest).resolve()
     original = json.loads(original_path.read_text())
@@ -213,23 +263,41 @@ def prepare(original_manifest, ledger_path, funding_path, output, *, suffix="-in
     cells = []
     for identity in ORIGINAL_IDS:
         cell = next(r for r in original["runs"] if r["run_id"] == identity)
-        cells.append({**cell, "original_run_id": identity, "run_id": identity + suffix,
-                      "run_kind": "post_hoc_infrastructure_replacement"})
-    manifest = {"study": "edma5-infrastructure-replacement", "batch_id": batch_id,
-                "approved": authorized, "approved_by": "explicit user instruction" if authorized else None,
-                "original_publication": "cbfff921", "frozen_version": original["frozen_version"],
-                "original_manifest_path": str(original_path), "original_manifest_sha256": file_hash(original_path),
-                "source_sha256": original["source_sha256"], "provider": original["provider"],
-                "controller_versions": original["controller_versions"],
-                "tasks": {k: original["tasks"][k] for k in ("T4", "T5")}, "runs": cells,
-                "run_root": str(output / "runs"), "baseline_tokens": HISTORICAL_TOKENS, "baseline_calls": 530,
-                "additional_token_cap": EXTRA_CAP, "global_token_cap": 6200000,
-                "per_run_token_cap": 200000, "maximum_attempts_per_unit": 1,
-                "funding_scope": "GLM-4.6V dedicated package only; no generic or cash fallback",
-                "unknown_usage_policy": "Retain full connection/timeout reservation; failed unit never retried",
-                "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-                "agent_input_policy": "Frozen task inputs and new run memory only; no original results or histories",
-                "analysis_policy": "A=original30 unchanged; B=27 originals+3 replacements; C=all33 costs"}
+        cells.append(
+            {
+                **cell,
+                "original_run_id": identity,
+                "run_id": identity + suffix,
+                "run_kind": "post_hoc_infrastructure_replacement",
+            }
+        )
+    manifest = {
+        "study": "edma5-infrastructure-replacement",
+        "batch_id": batch_id,
+        "approved": authorized,
+        "approved_by": "explicit user instruction" if authorized else None,
+        "original_publication": "cbfff921",
+        "frozen_version": original["frozen_version"],
+        "original_manifest_path": str(original_path),
+        "original_manifest_sha256": file_hash(original_path),
+        "source_sha256": original["source_sha256"],
+        "provider": original["provider"],
+        "controller_versions": original["controller_versions"],
+        "tasks": {k: original["tasks"][k] for k in ("T4", "T5")},
+        "runs": cells,
+        "run_root": str(output / "runs"),
+        "baseline_tokens": HISTORICAL_TOKENS,
+        "baseline_calls": 530,
+        "additional_token_cap": EXTRA_CAP,
+        "global_token_cap": 6200000,
+        "per_run_token_cap": 200000,
+        "maximum_attempts_per_unit": 1,
+        "funding_scope": "GLM-4.6V dedicated package only; no generic or cash fallback",
+        "unknown_usage_policy": "Retain full connection/timeout reservation; failed unit never retried",
+        "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "agent_input_policy": "Frozen task inputs and new run memory only; no original results or histories",
+        "analysis_policy": "A=original30 unchanged; B=27 originals+3 replacements; C=all33 costs",
+    }
     check_freeze(manifest)
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / "manifest.json", manifest)
@@ -274,13 +342,23 @@ async def run(manifest_path, ledger_path, funding_path):
             event("replacement_started", **cell)
             os.environ["OPENCOLLAB_API_KEY"] = credential
             try:
-                await execute_scoped(task, directory, funding_path, ledger, metadata={
-                    **cell, "frozen_version": manifest["frozen_version"],
-                    "benchmark_manifest_sha256": manifest["original_manifest_sha256"],
-                    "replacement_manifest_sha256": file_hash(manifest_path),
-                    "expected_split_sha256": frozen["split_sha256"], "benchmark_input_csv": task.csv,
-                    "global_study_authorization": 6200000, "replacement_subcap": EXTRA_CAP,
-                    "host_harness_sha256": file_hash(Path(__file__))})
+                await execute_scoped(
+                    task,
+                    directory,
+                    funding_path,
+                    ledger,
+                    metadata={
+                        **cell,
+                        "frozen_version": manifest["frozen_version"],
+                        "benchmark_manifest_sha256": manifest["original_manifest_sha256"],
+                        "replacement_manifest_sha256": file_hash(manifest_path),
+                        "expected_split_sha256": frozen["split_sha256"],
+                        "benchmark_input_csv": task.csv,
+                        "global_study_authorization": 6200000,
+                        "replacement_subcap": EXTRA_CAP,
+                        "host_harness_sha256": file_hash(Path(__file__)),
+                    },
+                )
             except Exception as exc:
                 event("execution_returned_error", run_id=cell["run_id"], error=safe_cli_error(exc))
             finally:
@@ -298,15 +376,23 @@ async def run(manifest_path, ledger_path, funding_path):
             if report["application_success"]:
                 external_delivery(directory, cell["task"], task.csv)
             ledger.finish(str(directory), report["application_success"])
-            event("replacement_finished", run_id=cell["run_id"], success=report["application_success"],
-                  stop_reason=report["stop_reason"], unknown_calls_retained=unknown,
-                  charged_or_reserved_tokens=ledger.snapshot(str(directory))["charged_or_reserved_tokens"])
+            event(
+                "replacement_finished",
+                run_id=cell["run_id"],
+                success=report["application_success"],
+                stop_reason=report["stop_reason"],
+                unknown_calls_retained=unknown,
+                charged_or_reserved_tokens=ledger.snapshot(str(directory))["charged_or_reserved_tokens"],
+            )
         state = json.loads(Path(ledger_path).read_text())
         before = json.loads((manifest_path.parent / "ledger-before.json").read_text())
         assert state["calls"][:530] == before["calls"] and state["pairs"] == before["pairs"]
         write_json(manifest_path.parent / "ledger-after.json", state)
-        event("replacement_batch_finished", new_model_requests_stopped=True,
-              cumulative_tokens=sum(c["charged_tokens"] for c in state["calls"]))
+        event(
+            "replacement_batch_finished",
+            new_model_requests_stopped=True,
+            cumulative_tokens=sum(c["charged_tokens"] for c in state["calls"]),
+        )
     finally:
         os.environ.pop("OPENCOLLAB_API_KEY", None)
         credential = ""
@@ -324,8 +410,15 @@ def main():
     parser.add_argument("--authorized", action="store_true", help="Requires explicit authorization for this batch")
     args = parser.parse_args()
     if args.action == "prepare":
-        prepare(args.manifest, args.ledger, args.funding, args.output,
-                suffix=args.suffix, batch_id=args.batch_id, authorized=args.authorized)
+        prepare(
+            args.manifest,
+            args.ledger,
+            args.funding,
+            args.output,
+            suffix=args.suffix,
+            batch_id=args.batch_id,
+            authorized=args.authorized,
+        )
         print(json.dumps({"prepared": True, "new_runs": 3, "model_requests": 0}))
     else:
         with Path(args.manifest).with_suffix(".lock").open("a") as lock:

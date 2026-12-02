@@ -1,0 +1,139 @@
+"""Archive immutable supplement evidence; no inference or source-data publication."""
+import hashlib
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+outer = Path(__file__).parent.parent
+app = outer / 'vendor/OpenCollab/examples/evidence-driven-experiments'
+base = app / 'verification/edma5-infrastructure-replacement'
+private = Path('/root/.cache/edma5')
+initial = private / 'infrastructure-replacement-20261203'
+corrected = private / 'infrastructure-replacement-corrected-20261203'
+analysis = private / 'infrastructure-replacement-analysis-final-20261203'
+base.mkdir(exist_ok=True)
+shutil.copytree(analysis, base / 'analysis', dirs_exist_ok=True)
+rows = [json.loads(line) for line in (analysis/'C-full-operational/results.jsonl').read_text().splitlines()]
+assert len(rows) == 36
+by_id = {r['run_id']: r for r in rows}
+
+def save(path, value):
+    if path.exists():
+        assert json.loads(path.read_text()) == value, 'Refuse to overwrite different archive metadata'
+        return
+    with path.open('x') as f:
+        json.dump(value, f, indent=2, allow_nan=False)
+        f.write('\n')
+
+manifests = base/'manifests'
+manifests.mkdir(exist_ok=True)
+for source, name in [(initial/'manifest.json','initial-authorized.json'),
+                     (corrected/'manifest.json','corrected-proposed.json'),
+                     (corrected/'manifest-authorized.json','corrected-authorized.json')]:
+    shutil.copyfile(source, manifests/name)
+for name, source in [('initial-events.jsonl', initial/'events.jsonl'),
+                     ('corrected-events.jsonl', corrected/'events.jsonl'),
+                     ('funding-before.json', initial/'funding-observation.json'),
+                     ('full-docker-regression.xml', private/'replacement-full-docker-regression.xml'),
+                     ('default-regression-with-skips.xml', private/'replacement-full-regression.xml'),
+                     ('provider-admission-regression.xml', private/'replacement-provider-regression.xml'),
+                     ('analysis-tests.xml', private/'replacement-analysis-tests-final.xml'),
+                     ('initial-unit-tests.xml', private/'replacement-offline-tests-final.xml')]:
+    shutil.copyfile(source, base/name)
+
+# Byte archives retain large ledger snapshots without exceeding repository limits.
+archive = base/'ledger-and-preservation'
+archive.mkdir(exist_ok=True)
+entries=[]
+sources = [(initial/'ledger-before.json','ledger-before-initial.json'),
+           (initial/'ledger-after.json','ledger-after-zero-request-startups.json'),
+           (corrected/'ledger-before.json','ledger-before-corrected.json'),
+           (Path('/root/.local/state/edma/edma5-glm46v.json'),'ledger-after-all-runs.json'),
+           (initial/'original-file-hashes.json','original-private-file-hashes.json')]
+for source, name in sources:
+    content = source.read_bytes()
+    parts=[]
+    if len(content) <= 480000:
+        (archive/name).write_bytes(content)
+    else:
+        for n, start in enumerate(range(0,len(content),400000)):
+            part=name+f'.part{n:03d}'
+            (archive/part).write_bytes(content[start:start+400000])
+            parts.append(part)
+    entries.append({'path':name,'published_path':name,'bytes':len(content),
+                    'sha256':hashlib.sha256(content).hexdigest(),'parts':parts})
+save(archive/'PUBLICATION.json', {'type':'lossless_ledger_and_preservation_archive','files':entries})
+
+executed=(base/'executed-harness.py.txt').read_bytes()
+for r in rows:
+    if r.get('run_kind') == 'post_hoc_infrastructure_replacement':
+        config=json.loads((Path(r['artifact_root'])/'artifacts/run-configuration.json').read_text())
+        assert hashlib.sha256(executed).hexdigest() == config['host_harness_sha256']
+failed_source=(outer/'.tools/initial-failed-harness.py.txt').read_bytes()
+for r in rows:
+    if r.get('run_kind') == 'zero_request_harness_startup_failure':
+        config=json.loads((Path(r['artifact_root'])/'artifacts/run-configuration.json').read_text())
+        assert hashlib.sha256(failed_source).hexdigest() == config['host_harness_sha256']
+(base/'initial-failed-harness.py.txt').write_bytes(failed_source)
+shutil.copyfile(outer/'.tools/run-edma5-replacement-initial.ps1',base/'initial-protected-launcher.ps1.txt')
+shutil.copyfile(outer/'.tools/run-edma5-replacement.ps1',base/'corrected-protected-launcher.ps1.txt')
+shutil.copyfile(outer/'.tools/snapshot-edma5-originals.py',base/'snapshot-edma5-originals.py.txt')
+
+publication=app/'verification/live-edma5-infrastructure-replacement'
+records=json.loads((publication/'index.json').read_text())
+for record in records:
+    row=by_id[record['run']]
+    additions={'run_kind':row['run_kind'],'original_run_id':row['original_run_id'],
+               'workflow_reported_tokens':record['tokens'],
+               'model_calls':row['model_calls'],'charged_or_reserved_tokens':row['charged_or_reserved_tokens'],
+               'unknown_usage_calls':row['unknown_usage_calls'],
+               'measured_tokens':row['charged_or_reserved_tokens'] if row['unknown_usage_calls']==0 else None}
+    if row['model_calls']==0:
+        additions.update(type='no_model_request_workflow_startup_failure',provider_model_returned=None)
+    record.update(additions)
+    p=publication/record['run']/'PUBLICATION.json'
+    full=json.loads(p.read_text());full.update(additions)
+    p.write_text(json.dumps(full,indent=2)+'\n')
+(publication/'index.json').write_text(json.dumps(records,indent=2)+'\n')
+adjusted={r['run_id'] for r in rows if r.get('run_kind')=='post_hoc_infrastructure_replacement'}
+replaced={r['original_run_id'] for r in rows if r.get('run_kind')=='post_hoc_infrastructure_replacement'}
+index=[]
+for r in rows:
+    original=r['run_kind']=='original_formal'
+    folder='live-edma5-formal' if original else 'live-edma5-infrastructure-replacement'
+    index.append({'run_id':r['run_id'],'task':r['task'],'mode':r['mode'],'repeat':r['repeat'],
+                  'run_kind':r['run_kind'],'original_run_id':r.get('original_run_id'),
+                  'selected_for_adjusted_analysis':r['run_id'] in adjusted or original and r['run_id'] not in replaced,
+                  'delivery':r['task_success'],'reproduction':r['reproduction'],
+                  'model_calls':r['model_calls'],'charged_or_reserved_tokens':r['charged_or_reserved_tokens'],
+                  'publication_manifest':f'../{folder}/{r["run_id"]}/PUBLICATION.json'})
+save(base/'evidence-index.json', {'original_evaluation_records':30,'startup_failure_records':3,
+      'corrected_replacements':3,'total_records':36,'no_overwrite_of_original_index':True,'runs':index})
+
+single=next(r for r in rows if r['run_id']=='T5-r1-single-infra-replacement-corrected')
+root=Path(single['artifact_root'])/'artifacts'
+audits={e:json.loads((root/f'{e}.a0.audit.json').read_text()) for e in ['e002','e003']}
+assert '115.6' in json.dumps(audits['e002']) and '104.5' in json.dumps(audits['e003'])
+values={e:json.loads((root/f'{e}.a0.validation.json').read_text())['value'] for e in ['e001','e002','e003']}
+save(base/'semantic-audit-case-review.json', {
+    'run_id':single['run_id'],'type':'manual_evidence_grounded_case_review','population_accuracy_not_estimated':True,
+    'trusted_validation_values':values,
+    'cases':[{'audit':'e002.a0.audit.json','claimed_baseline':115.6,'claimed_ablation':116.2,
+              'actual_baseline':values['e001'],'actual_ablation':values['e002'],'finding':'unsupported_metric_claims'},
+             {'audit':'e003.a0.audit.json','claimed_polynomial':104.5,'claimed_ablation':103.8,
+              'actual_polynomial':values['e003'],'actual_ablation':values['e002'],
+              'finding':'unsupported_metrics_and_reversed_relative_quality'}],
+    'controller_selected_experiment':json.loads((root/'selection.json').read_text())['experiment'],
+    'structural_citation_correctness':single['citation_correctness'],'evidence_coverage':single['evidence_coverage'],
+    'attribution':'LLM self-review claim mismatch; deterministic metrics remain correct; no core bug claim'})
+save(base/'preservation-check.json', {'original_private_runs':30,'original_files_verified_unchanged':5096,
+      'original_ledger_prefix_requests_unchanged':530,'original_pairs_unchanged':15,
+      'original_publication':'cbfff921','scientific_application_source_unchanged':True,
+      'opencollab_core_unchanged':True,'network_or_proxy_settings_modified':False})
+save(base/'post-run-funding-check.json', {'status':'browser_service_timeout','fresh_balance':None,
+      'before_dedicated_tokens':5249263,'new_measured_tokens':244331,
+      'arithmetic_remaining_estimate_only':5004932,'estimate_is_not_console_observation':True,
+      'cash_authorized':False,'generic_authorized':False,'confirmed_cash_charge_cny':None})
+print(json.dumps({'archived_runs':6,'combined_index':len(index),'raw_harness_hashes_verified':True,
+                  'original_files_preserved':5096,'analysis_views':3}))
