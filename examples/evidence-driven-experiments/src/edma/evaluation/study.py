@@ -3,6 +3,7 @@
 import dataclasses
 import datetime as dt
 import json
+import os
 import random
 import tempfile
 from pathlib import Path
@@ -152,6 +153,9 @@ async def run_next_pair(manifest_path, run_root, funding_path, ledger):
     identities = [str(run_root / r) for r in next_pair["run_ids"]]
     if any(Path(p).exists() for p in identities):
         raise ValueError("scheduled output exists; retain evidence and investigate")
+    credential = os.environ.pop("OPENCOLLAB_API_KEY", "")
+    if not credential:
+        raise ValueError("local provider credential is absent; no pair was started")
     ledger.start_pair(next_pair["pair_id"], identities, file_hash(manifest_path))
     run_root.mkdir(parents=True, exist_ok=True)
     results = []
@@ -162,20 +166,26 @@ async def run_next_pair(manifest_path, run_root, funding_path, ledger):
         task.mode = cell["mode"]
         if DockerRunner(task.image, task.limits).preflight() != frozen["configuration"]["image"]:
             raise ValueError("frozen worker image changed")
-        result = await execute(
-            task,
-            run_root / run_id,
-            funding_path,
-            ledger,
-            phase="pilot",
-            metadata={
-                **cell,
-                "frozen_version": manifest["frozen_version"],
-                "benchmark_manifest_sha256": file_hash(manifest_path),
-                "expected_split_sha256": frozen["split_sha256"],
-                "benchmark_input_csv": task.csv,
-            },
-        )
+        # Keep the pair credential only in trusted host memory. Each transport
+        # consumes its environment copy before any Agent/candidate execution.
+        os.environ["OPENCOLLAB_API_KEY"] = credential
+        try:
+            result = await execute(
+                task,
+                run_root / run_id,
+                funding_path,
+                ledger,
+                phase="pilot",
+                metadata={
+                    **cell,
+                    "frozen_version": manifest["frozen_version"],
+                    "benchmark_manifest_sha256": file_hash(manifest_path),
+                    "expected_split_sha256": frozen["split_sha256"],
+                    "benchmark_input_csv": task.csv,
+                },
+            )
+        finally:
+            os.environ.pop("OPENCOLLAB_API_KEY", None)
         usage = ledger.snapshot(str(run_root / run_id))
         if any(c["status"] != "settled" for c in usage["calls"]):
             raise BudgetStop("unknown_provider_usage; pause study for user review")

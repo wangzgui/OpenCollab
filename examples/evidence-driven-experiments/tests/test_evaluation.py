@@ -75,6 +75,63 @@ def test_explicit_6200k_authorization_preserves_phase_and_run_limits(tmp_path):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("fail_at", [None, "single", "multi"])
+async def test_pair_credentials_are_ephemeral_and_available_to_both_runs(task, tmp_path, monkeypatch, fail_at):
+    import dataclasses
+    import os
+
+    from edma.contracts import file_hash
+    from edma.evaluation import study
+
+    task_path = tmp_path / "task.json"
+    task_path.write_text(json.dumps(dataclasses.asdict(task)))
+    cells = [{"run_id": name, "task": "T1", "mode": name, "repeat": 1} for name in ("single", "multi")]
+    manifest = {
+        "ready_for_formal": True, "source_sha256": "frozen", "frozen_version": "test-only",
+        "provider": ProviderSettings(model="glm-4.6v").public(), "controller_versions": {},
+        "tasks": {"T1": {"files": {}, "task_path": str(task_path),
+                          "configuration": {"image": "offline-image"}, "split_sha256": "split"}},
+        "runs": cells, "pairs": [{"pair_id": "T1-r1", "run_ids": ["single", "multi"]}],
+    }
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps(manifest))
+    ledger = EvaluationLedger(tmp_path / "ledger.json", total=450000)
+    with ledger.locked() as state:
+        state.update(formal_approved=True, manifest_sha256=file_hash(path))
+    monkeypatch.setattr(study, "source_identity", lambda: "frozen")
+    monkeypatch.setattr(study, "controller_versions", lambda: {})
+    monkeypatch.setattr(study, "verify_funding", lambda *a, **kw: {})
+    monkeypatch.setattr(study.DockerRunner, "preflight", lambda self: "offline-image")
+    monkeypatch.setenv("OPENCOLLAB_API_KEY", "offline-pair-test-value")
+    seen = []
+
+    async def offline_execute(task, output, *args, **kwargs):
+        # Simulate the real create_transport environment-consuming boundary.
+        assert os.environ.pop("OPENCOLLAB_API_KEY") == "offline-pair-test-value"
+        assert "OPENCOLLAB_API_KEY" not in os.environ
+        seen.append(task.mode)
+        if task.mode == fail_at:
+            raise RuntimeError("offline execution failure")
+        private = output / "private-data"
+        private.mkdir(parents=True)
+        (private / "protocol.json").write_text(json.dumps({"id": "split"}))
+        return {"application_success": False, "stop_reason": "offline-test"}
+
+    monkeypatch.setattr(study, "execute", offline_execute)
+    if fail_at:
+        with pytest.raises(RuntimeError, match="offline execution failure"):
+            await study.run_next_pair(path, tmp_path / "runs", tmp_path / "funding.json", ledger)
+        assert seen == (["single"] if fail_at == "single" else ["single", "multi"])
+        assert json.loads(ledger.path.read_text())["active_pair"] is not None
+    else:
+        result = await study.run_next_pair(path, tmp_path / "runs", tmp_path / "funding.json", ledger)
+        assert result["pair"] == "T1-r1" and seen == ["single", "multi"]
+        assert json.loads(ledger.path.read_text())["active_pair"] is None
+    assert "OPENCOLLAB_API_KEY" not in os.environ
+    assert len(ledger.snapshot()["calls"]) == 0
+
+
+@pytest.mark.asyncio
 async def test_glm46v_native_wire_identity_and_pricing(monkeypatch, tmp_path):
     import httpx
     import openai
