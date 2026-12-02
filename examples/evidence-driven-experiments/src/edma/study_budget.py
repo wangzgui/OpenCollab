@@ -47,10 +47,13 @@ class StudyLedger:
             stream.flush()
             os.fsync(stream.fileno())
 
+    def _run_ceiling(self, phase):
+        if phase == "smoke":
+            return 100000 if self.total_cap in {600000, 1200000} else 30000
+        return self.caps["pilot"] // 2
+
     def reserve(self, phase, run_id, ceiling, upper_tokens):
-        if phase not in self.CAPS or not 0 < ceiling <= (
-            (100000 if self.total_cap in {600000, 1200000} else 30000) if phase == "smoke" else self.caps["pilot"] // 2
-        ):
+        if phase not in self.CAPS or not 0 < ceiling <= self._run_ceiling(phase):
             raise BudgetStop("invalid_study_scope")
         with self.locked() as state:
             calls = state["calls"]

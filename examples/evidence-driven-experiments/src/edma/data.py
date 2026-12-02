@@ -167,7 +167,7 @@ def prepare(task: Task, directory):
         key = frame.pop(task.split_column)
         if key.isna().any():
             raise ValueError("missing group/time identifier")
-        if task.split == "group":
+        if task.split in {"group", "stratified_group_kfold"}:
             from sklearn.model_selection import GroupShuffleSplit
 
             def grouped(ids, fraction):
@@ -191,12 +191,16 @@ def prepare(task: Task, directory):
         if task.kind == "classification" and set(y.iloc[train]) != set(y):
             raise ValueError("training partition lacks classes")
     cv = []
-    if task.split in {"kfold", "stratified_kfold"}:
-        from sklearn.model_selection import KFold, StratifiedKFold
+    if task.split in {"kfold", "stratified_kfold", "stratified_group_kfold"}:
+        from sklearn.model_selection import KFold, StratifiedGroupKFold, StratifiedKFold
 
-        method = StratifiedKFold if task.split == "stratified_kfold" else KFold
+        method = (
+            StratifiedGroupKFold if task.split == "stratified_group_kfold"
+            else StratifiedKFold if task.split == "stratified_kfold" else KFold
+        )
         splitter = method(n_splits=task.folds, shuffle=True, random_state=task.seed)
-        for a, b in splitter.split(development, y.iloc[development]):
+        groups = key.iloc[development] if task.split == "stratified_group_kfold" else None
+        for a, b in splitter.split(development, y.iloc[development], groups=groups):
             fold_train, fold_valid = development[a], development[b]
             if task.kind == "classification" and set(y.iloc[fold_train]) != set(y):
                 raise ValueError("fold training partition lacks classes")
@@ -219,7 +223,7 @@ def prepare(task: Task, directory):
         prepare_submission(task, external, labels, directory)
         if task.id_column:
             external = external.drop(columns=task.id_column)
-        if task.split in {"time", "group"}:
+        if task.split in {"time", "group", "stratified_group_kfold"}:
             external = external.drop(columns=[task.split_column], errors="ignore")
         if set(external.columns) != set(features.columns):
             raise ValueError("external test must contain exactly the feature columns, without target")

@@ -62,12 +62,18 @@ class ProviderSettings:
     timeout_seconds: float = 90.0
 
     def __post_init__(self):
-        if self.model != MODEL or self.base_url != BASE_URL:
+        if self.model not in {MODEL, "glm-4.6v"} or self.base_url != BASE_URL:
             raise ValueError("only the authorized BigModel official model and endpoint are allowed")
         if self.temperature != 0.0 or not 128 <= self.max_output_tokens <= 4096:
             raise ValueError("pilot uses temperature 0 and 128..4096 output tokens")
         if not 1 <= self.timeout_seconds <= 180:
             raise ValueError("provider timeout must be 1..180 seconds")
+
+    @property
+    def pricing(self):
+        if self.model == "glm-4.6v":
+            return Pricing(2.0, 6.0, PRICE_SOURCE + " (2026-12-02; maximum published tier)", "CNY")
+        return PRICING
 
     def native_config(self):
         return {
@@ -92,15 +98,22 @@ class ProviderSettings:
             "tool_choice_policy": "auto; none requests omit tools",
             "input_admission": "native conservative request estimate + 10% + 256 tokens",
             "native_config": self.native_config(),
-            "pricing": dataclasses.asdict(PRICING),
+            "pricing": dataclasses.asdict(self.pricing),
         }
 
 
-def verify_funding(path, *, required_tokens=150000):
+def verify_funding(path, *, required_tokens=150000, model=MODEL):
     """User confirmation is required; public docs cannot verify account entitlements."""
     try:
         value = json.loads(Path(path).read_text(encoding="utf-8"))
-        if required_tokens in {600000, 1200000}:
+        if model == "glm-4.6v":
+            if value.get("study") != "edma5" or value.get("authorized_study_tokens") != required_tokens:
+                raise ValueError("EDMA-5 requires independent funding confirmation")
+            observed = dt.datetime.fromisoformat(value["checked_at"])
+            age = (dt.datetime.now(dt.timezone.utc) - observed).total_seconds()
+            if not 0 <= age <= 86400:
+                raise ValueError("resource confirmation is stale")
+        elif required_tokens in {600000, 1200000}:
             if value.get("study") != "v0.2" or value.get("authorized_study_tokens") != required_tokens:
                 raise ValueError("V0.2 requires independent funding confirmation")
             observed = dt.datetime.fromisoformat(value["checked_at"])
@@ -115,10 +128,11 @@ def verify_funding(path, *, required_tokens=150000):
             and value.get("verification_source") == "authenticated BigModel resource-package console"
         )
         user_confirmed_package = (
-            required_tokens in {600000, 1200000} and value.get("resource_package_user_confirmed") is True
+            (model == "glm-4.6v" or required_tokens in {600000, 1200000})
+            and value.get("resource_package_user_confirmed") is True
         )
         if (
-            value["model"] != MODEL
+            value["model"] != model
             or value["api_resource_eligible"] is not True
             or not (value.get("cash_spending_blocked") is True or verified_package or user_confirmed_package)
             or value["remaining_tokens"] < required_tokens
@@ -134,7 +148,7 @@ def verify_funding(path, *, required_tokens=150000):
         else "authenticated console verification"
         if verified_package
         else "local user attestation",
-        "model": MODEL,
+        "model": model,
         "valid_until": expires.isoformat(),
         "remaining_tokens_at_confirmation": value["remaining_tokens"],
         "remaining_tokens_kind": value.get("remaining_tokens_kind", "reported_balance"),
@@ -182,11 +196,15 @@ def usage_record(usage):
     return record
 
 
-def price_estimate(usage):
+def price_estimate(usage, model=MODEL):
     incoming, outgoing = usage["input_tokens"], usage["output_tokens"]
     input_rate, output_rate, cache_rate = (
         (0.8, 2 if outgoing < 200 else 6, 0.16) if incoming < 32000 else (1.2, 8, 0.24)
     )
+    if model == "glm-4.6v":
+        input_rate, output_rate, cache_rate = (1, 3, 0.2) if incoming < 32000 else (2, 6, 0.4)
+    elif model != MODEL:
+        raise ValueError("unapproved pricing model")
     cached = usage["cache_read_tokens"]
     cached = min(incoming, cached) if isinstance(cached, int) else 0
     return ((incoming - cached) * input_rate + cached * cache_rate + outgoing * output_rate) / 1_000_000
@@ -254,7 +272,9 @@ class SafeTransport:
         run_calls = [c for c in all_calls if c["run_id"] == self.run_id]
         if len(run_calls) >= self.max_calls:
             raise BudgetStop("run_model_call_limit")
-        authorized = int(Decimal(str(self.max_cost)) * 1_000_000 / Decimal(str(PRICING.output_per_million)))
+        authorized = int(
+            Decimal(str(self.max_cost)) * 1_000_000 / Decimal(str(self.settings.pricing.output_per_million))
+        )
         remaining = min(
             min(authorized, self.ceiling) - sum(c["charged_tokens"] for c in run_calls),
             self.ledger.caps[self.phase] - sum(c["charged_tokens"] for c in all_calls if c["phase"] == self.phase),
@@ -315,7 +335,7 @@ class SafeTransport:
             stage=self.stage,
             provider_model=provider_model,
             seconds=time.monotonic() - started,
-            list_price_estimate_cny=price_estimate(measured) if measured else None,
+            list_price_estimate_cny=price_estimate(measured, self.settings.model) if measured else None,
         )
         response.content = self.boundary.clean(response.content) if response.content else response.content
         response.reasoning = self.boundary.clean(response.reasoning) if response.reasoning else response.reasoning
@@ -344,7 +364,7 @@ class SafeTransport:
         if measured is None or self.ledger.snapshot(self.run_id)["calls"][-1]["status"] != "settled":
             self.stopped = True
             raise ProviderFailure("missing_or_excess_usage; billing reconciliation required")
-        if provider_model != MODEL:
+        if provider_model != self.settings.model:
             self.stopped = True
             raise ProviderFailure("unexpected_provider_model; no fallback authorized")
         return response
@@ -364,7 +384,8 @@ def create_transport(settings, workspace, ledger, phase, run_id, ceiling, max_co
         logging.getLogger(name).disabled = True
     os.environ.pop("OPENAI_LOG", None)
     client = OpenCollab(
-        workspace, model=MODEL, provider="openai", api_key=secret, base_url=BASE_URL, config=settings.native_config()
+        workspace, model=settings.model, provider="openai", api_key=secret,
+        base_url=settings.base_url, config=settings.native_config()
     )
     native = client.create_model_client()
     transport = SafeTransport(native, settings, boundary, ledger, phase, run_id, ceiling, max_cost)

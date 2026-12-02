@@ -5,21 +5,21 @@ import tempfile
 from pathlib import Path
 
 from .live import default_ledger, safe_cli_error
-from .provider import MODEL, ProviderFailure, ProviderSettings, create_transport, verify_funding
+from .provider import ProviderFailure, ProviderSettings, create_transport, verify_funding
 
 
-async def probe(output: Path, funding_file: Path, *, text_only=False):
+async def probe(output: Path, funding_file: Path, *, text_only=False, ledger=None, settings=None):
     from opencollab import OpenCollab, workflow
 
-    ledger = default_ledger()
-    funding = verify_funding(funding_file, required_tokens=ledger.total_cap)
+    ledger = ledger or default_ledger()
+    settings = settings or ProviderSettings(max_output_tokens=512)
+    funding = verify_funding(funding_file, required_tokens=ledger.total_cap, model=settings.model)
     if output.exists():
         raise ValueError("probe output already exists")
     output.mkdir(parents=True)
-    settings = ProviderSettings(max_output_tokens=512)
     run_id = str(output.resolve())
     record = {
-        "model": MODEL,
+        "model": settings.model,
         "settings": settings.public(),
         "checks": [],
         "scope": "text only" if text_only else "text, function, continuation and SDK schema",
@@ -105,7 +105,7 @@ async def probe(output: Path, funding_file: Path, *, text_only=False):
             transport.set_stage("probe-sdk-schema")
             client = OpenCollab(
                 scratch,
-                model=MODEL,
+                model=settings.model,
                 provider="openai",
                 api_key="transport-owned",
                 base_url=settings.base_url,

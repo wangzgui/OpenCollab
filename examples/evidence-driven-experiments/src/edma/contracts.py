@@ -135,13 +135,14 @@ class Task:
             "time",
             "kfold",
             "stratified_kfold",
+            "stratified_group_kfold",
         }:
             raise ValueError("only single/multi mode and random split are supported")
         if type(self.folds) is not int or not 2 <= self.folds <= 5:
             raise ValueError("folds must be 2..5")
-        if self.split == "stratified_kfold" and self.kind != "classification":
+        if self.split in {"stratified_kfold", "stratified_group_kfold"} and self.kind != "classification":
             raise ValueError("stratified folds require classification")
-        if self.split in {"group", "time"} and (
+        if self.split in {"group", "time", "stratified_group_kfold"} and (
             not self.split_column or self.split_column in {self.target, self.id_column}
         ):
             raise ValueError("group/time requires a separate split_column")

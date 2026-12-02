@@ -1,0 +1,32 @@
+{
+  "T1": {
+    "archive": "playground-series-s3e14.zip", "target": "yield", "kind": "regression", "metric": "mae", "split": "random", "id_column": "id",
+    "source": "https://www.kaggle.com/competitions/playground-series-s3e14/data",
+    "exclude": [],
+    "description": "Predict blueberry yield from the supplied observed agronomic and fruit measurements. This is not a pre-flowering forecast: fruitset, fruitmass and seeds are assumed observed at prediction time. Establish a reference, then propose evidence-based controlled experiments. Evaluate MAE; lower is better. Do not use external data, notebooks, solutions or leaderboard feedback."
+  },
+  "T2": {
+    "archive": "playground-series-s3e22.zip", "target": "outcome", "kind": "classification", "metric": "accuracy", "split": "stratified_group_kfold", "split_column": "hospital_number", "id_column": "id",
+    "source": "https://www.kaggle.com/competitions/playground-series-s3e22/data",
+    "exclude": ["surgery", "surgical_lesion", "lesion_1", "lesion_2", "lesion_3", "cp_data"],
+    "description": "Predict horse outcome after initial clinical assessment, before treatment/outcome is known. Hospital numbers may represent repeated cases: the Controller isolates them in holdout and stratified group CV. They are not features. Surgery performed, retrospective lesion/pathology fields are excluded. Initial exam and fluid measurements are assumed available. Missing categorical tokens follow the fixed CSV reader. Evaluate accuracy (equal to micro-F1 in this setting) and inspect fold variation. This synthetic-derived task does not establish clinical deployment validity. No external data or published solutions."
+  },
+  "T3": {
+    "archive": "playground-series-s3e17.zip", "target": "Machine failure", "kind": "classification", "metric": "roc_auc", "split": "random", "id_column": "id", "sample_rows": 30000,
+    "source": "https://www.kaggle.com/competitions/playground-series-s3e17/data",
+    "exclude": ["Product ID", "TWF", "HDF", "PWF", "OSF", "RNF"],
+    "description": "Predict machine failure before failure outcomes are available. Five failure-mode outcome flags and the product serial identifier are excluded by the fixed data preparation. Use only the six observed process/type features. A fixed stratified 30000-row sample is used. Primary metric is probability-based ROC AUC, not accuracy. Minority recall uses native classifier labels without holdout threshold tuning. External research delivery includes probabilities for both encoded classes. Do not use external data or public solutions."
+  },
+  "T4": {
+    "archive": "parkinsons+telemonitoring.zip", "target": "total_UPDRS", "kind": "regression", "metric": "mae", "split": "group", "split_column": "subject#", "id_column": null,
+    "source": "https://archive.ics.uci.edu/dataset/189/parkinsons+telemonitoring",
+    "exclude": ["motor_UPDRS"],
+    "description": "Predict total UPDRS for previously unseen subjects from recorded voice measurements, age, sex and known time since recruitment. Subject IDs are used only for group isolation. Concurrent motor_UPDRS is excluded. These are interpolated research labels; repeated recordings do not constitute independent patients. Interpret generalization across the held-out subjects only, not clinical efficacy. Primary MAE is row-weighted. Do not use external training data or published solutions."
+  },
+  "T5": {
+    "archive": "bike-sharing-demand.zip", "target": "count", "kind": "regression", "metric": "mae", "split": "time", "split_column": "datetime", "id_column": "record_id",
+    "source": "https://www.kaggle.com/competitions/bike-sharing-demand/data",
+    "exclude": ["casual", "registered"],
+    "description": "Predict hourly bike demand conditional on observed legitimate weather and calendar information. Count components casual/registered are excluded. Datetime is reserved for chronological isolation; hour/dayofweek/month/year are uniformly prepared without labels. Train precedes validation, which precedes final holdout. Primary MAE is a study metric, not the original Kaggle RMSLE. This is conditional demand prediction, not an unconditional forecast with unknown future weather. No future labels, external training data or public solutions."
+  }
+}
