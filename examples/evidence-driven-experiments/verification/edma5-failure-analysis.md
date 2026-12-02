@@ -1,7 +1,9 @@
 # EDMA-5 preparation failures
 
-No formal evaluation cell has started. These are development/compatibility
-failures, not part of the eventual 30-run success denominator.
+The numbered list below records preparation/compatibility failures, before
+formal evaluation, not part of the eventual 30-run success denominator.
+After approval, one Single completed and an application infrastructure defect
+paused the first pair; see [the incident record](edma5/formal-interruption.md).
 
 1. Initial offline reference harness passed fold=0 to final T2 holdout. The
    Validator rejected declared training scope and row alignment. Fix: use the

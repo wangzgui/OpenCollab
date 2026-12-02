@@ -1,10 +1,15 @@
 # EDMA-5 preparation and approval record
 
-This is the preparation record, not a completed 30-run evaluation. No Agent has
-run on T1–T5. All 30 scheduled cells are explicitly `not_run` pending final user
+This is the initial preparation record, not a completed 30-run evaluation. At
+that freeze no Agent had run on T1–T5; all 30 scheduled cells were `not_run` pending final user
 confirmation. The frozen implementation is `e64c209e9012a5445d9170687bc9f296ab0d30de`,
 based on V0.2 `6ac3d715`. OpenCollab remains pinned to
 `0d041faca476124d27f9e1d8ce9090decbfc166b`.
+
+December 2 update: the user approved 6.2M tokens and formal execution began.
+One Single run completed; a pair credential-lifecycle defect paused further
+calls. See the [incident and proposed recovery](edma5/formal-interruption.md).
+The earlier preparation statistics and proposal below remain historical.
 
 [中文报告](edma5-evaluation.zh-CN.md) ·
 [Protocol](../docs/edma5-experimental-protocol.md) ·

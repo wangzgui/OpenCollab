@@ -1,0 +1,15 @@
+$ErrorActionPreference = 'Stop'
+$manifest = '/root/.cache/edma5/benchmark-manifest-authorized.json'
+$runs = '/root/.cache/edma5/formal-runs'
+$ledger = '/root/.local/state/edma/edma5-glm46v.json'
+$funding = '/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/funding-edma5.json'
+for ($pairIndex = 1; $pairIndex -le 15; $pairIndex++) {
+    $log = Join-Path $PSScriptRoot ('formal-pair-{0:00}.log' -f $pairIndex)
+    if (Test-Path -LiteralPath $log) { throw 'Supervisor log already exists; review before continuing.' }
+    Write-Output ('PAIR_START {0} {1}' -f $pairIndex, [DateTimeOffset]::Now.ToString('o'))
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'run-edma5-live.ps1') run-next-pair --manifest $manifest --runs $runs --ledger $ledger --funding $funding *> $log
+    $code = $LASTEXITCODE
+    Write-Output ('PAIR_EXIT {0} code={1} {2}' -f $pairIndex, $code, [DateTimeOffset]::Now.ToString('o'))
+    if ($code -ne 0) { Write-Output ('STOPPED_REVIEW_REQUIRED ' + $log); exit $code }
+}
+Write-Output 'ALL_SCHEDULED_PAIRS_FINISHED'

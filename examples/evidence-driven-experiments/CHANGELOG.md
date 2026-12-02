@@ -2,6 +2,11 @@
 
 ## EDMA-5 formal authorization
 
+- First-pair execution exposed consumed credentials between two transports and
+  native-stderr handling in the Windows launcher. Retained the completed Single
+  and paused before any Multi request. Corrected trusted credential lifetime,
+  added exception-path regressions and prepared a separately reviewed recovery.
+
 - Recorded explicit approval for 6.2M study tokens: 200K compatibility and 6M
   formal, retaining the 117,863 already measured compatibility tokens.
 - Expanded study-only authorization bounds and added a boundary regression.

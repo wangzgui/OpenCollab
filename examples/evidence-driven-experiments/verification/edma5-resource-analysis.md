@@ -1,6 +1,10 @@
 # EDMA-5 compatibility resource accounting
 
-Formal evaluation has not started. Its authorization remains pending.
+This table preserves compatibility accounting at the preparation freeze.
+Subsequent authorization is 200K compatibility plus 6M formal (6.2M cumulative).
+At the first-pair infrastructure pause, formal usage is 90,871 and cumulative
+usage is 208,734, all 71 physical requests settled. No further call is authorized
+by this resource report; see the incident record for the pending recovery review.
 The model-specific ledger is independent of V0.1/V0.2 Air histories.
 
 | Scope | Reported tokens |

@@ -1,0 +1,97 @@
+"""Host-only, explicit-review recovery of an unstarted pair member; no reruns."""
+import asyncio
+import json
+from pathlib import Path
+
+from edma.budget import BudgetStop
+from edma.contracts import Task, file_hash
+from edma.evaluation.delivery import external_delivery
+from edma.evaluation.ledger import EvaluationLedger
+from edma.evaluation.run import execute
+from edma.execution.runner import DockerRunner
+from edma.live import controller_versions, safe_cli_error, source_identity
+from edma.memory import Repository
+from edma.provider import ProviderSettings, verify_funding
+
+BASE = Path('/root/.cache/edma5')
+MANIFEST = BASE / 'benchmark-manifest-recovery-proposed.json'
+REVIEW = BASE / 'recovery-review.json'
+LEDGER = Path('/root/.local/state/edma/edma5-glm46v.json')
+FUNDING = Path('/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/funding-edma5.json')
+
+
+async def main():
+    if not REVIEW.exists():
+        raise BudgetStop('explicit_recovery_review_required; no request started')
+    approval = json.loads(REVIEW.read_text())
+    if approval.get('approved') is not True or approval.get('manifest_sha256') != file_hash(MANIFEST):
+        raise BudgetStop('recovery_approval_does_not_match_proposed_manifest')
+    old = json.loads((BASE / 'benchmark-manifest-authorized.json').read_text())
+    new = json.loads(MANIFEST.read_text())
+    for name in ['tasks', 'provider', 'controller_versions', 'runs', 'pairs', 'reference_sha256']:
+        if old[name] != new[name]:
+            raise ValueError('scientific configuration changed: ' + name)
+    if new['source_sha256'] != source_identity() or new['controller_versions'] != controller_versions():
+        raise ValueError('corrected source/runtime identity changed')
+    if new['provider'] != ProviderSettings(model='glm-4.6v').public():
+        raise ValueError('provider identity changed')
+    for task in new['tasks'].values():
+        if any(file_hash(Path(p)) != h for p, h in task['files'].items()):
+            raise ValueError('frozen input changed')
+    ledger = EvaluationLedger(LEDGER, total=6200000, compatibility_cap=200000)
+    verify_funding(FUNDING, required_tokens=ledger.total_cap, model='glm-4.6v')
+    root = BASE / 'formal-runs'
+    completed, remaining = (root / name for name in ['T1-r1-single', 'T1-r1-multi'])
+    if remaining.exists():
+        raise BudgetStop('remaining_run_already_started; automatic_rerun_forbidden')
+    original = Repository(completed, create=False)
+    original.verify_all()
+    if file_hash(completed / 'summary.json') != approval['completed_summary_sha256']:
+        raise ValueError('completed summary changed')
+    configuration = original.read_json('run-configuration.json')
+    if configuration['source_sha256'] != old['source_sha256']:
+        raise ValueError('completed run source identity differs from recorded original')
+    frozen = new['tasks']['T1']
+    if json.loads((completed / 'private-data/protocol.json').read_text())['id'] != frozen['split_sha256']:
+        raise ValueError('completed run split differs')
+    task = Task.load(Path(frozen['task_path']))
+    task.mode = 'multi'
+    if DockerRunner(task.image, task.limits).preflight() != frozen['configuration']['image']:
+        raise ValueError('worker changed')
+    with ledger.locked() as state:
+        pair = state.get('active_pair') or {}
+        if (pair.get('id') != 'T1-r1' or pair.get('finished') != {str(completed): 'completed'}
+                or pair.get('runs') != [str(completed), str(remaining)]):
+            raise ValueError('pair differs from explicitly reviewed state')
+        if state['manifest_sha256'] != file_hash(BASE / 'benchmark-manifest-authorized.json'):
+            raise ValueError('previous ledger binding changed')
+        if any(c['status'] != 'settled' for c in state['calls']):
+            raise BudgetStop('unknown_usage; recovery_forbidden')
+        state.setdefault('infrastructure_reviews', []).append({
+            'review_sha256': file_hash(REVIEW), 'previous_manifest_sha256': state['manifest_sha256'],
+            'new_manifest_sha256': file_hash(MANIFEST), 'completed_run_preserved': str(completed),
+            'unstarted_member_only': str(remaining), 'basis': approval['basis']})
+        state['manifest_sha256'] = file_hash(MANIFEST)
+    cell = next(c for c in new['runs'] if c['run_id'] == remaining.name)
+    result = await execute(task, remaining, FUNDING, ledger, phase='pilot', metadata={
+        **cell, 'frozen_version': new['frozen_version'], 'benchmark_manifest_sha256': file_hash(MANIFEST),
+        'expected_split_sha256': frozen['split_sha256'], 'benchmark_input_csv': task.csv,
+        'infrastructure_recovery_review_sha256': file_hash(REVIEW)})
+    if any(c['status'] != 'settled' for c in ledger.snapshot(str(remaining))['calls']):
+        raise BudgetStop('unknown_provider_usage; pause_for_review')
+    if result['stop_reason'].startswith('workflow_error') or 'infrastructure' in result['stop_reason']:
+        raise BudgetStop('infrastructure_failure; preserve_and_pause')
+    if json.loads((remaining / 'private-data/protocol.json').read_text())['id'] != frozen['split_sha256']:
+        raise BudgetStop('split_integrity_failure')
+    if result['application_success']:
+        result['external_adapter'] = external_delivery(remaining, 'T1', task.csv)
+    ledger.finish_run(str(remaining), 'completed' if result['application_success'] else 'failed')
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    try:
+        asyncio.run(main())
+    except Exception as exc:
+        print(json.dumps({'success': False, 'error': safe_cli_error(exc)}))
+        raise SystemExit(2) from None

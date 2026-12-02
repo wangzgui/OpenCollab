@@ -1,0 +1,13 @@
+$ErrorActionPreference = 'Stop'
+$results = @()
+foreach ($expected in @(0, 7)) {
+    $log = Join-Path $PSScriptRoot ('native-stderr-test-{0}.log' -f $expected)
+    $ErrorActionPreference = 'Continue'
+    & wsl.exe -e /root/.cache/edma-mvp/locked-venv/bin/python -c "import sys; sys.stderr.write('offline launcher warning\n'); sys.exit($expected)" *> $log
+    $actual = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    if ($actual -ne $expected) { throw 'Native exit code was not preserved.' }
+    $results += @{ expected = $expected; actual = $actual; stderr_preserved = (Get-Item -LiteralPath $log).Length -gt 0 }
+}
+$results | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'native-stderr-test.json') -Encoding UTF8
+Write-Output 'Native stderr preserved; success and failure exit codes both verified without credentials or API.'

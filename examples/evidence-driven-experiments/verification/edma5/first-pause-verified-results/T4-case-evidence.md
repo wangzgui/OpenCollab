@@ -1,0 +1,3 @@
+# T4 case evidence
+
+No causal or significance inference from this small sample.
