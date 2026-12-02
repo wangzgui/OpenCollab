@@ -1,0 +1,108 @@
+"""Offline final accounting/forensics; no model invocation or data preparation."""
+import csv
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+BASE = Path('/root/.cache/edma5')
+OUT = BASE / 'final-analysis'
+rows = [json.loads(s) for s in (OUT / 'results.jsonl').read_text().splitlines()]
+state = json.loads(Path('/root/.local/state/edma/edma5-glm46v.json').read_text())
+calls = state['calls']
+assert len(rows) == 30 and len(state['pairs']) == 15 and not state.get('active_pair')
+assert all(len(p['finished']) == 2 for p in state['pairs'].values())
+assert all(c['status'] in {'settled', 'user_authorized_unknown'} for c in calls)
+assert all(r['charged_or_reserved_tokens'] <= 200000 and r['protocol_compliance'] for r in rows)
+assert sum(r['reproduction'] is True for r in rows) == 27
+
+def totals(group):
+    known = [c for c in group if c['status'] == 'settled']
+    unknown = [c for c in group if c['status'] != 'settled']
+    return {
+        'calls': len(group), 'measured_calls': len(known), 'unknown_calls': len(unknown),
+        'known_input_tokens': sum(c['usage']['input_tokens'] for c in known),
+        'known_output_tokens': sum(c['usage']['output_tokens'] for c in known),
+        'reported_reasoning_tokens': sum(c['usage'].get('reasoning_tokens') or 0 for c in known),
+        'reasoning_coverage': sum(c['usage'].get('reasoning_tokens') is not None for c in known),
+        'cache_read_tokens': sum(c['usage'].get('cache_read_tokens') or 0 for c in known),
+        'cache_read_coverage': sum(c['usage'].get('cache_read_tokens') is not None for c in known),
+        'cache_creation_tokens': None,
+        'known_total_tokens': sum(c['charged_tokens'] for c in known),
+        'unknown_reserved_tokens': sum(c['charged_tokens'] for c in unknown),
+        'charged_or_reserved_tokens': sum(c['charged_tokens'] for c in group),
+        'known_list_price_cny': sum(c.get('list_price_estimate_cny') or 0 for c in known),
+        'actual_cash_cny': None, 'actual_package_consumption': None,
+        'known_mean_input_length': sum(c['usage']['input_tokens'] for c in known) / len(known) if known else None,
+        'max_known_input_length': max((c['usage']['input_tokens'] for c in known), default=None),
+    }
+
+resource = {'all': totals(calls), 'compatibility': totals([c for c in calls if c['phase']=='smoke']),
+            'formal': totals([c for c in calls if c['phase']=='pilot']), 'organizations': {}, 'roles': {}}
+for mode in ['single', 'multi']:
+    ids = {r['artifact_root'] for r in rows if r['mode'] == mode}
+    group = [c for c in calls if c['run_id'] in ids]
+    selected = [r for r in rows if r['mode'] == mode]
+    events = [e for r in selected for e in r['context_shaping']]
+    sessions = [len(list((Path(r['artifact_root'])/'opencollab').glob('[0-9]*_*.json'))) for r in selected]
+    resource['organizations'][mode] = {
+        **totals(group), 'valid_experiments': sum(r['valid_experiments'] for r in selected),
+        'planned_experiments': sum(r['planned_experiments'] for r in selected),
+        'full_searches': sum(r['search_completed'] for r in selected),
+        'context_checks': len(events),
+        'context_changes': sum(e['observation']['tokens_before'] != e['observation']['tokens_after'] for e in events),
+        'context_rungs': dict(Counter(e['observation']['rung'] for e in events)),
+        'context_token_lengths_are_estimates': True,
+        'session_files_per_run': sessions, 'session_total': sum(sessions),
+        'training_seconds': sum(r['training_seconds'] or 0 for r in selected),
+        'max_worker_rss_kib': max(r['max_worker_rss_kb'] or 0 for r in selected),
+        'wall_seconds': sum(r['wall_seconds'] for r in selected),
+    }
+for role in ['single', 'planner', 'executor', 'auditor']:
+    resource['roles'][role] = totals([c for c in calls if c['phase']=='pilot' and c.get('stage')==role])
+
+paired = []
+for task in ['T1','T2','T3','T4','T5']:
+    for repeat in [1,2,3]:
+        group = {r['mode']:r for r in rows if r['task']==task and r['repeat']==repeat}
+        a,b=group['single'],group['multi']
+        if a['final_holdout'] is None or b['final_holdout'] is None:
+            continue
+        direction = -1 if task in ['T1','T4','T5'] else 1
+        delta = direction*(b['final_holdout']-a['final_holdout'])
+        paired.append({'task':task,'repeat':repeat,'winner':'tie' if abs(delta)<=1e-12 else 'multi' if delta>0 else 'single',
+                       'single_holdout':a['final_holdout'],'multi_holdout':b['final_holdout'],
+                       'single_tokens':a['charged_or_reserved_tokens'],'multi_tokens':b['charged_or_reserved_tokens'],
+                       'single_wall':a['wall_seconds'],'multi_wall':b['wall_seconds']})
+resource['matched_successful_pairs'] = {
+    'n':len(paired),'wins':dict(Counter(p['winner'] for p in paired)),
+    'single_tokens':sum(p['single_tokens'] for p in paired),'multi_tokens':sum(p['multi_tokens'] for p in paired),
+    'single_wall':sum(p['single_wall'] for p in paired),'multi_wall':sum(p['multi_wall'] for p in paired),
+    'not_independent_tasks': True}
+(OUT/'accounting-and-context.json').write_text(json.dumps(resource,indent=2))
+(OUT/'matched-successful-pairs.json').write_text(json.dumps(paired,indent=2))
+matched_tasks=[]
+for task in ['T1','T2','T3','T4','T5']:
+    selected=[p for p in paired if p['task']==task]
+    matched_tasks.append({'task':task,'matched_repeats':len(selected),
+                          'single_mean':sum(p['single_holdout'] for p in selected)/len(selected),
+                          'multi_mean':sum(p['multi_holdout'] for p in selected)/len(selected)})
+(OUT/'matched-by-task.json').write_text(json.dumps(matched_tasks,indent=2))
+
+aux=[]
+labels={'T2':['died','euthanized','lived'],'T3':['0','1']}
+for r in rows:
+    for key,value in r['auxiliary_metrics'].items():
+        if isinstance(value,(int,float)):
+            aux.append({'run_id':r['run_id'],'task':r['task'],'mode':r['mode'],'metric':key,'value':value})
+        elif key=='per_class_recall':
+            for name,v in zip(labels[r['task']],value):
+                aux.append({'run_id':r['run_id'],'task':r['task'],'mode':r['mode'],'metric':'recall_'+name,'value':v})
+with (OUT/'auxiliary-metrics.csv').open('w',newline='') as stream:
+    writer=csv.DictWriter(stream,fieldnames=['run_id','task','mode','metric','value']);writer.writeheader();writer.writerows(aux)
+for name in ['retraining-forensics.json','standing-provider-failure-policy.json','standing-policy-events.jsonl']:
+    (OUT/name).write_bytes((BASE/name).read_bytes())
+(OUT/'integrity-checks.json').write_text(json.dumps({
+    'scheduled_runs':30,'completed_runs':30,'unique_pairs':15,'unstarted':0,'active_pair':False,
+    'all_run_token_caps_respected':True,'all_split_hashes_match':True,'reproductions_passed':27,
+    'failed_runs_retained':3,'remaining_model_requests':0,'network_settings_changed_by_agent':False},indent=2))
+print(json.dumps({'resource':resource,'matched_pairs':resource['matched_successful_pairs']},indent=2))

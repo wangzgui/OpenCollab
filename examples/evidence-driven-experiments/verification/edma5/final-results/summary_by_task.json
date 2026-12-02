@@ -1,0 +1,642 @@
+[
+  {
+    "task": "T1",
+    "mode": "single",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 3,
+    "failures": 0,
+    "metrics": {
+      "final_holdout": {
+        "n": 3,
+        "mean": 355.0795618802317,
+        "std": 4.523955628254019,
+        "median": 352.7490415330213,
+        "min": 352.19603449336404,
+        "max": 360.2936096143098
+      },
+      "best_validation": {
+        "n": 3,
+        "mean": 371.71044544876423,
+        "std": 3.0313962037432276,
+        "median": 370.4883359929897,
+        "min": 369.4808665672874,
+        "max": 375.16213378601554
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 95726.0,
+        "std": 8121.571338109393,
+        "median": 91205.0,
+        "min": 90871,
+        "max": 105102
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 174.26543181066663,
+        "std": 29.005323301628273,
+        "median": 167.19083927100002,
+        "min": 149.45186592200025,
+        "max": 206.15359023899964
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 1.1369571173342383,
+        "std": 0.7186838411549524,
+        "median": 0.9362378310006534,
+        "min": 0.5399715880021176,
+        "max": 1.9346619329999442
+      }
+    },
+    "task_success_rate": 1.0,
+    "final_delivery_rate": 1.0,
+    "search_completion_rate": 1.0,
+    "reproduction_eligible": 3,
+    "reproduction_attempted": 3,
+    "reproduction_rate": 1.0
+  },
+  {
+    "task": "T1",
+    "mode": "multi",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 3,
+    "failures": 0,
+    "metrics": {
+      "final_holdout": {
+        "n": 3,
+        "mean": 366.15265329931754,
+        "std": 8.791124598753,
+        "median": 371.15553994263075,
+        "min": 356.00188218782085,
+        "max": 371.3005377675008
+      },
+      "best_validation": {
+        "n": 3,
+        "mean": 381.31376492137935,
+        "std": 9.308994817233152,
+        "median": 386.0753270890822,
+        "min": 370.58714482640397,
+        "max": 387.27882284865206
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 0.7777777777777778,
+        "std": 0.3849001794597505,
+        "median": 1.0,
+        "min": 0.3333333333333333,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 68662.33333333333,
+        "std": 10882.769010382115,
+        "median": 67965.0,
+        "min": 58145,
+        "max": 79877
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 141.13596468999978,
+        "std": 49.885066419051384,
+        "median": 144.015818,
+        "min": 89.87335559699932,
+        "max": 189.51872047300003
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 0.44894591133378486,
+        "std": 0.5526046621681526,
+        "median": 0.22162933600066026,
+        "min": 0.04625422700064519,
+        "max": 1.0789541710000492
+      }
+    },
+    "task_success_rate": 1.0,
+    "final_delivery_rate": 1.0,
+    "search_completion_rate": 0.6666666666666666,
+    "reproduction_eligible": 3,
+    "reproduction_attempted": 3,
+    "reproduction_rate": 1.0
+  },
+  {
+    "task": "T2",
+    "mode": "single",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 3,
+    "failures": 0,
+    "metrics": {
+      "final_holdout": {
+        "n": 3,
+        "mean": 0.6459197786998617,
+        "std": 0.002395644270496364,
+        "median": 0.6473029045643154,
+        "min": 0.6431535269709544,
+        "max": 0.6473029045643154
+      },
+      "best_validation": {
+        "n": 3,
+        "mean": 0.6680924080722672,
+        "std": 0.0017564668056755475,
+        "median": 0.6670783114891877,
+        "min": 0.6670783114891877,
+        "max": 0.670120601238426
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 0.7777777777777777,
+        "std": 0.3849001794597505,
+        "median": 1.0,
+        "min": 0.3333333333333333,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 120737.0,
+        "std": 10582.816874537704,
+        "median": 119478.0,
+        "min": 110840,
+        "max": 131893
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 258.9517808963331,
+        "std": 70.84253920254311,
+        "median": 266.6604769299993,
+        "min": 184.5701518830001,
+        "max": 325.624713876
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 1.9138107033337803,
+        "std": 0.8594700269017291,
+        "median": 2.2954546640012268,
+        "min": 0.9296100979999835,
+        "max": 2.5163673480001307
+      }
+    },
+    "task_success_rate": 1.0,
+    "final_delivery_rate": 1.0,
+    "search_completion_rate": 0.6666666666666666,
+    "reproduction_eligible": 3,
+    "reproduction_attempted": 3,
+    "reproduction_rate": 1.0
+  },
+  {
+    "task": "T2",
+    "mode": "multi",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 3,
+    "failures": 0,
+    "metrics": {
+      "final_holdout": {
+        "n": 3,
+        "mean": 0.6196403872752421,
+        "std": 0.03455047302018476,
+        "median": 0.6307053941908713,
+        "min": 0.5809128630705395,
+        "max": 0.6473029045643154
+      },
+      "best_validation": {
+        "n": 3,
+        "mean": 0.6677334754877555,
+        "std": 0.005009937798399657,
+        "median": 0.6670783114891877,
+        "min": 0.6630833525093344,
+        "max": 0.6730387624647444
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 76748.0,
+        "std": 20437.514061157242,
+        "median": 67023.0,
+        "min": 62989,
+        "max": 100232
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 207.98526434533332,
+        "std": 30.676329148210467,
+        "median": 218.55683694600066,
+        "min": 173.42118301999926,
+        "max": 231.97777307
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 2.314081955666135,
+        "std": 1.660398596577094,
+        "median": 1.7174988510005278,
+        "min": 1.034403308997753,
+        "max": 4.190343707000125
+      }
+    },
+    "task_success_rate": 1.0,
+    "final_delivery_rate": 1.0,
+    "search_completion_rate": 1.0,
+    "reproduction_eligible": 3,
+    "reproduction_attempted": 3,
+    "reproduction_rate": 1.0
+  },
+  {
+    "task": "T3",
+    "mode": "single",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 3,
+    "failures": 0,
+    "metrics": {
+      "final_holdout": {
+        "n": 3,
+        "mean": 0.8950331193425126,
+        "std": 0.0434700273294685,
+        "median": 0.9140929527130722,
+        "min": 0.8452889596587676,
+        "max": 0.9257174456556982
+      },
+      "best_validation": {
+        "n": 3,
+        "mean": 0.8750105074056195,
+        "std": 0.049996384502580815,
+        "median": 0.9020361550821019,
+        "min": 0.817317945688121,
+        "max": 0.9056774214466357
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 0.8888888888888888,
+        "std": 0.1924500897298753,
+        "median": 1.0,
+        "min": 0.6666666666666666,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 135325.66666666666,
+        "std": 45896.013349019035,
+        "median": 109083.0,
+        "min": 108573,
+        "max": 188321
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 194.0885227513331,
+        "std": 66.90402502609885,
+        "median": 168.426446683,
+        "min": 143.81455342799927,
+        "max": 270.024568143
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 0.8126765160000863,
+        "std": 0.4423652578642072,
+        "median": 0.9719717000007222,
+        "min": 0.3127245049997782,
+        "max": 1.1533333429997583
+      }
+    },
+    "task_success_rate": 1.0,
+    "final_delivery_rate": 1.0,
+    "search_completion_rate": 0.6666666666666666,
+    "reproduction_eligible": 3,
+    "reproduction_attempted": 3,
+    "reproduction_rate": 1.0
+  },
+  {
+    "task": "T3",
+    "mode": "multi",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 3,
+    "failures": 0,
+    "metrics": {
+      "final_holdout": {
+        "n": 3,
+        "mean": 0.8824101226544468,
+        "std": 0.03479832933351809,
+        "median": 0.8888634709743427,
+        "min": 0.8448368410055407,
+        "max": 0.913530055983457
+      },
+      "best_validation": {
+        "n": 3,
+        "mean": 0.8564102979780149,
+        "std": 0.04094301344595889,
+        "median": 0.8526480463430627,
+        "min": 0.8174782586767154,
+        "max": 0.8991045889142667
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 71046.0,
+        "std": 15518.529956152419,
+        "median": 63048.0,
+        "min": 61158,
+        "max": 88932
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 145.5755349753333,
+        "std": 18.17796218496637,
+        "median": 152.58965701900001,
+        "min": 124.9354684330001,
+        "max": 159.20147947399983
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 1.0135838790007863,
+        "std": 1.0445772543396392,
+        "median": 0.4840854970016153,
+        "min": 0.3397888580002473,
+        "max": 2.216877282000496
+      }
+    },
+    "task_success_rate": 1.0,
+    "final_delivery_rate": 1.0,
+    "search_completion_rate": 1.0,
+    "reproduction_eligible": 3,
+    "reproduction_attempted": 3,
+    "reproduction_rate": 1.0
+  },
+  {
+    "task": "T4",
+    "mode": "single",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 3,
+    "failures": 0,
+    "metrics": {
+      "final_holdout": {
+        "n": 3,
+        "mean": 7.8756964079572676,
+        "std": 0.12477777457386181,
+        "median": 7.916006232961652,
+        "min": 7.735746539243671,
+        "max": 7.975336451666481
+      },
+      "best_validation": {
+        "n": 3,
+        "mean": 10.335232887177694,
+        "std": 0.08072121385590852,
+        "median": 10.306357189273658,
+        "min": 10.272920752942172,
+        "max": 10.42642071931725
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 109165.0,
+        "std": 13298.976802746894,
+        "median": 103405.0,
+        "min": 99717,
+        "max": 124373
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 182.13892411300003,
+        "std": 20.954558317335046,
+        "median": 175.97739217700018,
+        "min": 164.9559254400001,
+        "max": 205.4834547219998
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 0.5393759573334288,
+        "std": 0.6457146217908417,
+        "median": 0.1828773380000257,
+        "min": 0.1505018910011131,
+        "max": 1.2847486429991477
+      }
+    },
+    "task_success_rate": 1.0,
+    "final_delivery_rate": 1.0,
+    "search_completion_rate": 1.0,
+    "reproduction_eligible": 3,
+    "reproduction_attempted": 3,
+    "reproduction_rate": 1.0
+  },
+  {
+    "task": "T4",
+    "mode": "multi",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 2,
+    "failures": 1,
+    "metrics": {
+      "final_holdout": {
+        "n": 2,
+        "mean": 7.923744508956222,
+        "std": 0.12176641259139255,
+        "median": 7.923744508956222,
+        "min": 7.8376426528920895,
+        "max": 8.009846365020355
+      },
+      "best_validation": {
+        "n": 2,
+        "mean": 10.274039217788292,
+        "std": 0.012891680667310168,
+        "median": 10.274039217788292,
+        "min": 10.264923422967545,
+        "max": 10.283155012609038
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 0.5555555555555555,
+        "std": 0.5091750772173156,
+        "median": 0.6666666666666666,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 52264.333333333336,
+        "std": 30504.746357465967,
+        "median": 65764.0,
+        "min": 17339,
+        "max": 73690
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 99.35131830299997,
+        "std": 69.50622780795797,
+        "median": 110.28307067199967,
+        "min": 25.026976432000083,
+        "max": 162.74390780500016
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 0.050844925666221265,
+        "std": 0.039022583872267376,
+        "median": 0.053005839998149895,
+        "min": 0.010786783999947147,
+        "max": 0.08874215300056676
+      }
+    },
+    "task_success_rate": 0.6666666666666666,
+    "final_delivery_rate": 0.6666666666666666,
+    "search_completion_rate": 0.3333333333333333,
+    "reproduction_eligible": 2,
+    "reproduction_attempted": 2,
+    "reproduction_rate": 1.0
+  },
+  {
+    "task": "T5",
+    "mode": "single",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 2,
+    "failures": 1,
+    "metrics": {
+      "final_holdout": {
+        "n": 2,
+        "mean": 116.84367708103936,
+        "std": 36.64227731628538,
+        "median": 116.84367708103936,
+        "min": 90.93367431257596,
+        "max": 142.75367984950276
+      },
+      "best_validation": {
+        "n": 2,
+        "mean": 111.94888535372357,
+        "std": 43.38426311767262,
+        "median": 111.94888535372357,
+        "min": 81.27157870643583,
+        "max": 142.6261920010113
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 0.4444444444444444,
+        "std": 0.5091750772173156,
+        "median": 0.3333333333333333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 95536.0,
+        "std": 73472.49381911574,
+        "median": 118744.0,
+        "min": 13262,
+        "max": 154602
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 118.9994105210003,
+        "std": 92.10968239186076,
+        "median": 145.50850714700027,
+        "min": 16.542034689000047,
+        "max": 194.94768972700058
+      },
+      "training_seconds": {
+        "n": 2,
+        "mean": 0.4888746405003985,
+        "std": 0.5482408496351414,
+        "median": 0.4888746405003985,
+        "min": 0.10120981799991569,
+        "max": 0.8765394630008814
+      }
+    },
+    "task_success_rate": 0.6666666666666666,
+    "final_delivery_rate": 0.6666666666666666,
+    "search_completion_rate": 0.3333333333333333,
+    "reproduction_eligible": 2,
+    "reproduction_attempted": 2,
+    "reproduction_rate": 1.0
+  },
+  {
+    "task": "T5",
+    "mode": "multi",
+    "scheduled": 3,
+    "observed": 3,
+    "successes": 2,
+    "failures": 1,
+    "metrics": {
+      "final_holdout": {
+        "n": 2,
+        "mean": 141.95802512083247,
+        "std": 1.4780966101120558,
+        "median": 141.95802512083247,
+        "min": 140.9128529845734,
+        "max": 143.00319725709156
+      },
+      "best_validation": {
+        "n": 3,
+        "mean": 141.74930485027343,
+        "std": 1.8603290984053162,
+        "median": 142.81565542323074,
+        "min": 139.60120024768253,
+        "max": 142.831058879907
+      },
+      "valid_experiment_completion_rate": {
+        "n": 3,
+        "mean": 0.6666666666666666,
+        "std": 0.33333333333333337,
+        "median": 0.6666666666666666,
+        "min": 0.3333333333333333,
+        "max": 1.0
+      },
+      "charged_or_reserved_tokens": {
+        "n": 3,
+        "mean": 63393.333333333336,
+        "std": 24442.984767276957,
+        "median": 70354.0,
+        "min": 36225,
+        "max": 83601
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 137.6097954400002,
+        "std": 35.536007388728,
+        "median": 149.52791738300039,
+        "min": 97.64666709199992,
+        "max": 165.6548018450003
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 0.11347479466682368,
+        "std": 0.03118960509832522,
+        "median": 0.09631659900060185,
+        "min": 0.09463148000031651,
+        "max": 0.14947630499955267
+      }
+    },
+    "task_success_rate": 0.6666666666666666,
+    "final_delivery_rate": 0.6666666666666666,
+    "search_completion_rate": 0.3333333333333333,
+    "reproduction_eligible": 2,
+    "reproduction_attempted": 2,
+    "reproduction_rate": 1.0
+  }
+]

@@ -1,0 +1,53 @@
+{"at": "2026-12-02T14:01:01.258412+00:00", "event": "cell_finished", "run_id": "T5-r1-multi", "success": false, "stop_reason": "workflow_error:ProviderFailure", "connection_failure": true, "charged_or_reserved_tokens": 36225}
+{"at": "2026-12-02T14:01:01.782803+00:00", "event": "pair_admitted", "pair_id": "T1-r2", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:01:13.591915+00:00", "event": "unauthenticated_connection_check", "checks": [{"probe": 1, "http_status": 401}, {"probe": 2, "http_status": 401}, {"probe": 3, "http_status": 401}], "ready": true, "authentication_sent": false, "inference_requests": 0, "network_settings_changed": false}
+{"at": "2026-12-02T14:01:15.070906+00:00", "event": "cell_started", "task": "T1", "repeat": 2, "mode": "multi", "run_id": "T1-r2-multi"}
+{"at": "2026-12-02T14:04:34.564773+00:00", "event": "cell_finished", "run_id": "T1-r2-multi", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 79877}
+{"at": "2026-12-02T14:04:36.055250+00:00", "event": "cell_started", "task": "T1", "repeat": 2, "mode": "single", "run_id": "T1-r2-single"}
+{"at": "2026-12-02T14:08:04.780026+00:00", "event": "cell_finished", "run_id": "T1-r2-single", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 105102}
+{"at": "2026-12-02T14:08:05.519929+00:00", "event": "pair_admitted", "pair_id": "T2-r2", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:08:06.980879+00:00", "event": "cell_started", "task": "T2", "repeat": 2, "mode": "multi", "run_id": "T2-r2-multi"}
+{"at": "2026-12-02T14:11:48.101053+00:00", "event": "cell_finished", "run_id": "T2-r2-multi", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 100232}
+{"at": "2026-12-02T14:11:49.406903+00:00", "event": "cell_started", "task": "T2", "repeat": 2, "mode": "single", "run_id": "T2-r2-single"}
+{"at": "2026-12-02T14:16:18.453988+00:00", "event": "cell_finished", "run_id": "T2-r2-single", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 119478}
+{"at": "2026-12-02T14:16:19.075671+00:00", "event": "pair_admitted", "pair_id": "T3-r2", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:16:20.427806+00:00", "event": "cell_started", "task": "T3", "repeat": 2, "mode": "multi", "run_id": "T3-r2-multi"}
+{"at": "2026-12-02T14:19:02.625969+00:00", "event": "cell_finished", "run_id": "T3-r2-multi", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 88932}
+{"at": "2026-12-02T14:19:04.317530+00:00", "event": "cell_started", "task": "T3", "repeat": 2, "mode": "single", "run_id": "T3-r2-single"}
+{"at": "2026-12-02T14:21:56.463972+00:00", "event": "cell_finished", "run_id": "T3-r2-single", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 108573}
+{"at": "2026-12-02T14:21:56.973283+00:00", "event": "pair_admitted", "pair_id": "T4-r2", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:21:58.296144+00:00", "event": "cell_started", "task": "T4", "repeat": 2, "mode": "multi", "run_id": "T4-r2-multi"}
+{"at": "2026-12-02T14:24:43.457034+00:00", "event": "cell_finished", "run_id": "T4-r2-multi", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 73690}
+{"at": "2026-12-02T14:24:44.997595+00:00", "event": "cell_started", "task": "T4", "repeat": 2, "mode": "single", "run_id": "T4-r2-single"}
+{"at": "2026-12-02T14:28:13.049861+00:00", "event": "cell_finished", "run_id": "T4-r2-single", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 99717}
+{"at": "2026-12-02T14:28:13.591682+00:00", "event": "pair_admitted", "pair_id": "T5-r2", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:28:14.963344+00:00", "event": "cell_started", "task": "T5", "repeat": 2, "mode": "multi", "run_id": "T5-r2-multi"}
+{"at": "2026-12-02T14:31:03.242548+00:00", "event": "cell_finished", "run_id": "T5-r2-multi", "success": true, "stop_reason": "planning_failure_limit", "connection_failure": false, "charged_or_reserved_tokens": 70354}
+{"at": "2026-12-02T14:31:04.659489+00:00", "event": "cell_started", "task": "T5", "repeat": 2, "mode": "single", "run_id": "T5-r2-single"}
+{"at": "2026-12-02T14:34:22.361710+00:00", "event": "cell_finished", "run_id": "T5-r2-single", "success": true, "stop_reason": "loop block limit reached: 3 unproductive tool batches", "connection_failure": false, "charged_or_reserved_tokens": 154602}
+{"at": "2026-12-02T14:34:23.123632+00:00", "event": "pair_admitted", "pair_id": "T1-r3", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:34:24.721267+00:00", "event": "cell_started", "task": "T1", "repeat": 3, "mode": "single", "run_id": "T1-r3-single"}
+{"at": "2026-12-02T14:36:56.900195+00:00", "event": "cell_finished", "run_id": "T1-r3-single", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 91205}
+{"at": "2026-12-02T14:36:58.215744+00:00", "event": "cell_started", "task": "T1", "repeat": 3, "mode": "multi", "run_id": "T1-r3-multi"}
+{"at": "2026-12-02T14:38:30.433440+00:00", "event": "cell_finished", "run_id": "T1-r3-multi", "success": true, "stop_reason": "planning_failure_limit", "connection_failure": false, "charged_or_reserved_tokens": 67965}
+{"at": "2026-12-02T14:38:30.908907+00:00", "event": "pair_admitted", "pair_id": "T2-r3", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:38:32.220182+00:00", "event": "cell_started", "task": "T2", "repeat": 3, "mode": "multi", "run_id": "T2-r3-multi"}
+{"at": "2026-12-02T14:41:27.937034+00:00", "event": "cell_finished", "run_id": "T2-r3-multi", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 67023}
+{"at": "2026-12-02T14:41:29.287620+00:00", "event": "cell_started", "task": "T2", "repeat": 3, "mode": "single", "run_id": "T2-r3-single"}
+{"at": "2026-12-02T14:44:36.821866+00:00", "event": "cell_finished", "run_id": "T2-r3-single", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 110840}
+{"at": "2026-12-02T14:44:37.310616+00:00", "event": "pair_admitted", "pair_id": "T3-r3", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:44:38.497687+00:00", "event": "cell_started", "task": "T3", "repeat": 3, "mode": "single", "run_id": "T3-r3-single"}
+{"at": "2026-12-02T14:47:05.360012+00:00", "event": "cell_finished", "run_id": "T3-r3-single", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 109083}
+{"at": "2026-12-02T14:47:06.612392+00:00", "event": "cell_started", "task": "T3", "repeat": 3, "mode": "multi", "run_id": "T3-r3-multi"}
+{"at": "2026-12-02T14:49:14.401888+00:00", "event": "cell_finished", "run_id": "T3-r3-multi", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 61158}
+{"at": "2026-12-02T14:49:14.973808+00:00", "event": "pair_admitted", "pair_id": "T4-r3", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:49:16.267154+00:00", "event": "cell_started", "task": "T4", "repeat": 3, "mode": "single", "run_id": "T4-r3-single"}
+{"at": "2026-12-02T14:52:14.494701+00:00", "event": "cell_finished", "run_id": "T4-r3-single", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 124373}
+{"at": "2026-12-02T14:52:15.824482+00:00", "event": "cell_started", "task": "T4", "repeat": 3, "mode": "multi", "run_id": "T4-r3-multi"}
+{"at": "2026-12-02T14:54:08.455676+00:00", "event": "cell_finished", "run_id": "T4-r3-multi", "success": true, "stop_reason": "planning_failure_limit", "connection_failure": false, "charged_or_reserved_tokens": 65764}
+{"at": "2026-12-02T14:54:08.950866+00:00", "event": "pair_admitted", "pair_id": "T5-r3", "reserved_ceiling": 400000}
+{"at": "2026-12-02T14:54:10.233595+00:00", "event": "cell_started", "task": "T5", "repeat": 3, "mode": "multi", "run_id": "T5-r3-multi"}
+{"at": "2026-12-02T14:56:42.112488+00:00", "event": "cell_finished", "run_id": "T5-r3-multi", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 83601}
+{"at": "2026-12-02T14:56:43.556792+00:00", "event": "cell_started", "task": "T5", "repeat": 3, "mode": "single", "run_id": "T5-r3-single"}
+{"at": "2026-12-02T14:59:11.625445+00:00", "event": "cell_finished", "run_id": "T5-r3-single", "success": true, "stop_reason": "max_experiments", "connection_failure": false, "charged_or_reserved_tokens": 118744}
+{"at": "2026-12-02T14:59:11.651442+00:00", "event": "all_30_cells_finished", "new_model_requests_stopped": true}

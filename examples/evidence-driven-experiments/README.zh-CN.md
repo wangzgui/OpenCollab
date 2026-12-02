@@ -5,10 +5,10 @@
 
 ## V0.2 开发
 
-EDMA-5 评测准备已完成，正式运行等待清单与预算的最终确认。
-见[中文准备报告](verification/edma5-evaluation.zh-CN.md)、
+EDMA-5 已完成：30 次真实 GLM-4.6V 运行、27 次交付、73 个有效实验，27/27 个有效最终方案通过独立训练指标复现。
+三次连接失败均保留，没有重跑。见[中文正式报告](verification/edma5-evaluation.zh-CN.md)、
 [冻结协议](docs/edma5-experimental-protocol.md)及[执行命令](docs/edma5-usage.md)。
-当前没有将预检结果冒充正式五任务对照。
+Single 的任务级 Holdout 均值更好，Multi 使用更少 Token；小样本结果不证明一般性优劣。
 
 新增声明式执行、证据修复、原生上下文控制、CPU boosting、训练折内拟合的特征操作、
 分组/时间/交叉验证及 Final Refit。详见 [架构与配置](docs/v02-architecture.md)、

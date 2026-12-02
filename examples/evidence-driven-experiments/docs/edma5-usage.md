@@ -1,5 +1,18 @@
 # EDMA-5 preparation and execution commands
 
+The study is complete: all 30 cells finished, with 27 deliveries and 27/27
+eligible deterministic metric reproductions. No remaining model calls are
+scheduled. See `verification/edma5/final-results/` and the bilingual final report.
+Prior CLI examples document the approved study; they are not a new authorization
+to rerun a failed cell or launch additional API experiments.
+
+The exact cached worker image was saved privately as `edma-worker-0.2.tar`, with
+archive hash/size in `verification/edma5/worker-image-archive.json`. It is not
+committed to Git. On an archive-restoration machine, load that file with
+`docker image load --input /private/edma-worker-0.2.tar` and verify the recorded
+image ID before using the reproduction command below. Public extracts need
+the original user-provided datasets/private archives for full training replay.
+
 Use the existing pinned Linux/WSL environment and recorded worker image. Run these
 commands from the application directory. No new dependencies or worker image
 changes were needed. Set OPENCOLLAB_API_KEY only in the host process; never put a

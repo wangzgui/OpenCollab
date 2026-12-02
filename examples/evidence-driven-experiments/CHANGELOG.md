@@ -1,5 +1,17 @@
 # Application change log
 
+## EDMA-5 completed evaluation
+
+- Finished all 30 predeclared GLM-4.6V runs: 27 deliveries and 73 accepted
+  experiments, retaining three connection-related failures without reruns.
+- Reproduced all 27 eligible selected schemes with identical validation metrics.
+- Published per-run/task/organization statistics, context and role accounting,
+  audit false-alarm and redundant-training evidence, and final bilingual reports.
+- Recorded 2,749,794 measured tokens plus 33,880 retained unknown reservations,
+  totaling 2,783,674 under the explicit 6.2M authorization including compatibility.
+- Preserved the exact local worker image and full private run archives; did not
+  change OS network settings, model, scientific rules, or framework core.
+
 ## EDMA-5 formal authorization
 
 - First-pair execution exposed consumed credentials between two transports and

@@ -1,60 +1,44 @@
-# EDMA-5 compatibility resource accounting
+# EDMA-5 final resource analysis
 
-This table preserves compatibility accounting at the preparation freeze.
-Subsequent authorization is 200K compatibility plus 6M formal (6.2M cumulative).
-At the first-pair infrastructure pause, formal usage is 90,871 and cumulative
-usage is 208,734, all 71 physical requests settled. No further call is authorized
-by this resource report; see the incident record for the pending recovery review.
-The model-specific ledger is independent of V0.1/V0.2 Air histories.
+All 30 scheduled cells finished. No new model requests are running or scheduled.
+The 6.2M authorization comprised 200K compatibility plus 6M formal; historical
+V0.1/V0.2 Air ledgers remain separate and unchanged.
 
-At the later provider-connection pause, measured usage totals 823,888 and two
-user-approved unknown reservations total 23,248; accounting consumption is
-847,136 of 6.2M. Raw Workflow token counters exclude calls with absent usage;
-publication indexes therefore expose measured Workflow counts separately and
-leave actual total tokens null for the two affected runs. See
-[`provider-connection-pause.md`](edma5/provider-connection-pause.md).
+| Scope | Measured input | Measured output | Measured total | Unknown reserve | Accounted total |
+|---|---:|---:|---:|---:|---:|
+| compatibility | 110,738 | 7,125 | 117,863 | 0 | 117,863 |
+| formal | 2,536,057 | 95,874 | 2,631,931 | 33,880 | 2,665,811 |
+| all | 2,646,795 | 102,999 | 2,749,794 | 33,880 | 2,783,674 |
 
-| Scope | Reported tokens |
-|---|---:|
-| Text/function/tool-round-trip/SDK schema | 685 |
-| First Single Smoke, incomplete | 21,997 |
-| First Multi Smoke, incomplete | 15,829 |
-| Successful Single Smoke | 25,501 |
-| Successful Multi Smoke | 21,233 |
-| Empty-argument context probe | 5,454 |
-| Continued empty-argument probe | 5,335 |
-| Indexed context probe, 8 rounds completed | 19,703 |
-| Native model-summary component probe | 2,126 |
-| **Total** | **117,863** |
+There were 530 requests including compatibility: 527 with measured usage and
+three with user-approved retained reservations. Unknown usage is not zero or
+invented measured usage. Cache creation and actual package/cash deductions stay
+unknown. Formal measured cache read is 453,709; reported reasoning is zero on all
+473 measured formal calls. Known-call list-price estimate is CNY 2.460712 formal,
+CNY 2.583057 including compatibility, using the model-specific official tiers.
+For these measured requests (<32K input), input/output/cache rates are CNY
+1/3/0.2 per million: [official pricing](https://docs.bigmodel.cn/cn/guide/start/pricing.md).
+Unknown requests have no measured cost estimate. At the configured maximum
+output tier, their 33,880-token reservation corresponds to a conservative
+CNY 0.203280 accounting ceiling estimate, not a bill or guaranteed exact usage.
 
-There were 54 physical requests, all with settled actual usage: 110,738 input and
-7,125 output tokens. No request is pending/unreconciled. Optional unreported
-usage remains unknown. The independently authorized compatibility ceiling is
-150K, leaving 32,137 tokens unused. The original 50K ceiling and explicit increase
-are retained in the ledger; historical usage was not reset.
+Single/Multi accounted totals are 1,669,469 / 996,342, with 37 / 36 accepted
+experiments. Their summed run wall times are 2,785.33 / 2,194.97 seconds. Failed
+runs are included; tokens/accepted experiment are 45,120.78 / 27,676.17.
+Matched successful-pair results and complete descriptive statistics are in
+`edma5/final-results/`. Do not interpret cheap failed runs as efficient delivery.
 
-The known listed-price estimate is **CNY 0.122345**, not a cash invoice or exact
-package deduction. Actual confirmed cash and package-consumption fields remain
-unknown. Official GLM-4.6V input/output/cache-hit pricing is 1/3/0.2 below 32K input
-and 2/6/0.4 at 32K–128K, in CNY per million tokens. The 6-CNY worst output rate
-is used for admission. The old Air price configuration is not reused.
+Native context checks are distinguished from actual estimated-length changes:
+Single 353 checks/313 changes, Multi 42 checks/0 changes. Role/stage Session files
+are 15 / 135; Multi is stage-reset, not three persistent role sessions per run.
+Do not call exact duplicate tool characters semantic redundancy tokens.
 
-The user reported 6M applicable GLM-4.6V package tokens and December 4 expiry,
-and separately 1,999,057 generic tokens. The latter are not authorized for automatic
-fallback. Exact expiry time and an authenticated fresh balance were not available;
-confirmation is explicitly user-reported. The local cutoff is conservatively the
-start of December 4. A 24-hour freshness check and in-flight expiry margin apply.
-Cash spending is not falsely marked disabled.
+Audit used 605,475 of Multi's 996,342 accounted tokens. Pipeline.fit seconds
+exclude imports, transformations and container overhead; Docker execution and
+client request timings are separate in the raw rows. Training reproduction is
+not another LLM run and incurred no API tokens.
 
-The indexed context probe recorded six actual history changes and finished eight
-tool rounds. The first two probe designs hit loop protection and are retained.
-The standalone native ReadTimeSummarizer used a real model summary rather than
-fallback, retaining all three exact synthetic constraint markers. Marker
-retention is a narrow lexical check, not proof that arbitrary scientific meaning
-is preserved. Neither probe is an Agent-organization comparison or formal task.
-
-The proposed total study cap is 4.8M including all compatibility use, with phase
-caps 150K/4.65M. It is not yet authorized. Every new formal pair needs a 400K
-reservation; actual unused amounts can support subsequent pairs. The cap does
-not guarantee the 6M formal worst case. Unknown usage, insufficient complete-pair
-capacity, expiry or infrastructure uncertainty stops new requests.
+See [final report](edma5-evaluation.md), [raw accounting](edma5/final-results/accounting-and-context.json),
+[final ledger byte archive](edma5/final-ledger/PUBLICATION.json), and
+[explicit accounting policy history](edma5/standing-policy-note.md).
+The original preparation and pause report is retained in Git at `37effeb1`.

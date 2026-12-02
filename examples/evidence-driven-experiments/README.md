@@ -10,10 +10,12 @@ OpenCollab Workflow and Session primitives**. The application lives in this fork
 
 ## V0.2 development
 
-EDMA-5 preparation is complete; formal runs await final manifest/budget approval.
-See the [preparation record](verification/edma5-evaluation.md),
+EDMA-5 is complete: 30 real GLM-4.6V runs, 27 deliveries, 73 accepted experiments
+and 27/27 eligible deterministic training reproductions. All three connection
+failures remain recorded; no cell was rerun. See the [final evaluation](verification/edma5-evaluation.md),
 [frozen protocol](docs/edma5-experimental-protocol.md) and
-[study commands](docs/edma5-usage.md). No formal five-task outcomes are claimed yet.
+[study commands](docs/edma5-usage.md). Single had better task-level mean Holdout
+scores; Multi used fewer tokens. The small study does not establish general superiority.
 
 V0.2 adds declarative execution, bounded evidence repair, native context controls,
 CPU boosting, training-fitted feature recipes, group/time/CV evaluation and final refit.

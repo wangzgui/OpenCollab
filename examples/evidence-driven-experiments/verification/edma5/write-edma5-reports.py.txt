@@ -1,0 +1,446 @@
+"""Build final reports from immutable observed rows, without calling a model."""
+import csv
+import json
+from pathlib import Path
+
+BASE=Path('/root/.cache/edma5')
+OUT=BASE/'final-analysis'
+APP=Path('/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments')
+rows=[json.loads(s) for s in (OUT/'results.jsonl').read_text().splitlines()]
+stats=json.loads((OUT/'summary_by_task.json').read_text())
+resource=json.loads((OUT/'accounting-and-context.json').read_text())
+groups={m:[r for r in rows if r['mode']==m] for m in ['single','multi']}
+
+def fmt(v, digits=4):
+    return 'NA' if v is None else f'{v:.{digits}f}'
+
+quality=['| Task / metric | Single mean ± sample SD (n) | Multi mean ± sample SD (n) | Deliveries S / M |',
+         '|---|---:|---:|---:|']
+for task,metric in [('T1','MAE ↓'),('T2','Accuracy ↑'),('T3','ROC AUC ↑'),('T4','MAE ↓'),('T5','MAE ↓')]:
+    a,b=[next(s for s in stats if s['task']==task and s['mode']==m) for m in ['single','multi']]
+    def score(s):
+        d=s['metrics']['final_holdout'];return f"{fmt(d['mean'])} ± {fmt(d['std'])} ({d['n']})"
+    quality.append(f"| {task} / {metric} | {score(a)} | {score(b)} | {a['successes']}/3 / {b['successes']}/3 |")
+quality='\n'.join(quality)
+
+eff=['| Measure | Single-Compressed | Multi-Full |','|---|---:|---:|']
+for title,fn in [
+    ('Successful deliveries / scheduled',lambda g:f"{sum(r['task_success'] for r in g)}/15"),
+    ('Accepted experiments / opportunities',lambda g:f"{sum(r['valid_experiments'] for r in g)}/45"),
+    ('Accepted / admitted experiments',lambda g:f"{sum(r['valid_experiments'] for r in g)}/{sum(r['planned_experiments'] for r in g)}"),
+    ('Completed all three opportunities',lambda g:f"{sum(r['search_completed'] for r in g)}/15"),
+    ('Tokens including retained reservations',lambda g:f"{sum(r['charged_or_reserved_tokens'] for r in g):,}"),
+    ('Model calls including failed requests',lambda g:str(sum(r['model_calls'] for r in g))),
+    ('Sum of run wall times, seconds',lambda g:fmt(sum(r['wall_seconds'] for r in g),2)),
+    ('Tokens per accepted experiment',lambda g:fmt(sum(r['charged_or_reserved_tokens'] for r in g)/sum(r['valid_experiments'] for r in g),2)),
+    ('Seconds per accepted experiment',lambda g:fmt(sum(r['wall_seconds'] for r in g)/sum(r['valid_experiments'] for r in g),2)),
+    ('Evidence repair events',lambda g:str(sum(r['evidence_repairs'] for r in g))),
+    ('Code repair events',lambda g:str(sum(r['code_repairs'] for r in g))),
+]:
+    eff.append('| '+title+' | '+' | '.join(fn(groups[m]) for m in ['single','multi'])+' |')
+eff='\n'.join(eff)
+
+raw=['| Run | Accepted / admitted | Validation | Holdout | Accounted tokens | Wall s | Delivery |',
+     '|---|---:|---:|---:|---:|---:|---|']
+for r in rows:
+    raw.append(f"| {r['run_id']} | {r['valid_experiments']}/{r['planned_experiments']} | {fmt(r['best_validation'])} | {fmt(r['final_holdout'])} | {r['charged_or_reserved_tokens']:,} | {r['wall_seconds']:.2f} | {'PASS' if r['task_success'] else 'FAIL'} |")
+raw='\n'.join(raw)
+roles=['| Role | Calls | Known input | Known output | Unknown reserve | Accounted total |',
+       '|---|---:|---:|---:|---:|---:|']
+for name,d in resource['roles'].items():
+    roles.append(f"| {name} | {d['calls']} | {d['known_input_tokens']:,} | {d['known_output_tokens']:,} | {d['unknown_reserved_tokens']:,} | {d['charged_or_reserved_tokens']:,} |")
+roles='\n'.join(roles)
+token_saving=100*(1-resource['organizations']['multi']['charged_or_reserved_tokens']/resource['organizations']['single']['charged_or_reserved_tokens'])
+wall_saving=100*(1-resource['organizations']['multi']['wall_seconds']/resource['organizations']['single']['wall_seconds'])
+
+en=f'''# EDMA-5 final evaluation
+
+All **30 predeclared runs** finished on December 2, 2026 (Asia/Shanghai):
+**27 deliveries, 73 accepted experiments, 27/27 eligible deterministic training
+reproductions passed**. No failed cell was rerun. Single had the better mean
+Holdout score on all five tasks among available predictions; Multi consumed
+{token_saving:.2f}% fewer accounted tokens and {wall_saving:.2f}% less summed run wall time. This is a
+quality/resource trade-off in a small exploratory study, not general superiority.
+
+[中文报告](edma5-evaluation.zh-CN.md) · [30 raw rows](edma5/final-results/results.csv) ·
+[Task statistics](edma5/final-results/summary_by_task.json) ·
+[Public run evidence](live-edma5-formal/index.json) ·
+[Commands](../docs/edma5-usage.md) · [Protocol](../docs/edma5-experimental-protocol.md).
+
+## 1. Questions and frozen setup
+
+RQ1 examines delivery, experimental completion and predictive quality; RQ2
+examines resources and context; RQ3 examines evidence and collaboration.
+The comparison is complete organizational packages, not isolated agent count.
+Five tasks × two organizations × three fresh runs = 30. Temperature 0 does not
+guarantee provider determinism. Training/split seed stays 42.
+
+GLM-4.6V, official BigModel Chat Completions, temperature 0, thinking disabled;
+200K/run, 32K/stage, three experiments, one code and one evidence repair,
+900 seconds/run, 120 seconds/execution, 1 CPU and 2GB. Same validator, model
+library, inputs and worker image SHA-256 `3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a`.
+The application was frozen at `e64c209e`; authorization-only update `45c454f0`
+and pair credential fix `cd2774a9` preceded the relevant resumed cells.
+OpenCollab core stays `0d041faca476124d27f9e1d8ce9090decbfc166b` (0.9.6).
+Every row retains its actual source/version; the first completed Single was kept.
+
+The [full application regression](edma5/edma5-post-interruption-full.xml) passed
+104 tests; the [host accounting policy suite](edma5/standing-policy-offline-tests.xml)
+passed five offline tests. Test doubles are limited to software tests; all 30
+formal rows use the real provider and OpenCollab Workflow.
+
+The approved resumed [manifest](edma5/benchmark-manifest-recovery-proposed.json)
+has SHA-256 `28a7a0cc0801553e3e7704c03cc86283c2d088ae18e63ff104a1bedd36911b75`.
+Repeat 1 is S→M, repeat 2 M→S; repeat 3 order was drawn with seed 42 before
+formal runs. Directories, Workflow/Session instances and memories are independent.
+No previous run's results or Holdout outcomes enter another Agent's context.
+
+## 2. Tasks, data and validation
+
+| Task | Prepared labeled rows | Primary metric | Protocol |
+|---|---:|---|---|
+| T1 blueberry | 15,289 | MAE | Random 9,173 / 3,058 / 3,058 |
+| T2 horses | 1,235 | Accuracy | Group Holdout 241; development 994, stratified group 3-fold |
+| T3 machine failures | 30,000 fixed sample | ROC AUC | Stratified 18,000 / 6,000 / 6,000 |
+| T4 Parkinson | 5,875, 42 subjects | MAE | Rows 3,396 / 1,244 / 1,235; subjects 24 / 9 / 9 |
+| T5 bikes | 10,886 | MAE | Chronological 6,531 / 2,177 / 2,178 |
+
+T2's repeated hospital identifiers motivated conservative case grouping before
+freeze; identifiers are not proven unique real animals in synthetic data.
+T3 has 284/94/94 positives, excludes failure-type outcome flags and Product ID.
+T4 excludes subject ID and simultaneous motor_UPDRS; subject overlap is zero.
+T5 excludes casual/registered and uses shared target-free calendar features.
+T1 assumes fruit measurements are available. T5 conditions on supplied weather;
+it is not unconditional long-range forecasting or original Kaggle RMSLE ranking.
+Kaggle archives were user-supplied and remain private under competition terms;
+UCI attribution/license and acquisition hashes are in [preflight](edma5/data-preflight.json).
+
+All ten offline Dummy/Linear references passed; [reference results](edma5/references.json)
+remain external anchors. Agents never received one organization's reference or
+another run's results selectively. Holdout was evaluated after selection froze.
+T2 final fitting uses all 994 development rows; CV fits only its respective
+training folds. Consequently its validation/Holdout gap is not a pure fixed-fit
+overfitting estimate. Other tasks' recorded Holdout training stays their configured
+training partition. There is no adaptive use of Holdout outcomes.
+
+## 3. Main results
+
+{quality}
+
+Scores use only valid predictions; n is explicit. Missing values are not zeros.
+The T4 and T5 missing scores arise from recorded connection failures. Five
+task means favor Single; within the 13 repeats where both delivered, descriptive
+paired counts are Single 9, Multi 3, tie 1. These are not 13 independent tasks.
+No cross-task arithmetic average of MAE/accuracy/AUC or significance claim is made.
+
+T4 has unequal successful-repeat coverage: on the **two matched repeats**,
+Single mean MAE is 7.9457 and Multi 7.9237, reversing the tiny available-case
+mean difference. The five available-case wins must not be called five stable
+matched-task wins. See [matched means](edma5/final-results/matched-by-task.json).
+The raw protocol_compliance field checks frozen splits and applicable passed
+validation checks; it does not mean a failed run completed all scientific steps.
+
+{eff}
+
+Delivery success differs from completing all three experimental opportunities:
+only 21/30 completed full search. Acceptance denominators are admitted cards;
+opportunity completion uses 45/group. Overall completion is 73/90, not 27×3.
+The 13 matched successful pairs still show 39.29% fewer Multi tokens and 20.41%
+less wall time; this descriptive workload-matched check does not discard failed
+runs from the primary results. Mean, sample SD, median, min/max and valid n are
+preserved for each task/group in JSON/CSV.
+
+## 4. Five task cases
+
+- **T1:** Single explored CatBoost/LightGBM/HistGradientBoosting while Multi often
+  stayed linear or used feature variants. Multi won repeat 1, Single repeats 2/3.
+  Multi repeat 3 stopped after one accepted experiment at a planning-failure
+  limit. More roles did not ensure broader or better experimental exploration.
+- **T2:** CV fold results and group Holdout expose small-sample variability.
+  Multi repeat 3 selected CV accuracy 0.6730 but reached Holdout 0.5809;
+  Single's full-feature linear reference frequently remained competitive.
+  Single repeat 1 delivered after only one accepted experiment and a loop stop.
+  These observations do not prove validation overfitting or a stable gain.
+- **T3:** Both operated with legal pre-failure inputs and AUC, never outcome flags.
+  Single repeat 1 stopped at 188,321 tokens because the next input reservation
+  left insufficient output headroom, yet finalized two accepted experiments.
+  Later Single boosting runs reached Holdout AUC 0.9257/0.9141. Multi repeat 3
+  reached AUC 0.9135 but native-label minority recall was 0; AUC alone therefore
+  does not establish usable failure alerts. No Holdout threshold was tuned.
+- **T4:** Correct group separation was shared Controller behavior, not an Auditor
+  achievement. Single mean MAE 7.8757 versus Multi 7.9237 is small relative to
+  repeat variation and unequal n. Multi repeat 1 failed during its audit request;
+  there is no clinical validity claim from 42 subjects and interpolated labels.
+- **T5:** Both first repeats failed at the provider boundary. Single repeat 3
+  used HistGradientBoosting and reached MAE 90.9337, whereas Multi's delivered
+  runs stayed around 141–143 using linear feature variants. At hour 17, the
+  Single repeat-3 MAE was 235.75 versus Multi 344.89. These are final diagnostic
+  observations, not evidence fed back into planning. One favorable repeat is not
+  a stable performance guarantee; Single's n=2 SD is 36.64.
+
+## 5. Reliability, audit and collaboration
+
+Event counts include 13 planning failures, one budget stop, three infrastructure
+failures and three evidence dispositions; they are event counts, not disjoint
+run rates. Zero recorded contract/execution/validation failures is conditional
+on this tool-constrained task suite. There were 12 Single evidence-repair events,
+with no code-repair retraining. Multi had four code-repair events.
+
+[Forensics](edma5/final-results/retraining-forensics.json) confirms all four Multi
+retry pairs had identical Runner input hashes, both passed deterministic
+validation, and their metric was unchanged. Three followed an absent valid
+Auditor assessment; one followed an audit false alarm. Thus the current recovery
+dispatch still performs redundant training after some audit failures.
+This is an EDMA application/interaction finding, not an OpenCollab bug claim.
+
+The cleanest false alarm is T5-r2-multi/e002: the first audit rejected the
+quadratic temperature feature because PolynomialFeatures was passthrough, but
+the separate trusted transform had already generated `__derived_0` for temp×temp.
+The [first execution](live-edma5-formal/T5-r2-multi/artifacts/e002.a0.execution.json)
+records that feature, and unchanged inputs later received PASS. Correct citation
+syntax therefore does not prove correct evidence interpretation. This is one
+manually inspected case, not an error-rate benchmark with complete ground truth.
+Scientific recall, precision, false-positive and diagnosis accuracy remain NA.
+
+The actual frozen Multi implementation uses **new role/stage Sessions**, not
+three persistent Sessions for an entire run: 4–12 Session files/run, 135 total.
+Single has one persistent compressed Session/run, 15 total. Native context checks
+were 353/42 for Single/Multi; actual estimated-length changes were 313/0.
+Single rungs were 108 auto_compact and 205 old_history_snip. Checks with rung
+none are not counted as compression. This does not prove semantic losslessness.
+Measured known-call mean input lengths were 6,156.97 / 4,390.83 tokens;
+maximum 8,730 / 8,076. Role prompts, permissions, stage reset and memory are
+bundled mechanisms, so no separate agent-count/context/Auditor causal claim is made.
+
+## 6. Resources, amendments and reproducibility
+
+Formal measured input/output = 2,536,057 / 95,874; formal known total 2,631,931,
+plus 33,880 retained unknown reservations = **2,665,811** accounted tokens.
+Including compatibility gives **2,783,674 / 6,200,000**. There were 476 formal
+requests (473 measured), or 530 including compatibility. Reported reasoning was
+0 for measured calls; cache reads 453,709 formal tokens; cache creation unknown.
+Known-call list-price estimate is CNY 2.460712 formal, CNY 2.583057 including
+compatibility. These are not actual package deductions or cash invoices.
+
+{roles}
+
+Audit accounts for 60.77% of Multi accounted tokens; this is overhead and an
+optimization target, not proof it should be removed. Sum of formal run wall
+times is 4,980.31 seconds, not study calendar duration: user-review pauses and
+the interruption between first-pair members are excluded from per-run timers.
+Client request times were 1,994.31 / 1,380.36 seconds; recorded Docker execution
+644.54 / 673.78 seconds. Registered pipeline.fit totals were 14.19 / 11.82
+seconds and omit import/loading/transform/container overhead. Peak recorded worker
+RSS was 218,052 / 198,984 KiB, below the 2GB limits.
+
+The [credential incident](edma5/formal-interruption.md) and
+[standing accounting amendment](edma5/standing-policy-note.md) are explicit
+protocol history. No cell was rerun, no failed result replaced, no model switched,
+and **no OS proxy/network settings changed**. The three connection errors are
+not proven provider-server or proxy defects. Readiness diagnostics sent no key
+and invoked no model. All subsequent requests after the third incident returned
+usage. No Kaggle upload, upstream issue or PR was created.
+
+The complete private archives include data/splits/models and the unchanged worker
+image locally; public extracts omit raw inputs, labels and serialized models.
+Use [commands](../docs/edma5-usage.md) with the recorded image and private archives
+for deterministic reproduction. Full LLM repeats remain stochastic, distinct
+from the 27/27 training-metric reproductions. Rebuilding from a mutable image tag
+alone does not establish the recorded image identity.
+
+## 7. Limits and next research
+
+Five selected tasks, three repeats per group, one mutable service alias and fixed
+splits give limited exploratory evidence. Completed Kaggle tasks may be in
+pretraining. Three infrastructure failures cause missing quality results;
+successful-only averages are potentially selected. The first-pair interruption,
+one credential-lifecycle fix and later accounting amendment limit a claim of
+perfectly identical operational conditions. All are retained and disclosed.
+Shared trusted split/feature restrictions cannot be credited to independent
+auditing. No standalone semantic-audit ground truth or new confirmatory audit
+benchmark was run. No p-values or broad generalization claims are justified.
+
+Next: repair audit-evidence recovery without retraining; evaluate the false-alarm
+case with held-out audit materials; then ablate stage reset versus role separation
+using matched scientific proposal policies. These are recommendations, not
+changes applied during this evaluation or manufactured upstream issues.
+
+## Appendix: every independent run
+
+{raw}
+'''
+
+zh=f'''# EDMA-5 五任务正式评测报告
+
+**30 次预定运行已全部结束：27 次成功交付，73 个有效实验，27/27 个有效最终方案通过独立训练指标复现。**
+失败运行没有重跑。成功预测中，Single 在五个任务的 Holdout 均值都更好；Multi 的计账 Token 少 {token_saving:.2f}%，
+累计运行耗时少 {wall_saving:.2f}%。本轮呈现的是质量与资源权衡，不能据此宣称某种组织方式全面优越。
+
+[英文报告](edma5-evaluation.md) · [30 次原始结果](edma5/final-results/results.csv) ·
+[完整统计](edma5/final-results/summary_by_task.json) · [运行证据索引](live-edma5-formal/index.json) ·
+[执行命令](../docs/edma5-usage.md) · [冻结协议](../docs/edma5-experimental-protocol.md)。
+
+## 1. 研究问题与实际实现
+
+RQ1 为任务完成、预测质量与可靠性；RQ2 为 Token、上下文与资源成本；RQ3 为证据与协作可信性。
+比较对象是两个完整组织方案，不是孤立的 Agent 数量。五任务、两组、各三次全新运行，共 30 次。
+划分与训练 seed=42；temperature=0 不保证服务端完全确定。
+
+统一使用 GLM-4.6V 官方 Chat Completions、temperature=0、关闭思考；200K/run、32K/stage，
+最多 3 个实验，代码修复和证据修复各 1 次，900 秒/run、120 秒/执行、1 CPU、2GB。
+模型库、可信 Validator、输入与镜像一致。镜像 SHA-256 为
+`3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a`。
+应用初始冻结为 `e64c209e`；预算上限适配 `45c454f0` 与批运行凭据修复 `cd2774a9` 有完整记录。
+OpenCollab 核心始终固定 `0d041faca476124d27f9e1d8ce9090decbfc166b`，未修改。
+每条结果保留实际源码身份，首个已完成 Single 没有被重新标记或重跑。
+
+[完整应用回归](edma5/edma5-post-interruption-full.xml)为 104 项通过，
+[宿主记账监督脚本测试](edma5/standing-policy-offline-tests.xml)为 5 项离线测试通过。
+测试替身只用于软件测试；30 条正式结果均来自真实模型与真实 OpenCollab Workflow。
+
+[恢复后清单](edma5/benchmark-manifest-recovery-proposed.json) SHA-256 为
+`28a7a0cc0801553e3e7704c03cc86283c2d088ae18e63ff104a1bedd36911b75`。
+第一轮 S→M，第二轮 M→S，第三轮顺序由冻结前 seed=42 决定。
+各运行目录、Workflow、Session 和实验记忆独立，不向下一次 Agent 输入前次结果或 Holdout。
+
+**实际 Multi 是按角色/阶段新建 Session，而非整次运行只有三个持续 Session：每次 4–12 个，合计 135 个。**
+Single 每次一个持续压缩会话，合计 15 个。三种职责与三个固定会话不是同一概念。
+会话重建、角色 Prompt、工具权限和信息交接均属于本次组织方案差异，不能单独归因于角色数量。
+
+## 2. 数据、划分与参考模型
+
+| 任务 | 预处理后有标签规模 | 主指标 | 冻结协议 |
+|---|---:|---|---|
+| T1 蓝莓产量 | 15,289 | MAE | 随机 9,173 / 3,058 / 3,058 |
+| T2 马匹健康 | 1,235 | Accuracy | 分组 Holdout 241；994 行开发集做分层分组三折 |
+| T3 机器故障 | 固定抽样 30,000 | ROC AUC | 分层 18,000 / 6,000 / 6,000 |
+| T4 帕金森监测 | 5,875，42 名受试者 | MAE | 行数 3,396 / 1,244 / 1,235；人数 24 / 9 / 9 |
+| T5 单车需求 | 10,886 | MAE | 按时间 6,531 / 2,177 / 2,178 |
+
+T2 因重复 hospital_number 在冻结前采用保守分组，不声称合成数据中的这些标识一定对应真实同一匹马。
+T3 各分区正例为 284/94/94，排除故障结果标志与 Product ID。T4 排除受试者 ID 和同期 motor_UPDRS，
+受试者重叠为零。T5 排除 casual/registered，统一生成不依赖目标的日历特征。
+T1 假定果实测量在预测时已可获得；T5 使用给定天气，不是无条件长期预测，也不是原 Kaggle RMSLE 排名复现。
+用户提供的 Kaggle 原始包依比赛条款私有保存；UCI 归属、许可与全部文件哈希见[预检报告](edma5/data-preflight.json)。
+
+十个固定 Dummy/Linear 参考模型均通过无 LLM 预检，[结果](edma5/references.json)作为外部锚点。
+最终方案按验证集选择冻结，再评价 Holdout。T2 最终拟合使用全部 994 行开发集，CV 各折只拟合自己的训练折，
+因此 T2 的验证/Holdout 差异还包含训练范围不同，不能简单解释为固定模型的过拟合。
+其他任务的 Holdout 训练范围保持配置的训练分区。未将 Holdout 结果反馈到自适应规划。
+
+## 3. 主结果与波动
+
+以下为 Holdout 均值 ± **样本标准差**，括号内为实际有效预测次数；Delivery 为成功交付次数。
+Accuracy/AUC 用 0–1 数值，不与 MAE 跨任务求平均。
+
+{quality}
+
+缺失分数保留为缺失，未填零。T4 Multi 和 T5 两组的 n=2 均源于保留的连接失败。
+五个任务均值都偏向 Single，不等于每次重复均胜出：13 个双方成功的配对中 Single 9 胜、Multi 3 胜、1 平。
+这不是 13 个独立任务，也不是显著性检验。
+
+T4 的成功重复覆盖不相同：只看双方都成功的两次配对，Single 平均 MAE 为 7.9457，Multi 为 7.9237，
+这一很小的差异反向。因此不能把五个可用样本均值更好写成“五个任务均稳定胜出”。
+见[匹配后的任务均值](edma5/final-results/matched-by-task.json)。原始 protocol_compliance 字段只检查冻结划分及
+适用的已通过验证项，不代表失败运行已经完成全部科学步骤。
+
+{eff}
+
+“交付成功”不等于用完三次实验机会：只有 21/30 次完成完整搜索。
+有效实验完成率分母为每组 45 个预定机会；验收率分母为实际纳入实验卡。
+总体为 73/90 个有效实验，不能用 27 次交付成功替代完整搜索完成率。
+在双方均成功的 13 个配对中，Multi 仍少用 39.29% Token、少用 20.41% 运行时间，说明成本差异不完全由提前失败造成；
+这只是匹配工作量的描述性分析，主结果仍保留所有失败。
+每任务每组的 Mean、样本 SD、Median、Min/Max 和有效 n 均保存在结构化统计中。
+
+## 4. 五任务案例
+
+**T1 常规实验。** Single 尝试 CatBoost、LightGBM 或 HistGradientBoosting，Multi 更多停留在线性模型或特征变体。
+第一轮 Multi 更好，第二、三轮 Single 更好。Multi 第三轮在仅一个有效实验后触发规划失败上限。
+角色分工并未自动保证实验路线更丰富，也不能从模型选择差异反推出某一角色的独立因果效应。
+
+**T2 小样本、数据质量与 CV。** Multi 第三轮选中方案的 CV Accuracy 为 0.6730，Holdout 为 0.5809；
+Single 的全特征线性参考经常仍有竞争力。Single 第一轮完成一个有效实验后因循环保护结束，后两轮各完成三个。
+分组小样本、折间波动与自适应选择均应考虑，不能把一次 CV 小幅提高写成稳定泛化提升。
+
+**T3 不平衡与指标。** 两组使用相同合法事前特征与 AUC。Single 第一轮消耗 188,321 Tokens 后，
+因下一次输入预留没有输出余量而停止，但仍完成两个有效实验的最终交付；后两轮的 Holdout AUC 为 0.9257、0.9141。
+Multi 第三轮 AUC 为 0.9135，但原生预测标签的少数类 Recall 为 0，说明较高 AUC 不等于可用的故障告警。
+本轮没有根据 Holdout 调阈值，辅助 AP、Recall、Balanced Accuracy 原值全部保留。
+
+**T4 个体泛化。** 受试者隔离是共享 Controller 的强制机制，不能记为 Auditor 的独立贡献。
+Single 平均 MAE 7.8757，Multi 7.9237，差异很小，且有效 n 不同。Multi 第一轮在审计请求阶段连接失败。
+42 名受试者与插值临床评分只能支持这项有限研究，不支持临床应用结论。
+
+**T5 时间泛化。** 两组第一轮均有连接失败，均未重跑。Single 第三轮采用 HistGradientBoosting，MAE 为 90.9337；
+Multi 成功的两轮仍主要是线性特征变体，MAE 约 141–143。第三轮 17 点的 MAE 为 Single 235.75、Multi 344.89。
+这些最终误差诊断没有回流规划。Single 的 n=2 标准差高达 36.64，不能用一次较好结果承诺稳定收益。
+
+## 5. 可靠性与审计：收益、误报和恢复局限
+
+轨迹记录了 13 个规划失败事件、1 个预算停止、3 个基础设施失败、3 个证据类审计处置。
+这些是事件计数，不是互斥的失败运行数。本任务集记录的契约/执行/确定性验收失败为零，不代表系统一般情况下不会出现。
+Single 有 12 次证据修复、没有代码修复重训；Multi 有 4 次代码修复。
+
+[重复训练取证](edma5/final-results/retraining-forensics.json)确认：这四组重试的 Runner 输入哈希完全一致，
+第一次已经通过确定性验证，重跑指标也一致。三次源于 Auditor 没有提交有效评估，一次源于误报。
+这暴露了当前 EDMA 应用的审计失败恢复分流局限，不能包装成 OpenCollab 框架 Bug。
+
+最清晰的误报为 T5-r2-multi/e002：Auditor 首次因 PolynomialFeatures 为 passthrough 而拒绝，
+但平方特征实际已由可信的独立变换 temp×temp 生成，执行记录含 `__derived_0`。
+[首次执行证据](live-edma5-formal/T5-r2-multi/artifacts/e002.a0.execution.json)与后续完全相同输入得到的 PASS 可直接核查。
+因此“引用格式正确”不等于“证据理解正确”。这是一个可人工核查的案例，不是完整真值集上的误报率。
+科研错误检出率、Precision/Recall、Diagnosis Accuracy 均不能从主任务的审计意见直接计算，保持 NA。
+
+Single 有 353 次原生上下文检查，其中 313 次估计长度发生改变：108 次 auto_compact、205 次 old_history_snip。
+Multi 的 42 次检查均为 none，没有实际长度改变。检查次数不能冒充压缩次数；估计长度也不是服务端实测 Token。
+已返回用量的请求平均输入长度为 Single 6,156.97、Multi 4,390.83，最大为 8,730、8,076。
+这支持两种组织方案存在不同上下文成本特征，但不能单独证明压缩、会话隔离或 Auditor 的因果贡献，也不证明语义无损。
+
+## 6. Token、费用与实际运行条件
+
+正式阶段实测输入/输出为 2,536,057 / 95,874，实测总量 2,631,931；加未知预留 33,880，计账 **2,665,811**。
+兼容阶段 117,863，合计 **2,783,674 / 6,200,000 Tokens**。正式阶段 476 次请求，其中 473 次返回可结算用量；
+加兼容阶段共 530 次。已测请求报告的推理 Token 为 0，正式缓存读取为 453,709，缓存创建未返回、保持未知。
+已测请求的标价估算为正式阶段 **2.460712 元**，加兼容阶段 **2.583057 元**；不等于实际资源包扣减或现金账单。
+
+{roles}
+
+Auditor 占 Multi 计账 Token 的 60.77%，是明显的资源分析重点，但不能据此直接删除它并宣称等价。
+两组累计运行时间为 2,785.33 / 2,194.97 秒，总计 4,980.31 秒；这是各运行计时之和，不是包含用户确认暂停的日历跨度。
+客户端模型请求耗时为 1,994.31 / 1,380.36 秒，Docker 执行耗时为 644.54 / 673.78 秒；
+注册的 pipeline.fit 时间为 14.19 / 11.82 秒，不含导入、数据加载、变换与容器开销。
+最高工作进程 RSS 为 218,052 / 198,984 KiB，未达到 2GB 约束。
+
+首对凭据问题的[修复与恢复审批](edma5/formal-interruption.md)、
+后续[统一未知用量规则](edma5/standing-policy-note.md)均有记录。
+没有删除失败、重跑挑选结果、切换模型、提交 Kaggle、创建上游 Issue/PR，**也没有修改操作系统代理或网络设置**。
+连接错误的最终根因未确诊，不能声称智谱服务器或本机代理有确定缺陷。
+不带密钥的连接诊断不调用模型；第三次连接异常之后的模型请求均有用量返回。
+
+## 7. 复现、局限与下一步
+
+完整私有归档保留数据、划分、模型、代码、原始日志和本地固定镜像；公开提取不含原始 CSV、标签和序列化模型。
+按[命令说明](../docs/edma5-usage.md)与原镜像进行确定性训练复现；27/27 指标复现不等同于完整 LLM 流程完全确定。
+只按可变镜像标签重建不能证明与记录的镜像字节一致。
+
+五个选择的任务、每组三次、一个可变服务别名与固定划分只能支持探索性结论。
+已结束比赛可能有预训练污染；固定划分不证明跨划分稳定。三次基础设施失败使预测指标缺失，成功样本均值可能有选择偏差。
+首对中断、一次凭据生命周期修复及后续记账流程调整，均限制“所有运行操作条件完全一致”的表述。
+共享的可信划分和特征限制不能算审计的独立效果；没有额外执行新的确认性审计真值集。
+不宣称统计显著性，不把 V0.1/V0.2 Pilot 与本轮不同模型、不同任务的差异直接归因于系统优化。
+
+下一轮可优先修复证据类审计失败导致的无效重训，再用未参与开发的审计材料检验误报；
+对角色分工与阶段重建做单因素对照，并匹配实验提案策略。这些尚未实施，也没有据此制造框架 Issue。
+
+## 附录：每次独立运行
+
+下表 Token 为含未知预留的计账量；NA 为无可验收预测，失败仍进入任务成功率与资源统计。
+
+{raw}
+'''
+
+(APP/'verification/edma5-evaluation.md').write_text(en,encoding='utf-8')
+(APP/'verification/edma5-evaluation.zh-CN.md').write_text(zh,encoding='utf-8')
+(OUT/'all-runs-table.md').write_text(raw+'\n')
+print('Wrote evidence-grounded English/Chinese reports and the full 30-row appendix')

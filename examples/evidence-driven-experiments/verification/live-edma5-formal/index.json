@@ -16,7 +16,7 @@
     "reported_workflow_tokens": 58145,
     "charged_or_reserved_tokens": 58145,
     "unknown_usage_reserved_tokens": 0,
-    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
   },
   {
     "run": "T1-r1-single",
@@ -35,7 +35,83 @@
     "reported_workflow_tokens": 90871,
     "charged_or_reserved_tokens": 90871,
     "unknown_usage_reserved_tokens": 0,
-    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T1-r2-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 79877,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T1-r2-multi",
+    "reported_workflow_tokens": 79877,
+    "charged_or_reserved_tokens": 79877,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T1-r2-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 105102,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T1-r2-single",
+    "reported_workflow_tokens": 105102,
+    "charged_or_reserved_tokens": 105102,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T1-r3-multi",
+    "application_success": true,
+    "stop_reason": "planning_failure_limit",
+    "tokens": 67965,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T1-r3-multi",
+    "reported_workflow_tokens": 67965,
+    "charged_or_reserved_tokens": 67965,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T1-r3-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 91205,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T1-r3-single",
+    "reported_workflow_tokens": 91205,
+    "charged_or_reserved_tokens": 91205,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
   },
   {
     "run": "T2-r1-multi",
@@ -54,7 +130,7 @@
     "reported_workflow_tokens": 62989,
     "charged_or_reserved_tokens": 62989,
     "unknown_usage_reserved_tokens": 0,
-    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
   },
   {
     "run": "T2-r1-single",
@@ -73,7 +149,83 @@
     "reported_workflow_tokens": 131893,
     "charged_or_reserved_tokens": 131893,
     "unknown_usage_reserved_tokens": 0,
-    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T2-r2-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 100232,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T2-r2-multi",
+    "reported_workflow_tokens": 100232,
+    "charged_or_reserved_tokens": 100232,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T2-r2-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 119478,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T2-r2-single",
+    "reported_workflow_tokens": 119478,
+    "charged_or_reserved_tokens": 119478,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T2-r3-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 67023,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T2-r3-multi",
+    "reported_workflow_tokens": 67023,
+    "charged_or_reserved_tokens": 67023,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T2-r3-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 110840,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T2-r3-single",
+    "reported_workflow_tokens": 110840,
+    "charged_or_reserved_tokens": 110840,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
   },
   {
     "run": "T3-r1-multi",
@@ -92,7 +244,7 @@
     "reported_workflow_tokens": 63048,
     "charged_or_reserved_tokens": 63048,
     "unknown_usage_reserved_tokens": 0,
-    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
   },
   {
     "run": "T3-r1-single",
@@ -111,7 +263,83 @@
     "reported_workflow_tokens": 188321,
     "charged_or_reserved_tokens": 188321,
     "unknown_usage_reserved_tokens": 0,
-    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T3-r2-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 88932,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T3-r2-multi",
+    "reported_workflow_tokens": 88932,
+    "charged_or_reserved_tokens": 88932,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T3-r2-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 108573,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T3-r2-single",
+    "reported_workflow_tokens": 108573,
+    "charged_or_reserved_tokens": 108573,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T3-r3-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 61158,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T3-r3-multi",
+    "reported_workflow_tokens": 61158,
+    "charged_or_reserved_tokens": 61158,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T3-r3-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 109083,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T3-r3-single",
+    "reported_workflow_tokens": 109083,
+    "charged_or_reserved_tokens": 109083,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
   },
   {
     "run": "T4-r1-multi",
@@ -130,7 +358,7 @@
     "reported_workflow_tokens": 7353,
     "charged_or_reserved_tokens": 17339,
     "unknown_usage_reserved_tokens": 9986,
-    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
   },
   {
     "run": "T4-r1-single",
@@ -149,7 +377,102 @@
     "reported_workflow_tokens": 103405,
     "charged_or_reserved_tokens": 103405,
     "unknown_usage_reserved_tokens": 0,
-    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T4-r2-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 73690,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T4-r2-multi",
+    "reported_workflow_tokens": 73690,
+    "charged_or_reserved_tokens": 73690,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T4-r2-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 99717,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T4-r2-single",
+    "reported_workflow_tokens": 99717,
+    "charged_or_reserved_tokens": 99717,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T4-r3-multi",
+    "application_success": true,
+    "stop_reason": "planning_failure_limit",
+    "tokens": 65764,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T4-r3-multi",
+    "reported_workflow_tokens": 65764,
+    "charged_or_reserved_tokens": 65764,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T4-r3-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 124373,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T4-r3-single",
+    "reported_workflow_tokens": 124373,
+    "charged_or_reserved_tokens": 124373,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T5-r1-multi",
+    "application_success": false,
+    "stop_reason": "workflow_error:ProviderFailure",
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r1-multi",
+    "reported_workflow_tokens": 25593,
+    "charged_or_reserved_tokens": 36225,
+    "unknown_usage_reserved_tokens": 10632,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
   },
   {
     "run": "T5-r1-single",
@@ -168,6 +491,82 @@
     "reported_workflow_tokens": 0,
     "charged_or_reserved_tokens": 13262,
     "unknown_usage_reserved_tokens": 13262,
-    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T5-r2-multi",
+    "application_success": true,
+    "stop_reason": "planning_failure_limit",
+    "tokens": 70354,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r2-multi",
+    "reported_workflow_tokens": 70354,
+    "charged_or_reserved_tokens": 70354,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T5-r2-single",
+    "application_success": true,
+    "stop_reason": "loop block limit reached: 3 unproductive tool batches",
+    "tokens": 154602,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r2-single",
+    "reported_workflow_tokens": 154602,
+    "charged_or_reserved_tokens": 154602,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T5-r3-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 83601,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r3-multi",
+    "reported_workflow_tokens": 83601,
+    "charged_or_reserved_tokens": 83601,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
+  },
+  {
+    "run": "T5-r3-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 118744,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r3-single",
+    "reported_workflow_tokens": 118744,
+    "charged_or_reserved_tokens": 118744,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw Workflow count covers returned usage only; full reservations remain charged"
   }
 ]

@@ -1,0 +1,17 @@
+{
+  "approved": true,
+  "approved_at": "2026-12-02T13:54:58.832136+00:00",
+  "basis": "User explicitly confirmed standing rule: retain full reservations for provider connection/timeout failures, no reruns, continue; after two consecutive failures diagnose without credentials and resume after recovery",
+  "manifest_sha256": "28a7a0cc0801553e3e7704c03cc86283c2d088ae18e63ff104a1bedd36911b75",
+  "applicable_errors": [
+    "APIConnectionError",
+    "APITimeoutError"
+  ],
+  "actual_unknown_usage_stays_unknown": true,
+  "max_consecutive_failures_before_readiness": 2,
+  "total_tokens": 6200000,
+  "compatibility_tokens": 200000,
+  "formal_tokens": 6000000,
+  "network_changes": false,
+  "model_retries": 0
+}

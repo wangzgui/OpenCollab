@@ -1,0 +1,24 @@
+param([Parameter(ValueFromRemainingArguments = $true)][string[]] $EdmaArgs)
+$ErrorActionPreference = 'Stop'
+$credential = [Environment]::GetEnvironmentVariable('OPENCOLLAB_API_KEY', 'User')
+if ([string]::IsNullOrWhiteSpace($credential)) { throw 'Local OPENCOLLAB_API_KEY is absent.' }
+$previousKey = $env:OPENCOLLAB_API_KEY
+$previousWslEnv = $env:WSLENV
+try {
+    $env:OPENCOLLAB_API_KEY = $credential
+    $credential = $null
+    $entries = @($env:WSLENV -split ':' | Where-Object { $_ -and $_ -notmatch '^OPENCOLLAB_API_KEY(?:/|$)' })
+    $env:WSLENV = ($entries + 'OPENCOLLAB_API_KEY/u') -join ':'
+    # Native stderr can contain WSL warnings even when the child succeeds.
+    # Use its exit code; do not turn harmless stderr into a terminating exception.
+    $ErrorActionPreference = 'Continue'
+    & wsl.exe -e env PATH=/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/docker:/usr/sbin:/usr/bin:/sbin:/bin DOCKER_HOST=unix:///tmp/edma-mvp-docker.sock /root/.cache/edma-mvp/locked-venv/bin/python /mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/supervise-edma5-policy.py @EdmaArgs
+    $resultCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+} finally {
+    $env:OPENCOLLAB_API_KEY = $previousKey
+    $env:WSLENV = $previousWslEnv
+    $credential = $null
+    $previousKey = $null
+}
+exit $resultCode

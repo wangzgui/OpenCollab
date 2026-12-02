@@ -1,0 +1,125 @@
+"""Final derived documents; preserve all raw run records separately."""
+import json
+from pathlib import Path
+
+APP=Path('/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments')
+D=APP/'verification'
+resource=json.loads((D/'edma5/final-results/accounting-and-context.json').read_text())
+table=['| Scope | Measured input | Measured output | Measured total | Unknown reserve | Accounted total |',
+       '|---|---:|---:|---:|---:|---:|']
+for key in ['compatibility','formal','all']:
+    x=resource[key]
+    table.append(f"| {key} | {x['known_input_tokens']:,} | {x['known_output_tokens']:,} | {x['known_total_tokens']:,} | {x['unknown_reserved_tokens']:,} | {x['charged_or_reserved_tokens']:,} |")
+text='''# EDMA-5 final resource analysis
+
+All 30 scheduled cells finished. No new model requests are running or scheduled.
+The 6.2M authorization comprised 200K compatibility plus 6M formal; historical
+V0.1/V0.2 Air ledgers remain separate and unchanged.
+
+'''+ '\n'.join(table)+'''
+
+There were 530 requests including compatibility: 527 with measured usage and
+three with user-approved retained reservations. Unknown usage is not zero or
+invented measured usage. Cache creation and actual package/cash deductions stay
+unknown. Formal measured cache read is 453,709; reported reasoning is zero on all
+473 measured formal calls. Known-call list-price estimate is CNY 2.460712 formal,
+CNY 2.583057 including compatibility, using the model-specific official tiers.
+For these measured requests (<32K input), input/output/cache rates are CNY
+1/3/0.2 per million: [official pricing](https://docs.bigmodel.cn/cn/guide/start/pricing.md).
+Unknown requests have no measured cost estimate. At the configured maximum
+output tier, their 33,880-token reservation corresponds to a conservative
+CNY 0.203280 accounting ceiling estimate, not a bill or guaranteed exact usage.
+
+Single/Multi accounted totals are 1,669,469 / 996,342, with 37 / 36 accepted
+experiments. Their summed run wall times are 2,785.33 / 2,194.97 seconds. Failed
+runs are included; tokens/accepted experiment are 45,120.78 / 27,676.17.
+Matched successful-pair results and complete descriptive statistics are in
+`edma5/final-results/`. Do not interpret cheap failed runs as efficient delivery.
+
+Native context checks are distinguished from actual estimated-length changes:
+Single 353 checks/313 changes, Multi 42 checks/0 changes. Role/stage Session files
+are 15 / 135; Multi is stage-reset, not three persistent role sessions per run.
+Do not call exact duplicate tool characters semantic redundancy tokens.
+
+Audit used 605,475 of Multi's 996,342 accounted tokens. Pipeline.fit seconds
+exclude imports, transformations and container overhead; Docker execution and
+client request timings are separate in the raw rows. Training reproduction is
+not another LLM run and incurred no API tokens.
+
+See [final report](edma5-evaluation.md), [raw accounting](edma5/final-results/accounting-and-context.json),
+[final ledger byte archive](edma5/final-ledger/PUBLICATION.json), and
+[explicit accounting policy history](edma5/standing-policy-note.md).
+The original preparation and pause report is retained in Git at `37effeb1`.
+'''
+(D/'edma5-resource-analysis.md').write_text(text)
+(D/'edma5-failure-analysis.md').write_text('''# EDMA-5 final failure and recovery analysis
+
+All 30 cells are retained; 27 delivered, three failed at the provider boundary.
+No failed cell was rerun. The frozen scientific application was not tuned after
+observing scores. The initial application credential-lifecycle incident and
+later standing accounting amendment remain explicit operational exceptions.
+
+## Failure counts and denominators
+
+The typed event extractor reports planning=13, budget_exhaustion=1,
+infrastructure=3 and evidence dispositions=3. These are event counts, not disjoint
+run failures. Native stop reasons comprise 21 max-experiment completions, three
+planning limits, two loop-protection stops, one budget stop and three Provider
+failures. Six successful deliveries therefore did not finish all three search
+opportunities. All 90 scheduled opportunities remain in completion denominators.
+
+The three connection failures are T4-r1-multi (APIConnectionError, 9,986 unknown
+reserved tokens), T5-r1-single (APITimeoutError, 13,262), and T5-r1-multi
+(APIConnectionError, 10,632). Actual usage is unknown; reservations remain
+charged. Their predictive metrics stay missing. These failures are not evidence
+that a model's scientific plan was wrong or an OpenCollab bug existed.
+Readiness tests exposed intermittent TLS failures, but the root cause was not
+proved. OS network settings were never changed. After the third incident,
+subsequent 342 model requests all returned measured usage.
+
+## Recovery quality
+
+Single had 12 evidence-only repair events and zero code repairs. Multi had four
+code repairs, all on identical Runner input hashes after deterministic validation
+had already passed. Three were caused by an absent valid Auditor assessment,
+one by an audit false alarm; all four repeat metrics are identical. This is a
+remaining EDMA application/interaction recovery weakness, not a demonstrated
+framework defect. Evidence citations can be syntactically valid yet misread.
+
+T5-r2-multi/e002's first audit rejected a quadratic feature because the normal
+PolynomialFeatures step was passthrough. The trusted product transform already
+created temp*temp as __derived_0, visible in the first execution's pipeline.
+The unchanged second attempt was accepted. This manually verified false alarm
+does not supply a population false-positive rate; other audits lack adjudicated
+ground truth. Precision, scientific recall and diagnosis accuracy remain NA.
+
+T2-r1-single and T5-r2-single retained their best accepted candidate after loop
+stops. T3-r1-single consumed 188,321 of 200K tokens and stopped because the next
+input reservation required 12,895 with only 11,679 left. This is conservative
+budget admission, not proof of a framework implementation defect; the already
+accepted scheme was still finalized without another LLM request.
+
+## Evidence and attribution
+
+See [all raw runs](live-edma5-formal/index.json),
+[retraining input comparisons](edma5/final-results/retraining-forensics.json),
+[typed event counts](edma5/final-results/failure_analysis.json),
+[credential incident](edma5/formal-interruption.md),
+[provider pause](edma5/provider-connection-pause.md), and
+[standing policy](edma5/standing-policy-note.md).
+Preparation/compatibility failures remain in their original extracts and Git
+history; their tokens are not relabeled as formal task attempts. Artificial audit
+cases from V0.2 were not presented as newly discovered framework defects, and no
+upstream issue or PR was created.
+''')
+
+metadata=D/'edma5/worker-image-archive.json'
+image=json.loads(metadata.read_text())
+image.pop('credentials_or_data_baked_into_image',None)
+image['credential_handling']='Unchanged pre-API worker image; model credentials were never supplied to its build or candidate runtime'
+metadata.write_text(json.dumps(image,indent=2)+'\n')
+outer=APP.parents[3]
+(outer/'runs/edma5-worker-image/archive.json').write_text(json.dumps(image,indent=2)+'\n')
+for name in ['edma5-final-supplement.py','write-edma5-reports.py','finalize-edma5-documents.py']:
+    (D/'edma5'/ (name+'.txt')).write_bytes((outer/'.tools'/name).read_bytes())
+print('Final resource/failure reports and derived-analysis source archived')
