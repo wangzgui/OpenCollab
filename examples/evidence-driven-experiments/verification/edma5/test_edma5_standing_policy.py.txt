@@ -1,0 +1,51 @@
+"""Offline accounting tests only; no model or network calls."""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+from edma.budget import BudgetStop
+from edma.evaluation.ledger import EvaluationLedger
+
+spec = importlib.util.spec_from_file_location('edma5_host_policy', Path(__file__).with_name('supervise-edma5-policy.py'))
+host = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(host)
+
+
+def setup(tmp_path, monkeypatch):
+    policy = tmp_path / 'policy.json'
+    policy.write_text(json.dumps({'approved': True}))
+    monkeypatch.setattr(host, 'POLICY', policy)
+    ledger = EvaluationLedger(tmp_path / 'ledger.json', total=450000)
+    with ledger.locked() as state:
+        state.update(formal_approved=True, manifest_sha256='test')
+    ledger.start_pair('test-pair', ['test-single', 'test-multi'], 'test')
+    identity = ledger.reserve('pilot', 'test-single', 200000, 500)
+    return ledger, identity
+
+
+@pytest.mark.parametrize('category', ['APIConnectionError', 'APITimeoutError'])
+def test_preserves_full_unknown_reservation_without_inventing_usage(tmp_path, monkeypatch, category):
+    ledger, identity = setup(tmp_path, monkeypatch)
+    ledger.settle(identity, None, error_type=category, status_code=None)
+    assert host.retain_unknowns(ledger, 'test-single', tmp_path) == 1
+    call = ledger.snapshot()['calls'][0]
+    assert call['status'] == 'user_authorized_unknown'
+    assert call['charged_tokens'] == call['reserved_tokens'] == 500
+    assert 'usage' not in call
+    before = json.loads((tmp_path / 'policy-review-snapshots' / (identity + '.json')).read_text())
+    assert before['calls'][0]['status'] == 'unreconciled'
+    assert ledger.snapshot()['charged_or_reserved_tokens'] == 500
+
+
+@pytest.mark.parametrize('failure', ['authentication', 'pending', 'overrun'])
+def test_refuses_errors_outside_user_policy(tmp_path, monkeypatch, failure):
+    ledger, identity = setup(tmp_path, monkeypatch)
+    if failure == 'authentication':
+        ledger.settle(identity, None, error_type='AuthenticationError', status_code=401)
+    elif failure == 'overrun':
+        ledger.settle(identity, {'input_tokens': 500, 'output_tokens': 20}, error_type='APIConnectionError')
+    before = ledger.snapshot()
+    with pytest.raises(BudgetStop, match='outside_explicit_connection_policy'):
+        host.retain_unknowns(ledger, 'test-single', tmp_path)
+    assert ledger.snapshot() == before

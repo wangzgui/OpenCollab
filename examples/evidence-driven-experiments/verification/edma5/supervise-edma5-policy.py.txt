@@ -1,0 +1,182 @@
+"""Host-only study supervision under the user's standing provider-failure policy.
+
+No model retries, network changes, result replacement, or application edits.
+"""
+import asyncio
+import datetime as dt
+import fcntl
+import json
+import os
+from pathlib import Path
+
+import httpx
+
+from edma.budget import BudgetStop
+from edma.contracts import Task, file_hash
+from edma.evaluation.delivery import external_delivery
+from edma.evaluation.ledger import EvaluationLedger
+from edma.evaluation.run import execute
+from edma.execution.runner import DockerRunner
+from edma.live import controller_versions, safe_cli_error, source_identity
+from edma.memory import Repository
+from edma.provider import ProviderSettings, verify_funding
+
+BASE = Path('/root/.cache/edma5')
+MANIFEST = BASE / 'benchmark-manifest-recovery-proposed.json'
+POLICY = BASE / 'standing-provider-failure-policy.json'
+LEDGER = Path('/root/.local/state/edma/edma5-glm46v.json')
+FUNDING = Path('/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/funding-edma5.json')
+CONNECTION_ERRORS = {'APIConnectionError', 'APITimeoutError'}
+
+
+def event(kind, **data):
+    row = {'at': dt.datetime.now(dt.timezone.utc).isoformat(), 'event': kind, **data}
+    with (BASE / 'standing-policy-events.jsonl').open('a') as stream:
+        stream.write(json.dumps(row) + '\n')
+        stream.flush()
+        os.fsync(stream.fileno())
+    print(json.dumps(row), flush=True)
+
+
+def retain_unknowns(ledger, run_id, directory):
+    with ledger.locked() as state:
+        unknown = [c for c in state['calls'] if c['run_id'] == run_id and c['status'] in {'pending', 'unreconciled'}]
+        for call in unknown:
+            if (call['status'] != 'unreconciled' or call.get('error_type') not in CONNECTION_ERRORS
+                    or call.get('status_code') is not None or call.get('usage') is not None
+                    or call['charged_tokens'] != call['reserved_tokens']):
+                raise BudgetStop('unknown_usage_outside_explicit_connection_policy')
+        if unknown:
+            snapshots = directory / 'policy-review-snapshots'
+            snapshots.mkdir(exist_ok=True)
+            before = snapshots / (unknown[0]['id'] + '.json')
+            if before.exists():
+                raise ValueError('accounting snapshot already exists')
+            before.write_text(json.dumps(state, indent=2))
+        for call in unknown:
+            call.update(status='user_authorized_unknown', policy_sha256=file_hash(POLICY),
+                        accounting_basis='Explicit standing user policy; full reservation retained; actual usage unknown')
+            state.setdefault('unknown_usage_reviews', []).append({
+                'call_id': call['id'], 'charged_or_reserved_tokens': call['reserved_tokens'],
+                'actual_tokens': None, 'cash_charge_cny': None, 'source': 'explicit standing user policy',
+                'policy_sha256': file_hash(POLICY)})
+    return len(unknown)
+
+
+async def readiness():
+    while True:
+        rows = []
+        for index in range(3):
+            row = {'probe': index + 1}
+            try:
+                async with httpx.AsyncClient(timeout=httpx.Timeout(20, connect=15), trust_env=False) as client:
+                    response = await client.post('https://open.bigmodel.cn/api/paas/v4/chat/completions', json={})
+                    row['http_status'] = response.status_code
+            except Exception as exc:
+                row['error_type'] = type(exc).__name__
+            rows.append(row)
+        ready = all(r.get('http_status') == 401 for r in rows)
+        event('unauthenticated_connection_check', checks=rows, ready=ready,
+              authentication_sent=False, inference_requests=0, network_settings_changed=False)
+        if ready:
+            return
+        await asyncio.sleep(10)
+
+
+def check_freeze(manifest):
+    if manifest['source_sha256'] != source_identity() or manifest['controller_versions'] != controller_versions():
+        raise ValueError('frozen source or runtime changed')
+    if manifest['provider'] != ProviderSettings(model='glm-4.6v').public():
+        raise ValueError('provider settings changed')
+    for task in manifest['tasks'].values():
+        if any(file_hash(Path(p)) != h for p, h in task['files'].items()):
+            raise ValueError('frozen data changed')
+
+
+async def main():
+    policy = json.loads(POLICY.read_text())
+    if policy.get('approved') is not True or policy['manifest_sha256'] != file_hash(MANIFEST):
+        raise BudgetStop('standing_policy_not_approved_for_this_manifest')
+    manifest = json.loads(MANIFEST.read_text())
+    check_freeze(manifest)
+    ledger = EvaluationLedger(LEDGER, total=6200000, compatibility_cap=200000)
+    verify_funding(FUNDING, required_tokens=ledger.total_cap, model='glm-4.6v')
+    credential = os.environ.pop('OPENCOLLAB_API_KEY', '')
+    if not credential:
+        raise BudgetStop('local_credential_absent')
+    root = BASE / 'formal-runs'
+    consecutive = 2  # Enter through a readiness check after the reviewed outage.
+    try:
+        while True:
+            with ledger.locked() as state:
+                pair = state.get('active_pair')
+                if pair:
+                    run_id = next(r for r in pair['runs'] if r not in pair['finished'])
+                else:
+                    next_pair = next((p for p in manifest['pairs'] if p['pair_id'] not in state['pairs']), None)
+                    run_id = None
+            if not pair:
+                if next_pair is None:
+                    event('all_30_cells_finished', new_model_requests_stopped=True)
+                    return
+                check_freeze(manifest)
+                verify_funding(FUNDING, required_tokens=ledger.total_cap, model='glm-4.6v')
+                ledger.start_pair(next_pair['pair_id'], [str(root / r) for r in next_pair['run_ids']], file_hash(MANIFEST))
+                event('pair_admitted', pair_id=next_pair['pair_id'], reserved_ceiling=400000)
+                continue
+            directory = Path(run_id)
+            cell = next(c for c in manifest['runs'] if c['run_id'] == directory.name)
+            frozen = manifest['tasks'][cell['task']]
+            task = Task.load(Path(frozen['task_path']))
+            task.mode = cell['mode']
+            if directory.exists():
+                if not (directory / 'summary.json').exists():
+                    raise BudgetStop('partial_run_without_summary; never_automatically_rerun')
+                repo = Repository(directory, create=False)
+                repo.verify_all()
+                report = json.loads((directory / 'summary.json').read_text())
+                connection_failure = retain_unknowns(ledger, run_id, BASE) > 0
+                if report['stop_reason'].startswith('workflow_error') and not connection_failure:
+                    raise BudgetStop('non_connection_workflow_error_requires_review')
+                if 'infrastructure' in report['stop_reason'] and not connection_failure:
+                    raise BudgetStop('non_connection_infrastructure_error_requires_review')
+                if json.loads((directory / 'private-data/protocol.json').read_text())['id'] != frozen['split_sha256']:
+                    raise BudgetStop('split_integrity_failure')
+                if report['application_success']:
+                    external_delivery(directory, cell['task'], task.csv)
+                ledger.finish_run(run_id, 'completed' if report['application_success'] else 'failed')
+                consecutive = consecutive + 1 if connection_failure else 0
+                event('cell_finished', run_id=cell['run_id'], success=report['application_success'],
+                      stop_reason=report['stop_reason'], connection_failure=connection_failure,
+                      charged_or_reserved_tokens=ledger.snapshot(run_id)['charged_or_reserved_tokens'])
+                continue
+            if consecutive >= 2:
+                await readiness()
+                consecutive = 0
+            check_freeze(manifest)
+            if DockerRunner(task.image, task.limits).preflight() != frozen['configuration']['image']:
+                raise ValueError('worker image changed')
+            event('cell_started', **cell)
+            os.environ['OPENCOLLAB_API_KEY'] = credential
+            try:
+                await execute(task, directory, FUNDING, ledger, phase='pilot', metadata={
+                    **cell, 'frozen_version': manifest['frozen_version'],
+                    'benchmark_manifest_sha256': file_hash(MANIFEST),
+                    'expected_split_sha256': frozen['split_sha256'], 'benchmark_input_csv': task.csv,
+                    'standing_provider_policy_sha256': file_hash(POLICY),
+                    'host_supervisor_sha256': file_hash(Path(__file__))})
+            finally:
+                os.environ.pop('OPENCOLLAB_API_KEY', None)
+    finally:
+        os.environ.pop('OPENCOLLAB_API_KEY', None)
+        credential = ''
+
+
+if __name__ == '__main__':
+    with (BASE / 'standing-supervisor.lock').open('a') as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            asyncio.run(main())
+        except Exception as exc:
+            print(json.dumps({'success': False, 'error': safe_cli_error(exc)}), flush=True)
+            raise SystemExit(2) from None
