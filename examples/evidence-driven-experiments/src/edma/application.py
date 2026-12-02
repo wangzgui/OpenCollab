@@ -338,6 +338,18 @@ class Controller:
                     evidence_id = f"{prefix}.fold-{index}.json"
                     self.repo.publish(evidence_id, checked)
                     self.current_evidence.add(evidence_id)
+                    for name in ("predictions.csv", "execution.json", "model.joblib"):
+                        path = folder / "output" / name
+                        if path.is_file() and not path.is_symlink():
+                            artifact_id = f"{prefix}.fold-{index}.{name}"
+                            self.repo.publish(artifact_id, source=path)
+                            self.current_evidence.add(artifact_id)
+                    for name in ("runner.json", "stdout.log", "stderr.log"):
+                        path = folder / name
+                        if path.is_file():
+                            artifact_id = f"{prefix}.fold-{index}.{name}"
+                            self.repo.publish(artifact_id, source=path)
+                            self.current_evidence.add(artifact_id)
                     if not checked["passed"]:
                         verification.update(passed=False, value=None)
                         verification["warnings"].append(f"failed fold {index}: {checked['warnings']}")

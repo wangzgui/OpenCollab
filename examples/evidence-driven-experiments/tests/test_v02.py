@@ -151,6 +151,10 @@ async def test_crossvalidation_and_final_refit(task, tmp_path):
     source = (ROOT / "src/edma/execution/standard_pipeline.py").read_text()
     checked = await c.execute(source)
     assert checked["passed"] and len(checked["fold_values"]) == 3, checked
+    for fold in (1, 2):
+        metadata = c.repo.read_json(f"e001.a0.fold-{fold}.execution.json")
+        assert metadata["resources"]["pipeline_fit_seconds"] >= 0
+        assert c.repo.resolve(f"e001.a0.fold-{fold}.runner.json").is_file()
     refs = [f"e001.a0.{s}" for s in ("code.py", "validation.json", "execution.json", "runner.json")]
     for suffix in ("execution.json", "runner.json"):
         c.read_evidence(f"e001.a0.{suffix}")

@@ -156,3 +156,7 @@ A later multi-configuration study needs its own explicit authorization and manif
 The offline historical admission-boundary reproduction is executable with
 pytest tests/test_v02.py -k native_request_admission. It runs the actual pinned
 _request_output_limit method with the recorded budget numbers and makes no request.
+
+CV scores aggregate every fold. Subgroup and complementarity diagnostics currently
+refer to the first validation fold. Every fold retains predictions, execution,
+resource metadata and its model so further pooled analysis is possible.
