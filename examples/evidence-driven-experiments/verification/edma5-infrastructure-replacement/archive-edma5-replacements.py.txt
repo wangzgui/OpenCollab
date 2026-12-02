@@ -117,7 +117,7 @@ audits={e:json.loads((root/f'{e}.a0.audit.json').read_text()) for e in ['e002','
 assert '115.6' in json.dumps(audits['e002']) and '104.5' in json.dumps(audits['e003'])
 values={e:json.loads((root/f'{e}.a0.validation.json').read_text())['value'] for e in ['e001','e002','e003']}
 save(base/'semantic-audit-case-review.json', {
-    'run_id':single['run_id'],'type':'manual_evidence_grounded_case_review','population_accuracy_not_estimated':True,
+    'run_id':single['run_id'],'type':'assistant_evidence_grounded_case_review','reviewer':'coding assistant comparing archived audit claims with deterministic metrics','independent_human_annotation':False,'population_accuracy_not_estimated':True,
     'trusted_validation_values':values,
     'cases':[{'audit':'e002.a0.audit.json','claimed_baseline':115.6,'claimed_ablation':116.2,
               'actual_baseline':values['e001'],'actual_ablation':values['e002'],'finding':'unsupported_metric_claims'},

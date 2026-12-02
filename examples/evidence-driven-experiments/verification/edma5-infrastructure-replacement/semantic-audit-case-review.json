@@ -1,6 +1,6 @@
 {
   "run_id": "T5-r1-single-infra-replacement-corrected",
-  "type": "manual_evidence_grounded_case_review",
+  "type": "assistant_evidence_grounded_case_review",
   "population_accuracy_not_estimated": true,
   "trusted_validation_values": {
     "e001": 142.6261920010113,
@@ -28,5 +28,7 @@
   "controller_selected_experiment": "e003",
   "structural_citation_correctness": 1.0,
   "evidence_coverage": 1.0,
-  "attribution": "LLM self-review claim mismatch; deterministic metrics remain correct; no core bug claim"
+  "attribution": "LLM self-review claim mismatch; deterministic metrics remain correct; no core bug claim",
+  "reviewer": "coding assistant comparing archived audit claims with deterministic metrics",
+  "independent_human_annotation": false
 }
