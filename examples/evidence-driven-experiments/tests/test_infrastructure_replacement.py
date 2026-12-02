@@ -1,6 +1,7 @@
 """Offline tests of post-hoc admission; no model or network requests."""
 
 import importlib.util
+import dataclasses
 import json
 import sys
 from pathlib import Path
@@ -116,3 +117,19 @@ def test_authentication_errors_do_not_receive_connection_recovery(prepared):
     ledger.settle(call, None, error_type="AuthenticationError", status_code=401)
     with pytest.raises(BudgetStop, match="outside_approved"):
         harness.retain_connection_unknowns(ledger, runs[0], "manifest")
+
+
+@pytest.mark.parametrize("image_matches", [True, False])
+def test_resolves_image_tag_without_changing_scientific_contract(task, monkeypatch, image_matches):
+    task.image = "worker-tag"
+    frozen = dataclasses.asdict(task)
+    frozen["image"] = "sha256:frozen"
+    monkeypatch.setattr(harness.Task, "load", lambda _: task)
+    monkeypatch.setattr(harness.DockerRunner, "preflight", lambda _: "sha256:frozen" if image_matches else "sha256:other")
+    manifest = {"tasks": {"T4": {"task_path": "unused.json", "configuration": frozen}}}
+    cell = {"task": "T4", "mode": frozen["mode"]}
+    if image_matches:
+        assert harness.load_frozen_task(cell, manifest).image == "sha256:frozen"
+    else:
+        with pytest.raises(ValueError, match="worker image changed"):
+            harness.load_frozen_task(cell, manifest)

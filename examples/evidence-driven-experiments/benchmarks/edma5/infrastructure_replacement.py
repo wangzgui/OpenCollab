@@ -159,6 +159,19 @@ def check_freeze(manifest):
             raise ValueError("frozen task input changed")
 
 
+def load_frozen_task(cell, manifest):
+    frozen = manifest["tasks"][cell["task"]]
+    task = Task.load(Path(frozen["task_path"]))
+    task.mode = cell["mode"]
+    # The original task file names a tag; the original freeze and execute()
+    # resolve it to an immutable image ID before comparing/running the task.
+    image = DockerRunner(task.image, task.limits).preflight()
+    task = dataclasses.replace(task, image=image)
+    if dataclasses.asdict(task) != dict(frozen["configuration"], mode=cell["mode"]):
+        raise ValueError("scientific task contract or worker image changed")
+    return task
+
+
 def prepare(original_manifest, ledger_path, funding_path, output):
     output = Path(output).resolve()
     original_path = Path(original_manifest).resolve()
@@ -203,6 +216,8 @@ async def run(manifest_path, ledger_path, funding_path):
     if not manifest.get("approved") or tuple(r["original_run_id"] for r in manifest["runs"]) != ORIGINAL_IDS:
         raise BudgetStop("unapproved_replacement_manifest")
     verify_funding(funding_path, required_tokens=EXTRA_CAP, model="glm-4.6v")
+    for cell in manifest["runs"]:
+        load_frozen_task(cell, manifest)
     ledger = ReplacementLedger(ledger_path, manifest)
     credential = os.environ.pop("OPENCOLLAB_API_KEY", "")
     if not credential:
@@ -223,12 +238,7 @@ async def run(manifest_path, ledger_path, funding_path):
         for cell in manifest["runs"]:
             check_freeze(manifest)
             frozen = manifest["tasks"][cell["task"]]
-            task = Task.load(Path(frozen["task_path"]))
-            task.mode = cell["mode"]
-            actual = dataclasses.asdict(task)
-            expected = dict(frozen["configuration"], mode=cell["mode"])
-            if actual != expected or DockerRunner(task.image, task.limits).preflight() != expected["image"]:
-                raise ValueError("scientific task contract or worker image changed")
+            task = load_frozen_task(cell, manifest)
             verify_funding(funding_path, required_tokens=EXTRA_CAP, model="glm-4.6v")
             directory = Path(manifest["run_root"]) / cell["run_id"]
             ledger.begin(str(directory))
