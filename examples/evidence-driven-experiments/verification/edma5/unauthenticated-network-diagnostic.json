@@ -1,0 +1,282 @@
+{
+  "inference_requests": 0,
+  "authentication_sent": false,
+  "probes": [
+    {
+      "repeat": 1,
+      "method": "GET",
+      "endpoint": "models",
+      "error_type": "ConnectError",
+      "cause_type": "ConnectError",
+      "seconds": 5.258,
+      "events": [
+        {
+          "event": "connection.connect_tcp.started",
+          "seconds": 0.242
+        },
+        {
+          "event": "connection.connect_tcp.complete",
+          "seconds": 0.255
+        },
+        {
+          "event": "connection.start_tls.started",
+          "seconds": 0.255
+        },
+        {
+          "event": "connection.start_tls.failed",
+          "seconds": 5.258
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "method": "POST",
+      "endpoint": "chat/completions",
+      "error_type": "ConnectTimeout",
+      "cause_type": "ConnectTimeout",
+      "seconds": 5.035,
+      "events": [
+        {
+          "event": "connection.connect_tcp.started",
+          "seconds": 0.016
+        },
+        {
+          "event": "connection.connect_tcp.complete",
+          "seconds": 0.029
+        },
+        {
+          "event": "connection.start_tls.started",
+          "seconds": 0.029
+        },
+        {
+          "event": "connection.start_tls.failed",
+          "seconds": 5.035
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "method": "GET",
+      "endpoint": "models",
+      "http_status": 401,
+      "seconds": 1.711,
+      "events": [
+        {
+          "event": "connection.connect_tcp.started",
+          "seconds": 0.013
+        },
+        {
+          "event": "connection.connect_tcp.complete",
+          "seconds": 0.026
+        },
+        {
+          "event": "connection.start_tls.started",
+          "seconds": 0.026
+        },
+        {
+          "event": "connection.start_tls.complete",
+          "seconds": 0.936
+        },
+        {
+          "event": "http11.send_request_headers.started",
+          "seconds": 0.936
+        },
+        {
+          "event": "http11.send_request_headers.complete",
+          "seconds": 0.937
+        },
+        {
+          "event": "http11.send_request_body.started",
+          "seconds": 0.937
+        },
+        {
+          "event": "http11.send_request_body.complete",
+          "seconds": 0.937
+        },
+        {
+          "event": "http11.receive_response_headers.started",
+          "seconds": 0.937
+        },
+        {
+          "event": "http11.receive_response_headers.complete",
+          "seconds": 1.709
+        },
+        {
+          "event": "http11.receive_response_body.started",
+          "seconds": 1.71
+        },
+        {
+          "event": "http11.receive_response_body.complete",
+          "seconds": 1.71
+        },
+        {
+          "event": "http11.response_closed.started",
+          "seconds": 1.71
+        },
+        {
+          "event": "http11.response_closed.complete",
+          "seconds": 1.71
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "method": "POST",
+      "endpoint": "chat/completions",
+      "http_status": 401,
+      "seconds": 5.651,
+      "events": [
+        {
+          "event": "connection.connect_tcp.started",
+          "seconds": 0.012
+        },
+        {
+          "event": "connection.connect_tcp.complete",
+          "seconds": 0.024
+        },
+        {
+          "event": "connection.start_tls.started",
+          "seconds": 0.024
+        },
+        {
+          "event": "connection.start_tls.complete",
+          "seconds": 4.795
+        },
+        {
+          "event": "http11.send_request_headers.started",
+          "seconds": 4.795
+        },
+        {
+          "event": "http11.send_request_headers.complete",
+          "seconds": 4.796
+        },
+        {
+          "event": "http11.send_request_body.started",
+          "seconds": 4.796
+        },
+        {
+          "event": "http11.send_request_body.complete",
+          "seconds": 4.797
+        },
+        {
+          "event": "http11.receive_response_headers.started",
+          "seconds": 4.797
+        },
+        {
+          "event": "http11.receive_response_headers.complete",
+          "seconds": 5.649
+        },
+        {
+          "event": "http11.receive_response_body.started",
+          "seconds": 5.65
+        },
+        {
+          "event": "http11.receive_response_body.complete",
+          "seconds": 5.65
+        },
+        {
+          "event": "http11.response_closed.started",
+          "seconds": 5.65
+        },
+        {
+          "event": "http11.response_closed.complete",
+          "seconds": 5.651
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "method": "GET",
+      "endpoint": "models",
+      "error_type": "ConnectError",
+      "cause_type": "ConnectError",
+      "seconds": 5.033,
+      "events": [
+        {
+          "event": "connection.connect_tcp.started",
+          "seconds": 0.014
+        },
+        {
+          "event": "connection.connect_tcp.complete",
+          "seconds": 0.027
+        },
+        {
+          "event": "connection.start_tls.started",
+          "seconds": 0.027
+        },
+        {
+          "event": "connection.start_tls.failed",
+          "seconds": 5.032
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "method": "POST",
+      "endpoint": "chat/completions",
+      "http_status": 401,
+      "seconds": 2.83,
+      "events": [
+        {
+          "event": "connection.connect_tcp.started",
+          "seconds": 0.03
+        },
+        {
+          "event": "connection.connect_tcp.complete",
+          "seconds": 0.049
+        },
+        {
+          "event": "connection.start_tls.started",
+          "seconds": 0.049
+        },
+        {
+          "event": "connection.start_tls.complete",
+          "seconds": 1.868
+        },
+        {
+          "event": "http11.send_request_headers.started",
+          "seconds": 1.868
+        },
+        {
+          "event": "http11.send_request_headers.complete",
+          "seconds": 1.869
+        },
+        {
+          "event": "http11.send_request_body.started",
+          "seconds": 1.869
+        },
+        {
+          "event": "http11.send_request_body.complete",
+          "seconds": 1.869
+        },
+        {
+          "event": "http11.receive_response_headers.started",
+          "seconds": 1.869
+        },
+        {
+          "event": "http11.receive_response_headers.complete",
+          "seconds": 2.828
+        },
+        {
+          "event": "http11.receive_response_body.started",
+          "seconds": 2.829
+        },
+        {
+          "event": "http11.receive_response_body.complete",
+          "seconds": 2.829
+        },
+        {
+          "event": "http11.response_closed.started",
+          "seconds": 2.829
+        },
+        {
+          "event": "http11.response_closed.complete",
+          "seconds": 2.829
+        }
+      ]
+    }
+  ],
+  "dns": [
+    "198.18.0.77"
+  ]
+}

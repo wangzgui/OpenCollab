@@ -1,5 +1,24 @@
 [
   {
+    "run": "T1-r1-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 58145,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T1-r1-multi",
+    "reported_workflow_tokens": 58145,
+    "charged_or_reserved_tokens": 58145,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+  },
+  {
     "run": "T1-r1-single",
     "application_success": true,
     "stop_reason": "max_experiments",
@@ -12,6 +31,143 @@
       "raw sandbox input/output",
       "lock files"
     ],
-    "complete_private_archive": "T1-r1-single"
+    "complete_private_archive": "T1-r1-single",
+    "reported_workflow_tokens": 90871,
+    "charged_or_reserved_tokens": 90871,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+  },
+  {
+    "run": "T2-r1-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 62989,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T2-r1-multi",
+    "reported_workflow_tokens": 62989,
+    "charged_or_reserved_tokens": 62989,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+  },
+  {
+    "run": "T2-r1-single",
+    "application_success": true,
+    "stop_reason": "loop block limit reached: 3 unproductive tool batches",
+    "tokens": 131893,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T2-r1-single",
+    "reported_workflow_tokens": 131893,
+    "charged_or_reserved_tokens": 131893,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+  },
+  {
+    "run": "T3-r1-multi",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 63048,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T3-r1-multi",
+    "reported_workflow_tokens": 63048,
+    "charged_or_reserved_tokens": 63048,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+  },
+  {
+    "run": "T3-r1-single",
+    "application_success": true,
+    "stop_reason": "budget exhausted before model call: conservative input reservation requires 12895 of 11679 remaining tokens, leaving no output headroom",
+    "tokens": 188321,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T3-r1-single",
+    "reported_workflow_tokens": 188321,
+    "charged_or_reserved_tokens": 188321,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+  },
+  {
+    "run": "T4-r1-multi",
+    "application_success": false,
+    "stop_reason": "workflow_error:ProviderFailure",
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T4-r1-multi",
+    "reported_workflow_tokens": 7353,
+    "charged_or_reserved_tokens": 17339,
+    "unknown_usage_reserved_tokens": 9986,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+  },
+  {
+    "run": "T4-r1-single",
+    "application_success": true,
+    "stop_reason": "max_experiments",
+    "tokens": 103405,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T4-r1-single",
+    "reported_workflow_tokens": 103405,
+    "charged_or_reserved_tokens": 103405,
+    "unknown_usage_reserved_tokens": 0,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+  },
+  {
+    "run": "T5-r1-single",
+    "application_success": false,
+    "stop_reason": "workflow_error:ProviderFailure",
+    "tokens": null,
+    "type": "real_provider_publication_extract",
+    "not_a_complete_run_repository": true,
+    "excluded": [
+      "private-data",
+      "serialized models",
+      "raw sandbox input/output",
+      "lock files"
+    ],
+    "complete_private_archive": "T5-r1-single",
+    "reported_workflow_tokens": 0,
+    "charged_or_reserved_tokens": 13262,
+    "unknown_usage_reserved_tokens": 13262,
+    "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
   }
 ]

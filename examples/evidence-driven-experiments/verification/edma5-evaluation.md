@@ -11,6 +11,11 @@ One Single run completed; a pair credential-lifecycle defect paused further
 calls. See the [incident and proposed recovery](edma5/formal-interruption.md).
 The earlier preparation statistics and proposal below remain historical.
 
+Later provider pause: nine cells ended, seven delivered and passed independent
+metric reproduction, two failed at connection/timeout boundaries. Twenty-one
+remain unstarted. [Connection evidence and accounting](edma5/provider-connection-pause.md)
+do not establish the proxy as the root cause. Network settings remain unchanged.
+
 [中文报告](edma5-evaluation.zh-CN.md) ·
 [Protocol](../docs/edma5-experimental-protocol.md) ·
 [Commands](../docs/edma5-usage.md) ·

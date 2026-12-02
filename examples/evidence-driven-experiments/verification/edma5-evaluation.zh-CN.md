@@ -6,6 +6,10 @@
 批运行器的凭据生命周期问题导致暂停；修复与续跑方案见[中断记录](edma5/formal-interruption.md)。
 下文的初始预算提案和准备统计保留为历史，不代表当前授权或完整评测结果。
 
+后续连接异常暂停时，已有 9 次运行结束：7 次交付并通过独立训练指标复现，2 次因连接或超时失败，
+还有 21 次未启动。[连接证据与记账说明](edma5/provider-connection-pause.md)不构成代理根因的证明；
+网络设置保持原样，未执行切换。
+
 冻结实现为 `e64c209e9012a5445d9170687bc9f296ab0d30de`，基于 V0.2 `6ac3d715`。
 OpenCollab 核心仍固定于 `0d041faca476124d27f9e1d8ce9090decbfc166b`，没有修改。
 Agent Prompt、Controller、Workflow、Runner、worker 和核心 Validator 均保持 V0.2 原样。

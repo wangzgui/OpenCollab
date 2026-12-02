@@ -1,0 +1,17 @@
+{"mode": "multi", "split_id": "46b961b46875209884c25b42b4f58db4ae3af7ed4ee230f302de48319235f5a1", "time": 1796216320.651631, "type": "initialized"}
+{"admitted": true, "expected_tokens": 7168, "remaining_tokens": 200000, "required_seconds": 2, "reservation": {"audit": 4096, "implementation": 1024, "planning": 1024, "recovery": 1024}, "time": 1796216320.6558533, "type": "experiment_admission"}
+{"admitted": true, "expected_tokens": 7168, "remaining_tokens": 193938, "required_seconds": 60, "reservation": {"audit": 4096, "implementation": 1024, "planning": 1024, "recovery": 1024}, "time": 1796216331.6896822, "type": "experiment_admission"}
+{"experiment": "e001", "parents": [], "proposal": "9d257ad1cb776a38dec85890df6636609ad0f50a40e3a09835d2a26763a5d6a6", "time": 1796216331.6938882, "type": "experiment_planned"}
+{"minimum_output_tokens": 1, "reason": "precheck", "reserved_input_tokens": 0, "time": 1796216331.7016664, "type": "native_budget_snapshot", "used_tokens": 0}
+{"aid": 1, "event_type": "budget_decision", "observation": {"accepted": true, "hard_budget_tokens": 32000, "reason": "precheck", "soft_budget_tokens": 32000}, "steps": 0, "time": 1796216331.7052631, "type": "session_observation", "used_tokens": 0}
+{"aid": 1, "event_type": "context_shaping", "observation": {"emergency": false, "rung": "none", "tokens_after": 1421, "tokens_before": 1421}, "steps": 0, "time": 1796216331.7146115, "type": "session_observation", "used_tokens": 0}
+{"minimum_output_tokens": 1, "reason": "request", "reserved_input_tokens": 1622, "time": 1796216331.7194614, "type": "native_budget_snapshot", "used_tokens": 0}
+{"directive": "Live Controller state: 0 of 3 experiments closed. Next action: run_candidate for e001 attempt 0. Continue through the supplied tools now. A progress summary does not advance or finish the experiment program. Preserve the fixed task constraints and never invent results.", "time": 1796216331.722389, "type": "controller_continuation"}
+{"aid": 1, "event_type": "budget_decision", "observation": {"accepted": true, "hard_budget_tokens": 32000, "reason": "request", "soft_budget_tokens": 32000}, "steps": 0, "time": 1796216331.7267725, "type": "session_observation", "used_tokens": 0}
+{"aid": 1, "event_type": "usage", "observation": {"cache_creation_tokens": 0, "cache_read_tokens": 43, "error_type": null, "estimated": false, "input_tokens": 1259, "late": false, "output_tokens": 32, "purpose": "completion", "reasoning_tokens": null, "total_tokens": 1291}, "steps": 1, "time": 1796216333.991328, "type": "session_observation", "used_tokens": 1291}
+{"attempt": 0, "experiment": "e001", "implementation": "standard", "time": 1796216334.0059845, "type": "implementation_selected"}
+{"attempt": 0, "experiment": "e001", "passed": true, "time": 1796216339.706698, "type": "experiment_executed"}
+{"aid": 1, "event_type": "session_stopped", "observation": {"pending_provider_requests": 0, "phase": "done", "reason": "submitted"}, "steps": 1, "time": 1796216339.7100265, "type": "session_observation", "used_tokens": 1291}
+{"aid": 1, "event_type": "cleanup_completed", "observation": {"pending_provider_requests": 0}, "steps": 1, "time": 1796216339.730645, "type": "session_observation", "used_tokens": 1291}
+{"failure_type": "infrastructure", "reason": "ProviderFailure", "time": 1796216344.990525, "type": "failure"}
+{"detail": "provider_stopped_after_failure", "exception": "ProviderFailure", "time": 1796216344.9951465, "type": "workflow_error"}

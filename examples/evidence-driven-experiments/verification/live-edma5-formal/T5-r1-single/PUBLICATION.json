@@ -1,0 +1,133 @@
+{
+  "run": "T5-r1-single",
+  "application_success": false,
+  "stop_reason": "workflow_error:ProviderFailure",
+  "tokens": null,
+  "type": "real_provider_publication_extract",
+  "not_a_complete_run_repository": true,
+  "excluded": [
+    "private-data",
+    "serialized models",
+    "raw sandbox input/output",
+    "lock files"
+  ],
+  "complete_private_archive": "T5-r1-single",
+  "files": [
+    {
+      "path": "artifacts/credential-scan.json",
+      "bytes": 87,
+      "published_path": "artifacts/credential-scan.json",
+      "sha256": "051b5dc561f782b8102c764efffea7f50c3fb042c8da38e51ee9d0c72cbc51b6",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-manifest.json",
+      "bytes": 772,
+      "published_path": "artifacts/data-manifest.json",
+      "sha256": "cc8219a3196fd7624e04949c1eb4718b3e553a37943f2211d87eaa842e12659c",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-profile.json",
+      "bytes": 7162,
+      "published_path": "artifacts/data-profile.json",
+      "sha256": "341be8548ae7957bd3f6080ae4d50b72a0f484a7e4808ab09dfde43275cf7b04",
+      "parts": []
+    },
+    {
+      "path": "artifacts/framework-result.json",
+      "bytes": 345,
+      "published_path": "artifacts/framework-result.json",
+      "sha256": "a2987db421da6845cdc571edc3e8a473744c625a53794e4491a408f4e1d5709f",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage-final.json",
+      "bytes": 1214,
+      "published_path": "artifacts/provider-usage-final.json",
+      "sha256": "79ff69ecd853505169b8a69e804b9b6b645e4a9be6b3e9d19bc87e3c5e6c7080",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage.json",
+      "bytes": 1214,
+      "published_path": "artifacts/provider-usage.json",
+      "sha256": "79ff69ecd853505169b8a69e804b9b6b645e4a9be6b3e9d19bc87e3c5e6c7080",
+      "parts": []
+    },
+    {
+      "path": "artifacts/run-configuration.json",
+      "bytes": 3177,
+      "published_path": "artifacts/run-configuration.json",
+      "sha256": "a5c3a91fe6dfa9c0a687684a55cffc23a5eb59888038dd0fa9ceeedf12771ed2",
+      "parts": []
+    },
+    {
+      "path": "artifacts/task.json",
+      "bytes": 1350,
+      "published_path": "artifacts/task.json",
+      "sha256": "08d1c8dac95bc5915a4bef6ad99d64559a50c6a0159d014275e16f93761ba245",
+      "parts": []
+    },
+    {
+      "path": "events.jsonl",
+      "bytes": 2585,
+      "published_path": "events.jsonl",
+      "sha256": "3bdaafc58d793161084ed1a114d573c4d1281f8857b083074589adedffa60206",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_single.json",
+      "bytes": 17494,
+      "published_path": "opencollab/000_single.json",
+      "sha256": "642e8b3338a597ae5bb373c5fb204e619e6fa4bf3e75ad32fdf49f66563eed7c",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_single.json.journal",
+      "bytes": 0,
+      "published_path": "opencollab/000_single.json.journal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "opencollab/orchestration.jsonl",
+      "bytes": 2742,
+      "published_path": "opencollab/orchestration.jsonl",
+      "sha256": "6d6073900310e42292d4a547eadae95598c4185aa3a1e165e75c945abd9ef266",
+      "parts": []
+    },
+    {
+      "path": "opencollab/workflow.json",
+      "bytes": 388,
+      "published_path": "opencollab/workflow.json",
+      "sha256": "3a5579b45f1ba28c8cd244de15cc5dee91a4dc5a390ab11c64af17afb8ddb114",
+      "parts": []
+    },
+    {
+      "path": "registry.json",
+      "bytes": 1266,
+      "published_path": "registry.json",
+      "sha256": "318f84a87fd3616fb6beaeb374ce4f50f9f52fa0bddc3d942dc9ceb6c16c3838",
+      "parts": []
+    },
+    {
+      "path": "report.md",
+      "bytes": 1200,
+      "published_path": "report.md",
+      "sha256": "958d0207c5c6a79d98445ad233d9083efeca563b077183e69d25cfa475c701f6",
+      "parts": []
+    },
+    {
+      "path": "summary.json",
+      "bytes": 2947,
+      "published_path": "summary.json",
+      "sha256": "ba5ebf62de05fc950668de8fefa31d25d70eadbeb8654f8bd8e7f6020cb72488",
+      "parts": []
+    }
+  ],
+  "reported_workflow_tokens": 0,
+  "charged_or_reserved_tokens": 13262,
+  "unknown_usage_reserved_tokens": 13262,
+  "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+}

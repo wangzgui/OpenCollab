@@ -5,6 +5,10 @@ formal evaluation, not part of the eventual 30-run success denominator.
 After approval, one Single completed and an application infrastructure defect
 paused the first pair; see [the incident record](edma5/formal-interruption.md).
 
+After the approved recovery, the first three complete pairs and T4 Single
+delivered. Two subsequent provider connection/timeout failures are recorded
+[separately](edma5/provider-connection-pause.md), without retries or proxy blame.
+
 1. Initial offline reference harness passed fold=0 to final T2 holdout. The
    Validator rejected declared training scope and row alignment. Fix: use the
    base prepared view for final evaluation. Both initial diagnostics and final

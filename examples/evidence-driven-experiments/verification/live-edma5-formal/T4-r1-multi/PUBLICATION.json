@@ -1,0 +1,238 @@
+{
+  "run": "T4-r1-multi",
+  "application_success": false,
+  "stop_reason": "workflow_error:ProviderFailure",
+  "tokens": null,
+  "type": "real_provider_publication_extract",
+  "not_a_complete_run_repository": true,
+  "excluded": [
+    "private-data",
+    "serialized models",
+    "raw sandbox input/output",
+    "lock files"
+  ],
+  "complete_private_archive": "T4-r1-multi",
+  "files": [
+    {
+      "path": "artifacts/credential-scan.json",
+      "bytes": 87,
+      "published_path": "artifacts/credential-scan.json",
+      "sha256": "051b5dc561f782b8102c764efffea7f50c3fb042c8da38e51ee9d0c72cbc51b6",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-manifest.json",
+      "bytes": 417,
+      "published_path": "artifacts/data-manifest.json",
+      "sha256": "9175add3f0af5abb6a261f0f22216529cadcd04f77b6a35531a281a93bd143fe",
+      "parts": []
+    },
+    {
+      "path": "artifacts/data-profile.json",
+      "bytes": 11202,
+      "published_path": "artifacts/data-profile.json",
+      "sha256": "71c1833f2f8c23b1b67abb60ccd0fa666fd8146803d4c8ae080a6741e048e0c0",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.code.py",
+      "bytes": 4329,
+      "published_path": "artifacts/e001.a0.code.py.txt",
+      "sha256": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.execution.json",
+      "bytes": 3205,
+      "published_path": "artifacts/e001.a0.execution.json",
+      "sha256": "864147789b17b418cad624cd8c7f6b0acb0dc58e4f305f51c9ac8228b8eff9ad",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.predictions.csv",
+      "bytes": 29336,
+      "published_path": "artifacts/e001.a0.predictions.csv",
+      "sha256": "95a618e8c30d0baa12297f9c5bcefd8f6c66845bb1af552b3aa8c83ba503f19a",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.runner.json",
+      "bytes": 821,
+      "published_path": "artifacts/e001.a0.runner.json",
+      "sha256": "14640d794c2bc9325fd018e94bdfe40e1e24ad96a97f9de313f733f0f940cf6f",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.stderr.log",
+      "bytes": 0,
+      "published_path": "artifacts/e001.a0.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.stdout.log",
+      "bytes": 0,
+      "published_path": "artifacts/e001.a0.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.a0.validation.json",
+      "bytes": 1068,
+      "published_path": "artifacts/e001.a0.validation.json",
+      "sha256": "d94bb485aecedd95fb7b14302e3144f7a04a1ab7057d0ed049a55bec34c44c2a",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.analysis.json",
+      "bytes": 448,
+      "published_path": "artifacts/e001.analysis.json",
+      "sha256": "69570b9ca0493b22babf9cfd3f09a2d725aef02f466e75b5727fece7400c152f",
+      "parts": []
+    },
+    {
+      "path": "artifacts/e001.card.json",
+      "bytes": 1320,
+      "published_path": "artifacts/e001.card.json",
+      "sha256": "db437f7245d1eecbf59395fcf425ab9765e2ba2b9861deb007f0c71696becbf6",
+      "parts": []
+    },
+    {
+      "path": "artifacts/framework-result.json",
+      "bytes": 348,
+      "published_path": "artifacts/framework-result.json",
+      "sha256": "d7ed9370f26ccb6c20641b5ff3878c097dde8708b3f37303c539ac2b73d808a9",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage-final.json",
+      "bytes": 2643,
+      "published_path": "artifacts/provider-usage-final.json",
+      "sha256": "19c8cc1a0cfeda42265f04d5e6e5fc4cf8404f2be94ab296970309ca386c7dae",
+      "parts": []
+    },
+    {
+      "path": "artifacts/provider-usage.json",
+      "bytes": 2643,
+      "published_path": "artifacts/provider-usage.json",
+      "sha256": "19c8cc1a0cfeda42265f04d5e6e5fc4cf8404f2be94ab296970309ca386c7dae",
+      "parts": []
+    },
+    {
+      "path": "artifacts/run-configuration.json",
+      "bytes": 3174,
+      "published_path": "artifacts/run-configuration.json",
+      "sha256": "833733790df4d07da6e9414f9aeac97db72c60aebdabf69ade40f50f1e7adf59",
+      "parts": []
+    },
+    {
+      "path": "artifacts/task.json",
+      "bytes": 1291,
+      "published_path": "artifacts/task.json",
+      "sha256": "f515e4c14a994538acc1e216064789e6da4c1a64569440f5cb5e314045fc60e4",
+      "parts": []
+    },
+    {
+      "path": "events.jsonl",
+      "bytes": 3473,
+      "published_path": "events.jsonl",
+      "sha256": "2059f4029d7bfd5ffda5eb5d61be1812910295359daac8cfd3d185c78acae2f2",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_planner.json",
+      "bytes": 17899,
+      "published_path": "opencollab/000_planner.json",
+      "sha256": "a2df4cd79c6ddd91cb641f24a785b2ca815a3d222704587971cf557cc0197eee",
+      "parts": []
+    },
+    {
+      "path": "opencollab/000_planner.json.journal",
+      "bytes": 1661,
+      "published_path": "opencollab/000_planner.json.journal",
+      "sha256": "1e8894e04a874c97c05db27abfba6d541b675e59e5d70c5e05edb83ee4d1062a",
+      "parts": []
+    },
+    {
+      "path": "opencollab/001_executor.json",
+      "bytes": 8107,
+      "published_path": "opencollab/001_executor.json",
+      "sha256": "d3f2320c87fa814b17f490da0953dae363c648589d36cdd7b15a5372821a1d07",
+      "parts": []
+    },
+    {
+      "path": "opencollab/001_executor.json.journal",
+      "bytes": 1621,
+      "published_path": "opencollab/001_executor.json.journal",
+      "sha256": "e77f47d46cb717e43ae2260a0fdb8c6827b55e3bcb7c2a1dd504b2d9c4be17bd",
+      "parts": []
+    },
+    {
+      "path": "opencollab/002_auditor.json",
+      "bytes": 14192,
+      "published_path": "opencollab/002_auditor.json",
+      "sha256": "d6faadef3c888f0774f70f662e1cd3d0e777ad5cc351b4ac5fde3903a6429622",
+      "parts": []
+    },
+    {
+      "path": "opencollab/002_auditor.json.journal",
+      "bytes": 0,
+      "published_path": "opencollab/002_auditor.json.journal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "opencollab/003_auditor.json",
+      "bytes": 26925,
+      "published_path": "opencollab/003_auditor.json",
+      "sha256": "1a5a4d251a80ee02e1eef7e0742923c97371a73da6636bcb82a4fadd7235ebee",
+      "parts": []
+    },
+    {
+      "path": "opencollab/003_auditor.json.journal",
+      "bytes": 0,
+      "published_path": "opencollab/003_auditor.json.journal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    },
+    {
+      "path": "opencollab/orchestration.jsonl",
+      "bytes": 17265,
+      "published_path": "opencollab/orchestration.jsonl",
+      "sha256": "7e7f7b40ff6b06e993fb1c62eb2e04e7fb6a87f8068243c10cb709d689ff817b",
+      "parts": []
+    },
+    {
+      "path": "opencollab/workflow.json",
+      "bytes": 391,
+      "published_path": "opencollab/workflow.json",
+      "sha256": "96f7510a3169adcb30f1442ff48a7524ccae9b267e077e71d129e902d4717e15",
+      "parts": []
+    },
+    {
+      "path": "registry.json",
+      "bytes": 2850,
+      "published_path": "registry.json",
+      "sha256": "eb351eb04f431f92a3bd6fff3ac9692523fad1814694e2864bef67f04bf71032",
+      "parts": []
+    },
+    {
+      "path": "report.md",
+      "bytes": 1269,
+      "published_path": "report.md",
+      "sha256": "5f0719ffd350f7edabd85cb9887ac80389ecc894c06321f6950f2bf239816c6a",
+      "parts": []
+    },
+    {
+      "path": "summary.json",
+      "bytes": 4740,
+      "published_path": "summary.json",
+      "sha256": "836ff9e24fa0f02b13dfe4db04518a4600257ab9c765dc0b75160a9d06fe228c",
+      "parts": []
+    }
+  ],
+  "reported_workflow_tokens": 7353,
+  "charged_or_reserved_tokens": 17339,
+  "unknown_usage_reserved_tokens": 9986,
+  "token_accounting_note": "Actual total unknown when usage is absent; raw workflow reports contain only returned usage; reservations stay charged"
+}

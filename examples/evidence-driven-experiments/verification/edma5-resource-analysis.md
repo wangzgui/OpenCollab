@@ -7,6 +7,13 @@ usage is 208,734, all 71 physical requests settled. No further call is authorize
 by this resource report; see the incident record for the pending recovery review.
 The model-specific ledger is independent of V0.1/V0.2 Air histories.
 
+At the later provider-connection pause, measured usage totals 823,888 and two
+user-approved unknown reservations total 23,248; accounting consumption is
+847,136 of 6.2M. Raw Workflow token counters exclude calls with absent usage;
+publication indexes therefore expose measured Workflow counts separately and
+leave actual total tokens null for the two affected runs. See
+[`provider-connection-pause.md`](edma5/provider-connection-pause.md).
+
 | Scope | Reported tokens |
 |---|---:|
 | Text/function/tool-round-trip/SDK schema | 685 |
