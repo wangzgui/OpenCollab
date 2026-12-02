@@ -1,0 +1,20 @@
+# Application change log
+
+## V0.2 development
+
+- Added trusted standard pipeline submission with optional custom source.
+- Added early dictionary/signature/import diagnostics and exact estimator checks.
+- Added bounded evidence-only correction, scientific rejection and safe preflight recovery.
+- Added lifecycle admission, native request estimates and compute-only final evaluation.
+- Added compact external memory and native history-trigger configuration.
+- Added per-call input source sizes and native session/budget observations.
+- Added eleven authored scientific audit cases and a blinded real-model benchmark CLI.
+- Added HistGradientBoosting, LightGBM, CatBoost and XGBoost CPU with locked dependencies.
+- Added eight training-fitted feature operations and persisted transform state.
+- Added group/time and cross-validation protocols, optional final refit and fold reproduction.
+- Added macro classification/log-loss metrics, subgroup errors and error complementarity.
+- Added independent 600K V0.2 authorization and fresh package-confirmation handling.
+
+V0.1 published evidence remains at its original paths. Current development
+verification is recorded under verification/v02. New true model runs are retained
+under a separate live-v02 directory outside the source checkout.

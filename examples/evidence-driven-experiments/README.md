@@ -8,6 +8,14 @@ OpenCollab Workflow and Session primitives**. The application lives in this fork
 [中文说明](README.zh-CN.md) · [Design and contracts](docs/design.md) ·
 [Validation record](verification/README.md) · [V0.1 real-provider pilot protocol](docs/pilot-v01.md)
 
+## V0.2 development
+
+V0.2 adds declarative execution, bounded evidence repair, native context controls,
+CPU boosting, training-fitted feature recipes, group/time/CV evaluation and final refit.
+[Architecture and commands](docs/v02-architecture.md), [change log](CHANGELOG.md)
+and [framework investigation](docs/v02-framework-investigation.md) describe the changes.
+The historical V0.1 results below retain their original scope.
+
 ## Current delivery boundary
 
 The full multi-experiment control loop is implemented, including data profiling,
@@ -39,15 +47,16 @@ funding confirmation are required before live requests; none are bundled here.
 - CSV tabular input, target column, task description and optional unlabeled test CSV.
 - Classification: accuracy, balanced accuracy, weighted F1; binary ROC AUC.
 - Regression: RMSE, MAE, R².
-- Random train/validation/final-holdout split; classification is stratified.
+- Random/stratified holdout, group, chronological, K-Fold and Stratified K-Fold protocols.
 - Numeric/categorical features, missing-value handling and generated sklearn
   mean/median imputation, optional standard scaling, degree-1/2 numeric feature
   expansion and explicit feature subsets inside a Pipeline. Categorical encoding
   follows a fixed missing-value/one-hot protocol.
 - Candidate families: dummy reference, linear, random forest and extra trees;
-  at most 200 trees, no exhaustive hyperparameter search.
+  plus HistGradientBoosting, LightGBM, CatBoost and XGBoost CPU in image 0.2.
+  Bounded tree/iteration parameters, without exhaustive hyperparameter search.
 - Small local tasks: up to 200 features, input file <=100 MiB; profiling is
-  bounded to 100,000 development rows. No time/group split support in this version.
+  bounded to 100,000 development rows. Group/time protocols require an explicit split column.
 
 Inputs whose target/split requirements cannot be satisfied are rejected explicitly.
 Identical feature rows spanning evaluation partitions are reported for semantic
@@ -198,7 +207,7 @@ boundaries. It detects post-verification changes, not scientific truth.
 
 ## Limitations and next research phase
 
-No scientific comparison of real models/agents has been performed. Scripted token
+V0.1 real-model pilot findings are linked above. Historical scripted token
 counters in acceptance runs are fixture counters, not measured provider billing.
 Cost authorization conservatively uses the larger configured token rate; usage
 not reported by a transport cannot be recovered. Limits prevent further requests,

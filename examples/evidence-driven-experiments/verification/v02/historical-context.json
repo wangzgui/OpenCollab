@@ -1,0 +1,170 @@
+{
+  "calls": [
+    {
+      "call": 1,
+      "input": 5251,
+      "output": 58,
+      "cached_input": 43,
+      "estimated_input": 6444,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130
+      }
+    },
+    {
+      "call": 2,
+      "input": 5383,
+      "output": 22,
+      "cached_input": 5308,
+      "estimated_input": 6987,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 522,
+        "tool:read_evidence": 446
+      }
+    },
+    {
+      "call": 3,
+      "input": 8131,
+      "output": 418,
+      "cached_input": 5359,
+      "estimated_input": 9907,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 832,
+        "tool:read_evidence": 446,
+        "tool:get_context": 8185
+      }
+    },
+    {
+      "call": 4,
+      "input": 8850,
+      "output": 34,
+      "cached_input": 1288,
+      "estimated_input": 11066,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 2668,
+        "tool:read_evidence": 446,
+        "tool:get_context": 8185,
+        "tool:submit_plan": 1315
+      }
+    },
+    {
+      "call": 5,
+      "input": 9105,
+      "output": 359,
+      "cached_input": 1300,
+      "estimated_input": 11591,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 2934,
+        "tool:read_evidence": 446,
+        "tool:get_context": 8185,
+        "tool:submit_plan": 1315,
+        "tool:run_candidate": 986
+      }
+    },
+    {
+      "call": 6,
+      "input": 9837,
+      "output": 374,
+      "cached_input": 1316,
+      "estimated_input": 12894,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 4971,
+        "tool:read_evidence": 446,
+        "tool:get_context": 8185,
+        "tool:submit_plan": 1315,
+        "tool:run_candidate": 2484
+      }
+    },
+    {
+      "call": 7,
+      "input": 10240,
+      "output": 322,
+      "cached_input": 9813,
+      "estimated_input": 13747,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 7038,
+        "tool:read_evidence": 446,
+        "tool:get_context": 8185,
+        "tool:submit_plan": 1315,
+        "tool:run_candidate": 2709
+      }
+    },
+    {
+      "call": 8,
+      "input": 10589,
+      "output": 315,
+      "cached_input": 10216,
+      "estimated_input": 14402,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 8514,
+        "tool:read_evidence": 446,
+        "tool:get_context": 8185,
+        "tool:submit_plan": 1538,
+        "tool:run_candidate": 2709
+      }
+    },
+    {
+      "call": 9,
+      "input": 11114,
+      "output": 348,
+      "cached_input": 1299,
+      "estimated_input": 15369,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 10010,
+        "tool:read_evidence": 446,
+        "tool:get_context": 8185,
+        "tool:submit_plan": 2825,
+        "tool:run_candidate": 2709
+      }
+    },
+    {
+      "call": 10,
+      "input": 11926,
+      "output": 84,
+      "cached_input": 1300,
+      "estimated_input": 16593,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 11929,
+        "tool:read_evidence": 446,
+        "tool:get_context": 8185,
+        "tool:submit_plan": 2825,
+        "tool:run_candidate": 4001
+      }
+    },
+    {
+      "call": 11,
+      "input": 13180,
+      "output": 245,
+      "cached_input": 11902,
+      "estimated_input": 18415,
+      "saved_prefix_characters_by_source": {
+        "system": 5752,
+        "user": 8130,
+        "assistant": 12558,
+        "tool:read_evidence": 4888,
+        "tool:get_context": 8185,
+        "tool:submit_plan": 2825,
+        "tool:run_candidate": 4001
+      }
+    }
+  ],
+  "scope": "Provider usage is measured. Prefix sizes count serialized snapshot characters; native per-request system additions and tool schemas cannot be uniquely reconstructed. Cache hits are a subset of input."
+}

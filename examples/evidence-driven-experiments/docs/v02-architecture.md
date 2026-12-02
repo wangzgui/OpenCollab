@@ -1,0 +1,158 @@
+# EDMA V0.2 architecture and contracts
+
+Development starts from 13c86ce2e75afd48af30f393a5c1c06e9e81c138. The framework
+commit is 0d041faca476124d27f9e1d8ce9090decbfc166b. Historical V0.1 artifacts remain
+in verification/live-v01. Their task success and failures retain their original meaning.
+
+## Execution and agent responsibilities
+
+Planner submits an Experiment Card with a hypothesis, source evidence, parent
+experiments, controlled variable, model, bounded parameters, preprocessing and
+optional feature recipes. Executor invokes run_candidate with experiment_id and
+attempt. Omitting source selects execution/standard_pipeline.py. Its exact bytes
+are archived and validated in every attempt. Source may be supplied as complete
+Python defining build_pipeline(frame, card, kind, seed). frame is a training
+feature DataFrame, card is a dictionary, kind is classification/regression, and
+seed is an integer. Return an unfitted sklearn Pipeline. Docker remains the
+execution boundary. Static diagnostics identify filename submissions, missing
+entry points, card attribute mistakes, unsupported imports and dangerous operations.
+Model classes, resolved parameters and preprocessing are checked before fitting.
+
+The standard path reduces Executor's assembly work. Its remaining responsibilities
+are implementation selection, preflight diagnosis, resource assessment and correction.
+Custom implementations remain subject to the same contract. The value of a separate
+Executor for standard tasks requires measurement. Scientific hypothesis generation,
+error interpretation and evidence-based auditing remain model responsibilities.
+
+Both Single and Multi receive the same tools and template. The single session
+retains one scientific role and can use native history compression. Its organization
+label is Single-Compressed when history_trigger_tokens is set, otherwise
+Single-Persistent. Multi uses fresh Planner, Executor and independent Auditor
+sessions. Both use the same external memory, Validator, budgets and repository.
+
+## Failures and recovery
+
+Planning, contract, execution, validation, evidence, scientific, infrastructure,
+budget and audit-disagreement events have explicit evidence and experiment IDs.
+Code repair changes an implementation of the same card and reruns training.
+Evidence repair keeps the current attempt, verified source, card and outputs,
+and permits one replacement assessment. Scientific findings close the current
+experiment so a changed hypothesis must receive a new card. Unresolved
+disagreements remain unaccepted. No model verdict overrides failed deterministic
+checks. Only a preflight failure before creation of an execution directory may
+be retried once. Uncertain isolation, cleanup or provider usage stops progression.
+
+Code repair retains the legacy repair_attempts bound. evidence_repairs and
+infrastructure_retries each allow zero or one retry. global_recoveries limits their
+combined use. Experiment counts, workflow steps, physical provider calls, time,
+cost and total tokens also bound all recovery paths.
+
+## Completion and context
+
+New experiment admission reserves planning, implementation, auditing and recovery
+tokens. It compares these against 1.5 times the recent measured experiment cost.
+A final evaluation time reserve uses observed execution time. Before training,
+the audit reserve is at least three native estimated requests plus output room.
+RunControl BudgetSnapshot supplies the request estimate. BudgetDecision retains
+the native soft/hard ceiling. Reservation and release decisions are archived.
+
+LLM token exhaustion prevents new requests. A previously accepted frozen candidate
+can still receive deterministic final evaluation within the remaining wall time.
+The report distinguishes complete, partial, unaccepted and failed runs.
+Unknown provider charges remain blocking in the durable study ledger.
+
+Compact memory carries the goal, best accepted result, completed experiments,
+failures, source evidence and remaining resources. Full records remain addressable
+by artifact ID. RunControl.history_trigger_tokens configures native history shaping.
+Native context-shaping observations, budget snapshots, request source sizes and
+reported cache usage are recorded. Compression utility must be assessed from
+retained constraints and actual model behavior.
+
+## Models and features
+
+The CPU worker includes Dummy, LogisticRegression/Ridge, RandomForest, ExtraTrees,
+HistGradientBoosting, LightGBM, CatBoost and XGBoost CPU. docker/boosting.lock pins
+all transitive Python dependencies, and Dockerfile.boosting builds from the V0.1
+image. Candidate execution retains its non-root, read-only, network-disabled,
+CPU/memory/PID/timeout limits. Native categorical preprocessing uses imputation
+and dense one-hot encoding for these bounded experiments. Per-model native
+categorical modes are outside this implementation.
+
+Optional transforms declare op, inputs and reason. Supported operations are
+signed log1p, ratio (zero denominator becomes missing), difference, product,
+frequency, missing indicator, training-quantile clipping and quartile binning.
+Frequency maps and quantiles are fitted on each training fold and retained with
+the model. Feature subsets and polynomial expansion remain available. Numeric
+operations require numeric inputs. Target encoding is unavailable.
+
+The saved model format is an edma-v02 dictionary containing the sklearn pipeline
+and learned transform state. Candidate model files are never loaded on the host.
+Source re-execution in the recorded image is the supported reproduction path.
+
+## Evaluation and delivery
+
+Task split may be random, group, time, kfold or stratified_kfold. Group/time requires
+split_column, which is excluded from model features. Equal timestamps stay together.
+Group identities do not cross partitions. Cross-validation reserves an untouched
+holdout, independently fits each fold's transformations/model, records fold scores
+and uses their unweighted mean for selection. This is a different statistic from
+a single pooled out-of-fold score. Final independent evaluation fits development
+data after CV, and uses fixed training data for the original random protocol.
+
+Optional final_refit runs only after frozen selection and successful holdout
+evaluation. It trains all allowed labeled rows for external prediction. Its
+execution record identifies that scope. Holdout results never return to planning.
+
+Metrics include accuracy, balanced accuracy, weighted/macro F1, macro precision,
+macro recall, binary ROC AUC, log loss, RMSE, MAE and R-squared. Error reports
+include class metrics, confusion matrices, residual summaries, observed subgroup
+errors and validation prediction complementarity. Subgroup findings are
+exploratory. The source and execution contract also applies to each CV fold.
+
+## Scientific audit and study configuration
+
+benchmarks/scientific-audit.json contains eleven explicitly synthetic cases,
+including three normal controls. Ground truth and acceptable actions are authored
+criteria, excluded from model input. The benchmark records precision/recall,
+normal-case rejections, abstentions, strict evidence coverage, diagnosis/remedy
+matches, tokens and latency. Exact category/action matching is a narrow metric.
+It requires qualitative examination of the retained explanations.
+
+The V0.2 total authorization is 600K tokens. Its current allocation is 200K
+preliminary work and 200K per pilot group. The separate ledger is
+~/.local/state/edma/glm45air-v02.json. V0.1's 236,125 tokens remain historical.
+The user confirmed sufficient package coverage and December 4 expiry on
+2026-12-02. Precise current balance is unknown. The funding record stores a
+confirmed minimum covering authorization, and separately leaves actual package
+deductions and cash invoice fields unknown.
+
+## Running the version
+
+Build the original pinned worker first, then its CPU extension.
+
+```bash
+docker build -t edma-worker:0.1 docker
+docker build -f docker/Dockerfile.boosting -t edma-worker:0.2 docker
+EDMA_DOCKER_TESTS=1 EDMA_BOOSTING_TESTS=1 pytest tests -q
+python -m edma.cli audit-benchmark benchmarks/scientific-audit.json --funding /private/funding-v02.json --output /private/audit-run
+python -m edma.cli freeze-pilot /private/obesity/v02-task.json --output /private/v02-freeze.json
+python -m edma.cli run /private/obesity/v02-task.json --phase pilot --mode single --pilot-freeze /private/v02-freeze.json --funding /private/funding-v02.json --output /private/v02-single
+python -m edma.cli run /private/obesity/v02-task.json --phase pilot --mode multi --pilot-freeze /private/v02-freeze.json --funding /private/funding-v02.json --output /private/v02-multi
+```
+
+Copy the task example beside the CSVs. Copy tasks/funding-v02.example.json to a
+private directory and fill it from a current account confirmation. The checked-in
+placeholder intentionally fails validation. Supply the credential only through
+OPENCOLLAB_API_KEY. The optional build-constraints.txt pins the editable build
+backend when installing with uv pip install --build-constraint.
+
+For an explicit Multi-without-Auditor ablation, set audit_policy to
+deterministic_ablation in a separately frozen task. Scientific review is omitted,
+and the archived verdict origin is controller_ablation. Deterministic failures
+remain ineligible. The ordinary single/multi production comparison uses required.
+The current one-run-per-group ledger protects the authorized development pilot.
+A later multi-configuration study needs its own explicit authorization and manifest.
+
+The offline historical admission-boundary reproduction is executable with
+pytest tests/test_v02.py -k native_request_admission. It runs the actual pinned
+_request_output_limit method with the recorded budget numbers and makes no request.

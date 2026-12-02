@@ -3,6 +3,13 @@
 项目位于 OpenCollab fork 的 `examples/evidence-driven-experiments/`。
 框架核心固定于 `0d041faca476124d27f9e1d8ce9090decbfc166b`，没有修改。
 
+## V0.2 开发
+
+新增声明式执行、证据修复、原生上下文控制、CPU boosting、训练折内拟合的特征操作、
+分组/时间/交叉验证及 Final Refit。详见 [架构与配置](docs/v02-architecture.md)、
+[变更记录](CHANGELOG.md) 和 [框架调查](docs/v02-framework-investigation.md)。
+下述 V0.1 实验记录继续保持历史含义。
+
 ## 本轮交付范围
 
 实现完整的受控连续实验流程：数据理解与 EDA → 假设与实验卡 → 代码提交 →
@@ -56,7 +63,8 @@ python tests/run_offline_acceptance.py /tmp/edma-fixtures/synthetic.json \
 支持准确率、平衡准确率、加权 F1、二分类 ROC AUC、RMSE、MAE、R²。
 实验卡明确声明均值/中位数填补、是否标准化和一阶/二阶数值特征变换；运行时逐项核对，
 并采用固定的类别缺失填补与独热编码协议。二阶展开限制为最多 40 个已选特征。
-采用固定随机划分，分类任务分层；暂不支持时间或分组划分、多模态、大规模搜索。
+支持固定随机/分层划分、Group Split、Time Split、K-Fold 与 Stratified K-Fold。
+分组与时间协议须指定 split_column。多模态与大规模搜索仍在能力范围之外。
 
 可通过通用 `id_column` 保留原始 ID 并排除其训练特征身份，使用 `sample_submission`
 验证列名与 ID 顺序，恢复类别标签；也支持显式映射的概率提交。外部预测或提交验收失败时，
