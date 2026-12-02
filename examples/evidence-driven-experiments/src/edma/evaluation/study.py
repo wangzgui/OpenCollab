@@ -111,7 +111,7 @@ def authorize(ledger, manifest_path, funding_path):
     verify_funding(funding_path, required_tokens=total, model="glm-4.6v")
     if not funding.get("formal_approved") or not manifest.get("ready_for_formal"):
         raise BudgetStop("formal_approval_or_compatibility_not_ready")
-    if type(total) is not int or not ledger.caps["smoke"] + 400000 <= total <= 6000000:
+    if type(total) is not int or not ledger.caps["smoke"] + 400000 <= total <= 6200000:
         raise ValueError("formal authorization must cover compatibility and at least one complete pair")
     caps = {"smoke": ledger.caps["smoke"], "pilot": total - ledger.caps["smoke"]}
     with ledger.locked() as state:

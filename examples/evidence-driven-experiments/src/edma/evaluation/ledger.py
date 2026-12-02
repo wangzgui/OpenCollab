@@ -9,10 +9,10 @@ from ..study_budget import StudyLedger
 
 class EvaluationLedger(StudyLedger):
     def __init__(self, path, *, total=50000, compatibility_cap=50000):
-        if type(total) is not int or not 50000 <= total <= 6000000:
-            raise ValueError("EDMA-5 requires an explicit 50K..6M authorization")
+        if type(total) is not int or not 50000 <= total <= 6200000:
+            raise ValueError("EDMA-5 requires an explicit 50K..6.2M authorization")
         self.path = path
-        if compatibility_cap not in {50000, 150000} or compatibility_cap > total:
+        if compatibility_cap not in {50000, 150000, 200000} or compatibility_cap > total:
             raise ValueError("unrecognized compatibility authorization")
         self.caps = {"smoke": compatibility_cap, "pilot": total - compatibility_cap}
         self.total_cap = total

@@ -1,5 +1,14 @@
 # Application change log
 
+## EDMA-5 formal authorization
+
+- Recorded explicit approval for 6.2M study tokens: 200K compatibility and 6M
+  formal, retaining the 117,863 already measured compatibility tokens.
+- Expanded study-only authorization bounds and added a boundary regression.
+  Per-run scientific limits, prompts, roles, splits and acceptance remain frozen.
+- User confirmed that the generic package also covers the official GLM-4.6V
+  API; package balances are attestations, not verified billing measurements.
+
 ## EDMA-5 preparation
 
 - Added explicit GLM-4.6V configuration and model-specific official pricing,

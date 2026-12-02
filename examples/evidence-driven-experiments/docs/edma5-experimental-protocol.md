@@ -201,6 +201,17 @@ Small-sample results do not establish statistical significance, broad
 generalization or independent causal value of an Auditor. No Kaggle submission,
 upstream issue or PR is authorized by this study protocol.
 
+## Final user authorization on December 2, 2026
+
+The user approved the frozen study and increased its cumulative ceiling to
+6,200,000 tokens: 200,000 compatibility and 6,000,000 formal. The measured
+117,863 compatibility tokens remain charged. The user also confirmed that the
+reported generic package applies to GLM-4.6V official API calls. No cash spending
+is authorized. The earlier 4.8M proposal is retained as preparation history.
+Only study authorization bounds changed before the first formal request; the
+scientific protocol and all 30 cells remain unchanged. The approved manifest
+records the new source identity and preserves the earlier manifest separately.
+
 ## Primary sources
 
 - [Official model capabilities](https://docs.bigmodel.cn/cn/guide/models/vlm/glm-4.6v)

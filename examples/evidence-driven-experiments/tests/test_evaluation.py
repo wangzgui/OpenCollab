@@ -63,6 +63,17 @@ def test_unknown_charge_stops_the_study(tmp_path):
         ledger.reserve("smoke", "another", 20000, 100)
 
 
+def test_explicit_6200k_authorization_preserves_phase_and_run_limits(tmp_path):
+    ledger = EvaluationLedger(tmp_path / "study.json", total=6200000, compatibility_cap=200000)
+    assert ledger.caps == {"smoke": 200000, "pilot": 6000000}
+    assert ledger._run_ceiling("smoke") == 50000
+    assert ledger._run_ceiling("pilot") == 200000
+    with pytest.raises(ValueError):
+        EvaluationLedger(tmp_path / "over.json", total=6200001, compatibility_cap=200000)
+    with pytest.raises(ValueError):
+        EvaluationLedger(tmp_path / "phase.json", total=6200000, compatibility_cap=200001)
+
+
 @pytest.mark.asyncio
 async def test_glm46v_native_wire_identity_and_pricing(monkeypatch, tmp_path):
     import httpx
