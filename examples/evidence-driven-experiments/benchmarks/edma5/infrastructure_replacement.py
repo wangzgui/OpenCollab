@@ -13,17 +13,18 @@ import datetime as dt
 import fcntl
 import json
 import os
+import tempfile
 from pathlib import Path
 
 from edma.budget import BudgetStop
 from edma.contracts import Task, file_hash
 from edma.evaluation.delivery import external_delivery
 from edma.evaluation.ledger import EvaluationLedger
-from edma.evaluation.run import execute
 from edma.execution.runner import DockerRunner
 from edma.live import controller_versions, safe_cli_error, source_identity
 from edma.memory import Repository
-from edma.provider import ProviderSettings, verify_funding
+from edma.provider import ProviderSettings, create_transport, verify_funding
+from edma.workflow import run_with_opencollab
 
 
 ORIGINAL_IDS = ("T4-r1-multi", "T5-r1-single", "T5-r1-multi")
@@ -111,21 +112,48 @@ class ReplacementLedger(EvaluationLedger):
             state["active_pair"] = None if len(batch["finished"]) == 3 else batch
 
 
-class FundingScope:
-    """Only funding validation uses the *new* ceiling, not already-spent tokens.
+async def execute_scoped(task, output, funding_path, ledger, metadata):
+    """Separate new funding coverage from cumulative request admission.
 
-The frozen execute() checks funding against ledger.total_cap. This facade gives
-it the 600K new funding scope while every request delegates to the unchanged
-6.2M ledger plus ReplacementLedger's stricter subcap. No history is reset.
-"""
-
-    total_cap = EXTRA_CAP
-
-    def __init__(self, ledger):
-        self.ledger = ledger
-
-    def __getattr__(self, name):
-        return getattr(self.ledger, name)
+    The frozen evaluation.execute() requires current package balance to cover the
+    entire historic allocation. It cannot express an incremental funding scope.
+    Compose the existing native transport and unchanged scientific Workflow here;
+    both receive the real 6.2M ledger. No quota proxy or transmission replacement.
+    """
+    settings = ProviderSettings(model="glm-4.6v")
+    funding = verify_funding(funding_path, required_tokens=EXTRA_CAP, model=settings.model)
+    output = Path(output).resolve()
+    if output.exists():
+        raise ValueError("immutable replacement output already exists")
+    runner = DockerRunner(task.image, task.limits)
+    task = dataclasses.replace(task, image=runner.preflight())
+    configuration = {
+        "study": "edma5", "provider": settings.public(), "funding": funding, "phase": "pilot",
+        "source_sha256": source_identity(), "image_id": task.image,
+        "data_sha256": file_hash(Path(task.csv)), "controller_versions": controller_versions(),
+        "organization": task.mode,
+        "organization_limits": {
+            "shared_max_model_calls": task.limits.max_steps * task.limits.max_experiments,
+            "single_session_max_steps": task.limits.max_steps * task.limits.max_experiments,
+            "multi_session_max_steps": task.limits.max_steps, "multi_stage_tokens": task.limits.stage_tokens,
+            "note": "Session structure and stage caps remain organizational differences"},
+        **metadata,
+    }
+    with tempfile.TemporaryDirectory(prefix="edma5-replacement-provider-") as workspace:
+        transport = create_transport(settings, workspace, ledger, "pilot", str(output),
+                                     task.limits.total_tokens, task.limits.max_cost)
+        transport.max_calls = task.limits.max_steps * task.limits.max_experiments
+        transport.authorized_until = funding["valid_until"]
+        configuration["effective_configuration"] = transport.effective_configuration
+        try:
+            return await run_with_opencollab(task, output, llm=transport, pricing=settings.pricing,
+                                            runner=runner, model_settings=settings, run_metadata=configuration)
+        finally:
+            await transport.close()
+            if (output / "registry.json").exists():
+                repository = Repository(output, create=False)
+                repository.publish("provider-usage-final.json", ledger.snapshot(str(output)))
+                transport.boundary.scan(output)
 
 
 def retain_connection_unknowns(ledger, run_id, manifest_hash):
@@ -172,7 +200,8 @@ def load_frozen_task(cell, manifest):
     return task
 
 
-def prepare(original_manifest, ledger_path, funding_path, output):
+def prepare(original_manifest, ledger_path, funding_path, output, *, suffix="-infra-replacement",
+            batch_id="edma5-infra-replacement-20261203", authorized=False):
     output = Path(output).resolve()
     original_path = Path(original_manifest).resolve()
     original = json.loads(original_path.read_text())
@@ -184,10 +213,10 @@ def prepare(original_manifest, ledger_path, funding_path, output):
     cells = []
     for identity in ORIGINAL_IDS:
         cell = next(r for r in original["runs"] if r["run_id"] == identity)
-        cells.append({**cell, "original_run_id": identity, "run_id": identity + "-infra-replacement",
+        cells.append({**cell, "original_run_id": identity, "run_id": identity + suffix,
                       "run_kind": "post_hoc_infrastructure_replacement"})
-    manifest = {"study": "edma5-infrastructure-replacement", "batch_id": "edma5-infra-replacement-20261203",
-                "approved": True, "approved_by": "explicit user instruction after original evaluation",
+    manifest = {"study": "edma5-infrastructure-replacement", "batch_id": batch_id,
+                "approved": authorized, "approved_by": "explicit user instruction" if authorized else None,
                 "original_publication": "cbfff921", "frozen_version": original["frozen_version"],
                 "original_manifest_path": str(original_path), "original_manifest_sha256": file_hash(original_path),
                 "source_sha256": original["source_sha256"], "provider": original["provider"],
@@ -245,7 +274,7 @@ async def run(manifest_path, ledger_path, funding_path):
             event("replacement_started", **cell)
             os.environ["OPENCOLLAB_API_KEY"] = credential
             try:
-                await execute(task, directory, funding_path, FundingScope(ledger), phase="pilot", metadata={
+                await execute_scoped(task, directory, funding_path, ledger, metadata={
                     **cell, "frozen_version": manifest["frozen_version"],
                     "benchmark_manifest_sha256": manifest["original_manifest_sha256"],
                     "replacement_manifest_sha256": file_hash(manifest_path),
@@ -290,9 +319,13 @@ def main():
     parser.add_argument("--ledger", required=True)
     parser.add_argument("--funding", required=True)
     parser.add_argument("--output")
+    parser.add_argument("--suffix", default="-infra-replacement")
+    parser.add_argument("--batch-id", default="edma5-infra-replacement-20261203")
+    parser.add_argument("--authorized", action="store_true", help="Requires explicit authorization for this batch")
     args = parser.parse_args()
     if args.action == "prepare":
-        prepare(args.manifest, args.ledger, args.funding, args.output)
+        prepare(args.manifest, args.ledger, args.funding, args.output,
+                suffix=args.suffix, batch_id=args.batch_id, authorized=args.authorized)
         print(json.dumps({"prepared": True, "new_runs": 3, "model_requests": 0}))
     else:
         with Path(args.manifest).with_suffix(".lock").open("a") as lock:

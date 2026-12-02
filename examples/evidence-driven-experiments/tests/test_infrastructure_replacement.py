@@ -2,6 +2,7 @@
 
 import importlib.util
 import dataclasses
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -86,15 +87,54 @@ def test_600K_subcap_is_checked_before_next_request(prepared):
     assert ledger.snapshot() == before
 
 
-def test_funding_facade_does_not_reset_durable_metering(prepared):
-    ledger, runs, _ = prepared
-    scoped = harness.FundingScope(ledger)
-    assert scoped.total_cap == 600000 and ledger.total_cap == 6200000
-    assert scoped.snapshot()["charged_or_reserved_tokens"] == harness.HISTORICAL_TOKENS
+@pytest.mark.asyncio
+async def test_incremental_funding_reaches_native_admission_with_historic_usage(prepared, task, monkeypatch, tmp_path):
+    """Exercise the actual SDK/transport admission path; HTTP alone is mocked."""
+    import httpx
+    import openai
+
+    ledger, runs, before = prepared
+    now = dt.datetime.now(dt.timezone.utc)
+    funding = tmp_path / "funding.json"
+    funding.write_text(json.dumps({
+        "study": "edma5", "model": "glm-4.6v", "authorized_study_tokens": 600000,
+        "checked_at": now.isoformat(), "valid_until": (now + dt.timedelta(days=1)).isoformat(),
+        "remaining_tokens": 5249263, "api_resource_eligible": True,
+        "resource_package_verified": True,
+        "verification_source": "authenticated BigModel resource-package console"}))
+    seen = []
+
+    def handle(request):
+        body = json.loads(request.content)
+        assert body["model"] == "glm-4.6v" and body["thinking"] == {"type": "disabled"}
+        seen.append(body)
+        return httpx.Response(200, json={
+            "id": "offline-admission-test", "created": 1, "object": "chat.completion", "model": "glm-4.6v",
+            "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "OK"}}],
+            "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120,
+                      "prompt_tokens_details": {"cached_tokens": 0},
+                      "completion_tokens_details": {"reasoning_tokens": 0}}})
+
+    native = openai.AsyncOpenAI
+    monkeypatch.setattr(openai, "AsyncOpenAI", lambda **kwargs: native(
+        **kwargs, http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle))))
+    monkeypatch.setenv("OPENCOLLAB_API_KEY", "offline-test-credential-only")
+    monkeypatch.setattr(harness.DockerRunner, "preflight", lambda _: "sha256:offline-test-image")
+
+    async def workflow(current_task, output, *, llm, run_metadata, **kwargs):
+        assert llm.ledger is ledger and llm.ledger.total_cap == 6200000
+        assert run_metadata["funding"]["remaining_tokens_at_confirmation"] == 5249263
+        assert llm.ledger.snapshot()["charged_or_reserved_tokens"] == harness.HISTORICAL_TOKENS
+        await llm.complete([{"role": "user", "content": "Offline admission test"}])
+        return "offline-workflow-placeholder", {}
+
+    monkeypatch.setattr(harness, "run_with_opencollab", workflow)
     ledger.begin(runs[0])
-    call = scoped.reserve("pilot", runs[0], 200000, 80)
-    scoped.settle(call, {"input_tokens": 40, "output_tokens": 10})
-    assert scoped.snapshot()["charged_or_reserved_tokens"] == harness.HISTORICAL_TOKENS + 50
+    await harness.execute_scoped(task, Path(runs[0]), funding, ledger, {})
+    assert len(seen) == 1
+    state = json.loads(ledger.path.read_text())
+    assert state["calls"][:1] == before["calls"]
+    assert ledger.snapshot()["charged_or_reserved_tokens"] == harness.HISTORICAL_TOKENS + 120
 
 
 @pytest.mark.parametrize("error", ["APIConnectionError", "APITimeoutError"])
