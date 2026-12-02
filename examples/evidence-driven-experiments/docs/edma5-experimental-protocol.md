@@ -162,6 +162,10 @@ AUC with Average Precision, minority recall and balanced accuracy. Recall uses
 native labels, without final-holdout threshold selection. Primary holdout labels
 and all auxiliary holdout analyses stay outside adaptive planning.
 
+Per-class recall arrays use the frozen training label encoder order, recorded in
+[`label-mapping.json`](../verification/edma5/label-mapping.json). These mappings
+contain class names only, without individual sample labels.
+
 Scientific detection accuracy, false positives, diagnosis, remedy and unsupported
 claim rates cannot be computed from unlabeled real audit opinions. They remain
 undefined unless a human-authored, evidence-grounded coding record supplies truth.
