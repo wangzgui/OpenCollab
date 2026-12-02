@@ -1,5 +1,15 @@
 # EDMA-5 first-pair infrastructure interruption
 
+## Recovery approval
+
+The user explicitly approved continuing without rerunning the completed Single.
+The [approval record](recovery-review.json) binds the corrected manifest and the
+unchanged original Single summary. Recovery began on December 2, 2026, after
+verifying the same source, worker image, data and scientific configuration. The
+observations and pending decision below describe the earlier pause; they are
+retained as history. The remaining member alone is launched, with no new budget
+or scientific-protocol changes.
+
 ## Observed state on December 2, 2026 (Asia/Shanghai)
 
 The user approved 6.2M cumulative tokens: 200K compatibility and 6M formal.
