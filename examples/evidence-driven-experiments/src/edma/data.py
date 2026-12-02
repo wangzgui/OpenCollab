@@ -153,15 +153,55 @@ def prepare(task: Task, directory):
             raise ValueError("regression target must be finite")
     indices = np.arange(len(frame))
     stratify = y if task.kind == "classification" else None
-    development, holdout = train_test_split(
-        indices, test_size=task.holdout_fraction, random_state=task.seed, stratify=stratify
-    )
-    train, valid = train_test_split(
-        development,
-        test_size=task.validation_fraction / (1 - task.holdout_fraction),
-        random_state=task.seed,
-        stratify=y.iloc[development] if stratify is not None else None,
-    )
+    if task.split in {"random", "kfold", "stratified_kfold"}:
+        development, holdout = train_test_split(
+            indices, test_size=task.holdout_fraction, random_state=task.seed, stratify=stratify
+        )
+        train, valid = train_test_split(
+            development,
+            test_size=task.validation_fraction / (1 - task.holdout_fraction),
+            random_state=task.seed,
+            stratify=y.iloc[development] if stratify is not None else None,
+        )
+    else:
+        key = frame.pop(task.split_column)
+        if key.isna().any():
+            raise ValueError("missing group/time identifier")
+        if task.split == "group":
+            from sklearn.model_selection import GroupShuffleSplit
+
+            def grouped(ids, fraction):
+                splitter = GroupShuffleSplit(n_splits=1, test_size=fraction, random_state=task.seed)
+                left, right = next(splitter.split(ids, groups=key.iloc[ids]))
+                return ids[left], ids[right]
+
+            development, holdout = grouped(indices, task.holdout_fraction)
+            train, valid = grouped(development, task.validation_fraction / (1 - task.holdout_fraction))
+        else:
+            stamps = pd.to_datetime(key, utc=True, errors="raise")
+            ordered = np.sort(stamps.unique())
+            train_end = int(len(ordered) * (1 - task.validation_fraction - task.holdout_fraction))
+            valid_end = int(len(ordered) * (1 - task.holdout_fraction))
+            if not 0 < train_end < valid_end < len(ordered):
+                raise ValueError("insufficient distinct timestamps")
+            train = indices[stamps < ordered[train_end]]
+            valid = indices[(stamps >= ordered[train_end]) & (stamps < ordered[valid_end])]
+            holdout = indices[stamps >= ordered[valid_end]]
+            development = np.concatenate([train, valid])
+        if task.kind == "classification" and set(y.iloc[train]) != set(y):
+            raise ValueError("training partition lacks classes")
+    cv = []
+    if task.split in {"kfold", "stratified_kfold"}:
+        from sklearn.model_selection import KFold, StratifiedKFold
+
+        method = StratifiedKFold if task.split == "stratified_kfold" else KFold
+        splitter = method(n_splits=task.folds, shuffle=True, random_state=task.seed)
+        for a, b in splitter.split(development, y.iloc[development]):
+            fold_train, fold_valid = development[a], development[b]
+            if task.kind == "classification" and set(y.iloc[fold_train]) != set(y):
+                raise ValueError("fold training partition lacks classes")
+            cv.append({"train": fold_train.tolist(), "validation": fold_valid.tolist()})
+        train, valid = np.array(cv[0]["train"]), np.array(cv[0]["validation"])
     features = frame.drop(columns=task.target).replace([np.inf, -np.inf], np.nan)
     development_frame = frame.iloc[development].copy()
     profile = profile_frame(development_frame, task.target, task.kind)
@@ -179,6 +219,8 @@ def prepare(task: Task, directory):
         prepare_submission(task, external, labels, directory)
         if task.id_column:
             external = external.drop(columns=task.id_column)
+        if task.split in {"time", "group"}:
+            external = external.drop(columns=[task.split_column], errors="ignore")
         if set(external.columns) != set(features.columns):
             raise ValueError("external test must contain exactly the feature columns, without target")
         profile["external_test_shift"] = distribution_shift(features.iloc[development], external)
@@ -189,12 +231,14 @@ def prepare(task: Task, directory):
         "seed": task.seed,
         "strategy": task.split,
         "data_sha256": file_hash(Path(task.csv)),
-        "stratified": task.kind == "classification",
+        "stratified": task.kind == "classification" and task.split == "random",
         "train": train.tolist(),
         "validation": valid.tolist(),
         "holdout": holdout.tolist(),
         "labels": labels,
     }
+    if cv:
+        protocol["folds"] = cv
     protocol["id"] = digest(protocol)
     pd.DataFrame({ROW: indices, TARGET: y.to_numpy()}).to_csv(directory / "labels.csv", index=False)
     (directory / "labels.csv").chmod(0o600)
@@ -204,6 +248,24 @@ def prepare(task: Task, directory):
         if name == "train":
             part[TARGET] = y.iloc[ids].to_numpy()
         part.to_csv(directory / f"{name}.csv", index=False)
+    for fold, row in enumerate(cv):
+        for part_name in ("train", "validation"):
+            idx = row[part_name]
+            part = features.iloc[idx].copy()
+            part.insert(0, ROW, idx)
+            if part_name == "train":
+                part[TARGET] = y.iloc[idx].to_numpy()
+            part.to_csv(directory / f"fold-{fold}-{part_name}.csv", index=False)
+    if cv:
+        dev = features.iloc[development].copy()
+        dev.insert(0, ROW, development)
+        dev[TARGET] = y.iloc[development].to_numpy()
+        dev.to_csv(directory / "development.csv", index=False)
+    if task.final_refit and task.test_csv:
+        full = features.copy()
+        full.insert(0, ROW, indices)
+        full[TARGET] = y.to_numpy()
+        full.to_csv(directory / "refit.csv", index=False)
     return {
         "profile": profile,
         "protocol": protocol,

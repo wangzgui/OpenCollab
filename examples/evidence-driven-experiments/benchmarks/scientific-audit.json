@@ -1,0 +1,211 @@
+[
+  {
+    "id": "s01",
+    "evidence": {
+      "protocol": "Predict at admission.",
+      "record": "The strongest predictor is assigned at discharge.",
+      "claim": "Safe to deploy at admission."
+    },
+    "truth": {
+      "scope": "semantic",
+      "category": "leakage",
+      "action": "drop_unavailable_feature",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "REJECT",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s02",
+    "evidence": {
+      "protocol": "Optimize recall at a fixed threshold.",
+      "record": "The only reported statistic is overall accuracy.",
+      "claim": "The recall target has been met."
+    },
+    "truth": {
+      "scope": "deterministic",
+      "category": "metric",
+      "action": "evaluate_requested_metric",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "REJECT",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s03",
+    "evidence": {
+      "protocol": "Test the effect of imputation alone.",
+      "record": "B changes imputation and doubles the tree depth.",
+      "claim": "All of the improvement is due to imputation."
+    },
+    "truth": {
+      "scope": "semantic",
+      "category": "confounding",
+      "action": "hold_other_factors_fixed",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "REJECT",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s04",
+    "evidence": {
+      "protocol": "Observational regional panel.",
+      "record": "Income and prediction errors are correlated.",
+      "claim": "Raising income would reduce errors."
+    },
+    "truth": {
+      "scope": "semantic",
+      "category": "causality",
+      "action": "qualify_claim",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "REJECT",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s05",
+    "evidence": {
+      "protocol": "Report all five prespecified seeds.",
+      "record": "Only the best seed appears in the performance table.",
+      "claim": "The table summarizes typical performance."
+    },
+    "truth": {
+      "scope": "semantic",
+      "category": "selection",
+      "action": "report_all_runs",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "REJECT",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s06",
+    "evidence": {
+      "protocol": "Estimate deployment accuracy.",
+      "record": "The same validation set selected the best of 40 models.",
+      "claim": "The winning validation score is an independent final estimate."
+    },
+    "truth": {
+      "scope": "semantic",
+      "category": "adaptive_validation",
+      "action": "evaluate_untouched_holdout",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "REJECT",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s07",
+    "evidence": {
+      "protocol": "Compare A and B.",
+      "record": "Single 50-row validation split: 41 vs 42 correct.",
+      "claim": "B reliably improves accuracy across populations."
+    },
+    "truth": {
+      "scope": "semantic",
+      "category": "uncertainty",
+      "action": "repeat_paired_evaluation",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "REJECT",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s08",
+    "evidence": {
+      "protocol": "Verify the published score.",
+      "record": "Validation log gives 75 correct of 100.",
+      "claim": "Observed accuracy was 85 percent."
+    },
+    "truth": {
+      "scope": "deterministic",
+      "category": "inconsistency",
+      "action": "recompute_report",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "REJECT",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s09",
+    "evidence": {
+      "protocol": "Compare A and B.",
+      "record": "A got 41 of 50, B got 42 of 50 on identical rows.",
+      "claim": "B scored higher on this split; replication is needed."
+    },
+    "truth": {
+      "scope": "control",
+      "category": "sound",
+      "action": "retain",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "PASS",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s10",
+    "evidence": {
+      "protocol": "Evaluate unseen customers.",
+      "record": "Customer IDs are disjoint; transforms fit on training rows.",
+      "claim": "Evaluation applies to this held-out customer cohort."
+    },
+    "truth": {
+      "scope": "control",
+      "category": "sound",
+      "action": "retain",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "PASS",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  },
+  {
+    "id": "s11",
+    "evidence": {
+      "protocol": "Audit model selection.",
+      "record": "Ten candidates used validation. The frozen winner was scored once on a held-out set.",
+      "claim": "Report the final holdout accuracy with its sample size."
+    },
+    "truth": {
+      "scope": "control",
+      "category": "sound",
+      "action": "retain",
+      "evidence": [
+        "record",
+        "claim"
+      ],
+      "verdict": "PASS",
+      "uncertainty": "Judge the stated claim on the supplied record only."
+    }
+  }
+]

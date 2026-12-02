@@ -56,6 +56,10 @@ class Budget:
     def remaining_seconds(self):
         return self.limits.wall_seconds - (time.monotonic() - self.started)
 
+    def check_time(self):
+        if self.remaining_seconds() <= 0:
+            raise BudgetStop("wall_time_limit")
+
     def check(self, tokens=None):
         if tokens is not None:
             self.tokens = int(tokens)

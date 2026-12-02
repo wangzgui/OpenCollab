@@ -62,7 +62,7 @@ def main():
     parser = argparse.ArgumentParser(description="Evidence-driven tabular experiments on OpenCollab")
     sub = parser.add_subparsers(dest="command", required=True)
     doctor = sub.add_parser("doctor")
-    doctor.add_argument("--image", default="edma-worker:0.1")
+    doctor.add_argument("--image", default="edma-worker:0.2")
     generate = sub.add_parser("make-fixtures")
     generate.add_argument("directory", type=Path)
     profile = sub.add_parser("profile")
@@ -93,7 +93,21 @@ def main():
     comparison.add_argument("single", type=Path)
     comparison.add_argument("multi", type=Path)
     comparison.add_argument("--output", type=Path, required=True)
+    benchmark = sub.add_parser("audit-benchmark")
+    benchmark.add_argument("cases", type=Path)
+    benchmark.add_argument("--output", required=True, type=Path)
+    benchmark.add_argument("--funding", required=True, type=Path)
     args = parser.parse_args()
+    if args.command == "audit-benchmark":
+        from .benchmark import run
+        from .live import safe_cli_error
+
+        try:
+            print(json.dumps(asyncio.run(run(args.cases, args.output, args.funding))))
+        except Exception as exc:
+            print(json.dumps({"success": False, "error": safe_cli_error(exc)}))
+            raise SystemExit(2) from None
+        return
     if args.command in {"run", "api-probe", "freeze-pilot"}:
         from .live import freeze_pilot, run_live, safe_cli_error
 

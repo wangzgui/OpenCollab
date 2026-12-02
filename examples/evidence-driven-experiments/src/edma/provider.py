@@ -100,6 +100,13 @@ def verify_funding(path, *, required_tokens=150000):
     """User confirmation is required; public docs cannot verify account entitlements."""
     try:
         value = json.loads(Path(path).read_text(encoding="utf-8"))
+        if required_tokens == 600000:
+            if value.get("study") != "v0.2" or value.get("authorized_study_tokens") != required_tokens:
+                raise ValueError("V0.2 requires independent funding confirmation")
+            observed = dt.datetime.fromisoformat(value["checked_at"])
+            age = (dt.datetime.now(dt.timezone.utc) - observed).total_seconds()
+            if not 0 <= age <= 86400:
+                raise ValueError("resource confirmation is stale")
         expires = dt.datetime.fromisoformat(value["valid_until"])
         if len(value["valid_until"]) == 10:
             expires = expires.replace(hour=23, minute=59, second=59, tzinfo=dt.timezone(dt.timedelta(hours=8)))
@@ -107,10 +114,11 @@ def verify_funding(path, *, required_tokens=150000):
             value.get("resource_package_verified") is True
             and value.get("verification_source") == "authenticated BigModel resource-package console"
         )
+        user_confirmed_package = required_tokens == 600000 and value.get("resource_package_user_confirmed") is True
         if (
             value["model"] != MODEL
             or value["api_resource_eligible"] is not True
-            or not (value.get("cash_spending_blocked") is True or verified_package)
+            or not (value.get("cash_spending_blocked") is True or verified_package or user_confirmed_package)
             or value["remaining_tokens"] < required_tokens
             or expires.tzinfo is None
             or expires <= dt.datetime.now(dt.timezone.utc)
@@ -119,15 +127,21 @@ def verify_funding(path, *, required_tokens=150000):
     except (ValueError, KeyError, TypeError, OSError):
         raise ProviderFailure("funding_confirmation_missing_or_invalid; verify package and cash controls") from None
     return {
-        "source": "authenticated console verification" if verified_package else "local user attestation",
+        "source": "current local user package confirmation"
+        if user_confirmed_package
+        else "authenticated console verification"
+        if verified_package
+        else "local user attestation",
         "model": MODEL,
         "valid_until": expires.isoformat(),
         "remaining_tokens_at_confirmation": value["remaining_tokens"],
+        "remaining_tokens_kind": value.get("remaining_tokens_kind", "reported_balance"),
         "api_resource_eligible": True,
         "cash_spending_blocked": value.get("cash_spending_blocked") is True,
         "resource_package_verified": verified_package,
-        "billing_basis": "verified applicable resource package within study cap"
-        if verified_package
+        "resource_package_user_confirmed": user_confirmed_package,
+        "billing_basis": "applicable resource package confirmed within study cap"
+        if verified_package or user_confirmed_package
         else "user attestation",
         "actual_package_consumption": None,
         "confirmed_cash_charge_cny": None,
@@ -286,6 +300,11 @@ class SafeTransport:
         self.ledger.settle(
             identity,
             measured,
+            context_characters={
+                role: sum(len(canonical(m)) for m in messages if m.get("role") == role)
+                for role in ("system", "user", "assistant", "tool")
+            },
+            tool_schema_characters=len(canonical(tools)),
             native_input_estimate=estimate,
             input_reservation=input_reservation,
             max_output_tokens=output_cap,

@@ -11,7 +11,7 @@ from .contracts import audit_schema, canonical, experiment_card_schema
 
 
 def make_workflow(controller: Controller, *, transport=None):
-    from opencollab import RunControl, workflow
+    from opencollab import BudgetDecision, RunControl, workflow
 
     @workflow(name="evidence-driven-experiments")
     async def experiment_workflow(ctx, inputs):
@@ -23,10 +23,32 @@ def make_workflow(controller: Controller, *, transport=None):
                 transport.set_stage(name)
 
         def check_transport():
+            if getattr(c, "infrastructure_stop", None):
+                raise RuntimeError(c.infrastructure_stop)
             if transport is not None and hasattr(transport, "raise_if_stopped"):
                 transport.raise_if_stopped()
 
+        def budget_decision(snapshot):
+            if snapshot.reason == "request":
+                c.request_input_estimate = snapshot.reserved_input_tokens
+            c.repo.event(
+                "native_budget_snapshot",
+                used_tokens=snapshot.used_tokens,
+                reserved_input_tokens=snapshot.reserved_input_tokens,
+                minimum_output_tokens=snapshot.minimum_output_tokens,
+                reason=snapshot.reason,
+            )
+            return BudgetDecision(snapshot.soft_budget_tokens)
+
         def observed(event):
+            c.repo.event(
+                "session_observation",
+                event_type=event.type,
+                aid=event.aid,
+                steps=event.steps,
+                used_tokens=event.used_tokens,
+                observation=dict(event.data),
+            )
             if event.type == "usage":
                 # Snapshot is cumulative across sessions; accounting itself stays framework-owned.
                 c.budget.tokens = ctx.tokens_spent()
@@ -58,7 +80,12 @@ def make_workflow(controller: Controller, *, transport=None):
                     max_steps=c.task.limits.max_steps * c.task.limits.max_experiments,
                     timeout=max(0.1, c.budget.remaining_seconds() - 5),
                     cleanup_timeout=30,
-                    run_control=RunControl(on_event=observed, tool_cancellation_cleanup_timeout=30),
+                    run_control=RunControl(
+                        decide_budget=budget_decision,
+                        on_event=observed,
+                        history_trigger_tokens=c.task.limits.history_trigger_tokens,
+                        tool_cancellation_cleanup_timeout=30,
+                    ),
                 )
                 check_transport()
                 if result.status != "completed" or not result.cleanup_complete:
@@ -69,6 +96,7 @@ def make_workflow(controller: Controller, *, transport=None):
                 planning_failures = 0
                 while len(c.history) < c.task.limits.max_experiments and c.failures < c.task.limits.max_failures:
                     c.budget.check(ctx.tokens_spent())
+                    c.admit_experiment()
                     await ctx.phase("planning")
                     role("planner")
                     card = await ctx.agent(
@@ -101,7 +129,7 @@ def make_workflow(controller: Controller, *, transport=None):
                             "attempt": c.attempt,
                             "task": c.task.public(),
                             "card": c.current["card"],
-                            "data_profile": c.planning_context()["data_profile"],
+                            "features": c.prepared["features"],
                             "feedback": c.current.get("repair_feedback"),
                             "previous_code": c.repo.resolve(c.current["attempts"][-1]["code"]).read_text()
                             if c.current["attempts"] and c.current["attempts"][-1].get("code")
@@ -116,7 +144,12 @@ def make_workflow(controller: Controller, *, transport=None):
                             max_steps=c.task.limits.max_steps,
                             timeout=max(0.1, min(180, c.budget.remaining_seconds())),
                             cleanup_timeout=30,
-                            run_control=RunControl(on_event=observed, tool_cancellation_cleanup_timeout=30),
+                            run_control=RunControl(
+                                decide_budget=budget_decision,
+                                on_event=observed,
+                                history_trigger_tokens=c.task.limits.history_trigger_tokens,
+                                tool_cancellation_cleanup_timeout=30,
+                            ),
                         )
                         check_transport()
                         c.budget.check(ctx.tokens_spent())
@@ -131,19 +164,25 @@ def make_workflow(controller: Controller, *, transport=None):
                             if c.reject_failed_execution() == "repair":
                                 continue
                             break
+                        if c.task.audit_policy == "deterministic_ablation":
+                            c.audit_without_reviewer()
+                            break
                         await ctx.phase("independent-audit")
                         role("auditor")
-                        audited = await ctx.agent(
-                            AUDITOR + "\n" + canonical(c.audit_context()),
-                            schema=audit_schema(c.current_evidence),
-                            label="auditor",
-                            tools=[ControllerTool(c, "read_evidence")],
-                            budget=c.budget.allowance(ctx.tokens_spent()),
-                            timeout=max(0.1, min(90, c.budget.remaining_seconds())),
-                        )
-                        check_transport()
-                        c.budget.tokens = ctx.tokens_spent()
-                        action = c.audit(audited)
+                        for audit_round in range(2):
+                            audited = await ctx.agent(
+                                AUDITOR + "\n" + canonical(c.audit_context()),
+                                schema=audit_schema(c.current_evidence, require_issue=True),
+                                label="auditor",
+                                tools=[ControllerTool(c, "read_evidence")],
+                                budget=c.budget.allowance(ctx.tokens_spent()),
+                                timeout=max(0.1, min(90, c.budget.remaining_seconds())),
+                            )
+                            check_transport()
+                            c.budget.tokens = ctx.tokens_spent()
+                            action = c.audit(audited)
+                            if action != "evidence_repair":
+                                break
                         if action != "repair":
                             break
                     await ctx.phase("experiment-analysis")
@@ -156,11 +195,23 @@ def make_workflow(controller: Controller, *, transport=None):
             await c.final_evaluation()
         except BudgetStop as exc:
             reason = str(exc)
+            c.repo.event("failure", failure_type="budget", reason=reason)
+            c.interrupted(reason)
+            if c.final is None and c.budget.remaining_seconds() > 1 and c.history:
+                try:
+                    await c.final_evaluation()
+                except Exception as final_error:
+                    c.repo.event("final_evaluation_interrupted", reason=type(final_error).__name__)
         except asyncio.CancelledError:
             c.budget.tokens = ctx.tokens_spent()
             c.finish("cancelled")
             raise
         except Exception as exc:
+            from .execution.runner import SandboxUnavailable
+            from .provider import ProviderFailure
+
+            if isinstance(exc, (ProviderFailure, SandboxUnavailable)) or getattr(c, "infrastructure_stop", None):
+                c.repo.event("failure", failure_type="infrastructure", reason=type(exc).__name__)
             reason = f"workflow_error:{type(exc).__name__}"
             c.repo.event("workflow_error", exception=type(exc).__name__, detail=str(exc)[:1000])
         c.budget.tokens = ctx.tokens_spent()

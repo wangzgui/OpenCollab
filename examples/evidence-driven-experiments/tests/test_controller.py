@@ -53,4 +53,7 @@ async def test_auditor_scope_and_unsubmitted_candidate(task, tmp_path):
         "findings": [{"claim": "unfounded", "evidence": ["nonexistent"]}],
         "next_action": "repair",
     }
-    assert c.audit(payload) == "repair"
+    assert c.audit(payload) == "evidence_repair"
+    assert c.attempt == 0 and len(c.runner.calls) == 1
+    assert c.audit(payload) == "next"
+    assert len(c.runner.calls) == 1 and c.history[-1]["status"] == "failed"

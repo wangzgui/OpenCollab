@@ -64,6 +64,34 @@ def reproduce(root: Path, output: Path, experiment: str | None = None):
     checked = validate(
         execution=result, card=card, card_id=identity, source_path=source_path, prepared=prepared, task=task
     )
+    folds = protocol.get("folds", [])
+    if folds and checked["passed"]:
+        scores = [checked["value"]]
+        for index, split in enumerate(folds[1:], 1):
+            fold = {
+                **prepared,
+                "fold": index,
+                "ids": {**prepared["ids"], **{k: np.asarray(v) for k, v in split.items()}},
+            }
+            execution = runner.run(
+                source=source_path.read_text(),
+                card=card,
+                card_id=identity,
+                task=task,
+                prepared=fold,
+                directory=repo.root / f"fold-{index}",
+            )
+            verification = validate(
+                execution=execution, card=card, card_id=identity, source_path=source_path, prepared=fold, task=task
+            )
+            repo.publish(f"fold-{index}.json", verification)
+            if not verification["passed"]:
+                checked.update(passed=False, value=None)
+                break
+            scores.append(verification["value"])
+        if checked["passed"]:
+            checked["value"] = float(np.mean(scores))
+        checked["fold_values"] = scores
     for path in (result.directory / "output").iterdir():
         repo.publish(path.name, source=path)
     report = {

@@ -21,6 +21,8 @@ class StudyLedger:
             {"smoke": 60000, "pilot": 120000},
             {"smoke": 120000, "pilot": 120000},
             {"smoke": 120000, "pilot": 240000},
+            {"smoke": 120000, "pilot": 480000},
+            {"smoke": 200000, "pilot": 400000},
         ):
             raise ValueError("unrecognized study authorization")
         self.total_cap = sum(self.caps.values())
@@ -45,7 +47,9 @@ class StudyLedger:
             os.fsync(stream.fileno())
 
     def reserve(self, phase, run_id, ceiling, upper_tokens):
-        if phase not in self.CAPS or not 0 < ceiling <= (30000 if phase == "smoke" else self.caps["pilot"] // 2):
+        if phase not in self.CAPS or not 0 < ceiling <= (
+            (100000 if self.total_cap == 600000 else 30000) if phase == "smoke" else self.caps["pilot"] // 2
+        ):
             raise BudgetStop("invalid_study_scope")
         with self.locked() as state:
             calls = state["calls"]

@@ -24,6 +24,16 @@ def score(metric: str, y, predictions: pd.DataFrame):
         result = float(np.sqrt(metrics.mean_squared_error(y, prediction)))
     elif metric == "f1":
         result = float(metrics.f1_score(y, prediction, average="weighted", zero_division=0))
+    elif metric in {"precision_macro", "recall_macro", "f1_macro"}:
+        function = {
+            "precision_macro": metrics.precision_score,
+            "recall_macro": metrics.recall_score,
+            "f1_macro": metrics.f1_score,
+        }[metric]
+        result = float(function(y, prediction, average="macro", zero_division=0))
+    elif metric == "log_loss":
+        columns = sorted((c for c in predictions if c.startswith("probability_")), key=lambda c: int(c.split("_")[-1]))
+        result = float(metrics.log_loss(y, predictions[columns], labels=list(range(len(columns)))))
     elif metric == "roc_auc":
         result = float(metrics.roc_auc_score(y, predictions["probability_1"]))
     else:
@@ -79,9 +89,19 @@ def validate(*, execution, card: dict, card_id: str, source_path: Path, prepared
             "preprocessing": card["preprocessing"],
             "features": card["features"] or prepared["features"],
             "seed": task.seed,
-            "train_rows": len(prepared["ids"]["train"]),
+            "train_rows": len(prepared["y"])
+            if partition == "external" and task.final_refit
+            else len(prepared["ids"]["train"]),
         }
+        if (
+            prepared["protocol"].get("folds")
+            and partition != "validation"
+            and not (partition == "external" and task.final_refit)
+        ):
+            expected["train_rows"] = len(prepared["y"]) - len(prepared["ids"]["holdout"])
         check("declared_configuration", all(observed.get(k) == v for k, v in expected.items()))
+        if card.get("transforms"):
+            check("transform_contract", observed.get("transforms") == card["transforms"])
         predictions = pd.read_csv(output / "predictions.csv")
         expected_ids = (
             prepared["ids"][partition]
@@ -112,6 +132,9 @@ def validate(*, execution, card: dict, card_id: str, source_path: Path, prepared
             value = score(task.metric, labels, predictions)
             if task.kind == "classification":
                 error_analysis = {
+                    "per_class": metrics.classification_report(
+                        labels, predictions["prediction"], output_dict=True, zero_division=0
+                    ),
                     "confusion_matrix": metrics.confusion_matrix(labels, predictions["prediction"]).tolist(),
                     "errors": int((labels != predictions["prediction"].to_numpy()).sum()),
                 }
@@ -121,6 +144,30 @@ def validate(*, execution, card: dict, card_id: str, source_path: Path, prepared
                     "mean_residual": float(residual.mean()),
                     "absolute_error_quantiles": np.quantile(abs(residual), [0.5, 0.9, 1]).tolist(),
                 }
+            if partition == "validation":
+                features_file = f"fold-{prepared['fold']}-validation.csv" if "fold" in prepared else "validation.csv"
+                frame = pd.read_csv(prepared["directory"] / features_file)
+                prediction_values = predictions["prediction"].to_numpy()
+                errors = (
+                    (labels != prediction_values).astype(float)
+                    if task.kind == "classification"
+                    else abs(labels - prediction_values)
+                )
+                groups = []
+                for name in prepared["features"][:30]:
+                    values = frame[name]
+                    if 1 < values.nunique() <= 15:
+                        for level, positions in values.groupby(values, dropna=False).indices.items():
+                            if len(positions) >= 10:
+                                groups.append(
+                                    {
+                                        "feature": name,
+                                        "level": str(level)[:80],
+                                        "n": len(positions),
+                                        "error": float(errors[positions].mean()),
+                                    }
+                                )
+                error_analysis["highest_observed_subgroup_errors"] = sorted(groups, key=lambda g: -g["error"])[:5]
     except (ValueError, KeyError, OSError, TypeError) as exc:
         checks["readable_consistent_outputs"] = False
         warnings.append(f"{type(exc).__name__}: {str(exc)[:300]}")

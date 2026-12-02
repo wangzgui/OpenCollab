@@ -179,8 +179,15 @@ class DockerRunner:
         artifacts.mkdir()
         (inputs / "candidate.py").write_text(source, encoding="utf-8")
         shutil.copyfile(Path(__file__).with_name("worker.py"), inputs / "worker.py")
-        shutil.copyfile(prepared["directory"] / "train.csv", inputs / "train.csv")
-        shutil.copyfile(prepared["directory"] / f"{partition}.csv", inputs / "evaluation.csv")
+        training_file = "refit.csv" if partition == "external" and task.final_refit else "train.csv"
+        evaluation_file = f"{partition}.csv"
+        if "fold" in prepared:
+            training_file = f"fold-{prepared['fold']}-train.csv"
+            evaluation_file = f"fold-{prepared['fold']}-validation.csv"
+        elif prepared["protocol"].get("folds") and partition != "validation" and training_file == "train.csv":
+            training_file = "development.csv"
+        shutil.copyfile(prepared["directory"] / training_file, inputs / "train.csv")
+        shutil.copyfile(prepared["directory"] / evaluation_file, inputs / "evaluation.csv")
         config = {
             "card": card,
             "card_id": card_id,
@@ -188,6 +195,7 @@ class DockerRunner:
             "seed": task.seed,
             "split_id": prepared["protocol"]["id"],
             "partition": partition,
+            "full_labeled_rows": len(prepared["y"]),
         }
         (inputs / "config.json").write_text(canonical(config), encoding="utf-8")
         for path in inputs.iterdir():
@@ -294,6 +302,8 @@ class DockerRunner:
                 ),
                 encoding="utf-8",
             )
+        if not cleanup:
+            raise SandboxUnavailable("container cleanup uncertain; inspect runner.json before resuming")
         return Execution(
             directory, exit_code, time.monotonic() - start, timed_out, container_id, cleanup, True, resources
         )

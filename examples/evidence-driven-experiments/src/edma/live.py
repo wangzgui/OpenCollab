@@ -20,10 +20,8 @@ def source_identity():
 
 
 def default_ledger():
-    # Explicit user revision on 2026-12-01; existing ledgers require recorded migration.
-    return StudyLedger(
-        Path.home() / ".local/state/edma/glm45air-pilot-v01.json", caps={"smoke": 120000, "pilot": 240000}
-    )
+    # Independent V0.2 authorization: 200K behavior/audit probes, 200K per pilot group.
+    return StudyLedger(Path.home() / ".local/state/edma/glm45air-v02.json", caps={"smoke": 200000, "pilot": 400000})
 
 
 def controller_versions():
@@ -37,8 +35,9 @@ async def run_live(task, output, funding_file, phase, *, ledger=None, settings=N
     ledger = ledger or default_ledger()
     funding = verify_funding(funding_file, required_tokens=ledger.total_cap)
     settings = settings or ProviderSettings()
-    if phase == "smoke" and task.limits.total_tokens > 30000:
-        raise ValueError("smoke task token budget must be <=30000")
+    smoke_ceiling = 100000 if ledger.total_cap == 600000 else 30000
+    if phase == "smoke" and task.limits.total_tokens > smoke_ceiling:
+        raise ValueError("smoke task exceeds its authorized per-run ceiling")
     if phase == "pilot" and task.limits.total_tokens > ledger.caps["pilot"] // 2:
         raise ValueError("pilot run token budget must be <= half the authorized pilot budget")
     import os

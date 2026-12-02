@@ -1,0 +1,6 @@
+FROM edma-worker:0.1
+USER root
+COPY boosting.lock /tmp/boosting.lock
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir --only-binary=:all: --no-deps -r /tmp/boosting.lock && pip check
+USER 65534:65534

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from .contracts import audit_schema, canonical, experiment_card_schema
 
@@ -11,6 +12,11 @@ Do not repeat prior model/parameter/feature configurations, including failures.
 source must be one available_evidence ID. parents must name existing experiments.
 features=[] means all features; choose a subset for a feature ablation.
 Respect allowed models, task kind, metric and execution budget. Report uncertainty.
+Use observed error subgroups, shifts or target associations to justify your next hypothesis.
+Declare optional transforms as op/inputs/reason. Supported signed log, ratio,
+difference, product, training-frequency, missing indicator, training-quantile clip
+and quartile binning are fit by the trusted worker on the current training fold.
+Control one principal variable where possible; describe simultaneous changes explicitly.
 Use model_parameter_contract for card.parameters. Empty parameters use defaults.
 random_state, tree n_jobs and logistic max_iter are Controller-fixed: never declare
 them as tunable parameters. Fix recent_plan_rejections before proposing again.
@@ -18,34 +24,13 @@ them as tunable parameters. Fix recent_plan_rejections before proposing again.
 
 PLANNER = "You are the Planner of a budgeted tabular experiment program.\n" + PLANNING_RULES
 
-EXECUTION_RULES = """Implement the approved Experiment Card exactly.
-Call run_candidate with experiment_id, attempt and complete Python source; do not claim a run happened.
-The only candidate entrypoint is build_pipeline(frame, card, kind, seed).
-Return sklearn.pipeline.Pipeline, final step named 'model'. Do not fit in this function.
-Only sklearn imports are allowed. DO NOT import pandas or numpy, even if unused.
-The provided frame already is a DataFrame; use frame.select_dtypes without importing pandas.
-Do not read/write files, access system/network,
-inspect globals or import credentials. Inputs are a train-feature DataFrame, the card,
-task kind and fixed seed. Use ColumnTransformer for numeric/categorical columns,
-SimpleImputer(keep_empty_features=True), OneHotEncoder(handle_unknown='ignore')
-and the declared scaling/PolynomialFeatures transformation. Fit occurs only in the trusted worker.
-Top Pipeline steps must be preprocess, model; preprocess is a ColumnTransformer
-with branches named exactly 'numeric' and 'categorical' (never 'num' or 'cat'),
-explicit lists of their respective columns,
-remainder='drop'. Numeric Pipeline steps: impute, scale, features. impute uses the
-card's mean/median strategy and keep_empty_features=True; scale is StandardScaler
-or 'passthrough'; features is PolynomialFeatures(degree=2, include_bias=False) or
-'passthrough' for degree 1. Categorical Pipeline steps: impute, encode, with
-most_frequent/keep_empty_features=True and OneHotEncoder(handle_unknown='ignore',
-sparse_output=False). Use precisely these stable names for runtime verification.
-Model mapping: classification dummy=DummyClassifier, linear=LogisticRegression;
-regression dummy=DummyRegressor, linear=Ridge; trees=RandomForest or ExtraTrees.
-Pass every declared parameter unchanged. Set random_state=seed when supported,
-n_jobs=1 on trees, and max_iter=1000 on LogisticRegression. No parameter search.
-For LogisticRegression leave n_jobs at None (the default); only tree ensembles get n_jobs=1.
-All other estimator parameters must remain the worker image's sklearn defaults;
-undeclared overrides are rejected and full resolved parameters are recorded.
-The tool result is evidence; your narrative is not forwarded to the Auditor.
+EXECUTION_RULES = """Execute the approved card with run_candidate(experiment_id, attempt).
+Omit source for standard experiments: the Controller supplies the versioned sklearn pipeline.
+Inspect validation diagnostics and correct only the failing part. For custom implementation,
+source is complete Python text defining build_pipeline(frame, card, kind, seed).
+frame is a train-feature DataFrame, card is a dict (use card["parameters"]), kind is
+classification/regression and seed is an integer. Return an unfitted sklearn Pipeline.
+Use read_evidence for current source and exact execution records.
 """
 
 EXECUTOR = "You are the Executor.\n" + EXECUTION_RULES
@@ -58,11 +43,14 @@ cite the current code, validation, execution.json and runner.json IDs in finding
 evidence arrays contain ONLY exact artifact IDs. Put descriptions in claim.
 For PASS, findings[0].evidence must include every required_pass_citations ID exactly as listed.
 Use one to three concise findings; avoid repeating the same evidence in prose.
+Flag a change of hypothesis, confounded comparison, unsupported causal attribution, selection bias,
+adaptive validation or implausible generalization as issue=scientific. Cite specific artifacts.
+Use issue=disagreement for unresolved conflicting evidence and issue=implementation for code defects.
 For a first reference experiment, report validity and observed performance only.
 Never claim causal improvement or a validated ablation without an actual baseline comparison.
 Read both current execution.json and runner.json with read_evidence before PASS.
-Task, card, source and validation are already embedded: do not read them again.
-Read only the current_metadata_reads IDs to inspect current execution and Runner
+Task, card and validation are supplied. Read the current code with read_evidence if its body is absent.
+Use the current_metadata_reads IDs to inspect current execution and Runner
 evidence. Request both IDs in the same tool-call round when possible, then submit
 the structured assessment. Never invent bare execution.json or runner.json IDs. If metadata was not
 produced because execution failed preflight, return REJECT citing the current
@@ -72,15 +60,25 @@ prove arbitrary code semantics. Return PASS, REJECT or INSUFFICIENT_EVIDENCE.
 Include concrete limited repair advice when needed; do not change code or rules.
 """
 
+SCIENTIFIC_REVIEW = """Review the stated claim against the supplied protocol and observed record.
+Check prediction-time feature availability, preprocessing fit scope, requested metric,
+single-factor attribution, causal language, selective reporting, validation reuse and
+uncertainty. Distinguish unavailable-at-prediction features from causal inference.
+Choose the specific error category and a repair that addresses that error.
+A consistent limited claim may PASS without additional imagined requirements.
+Explain your diagnosis in claim, rather than copying the input conclusion.
+Link each diagnosis to the original evidence and task constraints.
+"""
+
 AUDITOR = (
     "You are an independent Auditor in a fresh session. You have not received "
-    "the Executor's self-evaluation or conversation.\n" + AUDIT_RULES
+    "the Executor's self-evaluation or conversation.\n" + AUDIT_RULES + SCIENTIFIC_REVIEW
 )
 
 SINGLE = (
     """You are the sole experiment agent. Plan, implement and self-review a sequence
 of tabular experiments using the supplied tools. There are no independent reviewers
-in this baseline. Call get_context, submit_plan, run_candidate, inspect evidence,
+in this baseline. Use the supplied initial profile. Call submit_plan, run_candidate, inspect evidence,
 then submit_audit. Repeat according to returned state until max experiments or
 budget. A rejection may allow one repair of the same approved card. Do not treat
 a successful shell exit as scientific validity. Use the same pipeline contract
@@ -88,6 +86,7 @@ and constrained models as specified below. End with finish_run when no more usef
 experiments fit the budget. Do not fabricate measurements.
 When run_candidate returns controller_decision=repair, deterministic verification
 already rejected that attempt: use the returned attempt number to repair immediately.
+When submit_audit returns evidence_repair, inspect missing evidence and resubmit the audit only.
 Do not submit an audit for a deterministically rejected attempt. next means that
 the failed experiment is closed; plan a new one if limits allow.
 """
@@ -97,6 +96,7 @@ the failed experiment is closed; plan a new one if limits allow.
     + EXECUTION_RULES
     + "\nSelf-review evidence contract (not independent review):\n"
     + AUDIT_RULES
+    + SCIENTIFIC_REVIEW
 )
 
 
@@ -111,7 +111,7 @@ class ControllerTool:
             "run_candidate": {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["source", "experiment_id", "attempt"],
+                "required": ["experiment_id", "attempt"],
                 "properties": {
                     "source": {"type": "string", "maxLength": 64000},
                     "experiment_id": {"type": "string"},
@@ -150,7 +150,7 @@ class ControllerTool:
 
     def to_openai_schema(self):
         if self.action == "submit_audit":
-            self.parameters = audit_schema(self.controller.current_evidence)
+            self.parameters = audit_schema(self.controller.current_evidence, require_issue=True)
         return {
             "type": "function",
             "function": {"name": self.name, "description": self.description, "parameters": self.parameters},
@@ -165,7 +165,16 @@ class ControllerTool:
             if self.action == "run_candidate":
                 if c.current is None or params["experiment_id"] != c.current["id"] or params["attempt"] != c.attempt:
                     raise ValueError("candidate does not match the current experiment/attempt")
-                result = await c.execute(params["source"])
+                source = params.get("source")
+                if source is None:
+                    source = (Path(__file__).parent / "execution/standard_pipeline.py").read_text(encoding="utf-8")
+                c.repo.event(
+                    "implementation_selected",
+                    experiment=c.current["id"],
+                    attempt=c.attempt,
+                    implementation="custom" if "source" in params else "standard",
+                )
+                result = await c.execute(source)
                 if not result["passed"]:
                     c.last_controller_decision = c.reject_failed_execution()
                     result = {
@@ -194,8 +203,8 @@ class ControllerTool:
                     content = json.loads(content)
                 result = {"artifact_id": params["artifact_id"], "content": content}
             elif self.action == "get_context":
-                result = c.planning_context()
-                result["current"] = c.current
+                result = c.memory_snapshot()
+                result["current"] = c.current["id"] if c.current else None
                 result["validation"] = c.last_validation
                 result["evidence_ids"] = sorted(c.current_evidence)
                 if c.last_validation and c.current:
@@ -205,7 +214,11 @@ class ControllerTool:
             elif self.action == "submit_plan":
                 result = {"experiment": c.accept_plan(params), "card": c.current["card"]}
             elif self.action == "submit_audit":
-                result = {"next": c.audit(params), "history": c.history[-3:]}
+                decision = c.audit(params)
+                result = {"next": decision, "memory": c.memory_snapshot()}
+                if decision == "evidence_repair":
+                    result["feedback"] = c.current["evidence_feedback"]
+                    result["required_pass_citations"] = c.audit_context()["required_pass_citations"]
                 if len(c.history) >= c.task.limits.max_experiments or c.failures >= c.task.limits.max_failures:
                     self.terminal_capture_accepted = True
             else:
@@ -223,8 +236,12 @@ class ControllerTool:
             return canonical(result)
         except Exception as exc:
             from .budget import BudgetStop
+            from .execution.runner import SandboxUnavailable
 
-            if isinstance(exc, BudgetStop):
+            if isinstance(exc, SandboxUnavailable):
+                c.infrastructure_stop = str(exc)
+                self.terminal_capture_accepted = True
+            elif isinstance(exc, BudgetStop):
                 self.terminal_capture_accepted = True
             elif self.action == "submit_plan":
                 c.record_plan_rejection(params, exc)

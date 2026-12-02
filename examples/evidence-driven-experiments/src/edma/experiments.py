@@ -5,7 +5,7 @@ from collections import Counter
 
 def analyze(history: list[dict], metric: str):
     accepted = [row for row in history if row["status"] == "accepted" and row.get("value") is not None]
-    maximize = metric not in {"rmse", "mae"}
+    maximize = metric not in {"rmse", "mae", "log_loss"}
     best = (max if maximize else min)(accepted, key=lambda row: row["value"]) if accepted else None
     reference = accepted[0] if accepted else None
     comparisons = []

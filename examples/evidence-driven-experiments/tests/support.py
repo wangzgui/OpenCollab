@@ -89,6 +89,8 @@ class ScriptedModel:
         names = {tool["function"]["name"]: tool["function"] for tool in tools or []}
 
         def response(name, payload):
+            if "verdict" in payload:
+                payload.setdefault("issue", "implementation" if payload["verdict"] == "REJECT" else "none")
             return LLMResponse(
                 tool_calls=[
                     {

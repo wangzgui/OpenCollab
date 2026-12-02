@@ -30,6 +30,25 @@ def write_report(repository, task, history, analysis, budget, stop_reason, final
     report["application_success"] = report["internal_experiment_success"] and (
         not task.test_csv or bool(report["external_prediction_success"] and report["submission_success"])
     )
+    report["completion_status"] = (
+        "complete"
+        if report["application_success"] and not any(row["status"] == "interrupted" for row in history)
+        else "partial"
+        if analysis["best"]
+        else "unaccepted"
+        if history
+        else "failed"
+    )
+    report["organization"] = (
+        "single-compressed"
+        if task.mode == "single" and task.limits.history_trigger_tokens
+        else "single-persistent"
+        if task.mode == "single"
+        else "multi"
+    )
+    if task.audit_policy == "deterministic_ablation":
+        report["organization"] += "-without-auditor"
+    report["audit_policy"] = task.audit_policy
     report["versions"] = {}
     for package in ("opencollab", "evidence-driven-experiments", "numpy", "pandas", "scikit-learn"):
         try:

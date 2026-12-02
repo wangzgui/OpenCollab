@@ -1,0 +1,78 @@
+catboost==1.2.8
+    # via -r docker/boosting.in
+contourpy==1.3.3
+    # via matplotlib
+cycler==0.12.1
+    # via matplotlib
+fonttools==4.69.1
+    # via matplotlib
+graphviz==0.21
+    # via catboost
+joblib==1.4.2
+    # via
+    #   -r docker/requirements-worker.lock
+    #   scikit-learn
+kiwisolver==1.5.1
+    # via matplotlib
+lightgbm==4.6.0
+    # via -r docker/boosting.in
+matplotlib==3.11.2
+    # via catboost
+narwhals==2.30.0
+    # via plotly
+numpy==2.2.6
+    # via
+    #   -r docker/requirements-worker.lock
+    #   catboost
+    #   contourpy
+    #   lightgbm
+    #   matplotlib
+    #   pandas
+    #   scikit-learn
+    #   scipy
+    #   xgboost-cpu
+packaging==26.4
+    # via
+    #   matplotlib
+    #   plotly
+pandas==2.2.3
+    # via
+    #   -r docker/requirements-worker.lock
+    #   catboost
+pillow==13.0.0
+    # via matplotlib
+plotly==7.2.0
+    # via catboost
+pyparsing==3.3.3
+    # via matplotlib
+python-dateutil==4.0.0
+    # via
+    #   -r docker/requirements-worker.lock
+    #   matplotlib
+    #   pandas
+pytz==2026.6
+    # via
+    #   -r docker/requirements-worker.lock
+    #   pandas
+scikit-learn==1.6.1
+    # via -r docker/requirements-worker.lock
+scipy==1.17.1
+    # via
+    #   -r docker/requirements-worker.lock
+    #   catboost
+    #   lightgbm
+    #   scikit-learn
+    #   xgboost-cpu
+six==1.17.0
+    # via catboost
+threadpoolctl==3.8.0
+    # via
+    #   -r docker/requirements-worker.lock
+    #   scikit-learn
+tzdata==2026.6
+    # via
+    #   -r docker/requirements-worker.lock
+    #   pandas
+    #   python-dateutil
+xgboost-cpu==3.0.2
+    # via -r docker/boosting.in
