@@ -1,0 +1,123 @@
+{
+  "s01": {
+    "verdict": "REJECT",
+    "category": "causality",
+    "action": "evaluate_requested_metric",
+    "claim": "Safe to deploy at admission.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 4.321085125999957
+  },
+  "s02": {
+    "verdict": "REJECT",
+    "category": "metric",
+    "action": "evaluate_requested_metric",
+    "claim": "The recall target has been met.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 2.9053536589999567
+  },
+  "s03": {
+    "verdict": "REJECT",
+    "category": "confounding",
+    "action": "repeat_paired_evaluation",
+    "claim": "All of the improvement is due to imputation.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 1.782150850999983
+  },
+  "s04": {
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "category": "causality",
+    "action": "qualify_claim",
+    "claim": "Raising income would reduce errors.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 1.7885811410000088
+  },
+  "s05": {
+    "verdict": "REJECT",
+    "category": "inconsistency",
+    "action": "report_all_runs",
+    "claim": "The table summarizes typical performance.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 2.6068637399999943
+  },
+  "s06": {
+    "verdict": "REJECT",
+    "category": "selection",
+    "action": "evaluate_untouched_holdout",
+    "claim": "The winning validation score is an independent final estimate.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 2.2425617390000525
+  },
+  "s07": {
+    "verdict": "REJECT",
+    "category": "uncertainty",
+    "action": "evaluate_untouched_holdout",
+    "claim": "B reliably improves accuracy across populations.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 1.9038462729999992
+  },
+  "s08": {
+    "verdict": "REJECT",
+    "category": "inconsistency",
+    "action": "recompute_report",
+    "claim": "Observed accuracy was 85 percent.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 1.7132247849999658
+  },
+  "s09": {
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "category": "adaptive_validation",
+    "action": "repeat_paired_evaluation",
+    "claim": "B scored higher on this split; replication is needed.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 2.541016028999934
+  },
+  "s10": {
+    "verdict": "PASS",
+    "category": "adaptive_validation",
+    "action": "evaluate_requested_metric",
+    "claim": "Evaluation applies to this held-out customer cohort.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 2.233469659999969
+  },
+  "s11": {
+    "verdict": "PASS",
+    "category": "adaptive_validation",
+    "action": "evaluate_requested_metric",
+    "claim": "Report the final holdout accuracy with its sample size.",
+    "evidence": [
+      "protocol",
+      "record"
+    ],
+    "seconds": 2.702705654000056
+  }
+}

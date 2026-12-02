@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="13" time="17.603" timestamp="2026-12-02T11:00:52.698709+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.test_v02" name="test_recorded_pilot_contract_errors" time="0.017" /><testcase classname="tests.test_v02" name="test_split_isolation[time]" time="0.160" /><testcase classname="tests.test_v02" name="test_split_isolation[group]" time="0.073" /><testcase classname="tests.test_v02" name="test_split_isolation[kfold]" time="0.099" /><testcase classname="tests.test_v02" name="test_split_isolation[stratified_kfold]" time="0.102" /><testcase classname="tests.test_v02" name="test_evidence_only_repair_then_compute_after_token_exhaustion" time="0.260" /><testcase classname="tests.test_v02" name="test_audit_benchmark_reject_all_has_full_false_alarm_rate" time="0.008" /><testcase classname="tests.test_v02" name="test_scientific_rejection_cannot_be_evidence_repaired" time="0.191" /><testcase classname="tests.test_v02" name="test_workflow_uses_template_with_one_shared_tool_contract[single]" time="7.000" /><testcase classname="tests.test_v02" name="test_workflow_uses_template_with_one_shared_tool_contract[multi]" time="1.397" /><testcase classname="tests.test_v02" name="test_safe_preflight_retry_is_bounded_and_observed" time="0.335" /><testcase classname="tests.test_v02" name="test_audit_reserve_prevents_training" time="0.091" /><testcase classname="tests.test_v02" name="test_native_request_admission_reproduces_historical_boundary" time="0.002"><failure message="AttributeError: 'RequestBoundary' object has no attribute 'max_budget_tokens'">def test_native_request_admission_reproduces_historical_boundary():
+        from opencollab.application._session_run_completion import _SessionRunCompletionMixin
+        from opencollab.application._session_run_shared import _TokenBudgetStop
+    
+        class RequestBoundary:
+            _team_budget_exhausted = None
+            remaining_budget_tokens = 13815
+    
+            def _request_budget_requirements(self, *args, **kwargs):
+                return 4096, 1, 20088
+    
+        with pytest.raises(_TokenBudgetStop):
+&gt;           _SessionRunCompletionMixin._request_output_limit(RequestBoundary(), [], None, thinking=False)
+
+tests/test_v02.py:242: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_v02.test_native_request_admission_reproduces_historical_boundary.&lt;locals&gt;.RequestBoundary object at 0x7a91abe8f750&gt;
+messages = [], tools = None
+
+    def _request_output_limit(
+        self, messages: list[dict], tools: list[dict] | None, *, thinking: bool,
+        thinking_params: dict[str, Any] | None = None,
+    ) -&gt; int:
+        if self._team_budget_exhausted is not None and self._team_budget_exhausted():
+            raise _TeamBudgetStop
+        max_output_tokens, minimum_output_tokens, reserved_input_tokens = self._request_budget_requirements(
+            messages, tools, thinking=thinking, thinking_params=thinking_params,
+&gt;           estimate_input=self.max_budget_tokens is not None or (
+                           ^^^^^^^^^^^^^^^^^^^^^^
+                self._run_control is not None and self.hard_budget_tokens is not None
+            ),
+        )
+E       AttributeError: 'RequestBoundary' object has no attribute 'max_budget_tokens'
+
+../../opencollab/application/_session_run_completion.py:799: AttributeError</failure></testcase></testsuite></testsuites>

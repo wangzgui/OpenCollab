@@ -76,3 +76,23 @@ No implementation defect is established by the historical budget stop, so no
 upstream issue or PR has been drafted or submitted. The V0.2 strategy is an EDMA
 application improvement using public SDK controls. Further evidence could justify
 a separate, narrowly scoped framework report.
+
+## V0.2 behavioral verification
+
+The reserved smoke completed two accepted experiments in one compressed scientific
+session (91,243 tokens). The r3 competition Single completed three accepted
+experiments (94,395 tokens). Its native workflow records one session. Native
+context_shaping events retain before/after token estimates and the applied rung;
+provider ledgers retain measured input tokens and source character sizes.
+
+The r2 Single instead stopped after a valid reference with a free-text progress
+summary. This is allowed by agent_run's plain-text completion contract, and was
+addressed by EDMA's public BudgetDecision.final_prompt continuation strategy.
+The same release fixes advertised task/profile reads that EDMA wrongly denied.
+The r3 Multi still generated invalid optional custom source and repeated rejected
+configurations. These are retained protocol/planning failures, with deterministic
+rejection before training, not evidence of a framework defect.
+
+V0.1 to V0.2 changes combine templates, memory, budget, model families and prompts.
+They do not isolate the effect of native compression. No compaction superiority
+or framework bug is inferred from the successful r3 Single run.

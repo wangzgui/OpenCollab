@@ -15,6 +15,8 @@ CPU boosting, training-fitted feature recipes, group/time/CV evaluation and fina
 [Architecture and commands](docs/v02-architecture.md), [change log](CHANGELOG.md)
 and [framework investigation](docs/v02-framework-investigation.md) describe the changes.
 The historical V0.1 results below retain their original scope.
+See [V0.2 execution and research record](verification/v02-analysis.md) for real-run
+cohorts, retained failures, regression evidence and resource-accounting limitations.
 
 ## Current delivery boundary
 

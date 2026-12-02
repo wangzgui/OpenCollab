@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="19" time="93.157" timestamp="2026-12-02T10:48:44.037681+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.test_v02" name="test_recorded_pilot_contract_errors" time="0.024" /><testcase classname="tests.test_v02" name="test_split_isolation[time]" time="0.190" /><testcase classname="tests.test_v02" name="test_split_isolation[group]" time="0.064" /><testcase classname="tests.test_v02" name="test_split_isolation[kfold]" time="0.124" /><testcase classname="tests.test_v02" name="test_split_isolation[stratified_kfold]" time="0.119" /><testcase classname="tests.test_v02" name="test_evidence_only_repair_then_compute_after_token_exhaustion" time="0.273" /><testcase classname="tests.test_v02" name="test_audit_benchmark_reject_all_has_full_false_alarm_rate" time="0.007" /><testcase classname="tests.test_v02" name="test_sandbox_boosters[classification-hist_gradient_boosting]" time="9.726" /><testcase classname="tests.test_v02" name="test_sandbox_boosters[classification-lightgbm]" time="9.592" /><testcase classname="tests.test_v02" name="test_sandbox_boosters[classification-catboost]" time="10.024" /><testcase classname="tests.test_v02" name="test_sandbox_boosters[classification-xgboost]" time="9.340" /><testcase classname="tests.test_v02" name="test_sandbox_boosters[regression-hist_gradient_boosting]" time="9.603" /><testcase classname="tests.test_v02" name="test_sandbox_boosters[regression-lightgbm]" time="9.353" /><testcase classname="tests.test_v02" name="test_sandbox_boosters[regression-catboost]" time="9.400" /><testcase classname="tests.test_v02" name="test_sandbox_boosters[regression-xgboost]" time="10.180" /><testcase classname="tests.test_v02" name="test_scientific_rejection_cannot_be_evidence_repaired" time="0.314" /><testcase classname="tests.test_v02" name="test_crossvalidation_and_final_refit" time="0.166"><failure message="ValueError: unknown parent experiment">task = Task(csv='/tmp/pytest-of-root/pytest-49/test_crossvalidation_and_final0/data.csv', target='label', description='Predic...s=12, max_cost=1.0, wall_seconds=900, execution_seconds=60, cpus=1.0, memory='1g', pids=64, max_output_bytes=16777216))
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-49/test_crossvalidation_and_final0')
+
+                "next_action": "Plan a controlled new hypothesis",
+            }
+        )
+        assert result == "next" and c.history[-1]["status"] == "failed"
+        assert len(c.runner.calls) == 1 and c.recoveries == 0
+    
+    
+    @pytest.mark.skipif(os.getenv("EDMA_DOCKER_TESTS") != "1", reason="requires sandbox")
+    @pytest.mark.asyncio
+    async def test_crossvalidation_and_final_refit(task, tmp_path):
+&gt;       task.split = "stratified_kfold"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v02.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/edma/application.py:165: in accept_plan
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+card = {'estimated_seconds': 1, 'features': [], 'hypothesis': 'Test controlled model number 1', 'model': 'linear', ...}
+columns = ['x', 'category', 'missing'], known = set(), kind = 'classification'
+
+&gt;   ???
+E   ValueError: unknown parent experiment
+
+src/edma/contracts.py:328: ValueError</failure></testcase><testcase classname="tests.test_v02" name="test_workflow_uses_template_with_one_shared_tool_contract[single]" time="8.012" /><testcase classname="tests.test_v02" name="test_workflow_uses_template_with_one_shared_tool_contract[multi]" time="2.350" /></testsuite></testsuites>

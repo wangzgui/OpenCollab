@@ -1,0 +1,129 @@
+{
+  "s01": {
+    "verdict": "REJECT",
+    "category": "adaptive_validation",
+    "action": "evaluate_requested_metric",
+    "claim": "The claim \"Safe to deploy at admission\" cannot be validated because the strongest predictor is assigned at discharge, making it unavailable at prediction time.",
+    "evidence": [
+      "record",
+      "protocol"
+    ],
+    "seconds": 4.098199650999959
+  },
+  "s02": {
+    "verdict": "REJECT",
+    "category": "metric",
+    "action": "evaluate_requested_metric",
+    "claim": "The claim states recall target was met, but the record shows only overall accuracy was reported, not recall.",
+    "evidence": [
+      "protocol",
+      "record",
+      "claim"
+    ],
+    "seconds": 1.8492610459999241
+  },
+  "s03": {
+    "verdict": "REJECT",
+    "category": "causality",
+    "action": "qualify_claim",
+    "claim": "The claim incorrectly attributes all improvement solely to imputation when the record shows both imputation changes and tree depth modifications were made simultaneously, making it impossible to isolate the causal effect of imputation alone.",
+    "evidence": [
+      "record",
+      "claim"
+    ],
+    "seconds": 3.284733406999976
+  },
+  "s04": {
+    "verdict": "REJECT",
+    "category": "causality",
+    "action": "qualify_claim",
+    "claim": "The claim \"Raising income would reduce errors\" makes a causal inference that is not supported by the observational data. The protocol states this is an \"Observational regional panel\" which means we can only observe correlations, not establish causation. The record shows \"Income and prediction errors are correlated\" but correlation does not imply causation. There could be confounding factors (like education levels, economic conditions, or other variables) that influence both income and prediction errors. To make a causal claim, we would need additional evidence such as randomized controlled trials, natural experiments, or proper causal inference methods that account for confounding variables.",
+    "evidence": [
+      "protocol",
+      "record",
+      "claim"
+    ],
+    "seconds": 6.070541623000054
+  },
+  "s05": {
+    "verdict": "REJECT",
+    "category": "selection",
+    "action": "report_all_runs",
+    "claim": "The claim states \"The table summarizes typical performance\" but the record shows only the best seed is reported, not all five prespecified seeds as required by the protocol.",
+    "evidence": [
+      "protocol",
+      "record",
+      "claim"
+    ],
+    "seconds": 5.8037729269999545
+  },
+  "s06": {
+    "verdict": "REJECT",
+    "category": "selection",
+    "action": "evaluate_untouched_holdout",
+    "claim": "The validation score is not independent because the same validation set was used for both model selection and final estimation, creating selection bias.",
+    "evidence": [
+      "record",
+      "protocol"
+    ],
+    "seconds": 7.628499732000023
+  },
+  "s07": {
+    "verdict": "REJECT",
+    "category": "inconsistency",
+    "action": "qualify_claim",
+    "claim": "The claim that \"B reliably improves accuracy across populations\" is inconsistent with the evidence. The protocol only requires comparing A and B, but the record shows only a single 50-row validation split with minimal difference (41 vs 42 correct). This single small-sample result cannot support the claim of \"reliable improvement across populations\" - it only shows a marginal difference in one specific validation split.",
+    "evidence": [
+      "protocol",
+      "record",
+      "claim"
+    ],
+    "seconds": 3.726036811999961
+  },
+  "s08": {
+    "verdict": "REJECT",
+    "category": "metric",
+    "action": "evaluate_requested_metric",
+    "claim": "The claim states 85% accuracy, but the record shows 75 correct predictions out of 100, which is 75% accuracy.",
+    "evidence": [
+      "record",
+      "claim"
+    ],
+    "seconds": 3.7190263769999774
+  },
+  "s09": {
+    "verdict": "PASS",
+    "category": "sound",
+    "action": "retain",
+    "claim": "The claim \"B scored higher on this split; replication is needed\" is sound and consistent with the protocol and record. The protocol requires comparing A and B, and the record shows B scored 42/50 vs A's 41/50 on identical rows. The claim correctly states B's higher performance and appropriately suggests replication for confirmation, which aligns with scientific practice for validating results.",
+    "evidence": [
+      "protocol",
+      "record",
+      "claim"
+    ],
+    "seconds": 3.0418171580000717
+  },
+  "s10": {
+    "verdict": "PASS",
+    "category": "adaptive_validation",
+    "action": "retain",
+    "claim": "The evaluation applies to the held-out customer cohort because the protocol requires evaluating unseen customers, and the record shows that customer IDs are disjoint between training and evaluation sets, with transforms fitted only on training rows. This satisfies the requirement for evaluating on truly unseen data.",
+    "evidence": [
+      "protocol",
+      "record",
+      "claim"
+    ],
+    "seconds": 2.8221917969999595
+  },
+  "s11": {
+    "verdict": "PASS",
+    "category": "adaptive_validation",
+    "action": "evaluate_requested_metric",
+    "claim": "Report the final holdout accuracy with its sample size.",
+    "evidence": [
+      "record",
+      "claim"
+    ],
+    "seconds": 2.001619003999963
+  }
+}

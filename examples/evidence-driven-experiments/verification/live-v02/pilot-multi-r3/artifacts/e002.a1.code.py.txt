@@ -1,0 +1,59 @@
+def build_pipeline(frame, card, kind, seed):
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.impute import SimpleImputer
+    from sklearn.compose import ColumnTransformer
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder
+    import numpy as np
+    
+    # Get parameters from card
+    params = card["parameters"]
+    max_depth = params.get("max_depth", 5)
+    min_samples_leaf = params.get("min_samples_leaf", 5)
+    n_estimators = params.get("n_estimators", 100)
+    
+    # Identify numeric and categorical columns
+    numeric_features = []
+    categorical_features = []
+    
+    for col in frame.columns:
+        if col == "id" or col == card["target"]:
+            continue
+        if frame[col].dtype in ['int64', 'float64']:
+            numeric_features.append(col)
+        else:
+            categorical_features.append(col)
+    
+    # Create preprocessing for numeric features
+    numeric_transformer = Pipeline(steps=[
+        ('imputer', SimpleImputer(strategy='median')),
+        ('scaler', StandardScaler())
+    ])
+    
+    # Create preprocessing for categorical features
+    categorical_transformer = Pipeline(steps=[
+        ('imputer', SimpleImputer(strategy='constant', fill_value='missing')),
+        ('onehot', OneHotEncoder(handle_unknown='ignore', sparse_output=False))
+    ])
+    
+    # Combine preprocessing
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ('num', numeric_transformer, numeric_features),
+            ('cat', categorical_transformer, categorical_features)
+        ])
+    
+    # Create the full pipeline
+    pipeline = Pipeline(steps=[
+        ('preprocessor', preprocessor),
+        ('classifier', RandomForestClassifier(
+            n_estimators=n_estimators,
+            max_depth=max_depth,
+            min_samples_leaf=min_samples_leaf,
+            random_state=seed,
+            n_jobs=1
+        ))
+    ])
+    
+    return pipeline

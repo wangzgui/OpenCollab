@@ -26,3 +26,9 @@ under a separate live-v02 directory outside the source checkout.
   while retaining independent evidence reads and scientific rejection rules.
 - Preserved an unreported provider request at its full reservation after a
   bounded account-level observation; no per-call usage was inferred.
+- Fixed advertised public task/profile evidence access and added live Controller
+  continuation through the native public RunControl interface.
+- Completed the frozen r3 development-task comparison: Single accepted three
+  experiments, Multi one; retained all contract, planning and provider failures.
+- Reproduced both selected validation metrics exactly in the recorded Docker image.
+- Passed the final 92-test suite with real Docker and native OpenCollab execution.

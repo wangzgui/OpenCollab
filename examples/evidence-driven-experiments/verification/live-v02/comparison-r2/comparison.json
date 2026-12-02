@@ -1,0 +1,107 @@
+{
+  "type": "pilot_n1_per_group",
+  "controls_matched": true,
+  "single": {
+    "mode": "single",
+    "application_success": true,
+    "valid_experiments": 1,
+    "planned_experiments": 1,
+    "best_validation_accuracy": 0.19484585741811175,
+    "final_holdout_accuracy": 0.19484585741811175,
+    "external_prediction_success": true,
+    "submission_success": true,
+    "input_tokens": 59300,
+    "output_tokens": 3034,
+    "reasoning_tokens": null,
+    "cache_read_tokens": 30094,
+    "cache_creation_tokens": null,
+    "charged_or_reserved_tokens": 62334,
+    "model_calls": 9,
+    "list_price_estimate_cny": 0.04545984,
+    "actual_package_consumption": null,
+    "confirmed_cash_charge_cny": null,
+    "unreconciled_calls": 0,
+    "wall_seconds": 132.01187201099947,
+    "pipeline_fit_seconds": {
+      "search": 0.10112074099924939,
+      "final": 0.15166931499970815
+    },
+    "fit_time_scope": "Observed completed-worker measurements; failed/incomplete training time may be unknown",
+    "execution_seconds": 23.226572502000636,
+    "repair_attempts": 0,
+    "audit_rejections": 0,
+    "llm_audit_rejections": 0,
+    "controller_rejections": 0,
+    "llm_audit_skips": 0,
+    "repair_submissions": 0,
+    "successful_repair_experiments": 0,
+    "plan_rejections": 0,
+    "failures": {},
+    "usage_by_stage": {
+      "single": {
+        "model_calls": 9,
+        "charged_or_reserved_tokens": 62334
+      }
+    },
+    "stop_reason": "single_agent_stopped",
+    "provider_models": [
+      "glm-4.5-air"
+    ],
+    "reproduction": "not run"
+  },
+  "multi": {
+    "mode": "multi",
+    "application_success": false,
+    "valid_experiments": 0,
+    "planned_experiments": 0,
+    "best_validation_accuracy": null,
+    "final_holdout_accuracy": null,
+    "external_prediction_success": false,
+    "submission_success": false,
+    "input_tokens": 20780,
+    "output_tokens": 110,
+    "reasoning_tokens": null,
+    "cache_read_tokens": 19568,
+    "cache_creation_tokens": null,
+    "charged_or_reserved_tokens": 20890,
+    "model_calls": 4,
+    "list_price_estimate_cny": 0.00432048,
+    "actual_package_consumption": null,
+    "confirmed_cash_charge_cny": null,
+    "unreconciled_calls": 0,
+    "wall_seconds": 15.354015113999594,
+    "pipeline_fit_seconds": {
+      "search": null,
+      "final": null
+    },
+    "fit_time_scope": "Observed completed-worker measurements; failed/incomplete training time may be unknown",
+    "execution_seconds": 0.0,
+    "repair_attempts": 0,
+    "audit_rejections": 0,
+    "llm_audit_rejections": 0,
+    "controller_rejections": 0,
+    "llm_audit_skips": 0,
+    "repair_submissions": 0,
+    "successful_repair_experiments": 0,
+    "plan_rejections": 2,
+    "failures": {},
+    "usage_by_stage": {
+      "planner": {
+        "model_calls": 4,
+        "charged_or_reserved_tokens": 20890
+      }
+    },
+    "stop_reason": "planning_failure_limit",
+    "provider_models": [
+      "glm-4.5-air"
+    ],
+    "reproduction": "not run"
+  },
+  "limitations": [
+    "One task, one run per group; no statistical significance or generalization claim",
+    "Finished public competition may appear in pretraining data; contamination cannot be ruled out",
+    "Session history, tool permissions and stage caps differ; not an isolated agent-count effect",
+    "Provider model alias is not an immutable serving-revision identifier",
+    "List-price estimates are not package deductions or cash invoices; null means unconfirmed"
+  ]
+}

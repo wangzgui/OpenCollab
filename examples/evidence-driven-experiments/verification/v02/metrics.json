@@ -1,0 +1,2297 @@
+{
+  "v01_historical_reported_tokens": 236125,
+  "v02_authorization": {
+    "smoke": 300000,
+    "pilot": 900000
+  },
+  "v02_reported_tokens": 652212,
+  "v02_charged_or_reserved_tokens": 663124,
+  "unknown_requests": [
+    {
+      "id": "fab64d871d3343a38ca9e47706d7cd94",
+      "phase": "pilot",
+      "status": "bounded_unknown",
+      "reserved_tokens": 10912,
+      "charged_tokens": 10912,
+      "started_unix": 1796182240.1155875,
+      "reported_partial_usage": null,
+      "error": "provider_error",
+      "stage": "planner",
+      "seconds": 15.476497317999929,
+      "finished_unix": 1796182255.5991182,
+      "account_observation": {
+        "source": "authenticated BigModel resource-package console",
+        "page": "https://bigmodel.cn/finance-center/resource-package/package-mgmt?tab=my",
+        "recorded_at": "2026-12-02T03:40:07.051816+00:00",
+        "package_initial_tokens": 12000000,
+        "observed_remaining_tokens": 11397273,
+        "historical_v01_reported_tokens": 236125,
+        "v02_reported_tokens": 361360,
+        "aggregate_unattributed_tokens": 5242,
+        "scope": "Aggregate observation only; no per-call input/output split is claimed. Retain the full original reservation."
+      }
+    }
+  ],
+  "runs": {
+    "audit-benchmark": {
+      "physical_calls": 11,
+      "reported_tokens": 6205,
+      "charged_or_reserved_tokens": 6205,
+      "unreported_calls": 0,
+      "input_tokens": 5470,
+      "output_tokens": 735,
+      "model_list_price_estimate_cny_for_reported_usage": 0.00310296,
+      "unknown_token_fields": {
+        "reasoning_tokens": 11,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 11
+      },
+      "call_inputs": [
+        490,
+        495,
+        500,
+        491,
+        495,
+        499,
+        498,
+        495,
+        507,
+        496,
+        504
+      ],
+      "stage_tokens": {
+        "scientific-audit": 6205
+      },
+      "event_counts": {},
+      "failure_types": {},
+      "context_shaping": [],
+      "scores": {
+        "cases": 11,
+        "abstentions": 2,
+        "tp": 7,
+        "fp": 0,
+        "tn": 2,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.875,
+        "false_alarm_rate": 0.0,
+        "citation_coverage": 0.0,
+        "diagnosis_accuracy": 0.45454545454545453,
+        "remedy_accuracy": 0.45454545454545453
+      }
+    },
+    "audit-benchmark-review-rubric": {
+      "physical_calls": 13,
+      "reported_tokens": 9512,
+      "charged_or_reserved_tokens": 9512,
+      "unreported_calls": 0,
+      "input_tokens": 8178,
+      "output_tokens": 1334,
+      "model_list_price_estimate_cny_for_reported_usage": 0.00467088,
+      "unknown_token_fields": {
+        "reasoning_tokens": 13,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 13
+      },
+      "call_inputs": [
+        596,
+        601,
+        606,
+        597,
+        601,
+        775,
+        605,
+        767,
+        604,
+        601,
+        613,
+        602,
+        610
+      ],
+      "stage_tokens": {
+        "scientific-audit": 9512
+      },
+      "event_counts": {},
+      "failure_types": {},
+      "context_shaping": [],
+      "scores": {
+        "cases": 11,
+        "abstentions": 0,
+        "tp": 8,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alarm_rate": 0.0,
+        "citation_coverage": 0.8181818181818182,
+        "diagnosis_accuracy": 0.36363636363636365,
+        "remedy_accuracy": 0.5454545454545454
+      }
+    },
+    "pilot-multi": {
+      "physical_calls": 2,
+      "reported_tokens": 5174,
+      "charged_or_reserved_tokens": 16086,
+      "unreported_calls": 1,
+      "input_tokens": 5138,
+      "output_tokens": 36,
+      "model_list_price_estimate_cny_for_reported_usage": 0.004112640000000001,
+      "unknown_token_fields": {
+        "reasoning_tokens": 1,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 1
+      },
+      "call_inputs": [
+        5138
+      ],
+      "stage_tokens": {
+        "planner": 16086
+      },
+      "event_counts": {
+        "initialized": 1,
+        "experiment_admission": 1,
+        "failure": 1,
+        "workflow_error": 1
+      },
+      "failure_types": {
+        "infrastructure": 1
+      },
+      "context_shaping": [],
+      "application_success": false,
+      "completion_status": "failed",
+      "organization": "multi",
+      "stop_reason": "workflow_error:ProviderFailure",
+      "budget": {
+        "conservative_cost_upper_estimate": 0.041392,
+        "execution_seconds": 0.0,
+        "note": "Conservative estimate uses the larger input/output rate; not a provider invoice. Unreported usage cannot be reconciled here.",
+        "pricing": {
+          "currency": "CNY",
+          "input_per_million": 1.2,
+          "output_per_million": 8.0,
+          "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)"
+        },
+        "token_ceiling": 200000,
+        "tokens": 5174,
+        "wall_seconds": 21.604533160999836
+      },
+      "experiments": [],
+      "holdout": null,
+      "external": null,
+      "submission": null
+    },
+    "pilot-multi-r2": {
+      "physical_calls": 4,
+      "reported_tokens": 20890,
+      "charged_or_reserved_tokens": 20890,
+      "unreported_calls": 0,
+      "input_tokens": 20780,
+      "output_tokens": 110,
+      "model_list_price_estimate_cny_for_reported_usage": 0.00432048,
+      "unknown_token_fields": {
+        "reasoning_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 4
+      },
+      "call_inputs": [
+        5138,
+        5223,
+        5167,
+        5252
+      ],
+      "stage_tokens": {
+        "planner": 20890
+      },
+      "event_counts": {
+        "initialized": 1,
+        "experiment_admission": 2,
+        "failure": 2,
+        "plan_rejected": 2
+      },
+      "failure_types": {
+        "planning": 2
+      },
+      "context_shaping": [],
+      "application_success": false,
+      "completion_status": "failed",
+      "organization": "multi",
+      "stop_reason": "planning_failure_limit",
+      "budget": {
+        "conservative_cost_upper_estimate": 0.16712,
+        "execution_seconds": 0.0,
+        "note": "Conservative estimate uses the larger input/output rate; not a provider invoice. Unreported usage cannot be reconciled here.",
+        "pricing": {
+          "currency": "CNY",
+          "input_per_million": 1.2,
+          "output_per_million": 8.0,
+          "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)"
+        },
+        "token_ceiling": 200000,
+        "tokens": 20890,
+        "wall_seconds": 15.354015113999594
+      },
+      "experiments": [],
+      "holdout": null,
+      "external": null,
+      "submission": null
+    },
+    "pilot-multi-r3": {
+      "physical_calls": 18,
+      "reported_tokens": 113233,
+      "charged_or_reserved_tokens": 113233,
+      "unreported_calls": 0,
+      "input_tokens": 110335,
+      "output_tokens": 2898,
+      "model_list_price_estimate_cny_for_reported_usage": 0.05133359999999999,
+      "unknown_token_fields": {
+        "reasoning_tokens": 18,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 18
+      },
+      "call_inputs": [
+        5136,
+        5547,
+        8675,
+        1069,
+        4116,
+        7435,
+        6406,
+        6606,
+        7768,
+        1181,
+        1328,
+        6776,
+        6994,
+        8156,
+        8257,
+        7436,
+        8644,
+        8805
+      ],
+      "stage_tokens": {
+        "planner": 96838,
+        "executor": 4472,
+        "auditor": 11923
+      },
+      "event_counts": {
+        "initialized": 1,
+        "experiment_admission": 6,
+        "experiment_planned": 2,
+        "native_budget_snapshot": 6,
+        "session_observation": 18,
+        "controller_continuation": 3,
+        "implementation_selected": 3,
+        "experiment_executed": 3,
+        "audit_completed": 3,
+        "reservation_released": 2,
+        "experiment_completed": 2,
+        "failure": 4,
+        "llm_audit_skipped": 2,
+        "audit_disposition": 2,
+        "recovery": 1,
+        "plan_rejected": 2,
+        "selection_frozen": 1
+      },
+      "failure_types": {
+        "contract": 2,
+        "planning": 2
+      },
+      "context_shaping": [
+        {
+          "aid": 1,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 1252,
+            "tokens_before": 1252
+          },
+          "steps": 0,
+          "time": 1796184474.7127738,
+          "type": "session_observation",
+          "used_tokens": 0
+        },
+        {
+          "aid": 4,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 1411,
+            "tokens_before": 1411
+          },
+          "steps": 0,
+          "time": 1796184515.8003318,
+          "type": "session_observation",
+          "used_tokens": 0
+        },
+        {
+          "aid": 5,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 1635,
+            "tokens_before": 1635
+          },
+          "steps": 0,
+          "time": 1796184520.8699021,
+          "type": "session_observation",
+          "used_tokens": 0
+        }
+      ],
+      "application_success": true,
+      "completion_status": "complete",
+      "organization": "multi",
+      "stop_reason": "planning_failure_limit",
+      "budget": {
+        "conservative_cost_upper_estimate": 0.905864,
+        "execution_seconds": 23.597559725000792,
+        "note": "Conservative estimate uses the larger input/output rate; not a provider invoice. Unreported usage cannot be reconciled here.",
+        "pricing": {
+          "currency": "CNY",
+          "input_per_million": 1.2,
+          "output_per_million": 8.0,
+          "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)"
+        },
+        "token_ceiling": 200000,
+        "tokens": 113233,
+        "wall_seconds": 127.33819696400042
+      },
+      "experiments": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.6110308285163777,
+          "failure": null,
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e001.a0.audit.json",
+              "code": "e001.a0.code.py",
+              "validation": "e001.a0.validation.json"
+            }
+          ]
+        },
+        {
+          "id": "e002",
+          "status": "failed",
+          "value": null,
+          "failure": "REJECT",
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e002.a0.audit.json",
+              "code": "e002.a0.code.py",
+              "validation": "e002.a0.validation.json"
+            },
+            {
+              "attempt": 1,
+              "audit": "e002.a1.audit.json",
+              "code": "e002.a1.code.py",
+              "validation": "e002.a1.validation.json"
+            }
+          ]
+        }
+      ],
+      "holdout": 0.6223506743737958,
+      "external": true,
+      "submission": {
+        "columns": [
+          "id",
+          "NObeyesdad"
+        ],
+        "passed": true,
+        "rows": 13840,
+        "type": "label"
+      }
+    },
+    "pilot-single": {
+      "physical_calls": 27,
+      "reported_tokens": 194621,
+      "charged_or_reserved_tokens": 194621,
+      "unreported_calls": 0,
+      "input_tokens": 188317,
+      "output_tokens": 6304,
+      "model_list_price_estimate_cny_for_reported_usage": 0.11322624,
+      "unknown_token_fields": {
+        "reasoning_tokens": 27,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 27
+      },
+      "call_inputs": [
+        6313,
+        6446,
+        6987,
+        8072,
+        3843,
+        7131,
+        7117,
+        8534,
+        5837,
+        7651,
+        7324,
+        8306,
+        7462,
+        7868,
+        6876,
+        6662,
+        5792,
+        7258,
+        7256,
+        7278,
+        6336,
+        6429,
+        6457,
+        6570,
+        7493,
+        7477,
+        7542
+      ],
+      "stage_tokens": {
+        "single": 194621
+      },
+      "event_counts": {
+        "initialized": 1,
+        "native_budget_snapshot": 55,
+        "session_observation": 124,
+        "experiment_admission": 5,
+        "experiment_planned": 2,
+        "implementation_selected": 2,
+        "experiment_executed": 2,
+        "recovery": 2,
+        "audit_completed": 2,
+        "audit_disposition": 1,
+        "reservation_released": 2,
+        "experiment_completed": 2,
+        "failure": 5,
+        "plan_rejected": 5,
+        "selection_frozen": 1
+      },
+      "failure_types": {
+        "planning": 5
+      },
+      "context_shaping": [
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 5225,
+            "tokens_before": 5225
+          },
+          "steps": 0,
+          "time": 1796181877.1848485,
+          "type": "session_observation",
+          "used_tokens": 0
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 6676,
+            "tokens_before": 6676
+          },
+          "steps": 1,
+          "time": 1796181883.0847242,
+          "type": "session_observation",
+          "used_tokens": 6371
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 7138,
+            "tokens_before": 7138
+          },
+          "steps": 2,
+          "time": 1796181888.5247035,
+          "type": "session_observation",
+          "used_tokens": 13113
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 7943,
+            "tokens_before": 7943
+          },
+          "steps": 3,
+          "time": 1796181899.041477,
+          "type": "session_observation",
+          "used_tokens": 20125
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 10574,
+            "tokens_before": 11385
+          },
+          "steps": 4,
+          "time": 1796181917.2488263,
+          "type": "session_observation",
+          "used_tokens": 33114
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 7873,
+            "tokens_before": 10574
+          },
+          "steps": 4,
+          "time": 1796181917.2528248,
+          "type": "session_observation",
+          "used_tokens": 33114
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 9937,
+            "tokens_before": 11969
+          },
+          "steps": 5,
+          "time": 1796181920.9646087,
+          "type": "session_observation",
+          "used_tokens": 40445
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 7497,
+            "tokens_before": 9937
+          },
+          "steps": 5,
+          "time": 1796181920.9697037,
+          "type": "session_observation",
+          "used_tokens": 40445
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7892,
+            "tokens_before": 12924
+          },
+          "steps": 6,
+          "time": 1796181923.2849758,
+          "type": "session_observation",
+          "used_tokens": 47626
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8195,
+            "tokens_before": 15229
+          },
+          "steps": 7,
+          "time": 1796181926.508994,
+          "type": "session_observation",
+          "used_tokens": 56360
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 5639,
+            "tokens_before": 8195
+          },
+          "steps": 7,
+          "time": 1796181926.5143735,
+          "type": "session_observation",
+          "used_tokens": 56360
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7192,
+            "tokens_before": 15692
+          },
+          "steps": 8,
+          "time": 1796181931.1167128,
+          "type": "session_observation",
+          "used_tokens": 62487
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7185,
+            "tokens_before": 16875
+          },
+          "steps": 9,
+          "time": 1796181941.8861418,
+          "type": "session_observation",
+          "used_tokens": 70425
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7886,
+            "tokens_before": 18132
+          },
+          "steps": 10,
+          "time": 1796181956.476942,
+          "type": "session_observation",
+          "used_tokens": 77774
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 10835,
+            "tokens_before": 22070
+          },
+          "steps": 11,
+          "time": 1796181960.1786656,
+          "type": "session_observation",
+          "used_tokens": 86144
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 8159,
+            "tokens_before": 10835
+          },
+          "steps": 11,
+          "time": 1796181960.184232,
+          "type": "session_observation",
+          "used_tokens": 86144
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 11025,
+            "tokens_before": 23488
+          },
+          "steps": 12,
+          "time": 1796181964.5181015,
+          "type": "session_observation",
+          "used_tokens": 93894
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 8597,
+            "tokens_before": 11025
+          },
+          "steps": 12,
+          "time": 1796181964.5238774,
+          "type": "session_observation",
+          "used_tokens": 93894
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8773,
+            "tokens_before": 24216
+          },
+          "steps": 13,
+          "time": 1796181966.6182709,
+          "type": "session_observation",
+          "used_tokens": 101826
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6235,
+            "tokens_before": 8773
+          },
+          "steps": 13,
+          "time": 1796181966.6254358,
+          "type": "session_observation",
+          "used_tokens": 101826
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8913,
+            "tokens_before": 27345
+          },
+          "steps": 14,
+          "time": 1796181971.068925,
+          "type": "session_observation",
+          "used_tokens": 109011
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6468,
+            "tokens_before": 8913
+          },
+          "steps": 14,
+          "time": 1796181971.074152,
+          "type": "session_observation",
+          "used_tokens": 109011
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8068,
+            "tokens_before": 28122
+          },
+          "steps": 15,
+          "time": 1796181979.6613178,
+          "type": "session_observation",
+          "used_tokens": 116017
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 5642,
+            "tokens_before": 8068
+          },
+          "steps": 15,
+          "time": 1796181979.666221,
+          "type": "session_observation",
+          "used_tokens": 116017
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 6642,
+            "tokens_before": 28656
+          },
+          "steps": 16,
+          "time": 1796181989.5115008,
+          "type": "session_observation",
+          "used_tokens": 122151
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7114,
+            "tokens_before": 29778
+          },
+          "steps": 17,
+          "time": 1796181997.8968942,
+          "type": "session_observation",
+          "used_tokens": 129751
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7140,
+            "tokens_before": 30483
+          },
+          "steps": 18,
+          "time": 1796182007.7954686,
+          "type": "session_observation",
+          "used_tokens": 137376
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 9482,
+            "tokens_before": 33470
+          },
+          "steps": 19,
+          "time": 1796182010.3168778,
+          "type": "session_observation",
+          "used_tokens": 144686
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6835,
+            "tokens_before": 9482
+          },
+          "steps": 19,
+          "time": 1796182010.322501,
+          "type": "session_observation",
+          "used_tokens": 144686
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8899,
+            "tokens_before": 33447
+          },
+          "steps": 20,
+          "time": 1796182018.5436308,
+          "type": "session_observation",
+          "used_tokens": 151451
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6485,
+            "tokens_before": 8899
+          },
+          "steps": 20,
+          "time": 1796182018.5493064,
+          "type": "session_observation",
+          "used_tokens": 151451
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 9202,
+            "tokens_before": 36387
+          },
+          "steps": 21,
+          "time": 1796182020.412136,
+          "type": "session_observation",
+          "used_tokens": 157911
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6762,
+            "tokens_before": 9202
+          },
+          "steps": 21,
+          "time": 1796182020.4179745,
+          "type": "session_observation",
+          "used_tokens": 157911
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 9153,
+            "tokens_before": 37075
+          },
+          "steps": 22,
+          "time": 1796182036.232654,
+          "type": "session_observation",
+          "used_tokens": 164798
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6647,
+            "tokens_before": 9153
+          },
+          "steps": 22,
+          "time": 1796182036.236244,
+          "type": "session_observation",
+          "used_tokens": 164798
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7151,
+            "tokens_before": 37801
+          },
+          "steps": 23,
+          "time": 1796182038.5926914,
+          "type": "session_observation",
+          "used_tokens": 171416
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7487,
+            "tokens_before": 38837
+          },
+          "steps": 24,
+          "time": 1796182050.7308197,
+          "type": "session_observation",
+          "used_tokens": 179243
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7402,
+            "tokens_before": 39454
+          },
+          "steps": 25,
+          "time": 1796182062.0391324,
+          "type": "session_observation",
+          "used_tokens": 187049
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7294,
+            "tokens_before": 39780
+          },
+          "steps": 26,
+          "time": 1796182065.713665,
+          "type": "session_observation",
+          "used_tokens": 194621
+        }
+      ],
+      "application_success": true,
+      "completion_status": "complete",
+      "organization": "single-compressed",
+      "stop_reason": "budget exhausted before model call: conservative input reservation requires 10037 of 5379 remaining tokens, leaving no output headroom",
+      "budget": {
+        "conservative_cost_upper_estimate": 1.556968,
+        "execution_seconds": 41.9531222770006,
+        "note": "Conservative estimate uses the larger input/output rate; not a provider invoice. Unreported usage cannot be reconciled here.",
+        "pricing": {
+          "currency": "CNY",
+          "input_per_million": 1.2,
+          "output_per_million": 8.0,
+          "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)"
+        },
+        "token_ceiling": 200000,
+        "tokens": 194621,
+        "wall_seconds": 216.215242881
+      },
+      "experiments": [
+        {
+          "id": "e001",
+          "status": "failed",
+          "value": null,
+          "failure": "INSUFFICIENT_EVIDENCE",
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e001.a0.audit.json",
+              "code": "e001.a0.code.py",
+              "validation": "e001.a0.validation.json"
+            }
+          ]
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8670520231213873,
+          "failure": null,
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e002.a0.audit.json",
+              "code": "e002.a0.code.py",
+              "validation": "e002.a0.validation.json"
+            }
+          ]
+        }
+      ],
+      "holdout": 0.88126204238921,
+      "external": true,
+      "submission": {
+        "columns": [
+          "id",
+          "NObeyesdad"
+        ],
+        "passed": true,
+        "rows": 13840,
+        "type": "label"
+      }
+    },
+    "pilot-single-r2": {
+      "physical_calls": 9,
+      "reported_tokens": 62334,
+      "charged_or_reserved_tokens": 62334,
+      "unreported_calls": 0,
+      "input_tokens": 59300,
+      "output_tokens": 3034,
+      "model_list_price_estimate_cny_for_reported_usage": 0.04545984,
+      "unknown_token_fields": {
+        "reasoning_tokens": 9,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9
+      },
+      "call_inputs": [
+        6392,
+        6525,
+        6963,
+        7566,
+        8170,
+        3869,
+        8058,
+        3894,
+        7863
+      ],
+      "stage_tokens": {
+        "single": 62334
+      },
+      "event_counts": {
+        "initialized": 1,
+        "native_budget_snapshot": 16,
+        "session_observation": 36,
+        "experiment_admission": 1,
+        "experiment_planned": 1,
+        "implementation_selected": 1,
+        "experiment_executed": 1,
+        "audit_completed": 1,
+        "reservation_released": 1,
+        "experiment_completed": 1,
+        "selection_frozen": 1
+      },
+      "failure_types": {},
+      "context_shaping": [
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 5225,
+            "tokens_before": 5225
+          },
+          "steps": 0,
+          "time": 1796183630.600366,
+          "type": "session_observation",
+          "used_tokens": 0
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 6755,
+            "tokens_before": 6755
+          },
+          "steps": 1,
+          "time": 1796183634.1301599,
+          "type": "session_observation",
+          "used_tokens": 6450
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 7097,
+            "tokens_before": 7097
+          },
+          "steps": 2,
+          "time": 1796183636.1845968,
+          "type": "session_observation",
+          "used_tokens": 13000
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 7668,
+            "tokens_before": 7668
+          },
+          "steps": 3,
+          "time": 1796183645.2967384,
+          "type": "session_observation",
+          "used_tokens": 20267
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7814,
+            "tokens_before": 8540
+          },
+          "steps": 4,
+          "time": 1796183657.7534351,
+          "type": "session_observation",
+          "used_tokens": 27878
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 11758,
+            "tokens_before": 13316
+          },
+          "steps": 5,
+          "time": 1796183689.0517223,
+          "type": "session_observation",
+          "used_tokens": 40840
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 8610,
+            "tokens_before": 11758
+          },
+          "steps": 5,
+          "time": 1796183689.056915,
+          "type": "session_observation",
+          "used_tokens": 40840
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 10955,
+            "tokens_before": 13577
+          },
+          "steps": 6,
+          "time": 1796183724.0728834,
+          "type": "session_observation",
+          "used_tokens": 53893
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 8183,
+            "tokens_before": 10955
+          },
+          "steps": 6,
+          "time": 1796183724.0818439,
+          "type": "session_observation",
+          "used_tokens": 53893
+        }
+      ],
+      "application_success": true,
+      "completion_status": "complete",
+      "organization": "single-compressed",
+      "stop_reason": "single_agent_stopped",
+      "budget": {
+        "conservative_cost_upper_estimate": 0.498672,
+        "execution_seconds": 23.226572502000636,
+        "note": "Conservative estimate uses the larger input/output rate; not a provider invoice. Unreported usage cannot be reconciled here.",
+        "pricing": {
+          "currency": "CNY",
+          "input_per_million": 1.2,
+          "output_per_million": 8.0,
+          "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)"
+        },
+        "token_ceiling": 200000,
+        "tokens": 62334,
+        "wall_seconds": 132.01187201099947
+      },
+      "experiments": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.19484585741811175,
+          "failure": null,
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e001.a0.audit.json",
+              "code": "e001.a0.code.py",
+              "validation": "e001.a0.validation.json"
+            }
+          ]
+        }
+      ],
+      "holdout": 0.19484585741811175,
+      "external": true,
+      "submission": {
+        "columns": [
+          "id",
+          "NObeyesdad"
+        ],
+        "passed": true,
+        "rows": 13840,
+        "type": "label"
+      }
+    },
+    "pilot-single-r3": {
+      "physical_calls": 14,
+      "reported_tokens": 94395,
+      "charged_or_reserved_tokens": 94395,
+      "unreported_calls": 0,
+      "input_tokens": 91447,
+      "output_tokens": 2948,
+      "model_list_price_estimate_cny_for_reported_usage": 0.05879424,
+      "unknown_token_fields": {
+        "reasoning_tokens": 14,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 14
+      },
+      "call_inputs": [
+        6454,
+        6924,
+        7590,
+        8261,
+        3976,
+        6252,
+        6001,
+        8103,
+        5981,
+        6630,
+        6431,
+        5900,
+        6169,
+        6775
+      ],
+      "stage_tokens": {
+        "single": 94395
+      },
+      "event_counts": {
+        "initialized": 1,
+        "native_budget_snapshot": 27,
+        "session_observation": 64,
+        "controller_continuation": 14,
+        "experiment_admission": 3,
+        "experiment_planned": 3,
+        "implementation_selected": 3,
+        "experiment_executed": 3,
+        "audit_completed": 3,
+        "reservation_released": 3,
+        "experiment_completed": 3,
+        "selection_frozen": 1
+      },
+      "failure_types": {},
+      "context_shaping": [
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 5224,
+            "tokens_before": 5224
+          },
+          "steps": 0,
+          "time": 1796184274.6689885,
+          "type": "session_observation",
+          "used_tokens": 0
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 6899,
+            "tokens_before": 6899
+          },
+          "steps": 1,
+          "time": 1796184279.901181,
+          "type": "session_observation",
+          "used_tokens": 6488
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 7476,
+            "tokens_before": 7476
+          },
+          "steps": 2,
+          "time": 1796184289.6292684,
+          "type": "session_observation",
+          "used_tokens": 13786
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7876,
+            "tokens_before": 8383
+          },
+          "steps": 3,
+          "time": 1796184302.3458624,
+          "type": "session_observation",
+          "used_tokens": 21401
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8998,
+            "tokens_before": 10225
+          },
+          "steps": 4,
+          "time": 1796184334.392803,
+          "type": "session_observation",
+          "used_tokens": 34578
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 5982,
+            "tokens_before": 8998
+          },
+          "steps": 4,
+          "time": 1796184334.3983526,
+          "type": "session_observation",
+          "used_tokens": 34578
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8537,
+            "tokens_before": 10946
+          },
+          "steps": 5,
+          "time": 1796184340.623907,
+          "type": "session_observation",
+          "used_tokens": 41032
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6000,
+            "tokens_before": 8537
+          },
+          "steps": 5,
+          "time": 1796184340.6280131,
+          "type": "session_observation",
+          "used_tokens": 41032
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7616,
+            "tokens_before": 11607
+          },
+          "steps": 6,
+          "time": 1796184347.9426873,
+          "type": "session_observation",
+          "used_tokens": 47331
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8001,
+            "tokens_before": 13170
+          },
+          "steps": 7,
+          "time": 1796184360.7089553,
+          "type": "session_observation",
+          "used_tokens": 55459
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 5352,
+            "tokens_before": 8001
+          },
+          "steps": 7,
+          "time": 1796184360.7127306,
+          "type": "session_observation",
+          "used_tokens": 55459
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8960,
+            "tokens_before": 15201
+          },
+          "steps": 8,
+          "time": 1796184364.513196,
+          "type": "session_observation",
+          "used_tokens": 61483
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6495,
+            "tokens_before": 8960
+          },
+          "steps": 8,
+          "time": 1796184364.5200438,
+          "type": "session_observation",
+          "used_tokens": 61483
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 9017,
+            "tokens_before": 16566
+          },
+          "steps": 9,
+          "time": 1796184369.9364815,
+          "type": "session_observation",
+          "used_tokens": 68413
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6528,
+            "tokens_before": 9017
+          },
+          "steps": 9,
+          "time": 1796184369.9426703,
+          "type": "session_observation",
+          "used_tokens": 68413
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8122,
+            "tokens_before": 17257
+          },
+          "steps": 10,
+          "time": 1796184376.9918864,
+          "type": "session_observation",
+          "used_tokens": 75212
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 5570,
+            "tokens_before": 8122
+          },
+          "steps": 10,
+          "time": 1796184376.9970055,
+          "type": "session_observation",
+          "used_tokens": 75212
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8070,
+            "tokens_before": 18768
+          },
+          "steps": 11,
+          "time": 1796184391.8508477,
+          "type": "session_observation",
+          "used_tokens": 81138
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 5533,
+            "tokens_before": 8070
+          },
+          "steps": 11,
+          "time": 1796184391.8565068,
+          "type": "session_observation",
+          "used_tokens": 81138
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 9106,
+            "tokens_before": 21067
+          },
+          "steps": 12,
+          "time": 1796184394.7268608,
+          "type": "session_observation",
+          "used_tokens": 87352
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 6641,
+            "tokens_before": 9106
+          },
+          "steps": 12,
+          "time": 1796184394.732464,
+          "type": "session_observation",
+          "used_tokens": 87352
+        }
+      ],
+      "application_success": true,
+      "completion_status": "complete",
+      "organization": "single-compressed",
+      "stop_reason": "max_experiments",
+      "budget": {
+        "conservative_cost_upper_estimate": 0.7551599999999999,
+        "execution_seconds": 53.7576081369989,
+        "note": "Conservative estimate uses the larger input/output rate; not a provider invoice. Unreported usage cannot be reconciled here.",
+        "pricing": {
+          "currency": "CNY",
+          "input_per_million": 1.2,
+          "output_per_million": 8.0,
+          "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)"
+        },
+        "token_ceiling": 200000,
+        "tokens": 94395,
+        "wall_seconds": 152.45876139999928
+      },
+      "experiments": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.19484585741811175,
+          "failure": null,
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e001.a0.audit.json",
+              "code": "e001.a0.code.py",
+              "validation": "e001.a0.validation.json"
+            }
+          ]
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8588631984585742,
+          "failure": null,
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e002.a0.audit.json",
+              "code": "e002.a0.code.py",
+              "validation": "e002.a0.validation.json"
+            }
+          ]
+        },
+        {
+          "id": "e003",
+          "status": "accepted",
+          "value": 0.8947495183044316,
+          "failure": null,
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e003.a0.audit.json",
+              "code": "e003.a0.code.py",
+              "validation": "e003.a0.validation.json"
+            }
+          ]
+        }
+      ],
+      "holdout": 0.9077552986512524,
+      "external": true,
+      "submission": {
+        "columns": [
+          "id",
+          "NObeyesdad"
+        ],
+        "passed": true,
+        "rows": 13840,
+        "type": "label"
+      }
+    },
+    "smoke-single-compressed-001": {
+      "physical_calls": 9,
+      "reported_tokens": 54605,
+      "charged_or_reserved_tokens": 54605,
+      "unreported_calls": 0,
+      "input_tokens": 53256,
+      "output_tokens": 1349,
+      "model_list_price_estimate_cny_for_reported_usage": 0.031158960000000006,
+      "unknown_token_fields": {
+        "reasoning_tokens": 9,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 9
+      },
+      "call_inputs": [
+        4303,
+        4740,
+        5437,
+        6545,
+        6885,
+        7342,
+        5970,
+        6033,
+        6001
+      ],
+      "stage_tokens": {
+        "single": 54605
+      },
+      "event_counts": {
+        "initialized": 1,
+        "session_observation": 22,
+        "experiment_admission": 2,
+        "experiment_planned": 2,
+        "implementation_selected": 2,
+        "experiment_executed": 2,
+        "audit_completed": 1,
+        "reservation_released": 1,
+        "experiment_completed": 1,
+        "recovery": 1,
+        "selection_frozen": 1
+      },
+      "failure_types": {},
+      "context_shaping": [
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 3386,
+            "tokens_before": 3386
+          },
+          "steps": 0,
+          "time": 1796180420.1158879,
+          "type": "session_observation",
+          "used_tokens": 0
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 4954,
+            "tokens_before": 4954
+          },
+          "steps": 1,
+          "time": 1796180432.2978702,
+          "type": "session_observation",
+          "used_tokens": 4522
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 5430,
+            "tokens_before": 5430
+          },
+          "steps": 2,
+          "time": 1796180442.8865628,
+          "type": "session_observation",
+          "used_tokens": 9287
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 6898,
+            "tokens_before": 6898
+          },
+          "steps": 3,
+          "time": 1796180446.7278829,
+          "type": "session_observation",
+          "used_tokens": 14767
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 7008,
+            "tokens_before": 7008
+          },
+          "steps": 4,
+          "time": 1796180451.4987946,
+          "type": "session_observation",
+          "used_tokens": 21500
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 7589,
+            "tokens_before": 7589
+          },
+          "steps": 5,
+          "time": 1796180456.6590889,
+          "type": "session_observation",
+          "used_tokens": 28649
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 5669,
+            "tokens_before": 8086
+          },
+          "steps": 6,
+          "time": 1796180469.6898668,
+          "type": "session_observation",
+          "used_tokens": 36016
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 5911,
+            "tokens_before": 9527
+          },
+          "steps": 7,
+          "time": 1796180480.0433326,
+          "type": "session_observation",
+          "used_tokens": 42261
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 5869,
+            "tokens_before": 10426
+          },
+          "steps": 8,
+          "time": 1796180491.1250188,
+          "type": "session_observation",
+          "used_tokens": 48561
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 6126,
+            "tokens_before": 12247
+          },
+          "steps": 9,
+          "time": 1796180492.8323479,
+          "type": "session_observation",
+          "used_tokens": 54605
+        }
+      ],
+      "application_success": true,
+      "completion_status": "complete",
+      "organization": "single-compressed",
+      "stop_reason": "budget exhausted before model call: conservative input reservation requires 8617 of 5395 remaining tokens, leaving no output headroom",
+      "budget": {
+        "conservative_cost_upper_estimate": 0.43684,
+        "execution_seconds": 23.79041449800002,
+        "note": "Conservative estimate uses the larger input/output rate; not a provider invoice. Unreported usage cannot be reconciled here.",
+        "pricing": {
+          "currency": "CNY",
+          "input_per_million": 1.2,
+          "output_per_million": 8.0,
+          "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)"
+        },
+        "token_ceiling": 60000,
+        "tokens": 54605,
+        "wall_seconds": 81.40392554900006
+      },
+      "experiments": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8541666666666666,
+          "failure": null,
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e001.a0.audit.json",
+              "code": "e001.a0.code.py",
+              "validation": "e001.a0.validation.json"
+            }
+          ]
+        },
+        {
+          "id": "e002",
+          "status": "interrupted",
+          "value": null,
+          "failure": "budget exhausted before model call: conservative input reservation requires 8617 of 5395 remaining tokens, leaving no output headroom",
+          "attempts": [
+            {
+              "attempt": 0,
+              "code": "e002.a0.code.py",
+              "validation": "e002.a0.validation.json"
+            }
+          ]
+        }
+      ],
+      "holdout": 0.9375,
+      "external": null,
+      "submission": null
+    },
+    "smoke-single-reserved-002": {
+      "physical_calls": 16,
+      "reported_tokens": 91243,
+      "charged_or_reserved_tokens": 91243,
+      "unreported_calls": 0,
+      "input_tokens": 88319,
+      "output_tokens": 2924,
+      "model_list_price_estimate_cny_for_reported_usage": 0.04797424,
+      "unknown_token_fields": {
+        "reasoning_tokens": 16,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 16
+      },
+      "call_inputs": [
+        4310,
+        4699,
+        5396,
+        1840,
+        6522,
+        7032,
+        5489,
+        5531,
+        5828,
+        5682,
+        5928,
+        6257,
+        6216,
+        5670,
+        5414,
+        6505
+      ],
+      "stage_tokens": {
+        "single": 91243
+      },
+      "event_counts": {
+        "initialized": 1,
+        "native_budget_snapshot": 31,
+        "session_observation": 66,
+        "experiment_admission": 2,
+        "experiment_planned": 2,
+        "implementation_selected": 2,
+        "experiment_executed": 2,
+        "recovery": 2,
+        "audit_completed": 2,
+        "reservation_released": 2,
+        "experiment_completed": 2,
+        "failure": 1,
+        "plan_rejected": 1,
+        "selection_frozen": 1
+      },
+      "failure_types": {
+        "planning": 1
+      },
+      "context_shaping": [
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 3394,
+            "tokens_before": 3394
+          },
+          "steps": 0,
+          "time": 1796180706.2840672,
+          "type": "session_observation",
+          "used_tokens": 0
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 4893,
+            "tokens_before": 4893
+          },
+          "steps": 1,
+          "time": 1796180713.3749325,
+          "type": "session_observation",
+          "used_tokens": 4505
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "none",
+            "tokens_after": 5390,
+            "tokens_before": 5390
+          },
+          "steps": 2,
+          "time": 1796180721.1952033,
+          "type": "session_observation",
+          "used_tokens": 9229
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8210,
+            "tokens_before": 8630
+          },
+          "steps": 3,
+          "time": 1796180743.5937195,
+          "type": "session_observation",
+          "used_tokens": 17397
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 7515,
+            "tokens_before": 8210
+          },
+          "steps": 3,
+          "time": 1796180743.5990438,
+          "type": "session_observation",
+          "used_tokens": 17397
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 7055,
+            "tokens_before": 8290
+          },
+          "steps": 4,
+          "time": 1796180753.8765275,
+          "type": "session_observation",
+          "used_tokens": 24255
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 4846,
+            "tokens_before": 9045
+          },
+          "steps": 5,
+          "time": 1796180756.298508,
+          "type": "session_observation",
+          "used_tokens": 31329
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 5376,
+            "tokens_before": 10901
+          },
+          "steps": 6,
+          "time": 1796180764.8445733,
+          "type": "session_observation",
+          "used_tokens": 37177
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 5899,
+            "tokens_before": 11574
+          },
+          "steps": 7,
+          "time": 1796180771.7236977,
+          "type": "session_observation",
+          "used_tokens": 42976
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 5790,
+            "tokens_before": 12134
+          },
+          "steps": 8,
+          "time": 1796180777.9375043,
+          "type": "session_observation",
+          "used_tokens": 49055
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 5848,
+            "tokens_before": 12761
+          },
+          "steps": 9,
+          "time": 1796180787.5592623,
+          "type": "session_observation",
+          "used_tokens": 54762
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 6830,
+            "tokens_before": 14856
+          },
+          "steps": 10,
+          "time": 1796180791.4751358,
+          "type": "session_observation",
+          "used_tokens": 60712
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 6549,
+            "tokens_before": 15703
+          },
+          "steps": 11,
+          "time": 1796180794.362875,
+          "type": "session_observation",
+          "used_tokens": 66991
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 5065,
+            "tokens_before": 15929
+          },
+          "steps": 12,
+          "time": 1796180796.5345733,
+          "type": "session_observation",
+          "used_tokens": 73229
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 5032,
+            "tokens_before": 17309
+          },
+          "steps": 13,
+          "time": 1796180801.825596,
+          "type": "session_observation",
+          "used_tokens": 79061
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "old_history_snip",
+            "tokens_after": 8340,
+            "tokens_before": 21154
+          },
+          "steps": 14,
+          "time": 1796180805.2704449,
+          "type": "session_observation",
+          "used_tokens": 84568
+        },
+        {
+          "aid": 0,
+          "event_type": "context_shaping",
+          "observation": {
+            "emergency": false,
+            "rung": "auto_compact",
+            "tokens_after": 7863,
+            "tokens_before": 8340
+          },
+          "steps": 14,
+          "time": 1796180805.2746146,
+          "type": "session_observation",
+          "used_tokens": 84568
+        }
+      ],
+      "application_success": true,
+      "completion_status": "complete",
+      "organization": "single-compressed",
+      "stop_reason": "max_experiments",
+      "budget": {
+        "conservative_cost_upper_estimate": 0.7299439999999999,
+        "execution_seconds": 16.72679984199999,
+        "note": "Conservative estimate uses the larger input/output rate; not a provider invoice. Unreported usage cannot be reconciled here.",
+        "pricing": {
+          "currency": "CNY",
+          "input_per_million": 1.2,
+          "output_per_million": 8.0,
+          "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)"
+        },
+        "token_ceiling": 100000,
+        "tokens": 91243,
+        "wall_seconds": 110.52556227199989
+      },
+      "experiments": [
+        {
+          "id": "e001",
+          "status": "accepted",
+          "value": 0.8541666666666666,
+          "failure": null,
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e001.a0.audit.json",
+              "code": "e001.a0.code.py",
+              "validation": "e001.a0.validation.json"
+            }
+          ]
+        },
+        {
+          "id": "e002",
+          "status": "accepted",
+          "value": 0.8541666666666666,
+          "failure": null,
+          "attempts": [
+            {
+              "attempt": 0,
+              "audit": "e002.a0.audit.json",
+              "code": "e002.a0.code.py",
+              "validation": "e002.a0.validation.json"
+            }
+          ]
+        }
+      ],
+      "holdout": 0.9375,
+      "external": null,
+      "submission": null
+    }
+  },
+  "cash_charge_cny": null,
+  "billing_note": "Known list-price estimates are not actual package deductions or cash invoices."
+}

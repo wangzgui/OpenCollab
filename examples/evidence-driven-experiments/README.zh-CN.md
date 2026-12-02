@@ -9,6 +9,8 @@
 分组/时间/交叉验证及 Final Refit。详见 [架构与配置](docs/v02-architecture.md)、
 [变更记录](CHANGELOG.md) 和 [框架调查](docs/v02-framework-investigation.md)。
 下述 V0.1 实验记录继续保持历史含义。
+V0.2 的真实运行、保留的失败、回归测试与资源核算见
+[中文优化报告](verification/v02-analysis.zh-CN.md)。
 
 ## 本轮交付范围
 

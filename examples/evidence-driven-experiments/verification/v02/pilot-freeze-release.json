@@ -1,0 +1,93 @@
+{
+  "contract": {
+    "task": {
+      "csv": "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/data/obesity-risk-v01/train.csv",
+      "target": "NObeyesdad",
+      "description": "Predict seven obesity-risk categories from physical, dietary and activity features. Compare small allowed model families using development evidence only. Do not use external training data, published solutions, competition notebooks or leaderboard feedback.",
+      "kind": "classification",
+      "metric": "accuracy",
+      "test_csv": "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/data/obesity-risk-v01/test.csv",
+      "id_column": "id",
+      "sample_submission": "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/data/obesity-risk-v01/sample_submission.csv",
+      "submission_type": "label",
+      "probability_columns": {},
+      "seed": 42,
+      "validation_fraction": 0.2,
+      "holdout_fraction": 0.2,
+      "split": "random",
+      "split_column": null,
+      "final_refit": false,
+      "folds": 3,
+      "image": "sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a",
+      "audit_policy": "required",
+      "limits": {
+        "max_experiments": 3,
+        "infrastructure_retries": 1,
+        "global_recoveries": 6,
+        "evidence_repairs": 1,
+        "max_failures": 2,
+        "repair_attempts": 1,
+        "total_tokens": 200000,
+        "history_trigger_tokens": 8000,
+        "stage_tokens": 16000,
+        "max_steps": 12,
+        "max_cost": 1.6,
+        "wall_seconds": 900,
+        "execution_seconds": 120,
+        "cpus": 1,
+        "memory": "2g",
+        "pids": 64,
+        "max_output_bytes": 16777216
+      }
+    },
+    "provider": {
+      "model": "glm-4.5-air",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+      "thinking": false,
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "timeout_seconds": 90.0,
+      "provider": "openai",
+      "wire_protocol": "chat_completions",
+      "tool_choice_policy": "auto; none requests omit tools",
+      "input_admission": "native conservative request estimate + 10% + 256 tokens",
+      "native_config": {
+        "wire_protocol": "chat_completions",
+        "thinking": false,
+        "thinking_params": {
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "temperature": 0.0,
+        "max_output_tokens": 4096,
+        "context_window": 128000,
+        "llm_timeout": 90.0,
+        "llm_connect_timeout": 15,
+        "llm_max_retries": 0,
+        "llm_stream_chat": false,
+        "provider_error_time_budget": 0
+      },
+      "pricing": {
+        "input_per_million": 1.2,
+        "output_per_million": 8.0,
+        "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-01; maximum published tier)",
+        "currency": "CNY"
+      }
+    },
+    "source_sha256": "7ea3d0a00de15d6ccb515b8099b788374a9df1e2c73afa269caac87f7e52bda6",
+    "controller_versions": {
+      "opencollab": "0.9.6",
+      "openai": "2.36.0",
+      "httpx": "0.28.1",
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "data_sha256": "fec835cc642ffbc3274a026abfe465d0aaceedfe2f7b35d987029f676d7dae6d",
+  "test_sha256": "662c27acc06073c2240b91940b72d48cb3c1ebd4ff89fb22b354e46f8363cbb3",
+  "submission_sha256": "1e363d3034f9f8350c22b5efe890b37dd1869b9c5b60e75c77ff32aee9e7ee91",
+  "split_id": "d105bb7605193b31e2ae6a2dbd94fae3995a9579cf1e683e158ae1a85e8eaf53",
+  "study": "one independent single run and one independent multi run; exploratory only"
+}
