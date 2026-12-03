@@ -1,0 +1,1067 @@
+[
+  {
+    "name": "main-minimal-session-cleanup-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "cleanup"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-session-caller-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-client-caller-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-session-normal-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "main-minimal-client-normal-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "main-loopback-gated-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-session-cleanup-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "cleanup"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-session-caller-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-client-caller-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-session-normal-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "main-minimal-client-normal-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "main-loopback-gated-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-session-cleanup-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "cleanup"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-session-caller-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-client-caller-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-minimal-session-normal-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "main-minimal-client-normal-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "main-loopback-gated-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-loopback-normal",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py",
+      "--normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "main-semantics",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/main-semantics.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/test_c1_semantics.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "main-existing-baseline",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/main-existing-baseline.xml",
+      "tests/agents/test_session_snapshot_model_lifetime.py",
+      "tests/runtime/test_cancelled_provider_usage.py",
+      "tests/interfaces/test_sdk_run_control_cleanup.py"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "main-existing-v2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/main-existing-v2.xml",
+      "-p",
+      "experimental_close_owner",
+      "tests/agents/test_session_snapshot_model_lifetime.py",
+      "tests/runtime/test_cancelled_provider_usage.py",
+      "tests/interfaces/test_sdk_run_control_cleanup.py"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "main-native-v2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/main-native-v2.xml",
+      "-p",
+      "experimental_close_owner",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/test_c1_semantics.py",
+      "-k",
+      "native_close_eventually or transport_originated"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-minimal-session-cleanup-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "cleanup"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-session-caller-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-client-caller-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-session-normal-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-minimal-client-normal-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-loopback-gated-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-session-cleanup-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "cleanup"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-session-caller-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-client-caller-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-session-normal-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-minimal-client-normal-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-loopback-gated-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-session-cleanup-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "cleanup"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-session-caller-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-client-caller-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-minimal-session-normal-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-minimal-client-normal-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-loopback-gated-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-loopback-normal",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py",
+      "--normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-semantics",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/pr281-semantics.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/test_c1_semantics.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-existing-baseline",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/pr281-existing-baseline.xml",
+      "tests/agents/test_session_snapshot_model_lifetime.py",
+      "tests/runtime/test_cancelled_provider_usage.py",
+      "tests/interfaces/test_sdk_run_control_cleanup.py"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-existing-v2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/pr281-existing-v2.xml",
+      "-p",
+      "experimental_close_owner",
+      "tests/agents/test_session_snapshot_model_lifetime.py",
+      "tests/runtime/test_cancelled_provider_usage.py",
+      "tests/interfaces/test_sdk_run_control_cleanup.py"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-native-v2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/pr281-native-v2.xml",
+      "-p",
+      "experimental_close_owner",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/test_c1_semantics.py",
+      "-k",
+      "native_close_eventually or transport_originated"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-minimal-session-cleanup-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "cleanup"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-session-caller-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-client-caller-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-session-normal-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-minimal-client-normal-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-loopback-gated-r1",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-session-cleanup-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "cleanup"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-session-caller-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-client-caller-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-session-normal-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-minimal-client-normal-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-loopback-gated-r2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-session-cleanup-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "cleanup"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-session-caller-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-client-caller-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "caller"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-minimal-session-normal-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "session",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-minimal-client-normal-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/reproduce_close.py",
+      "--entry",
+      "client",
+      "--trigger",
+      "normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-loopback-gated-r3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-loopback-normal",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv[1]); path=sys.argv[2]; sys.argv=sys.argv[2:]; runpy.run_path(path,run_name='__main__')",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/loopback_close.py",
+      "--normal"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-semantics",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/pr281-d156-semantics.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/test_c1_semantics.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "pr281-d156-existing-baseline",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/pr281-d156-existing-baseline.xml",
+      "tests/agents/test_session_snapshot_model_lifetime.py",
+      "tests/runtime/test_cancelled_provider_usage.py",
+      "tests/interfaces/test_sdk_run_control_cleanup.py"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-existing-v2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/pr281-d156-existing-v2.xml",
+      "-p",
+      "experimental_close_owner",
+      "tests/agents/test_session_snapshot_model_lifetime.py",
+      "tests/runtime/test_cancelled_provider_usage.py",
+      "tests/interfaces/test_sdk_run_control_cleanup.py"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "pr281-d156-native-v2",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-c1-review-20261203/pr281-d156b5d0",
+      "--result",
+      "/root/.cache/opencollab-c1-review-20261203/results/pr281-d156-native-v2.xml",
+      "-p",
+      "experimental_close_owner",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-review-20261203/test_c1_semantics.py",
+      "-k",
+      "native_close_eventually or transport_originated"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0
+  }
+]

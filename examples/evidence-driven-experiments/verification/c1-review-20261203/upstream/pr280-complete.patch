@@ -1,0 +1,2080 @@
+diff --git a/docs/test-evidence.md b/docs/test-evidence.md
+index dcb741c6..982af9d0 100644
+--- a/docs/test-evidence.md
++++ b/docs/test-evidence.md
+@@ -65,6 +65,7 @@ changed or uncertain content clears `verified_targets`, marks earlier records
+ `applicability="unknown"`, and appends the attempted path to `post_test_edits`.
+ The result is uncertain when the content comparison is unavailable or when
+ an error or cancellation interrupts an attempted write.
++A write rejected before it could change the workspace keeps prior evidence.
+ A Bash command outside the recognized executable test form also clears current
+ evidence and is retained in `post_test_commands`, including commands that fail
+ or are interrupted. Writes with a confirmed unchanged result and native
+diff --git a/docs/weave.md b/docs/weave.md
+index fbc11cb8..971da08c 100644
+--- a/docs/weave.md
++++ b/docs/weave.md
+@@ -82,6 +82,10 @@ supplied `command` and records `executed_command` when reporting flags were
+ added. Shell combinations outside the supported test parser require an
+ application verifier or an assertion script with `expected_output`.
+ 
++Pytest reads its selected configuration during the check. To include captured
++output from passing tests in the verification report, use a reporting flag in
++the check command or specify `expected_output`.
++
+ ## Run through the public SDK
+ 
+ This script uses the installed package, creates ordinary files, and verifies
+diff --git a/opencollab/adapters/_env_base.py b/opencollab/adapters/_env_base.py
+index cc6c28e8..098a0e86 100644
+--- a/opencollab/adapters/_env_base.py
++++ b/opencollab/adapters/_env_base.py
+@@ -9,6 +9,22 @@ from dataclasses import dataclass, field
+ from opencollab.adapters._safe_file_common import _normalize_newlines, _split_lines
+ 
+ ENV_FILE_WRITE_LIMIT_BYTES = 4 * 1024 * 1024
++_WRITE_REJECTED_ATTR = "_opencollab_write_rejected"
++
++def _mark_write_rejected(error: OSError | ValueError) -> OSError | ValueError:
++    """Mark a native write rejected before it could change the workspace."""
++    setattr(error, _WRITE_REJECTED_ATTR, True)
++    return error
++
++def _is_write_rejected(error: OSError | ValueError) -> bool:
++    return getattr(error, _WRITE_REJECTED_ATTR, False) is True
++
++def _encode_write_payload(content: str) -> bytes:
++    try:
++        return content.encode("utf-8")
++    except UnicodeEncodeError as error:
++        _mark_write_rejected(error)
++        raise
+ 
+ @dataclass(slots=True)
+ class ExecResult:
+diff --git a/opencollab/adapters/_env_docker.py b/opencollab/adapters/_env_docker.py
+index bcd4e463..d60793da 100644
+--- a/opencollab/adapters/_env_docker.py
++++ b/opencollab/adapters/_env_docker.py
+@@ -23,6 +23,8 @@ from opencollab.adapters._env_base import (
+     Environment,
+     ExecResult,
+     TextFileRange,
++    _encode_write_payload,
++    _mark_write_rejected,
+ )
+ from opencollab.adapters._env_process import (
+     PROCESS_OUTPUT_CAPTURE_BYTES,
+@@ -829,8 +831,12 @@ class DockerEnvironment(Environment):
+         await self._bind_attached()
+         if self._container_id is None:
+             raise RuntimeError("Container not started. Call setup() first.")
+-        target = self._validate_container_path(path)
+-        target = await self._resolve_write_target(target, containment_root=containment_root)
++        try:
++            target = self._validate_container_path(path)
++            target = await self._resolve_write_target(target, containment_root=containment_root)
++        except (OSError, ValueError) as error:
++            _mark_write_rejected(error)
++            raise
+         async with self._resolved_file_write_lock(target):
+             yield target
+ 
+@@ -893,11 +899,11 @@ class DockerEnvironment(Environment):
+         observe_change: bool,
+         containment_root: str | None = None,
+     ) -> bool | None:
+-        payload = content.encode("utf-8")
++        payload = _encode_write_payload(content)
+         if len(payload) > ENV_FILE_WRITE_LIMIT_BYTES:
+-            raise OSError(
+-                f"docker file exceeds write limit of {ENV_FILE_WRITE_LIMIT_BYTES} bytes: {path}"
+-            )
++            raise _mark_write_rejected(OSError(
++                f"docker file exceeds write limit of {ENV_FILE_WRITE_LIMIT_BYTES} bytes: {path}",
++            ))
+         async with self._target_file_write_lock(path, containment_root=containment_root) as target:
+             if containment_root == "/tmp":
+                 self._temporary_files.add(path)
+@@ -1086,10 +1092,12 @@ class DockerEnvironment(Environment):
+         )
+         command = (
+             'target=$1; temporary=$2; expected_bytes=$3; expected_digest=$4; '
+-            'cleanup() { rm -f -- "$temporary"; }; trap cleanup EXIT HUP INT TERM; '
++            'parent=$(dirname -- "$target"); creating_parents=0; staged=0; publishing=0; interrupted=0; '
++            'cleanup() { [ "$staged" = 0 ] || rm -f -- "$temporary"; }; '
++            'trap cleanup EXIT; trap \'interrupted=1; cleanup\' HUP INT TERM; '
+             '[ ! -d "$target" ] && '
+-            'mkdir -p -- "$(dirname -- "$target")" && '
+-            '(umask 077; set -C; : > "$temporary") && '
++            '{ [ -d "$parent" ] || { creating_parents=1; mkdir -p -- "$parent"; }; } && '
++            '(umask 077; set -C; : > "$temporary") && staged=1 && '
+             'cat > "$temporary" && '
+             'verified=$temporary && ' + verification + comparison +
+             # Read the mode only from a regular target. Replacing a symlink
+@@ -1098,16 +1106,20 @@ class DockerEnvironment(Environment):
+             'mode=$(stat -c %a -- "$target" 2>/dev/null || stat -f %Lp -- "$target") && '
+             'chmod -- "$mode" "$temporary"; else :; fi; } && '
+             '[ ! -d "$target" ] && '
+-            'mv -f -- "$temporary" "$target" && '
++            'publishing=1 && mv -f -- "$temporary" "$target" && '
+             '[ -f "$target" ] && [ ! -L "$target" ] && '
+             'verified=$target && ' + verification +
+-            'trap - EXIT HUP INT TERM && ' + confirmation
++            'trap - EXIT HUP INT TERM && ' + confirmation + '; status=$?; '
++            'if [ "$status" -ne 0 ] && [ "$creating_parents" = 0 ] && [ "$publishing" = 0 ] && '
++            '[ "$interrupted" = 0 ] && cleanup; then '
++            'trap - EXIT HUP INT TERM; printf "%s\\t%s\\trejected\\n" "$expected_bytes" "$expected_digest"; fi; '
++            'exit "$status"'
+         )
+         wrapped = (
+             f"bash -c {shlex.quote(command)} opencollab-write {shlex.quote(target)} "
+             f"{shlex.quote(temporary)} {len(payload)} {digest}"
+         )
+-        committed = False
++        settled = False
+         try:
+             result = await self._exec(
+                 wrapped,
+@@ -1118,13 +1130,20 @@ class DockerEnvironment(Environment):
+             expected = f"{len(payload)}\t{digest}"
+             receipt = _write_receipt(result.stdout, expected, observe_change=observe_change)
+             if result.returncode != 0 or receipt is None:
+-                raise OSError(f"docker write verification failed for {target}")
+-            committed = True
++                error = OSError(f"docker write verification failed for {target}")
++                if (
++                    result.returncode > 0 and not result.timed_out and not result.stdout_truncated
++                    and result.stdout.rstrip("\n") == f"{expected}\trejected"
++                ):
++                    settled = True
++                    _mark_write_rejected(error)
++                raise error
++            settled = True
+             if not observe_change:
+                 return None
+             return {"equal": False, "different": True}.get(receipt.split("\t")[2])
+         finally:
+-            if not committed:
++            if not settled:
+                 await await_owned_operation(
+                     self._discard_write_temporary(temporary),
+                     propagate_cancellation=False,
+diff --git a/opencollab/adapters/_env_local.py b/opencollab/adapters/_env_local.py
+index c5aa1cee..0313039b 100644
+--- a/opencollab/adapters/_env_local.py
++++ b/opencollab/adapters/_env_local.py
+@@ -15,6 +15,8 @@ from opencollab.adapters._env_base import (
+     Environment,
+     ExecResult,
+     TextFileRange,
++    _encode_write_payload,
++    _mark_write_rejected,
+ )
+ from opencollab.adapters._env_process import (
+     PROCESS_OUTPUT_CAPTURE_BYTES,
+@@ -167,33 +169,33 @@ class LocalEnvironment(Environment):
+         )
+ 
+     async def write_file(self, path: str, content: str) -> None:
+-        self._ensure_active()
+-        payload = content.encode("utf-8")
+-        if len(payload) > LOCAL_FILE_WRITE_LIMIT_BYTES:
+-            raise OSError(f"local file exceeds write limit of {LOCAL_FILE_WRITE_LIMIT_BYTES} bytes: {path}")
+-        await self._run_file_operation(
+-            write_regular_bytes_atomic,
+-            self._root_fd(),
+-            self.workspace,
+-            self._relative_path(path),
+-            payload,
+-            max_bytes=LOCAL_FILE_WRITE_LIMIT_BYTES,
+-        )
++        await self._write_file(path, content, observe_change=False)
+ 
+     async def write_file_with_change(self, path: str, content: str) -> bool | None:
+         """Publish the same atomic write and report a bounded content comparison."""
++        return await self._write_file(path, content, observe_change=True)
++
++    async def _write_file(self, path: str, content: str, *, observe_change: bool) -> bool | None:
+         self._ensure_active()
+-        payload = content.encode("utf-8")
++        payload = _encode_write_payload(content)
+         if len(payload) > LOCAL_FILE_WRITE_LIMIT_BYTES:
+-            raise OSError(f"local file exceeds write limit of {LOCAL_FILE_WRITE_LIMIT_BYTES} bytes: {path}")
++            raise _mark_write_rejected(OSError(
++                f"local file exceeds write limit of {LOCAL_FILE_WRITE_LIMIT_BYTES} bytes: {path}",
++            ))
++        root_fd = self._root_fd()
++        try:
++            relative_path = self._relative_path(path)
++        except (OSError, ValueError) as error:
++            _mark_write_rejected(error)
++            raise
+         return await self._run_file_operation(
+             write_regular_bytes_atomic,
+-            self._root_fd(),
++            root_fd,
+             self.workspace,
+-            self._relative_path(path),
++            relative_path,
+             payload,
+             max_bytes=LOCAL_FILE_WRITE_LIMIT_BYTES,
+-            observe_change=True,
++            observe_change=observe_change,
+         )
+ 
+     async def write_temp_file(
+diff --git a/opencollab/adapters/_env_vm.py b/opencollab/adapters/_env_vm.py
+index 21d46d3b..611ac3f3 100644
+--- a/opencollab/adapters/_env_vm.py
++++ b/opencollab/adapters/_env_vm.py
+@@ -18,7 +18,14 @@ from pathlib import Path
+ from typing import Any
+ 
+ from opencollab import __version__
+-from opencollab.adapters._env_base import ENV_FILE_WRITE_LIMIT_BYTES, Environment, ExecResult, TextFileRange
++from opencollab.adapters._env_base import (
++    ENV_FILE_WRITE_LIMIT_BYTES,
++    Environment,
++    ExecResult,
++    TextFileRange,
++    _encode_write_payload,
++    _mark_write_rejected,
++)
+ from opencollab.adapters._env_process import (
+     ProcessCleanupError,
+     ProcessRegistry,
+@@ -196,7 +203,10 @@ class VMEnvironment(Environment):
+             error = {"ValueError": ValueError, "PermissionError": PermissionError,
+                      "FileNotFoundError": FileNotFoundError, "FileExistsError": FileExistsError,
+                      "UnicodeDecodeError": UnicodeError}.get(status["error"], OSError)
+-            raise error(status["message"])
++            failure = error(status["message"])
++            if status.get("action") == "write" and status.get("write_rejected") is True:
++                _mark_write_rejected(failure)
++            raise failure
+         return status["value"]
+ 
+     async def _operate(self, action: str, args: dict[str, Any], operation_id: str | None = None,
+@@ -294,8 +304,8 @@ class VMEnvironment(Environment):
+         await self.write_file_with_change(path, content)
+ 
+     async def write_file_with_change(self, path: str, content: str) -> bool | None:
+-        if len(content.encode()) > ENV_FILE_WRITE_LIMIT_BYTES:
+-            raise ValueError("VM file exceeds write limit")
++        if len(_encode_write_payload(content)) > ENV_FILE_WRITE_LIMIT_BYTES:
++            raise _mark_write_rejected(ValueError("VM file exceeds write limit"))
+         return await self._operate("write", {"path": path, "content": content})
+ 
+     async def write_temp_file(self, content: str, *, prefix: str, suffix: str = ".tmp") -> str:
+diff --git a/opencollab/adapters/_vm_remote.py b/opencollab/adapters/_vm_remote.py
+index 21f3b2d2..2dcfbd79 100644
+--- a/opencollab/adapters/_vm_remote.py
++++ b/opencollab/adapters/_vm_remote.py
+@@ -23,7 +23,7 @@ from pathlib import Path
+ from typing import Any
+ 
+ from opencollab import __version__
+-from opencollab.adapters._env_base import ENV_FILE_WRITE_LIMIT_BYTES
++from opencollab.adapters._env_base import ENV_FILE_WRITE_LIMIT_BYTES, _is_write_rejected
+ from opencollab.adapters._env_local import LocalEnvironment
+ from opencollab.adapters._env_process import ProcessCleanupError
+ from opencollab.adapters._vm_archive import pack, publish, unpack
+@@ -304,6 +304,8 @@ async def _work(directory: Path) -> None:
+         result = {"status": "cancelled"}
+     except BaseException as exc:
+         result = {"status": "failed", "error": type(exc).__name__, "message": str(exc)}
++        if request["action"] == "write" and isinstance(exc, (OSError, ValueError)) and _is_write_rejected(exc):
++            result["write_rejected"] = True
+     try:
+         await _stop_descendants()
+     except BaseException as cleanup_error:
+diff --git a/opencollab/adapters/safe_anchored_files.py b/opencollab/adapters/safe_anchored_files.py
+index 7c674dfe..fafac2fd 100644
+--- a/opencollab/adapters/safe_anchored_files.py
++++ b/opencollab/adapters/safe_anchored_files.py
+@@ -14,7 +14,7 @@ from collections.abc import Callable, Iterator
+ from contextlib import contextmanager
+ from typing import BinaryIO
+ 
+-from opencollab.adapters._env_base import TextFileRange
++from opencollab.adapters._env_base import TextFileRange, _mark_write_rejected
+ from opencollab.adapters._safe_file_common import (
+     _RANGE_TOTAL_COUNT_LIMIT_BYTES,
+     _READ_CHUNK_BYTES,
+@@ -89,19 +89,31 @@ def open_parent_beneath(
+     create: bool,
+ ) -> tuple[int, str]:
+     """Open a target parent without resolving a component by pathname."""
++    parent_fd, name, _ = _open_parent_beneath(root_fd, root_path, path, create=create)
++    return parent_fd, name
++
++def _open_parent_beneath(
++    root_fd: int,
++    root_path: str | os.PathLike[str],
++    path: str | os.PathLike[str],
++    *,
++    create: bool,
++) -> tuple[int, str, bool]:
+     _require_anchor_path(root_fd, root_path)
+-    parents, name = _relative_components(path)
+-    # A directory followed by .. must exist and keep its parent descriptor open.
+-    existing_only: set[int] = set()
+-    parent_steps = 0
+-    for index in range(len(parents) - 1, -1, -1):
+-        if parents[index] == "..":
+-            parent_steps += 1
+-        elif parent_steps:
+-            existing_only.add(index)
+-            parent_steps -= 1
+-    opened = [os.dup(root_fd)]
++    opened: list[int] = []
++    created_parent = False
+     try:
++        parents, name = _relative_components(path)
++        # A directory followed by .. must exist and keep its parent descriptor open.
++        existing_only: set[int] = set()
++        parent_steps = 0
++        for index in range(len(parents) - 1, -1, -1):
++            if parents[index] == "..":
++                parent_steps += 1
++            elif parent_steps:
++                existing_only.add(index)
++                parent_steps -= 1
++        opened.append(os.dup(root_fd))
+         for index, component in enumerate(parents):
+             if component == "..":
+                 os.close(opened.pop())
+@@ -120,6 +132,8 @@ def open_parent_beneath(
+                     os.mkdir(component, 0o700, dir_fd=current_fd)
+                 except FileExistsError:
+                     pass
++                else:
++                    created_parent = True
+                 next_fd = os.open(
+                     component,
+                     _directory_open_flags(),
+@@ -128,7 +142,11 @@ def open_parent_beneath(
+             if index not in existing_only:
+                 os.close(opened.pop())
+             opened.append(next_fd)
+-        return opened.pop(), name
++        return opened.pop(), name, created_parent
++    except (OSError, ValueError) as error:
++        if create and not created_parent:
++            _mark_write_rejected(error)
++        raise
+     finally:
+         for fd in opened:
+             os.close(fd)
+@@ -340,7 +358,7 @@ def write_regular_file_atomic_at(
+ ) -> bool | None:
+     """Atomically publish one file beneath a pinned directory descriptor."""
+     limit = _require_limit(max_bytes)
+-    parent_fd, name = open_parent_beneath(
++    parent_fd, name, created_parent = _open_parent_beneath(
+         root_fd,
+         root_path,
+         path,
+@@ -348,6 +366,8 @@ def write_regular_file_atomic_at(
+     )
+     temporary = f".oc-{uuid.uuid4().hex}.tmp"
+     fd = -1
++    staged = False
++    publication_attempted = False
+     try:
+         current = _current_regular_at(parent_fd, name, context=context)
+         if create_only and current is not None:
+@@ -359,6 +379,7 @@ def write_regular_file_atomic_at(
+             publish_mode,
+             dir_fd=parent_fd,
+         )
++        staged = True
+         if current is not None:
+             os.fchmod(fd, publish_mode)
+         with os.fdopen(fd, "w+b") as handle:
+@@ -379,6 +400,7 @@ def write_regular_file_atomic_at(
+                     changed = None
+             except OSError:
+                 changed = None
++        publication_attempted = True
+         if create_only:
+             os.link(
+                 temporary,
+@@ -397,16 +419,22 @@ def write_regular_file_atomic_at(
+             )
+         os.fsync(parent_fd)
+         return changed
++    except (OSError, ValueError) as error:
++        # A cleanup failure in finally replaces the rejection with its own error.
++        if not created_parent and not publication_attempted:
++            _mark_write_rejected(error)
++        raise
+     finally:
+         try:
+             if fd >= 0:
+                 os.close(fd)
+         finally:
+             try:
+-                try:
+-                    os.unlink(temporary, dir_fd=parent_fd)
+-                except FileNotFoundError:
+-                    pass
++                if staged:
++                    try:
++                        os.unlink(temporary, dir_fd=parent_fd)
++                    except FileNotFoundError:
++                        pass
+             finally:
+                 os.close(parent_fd)
+ 
+diff --git a/opencollab/adapters/tools/apply_patch.py b/opencollab/adapters/tools/apply_patch.py
+index fc19b4cb..f4f87f65 100644
+--- a/opencollab/adapters/tools/apply_patch.py
++++ b/opencollab/adapters/tools/apply_patch.py
+@@ -12,6 +12,7 @@ from __future__ import annotations
+ 
+ from typing import Any
+ 
++from opencollab.adapters._env_base import _is_write_rejected
+ from opencollab.adapters.tools._paths import checked_path
+ from opencollab.adapters.tools.apply_patch_engine import (
+     _apply_line_replace,
+@@ -151,7 +152,11 @@ class ApplyPatchTool(Tool):
+                     summary += "\nNote: " + ". ".join(notes) + "."
+                 return summary
+ 
+-        except PermissionError as e:
+-            return f"Error: {e}"
+         except UnicodeDecodeError as e:
+             return f"Error: refusing to edit non-UTF-8 file: invalid UTF-8 at byte {e.start}."
++        except (OSError, ValueError) as e:
++            if observations is not None and _is_write_rejected(e):
++                observations.record_write(completed=False, changed=False, path=path)
++            if isinstance(e, PermissionError):
++                return f"Error: {e}"
++            raise
+diff --git a/opencollab/adapters/tools/fs.py b/opencollab/adapters/tools/fs.py
+index 6f6d23ec..0d309823 100644
+--- a/opencollab/adapters/tools/fs.py
++++ b/opencollab/adapters/tools/fs.py
+@@ -7,7 +7,7 @@ import shlex
+ from copy import deepcopy
+ from typing import Any
+ 
+-from opencollab.adapters._env_base import TextFileRange
++from opencollab.adapters._env_base import TextFileRange, _is_write_rejected
+ from opencollab.adapters._safe_file_common import _normalize_newlines, _split_lines
+ from opencollab.adapters.tools._output import require_positive_int, truncate
+ from opencollab.adapters.tools._parameters import integer_parameter
+@@ -265,10 +265,14 @@ class FileWriteTool(Tool):
+                 if mode == "str_replace":
+                     return await self._str_replace(env, path, params, observations=observations)
+                 return f"Error: unknown mode '{mode}'. Use 'create' or 'str_replace'."
+-        except PermissionError as e:
+-            return f"Error: {e}"
+         except UnicodeDecodeError as e:
+             return f"Error: refusing to edit non-UTF-8 file: invalid UTF-8 at byte {e.start}."
++        except (OSError, ValueError) as e:
++            if observations is not None and _is_write_rejected(e):
++                observations.record_write(completed=False, changed=False, path=path)
++            if isinstance(e, PermissionError):
++                return f"Error: {e}"
++            raise
+ 
+     async def _create(
+         self, env: Any, path: str, content: str, *, overwrite: bool = False, observations: Any = None
+diff --git a/opencollab/application/_scheduler_run.py b/opencollab/application/_scheduler_run.py
+index eed6c3ab..847fc3b3 100644
+--- a/opencollab/application/_scheduler_run.py
++++ b/opencollab/application/_scheduler_run.py
+@@ -12,12 +12,12 @@ from opencollab.domain.session import SessionPhase, SessionState
+ 
+ logger = logging.getLogger(__name__)
+ 
+-def _turn_answer(state: SessionState, turn_start: int) -> str:
++def _turn_answer(state: SessionState, turn_start: int, *, completed_answer: str = "") -> str:
+     if state.phase is SessionPhase.STOPPED and state.terminal_reason == _FILTERED_OUTPUT_REASON:
+         reply_start = state.completed_turn_start_message_index
+         if reply_start is None:
+-            return ""
+-        turn_start = max(turn_start, reply_start)
++            return completed_answer
++        return _last_assistant_answer(state.messages, max(turn_start, reply_start)) or completed_answer
+     return _last_assistant_answer(state.messages, turn_start)
+ 
+ class SchedulerRunMixin:
+@@ -61,6 +61,7 @@ class SchedulerRunMixin:
+                 try:
+                     return await self._run_turn_exclusive(aid, user_message)
+                 finally:
++                    self._completed_public_turn_answers.pop(aid, None)
+                     if self._turn_cancel_events.get(aid) is cancel_event:
+                         self._turn_cancel_events.pop(aid, None)
+         except asyncio.CancelledError:
+@@ -158,6 +159,7 @@ class SchedulerRunMixin:
+         if self._shutting_down:
+             self._release_turn_lease(aid)
+             raise RuntimeError("Cannot run scheduler: scheduler is shutting down.")
++        self._completed_public_turn_answers[aid] = ""
+         self._start_agent_task(aid, session)
+ 
+         cancel_event = self._turn_cancel_events.get(aid)
+@@ -211,7 +213,9 @@ class SchedulerRunMixin:
+         # This keeps the public return value free of the worktree diff stored on
+         # the SCB and prevents a precheck-only turn from leaking an old answer.
+         phase = scb.state.phase
+-        partial_answer = _turn_answer(scb.state, turn_start)
++        partial_answer = _turn_answer(
++            scb.state, turn_start, completed_answer=self._completed_public_turn_answers[aid],
++        )
+         if phase in {SessionPhase.ERROR, SessionPhase.STOPPED}:
+             raise SchedulerTurnError(
+                 aid,
+diff --git a/opencollab/application/_session_run_shared.py b/opencollab/application/_session_run_shared.py
+index 3e1d4460..9392b633 100644
+--- a/opencollab/application/_session_run_shared.py
++++ b/opencollab/application/_session_run_shared.py
+@@ -62,7 +62,9 @@ _INCOMPLETE_RESPONSE_REASONS = frozenset({
+ })
+ _FILTERED_OUTPUT_REASON = "provider filtered the output"
+ 
+-def _last_assistant_answer(messages: list[dict[str, Any]], turn_start: int | None) -> str:
++def _last_assistant_answer(
++    messages: list[dict[str, Any]], turn_start: int | None, *, include_tool_call_text: bool = True,
++) -> str:
+     if turn_start is None:
+         return ""
+     for message in reversed(messages[turn_start:]):
+@@ -71,6 +73,7 @@ def _last_assistant_answer(messages: list[dict[str, Any]], turn_start: int | Non
+             message["role"] == "assistant"
+             and content
+             and message.get("_opencollab_placeholder") is not True
++            and (include_tool_call_text or not message.get("tool_calls"))
+         ):
+             return content
+     return ""
+diff --git a/opencollab/application/run_control.py b/opencollab/application/run_control.py
+index c1d11532..295acbaa 100644
+--- a/opencollab/application/run_control.py
++++ b/opencollab/application/run_control.py
+@@ -15,8 +15,8 @@ from typing import Any
+ 
+ logger = logging.getLogger(__name__)
+ 
+-_request_admission_cancel_signals: ContextVar[tuple[asyncio.Event, ...]] = ContextVar(
+-    "request_admission_cancel_signals", default=(),
++_request_admission_cancel_signals: ContextVar[list[asyncio.Event] | None] = ContextVar(
++    "request_admission_cancel_signals", default=None,
+ )
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -82,7 +82,8 @@ class _RunCancelled(Exception):
+     """The current turn's explicit cancellation signal was set."""
+ 
+ def _raise_if_request_admission_cancelled() -> None:
+-    if any(signal.is_set() for signal in _request_admission_cancel_signals.get()):
++    signals = _request_admission_cancel_signals.get()
++    if signals and any(signal.is_set() for signal in signals):
+         raise _RunCancelled
+ 
+ class _RunControlPolicyError(ValueError):
+@@ -101,13 +102,15 @@ class _SessionRunControlMixin:
+ 
+     @contextmanager
+     def _observe_request_admission_cancellation(self) -> Iterator[None]:
+-        signals = tuple(
++        signals = [
+             event for event in (self._run_cancel_event, self.default_cancel_event) if event is not None
+-        )
++        ]
+         token = _request_admission_cancel_signals.set(signals)
+         try:
+             yield
+         finally:
++            # Tasks spawned during completion can keep a copy of this context.
++            signals.clear()
+             _request_admission_cancel_signals.reset(token)
+ 
+     async def _stop_for_run_cancellation(self) -> None:
+@@ -146,6 +149,8 @@ class _SessionRunControlMixin:
+             aid=self.state.aid, used_tokens=self.state.used_tokens, steps=self.state.step_count,
+             data=copy.deepcopy(data),
+         )
++        # Tasks started by host observers own their request admission.
++        token = _request_admission_cancel_signals.set(None)
+         try:
+             result = receiver(event)
+             if inspect.isawaitable(result):
+@@ -156,6 +161,8 @@ class _SessionRunControlMixin:
+         except (Exception, asyncio.CancelledError) as exc:
+             self._run_observation_errors.append(f"{event_type}: {type(exc).__name__}: {exc}")
+             logger.error("run event receiver failed: %s", exc)
++        finally:
++            _request_admission_cancel_signals.reset(token)
+ 
+     def _observe_runtime_event(self, event: Any) -> None:
+         if getattr(event, "type", None) == "error":
+diff --git a/opencollab/application/scheduler.py b/opencollab/application/scheduler.py
+index 48d8a4e7..fbdeaef5 100644
+--- a/opencollab/application/scheduler.py
++++ b/opencollab/application/scheduler.py
+@@ -178,6 +178,8 @@ class Scheduler(
+         # A public run_turn owner must retain its addressed aid through cleanup:
+         # cancelling a child turn must never terminalize the Lead by default.
+         self._active_run_tasks: dict[asyncio.Task[Any], int] = {}
++        # An inbox follow-up can replace the addressed session's terminal state.
++        self._completed_public_turn_answers: dict[int, str] = {}
+         self._lead_session: Any | None = None
+         # child aid -> (parent aid, tool_call_id) for deferred spawns: lets a
+         # child's completion fill the exact pending row that suspended its
+diff --git a/opencollab/application/scheduler_lifecycle.py b/opencollab/application/scheduler_lifecycle.py
+index 1aab3925..bb3590cb 100644
+--- a/opencollab/application/scheduler_lifecycle.py
++++ b/opencollab/application/scheduler_lifecycle.py
+@@ -9,10 +9,12 @@ from __future__ import annotations
+ import asyncio
+ import contextlib
+ import logging
++import re
+ import time
+ from typing import Any
+ 
+-from opencollab.application._session_run_shared import _FILTERED_OUTPUT_REASON
++from opencollab.application._session_run_shared import _FILTERED_OUTPUT_REASON, _last_assistant_answer
++from opencollab.application.ports import ProviderTerminalEventError
+ from opencollab.application.scheduler_types import LaunchSpec
+ from opencollab.domain.identity import role_collision_key, validate_role_identity
+ from opencollab.domain.pending import PendingRowError, RowStatus
+@@ -402,6 +404,8 @@ class LifecycleMixin:
+             return
+ 
+         scb.answer = None
++        scb.provider_error_code = None
++        scb.provider_status_code = None
+         start = self._turn_started_at.setdefault(aid, time.monotonic())
+ 
+         try:
+@@ -451,6 +455,13 @@ class LifecycleMixin:
+             raise
+         except Exception as exc:
+             self._release_leases(aid)
++            if isinstance(exc, ProviderTerminalEventError):
++                code = exc.code
++                if isinstance(code, str) and re.fullmatch(r"[\w.-]{1,128}", code):
++                    scb.provider_error_code = code
++                status_code = getattr(exc, "status_code", None)
++                if type(status_code) is int:
++                    scb.provider_status_code = status_code
+             terminal_reason = scb.state.terminal_reason or f"{type(exc).__name__}: {exc}"
+             scb.state.fail(terminal_reason)
+             reason = f"Error: {terminal_reason}"
+@@ -540,6 +551,13 @@ class LifecycleMixin:
+             self._finalize_cleanup_failure(aid)
+             return
+ 
++        if scb.answer and aid in self._completed_public_turn_answers:
++            answer = _last_assistant_answer(
++                scb.state.messages, scb.state.completed_turn_start_message_index, include_tool_call_text=False,
++            )
++            if answer:
++                self._completed_public_turn_answers[aid] = answer
++
+         # Store the same post-diff artifact that is delivered to the parent so
+         # spawn_with_review gives the reviewer the actual implementation diff.
+         scb.result = result
+diff --git a/opencollab/bootstrap/programmatic.py b/opencollab/bootstrap/programmatic.py
+index bc01068b..60346e4e 100644
+--- a/opencollab/bootstrap/programmatic.py
++++ b/opencollab/bootstrap/programmatic.py
+@@ -725,8 +725,8 @@ def _team_agent_failures(scheduler: Any) -> tuple[dict[str, Any], ...]:
+             {
+                 "label": label,
+                 "exception_type": exception_type,
+-                "status_code": None,
+-                "provider_error_type": None,
++                "status_code": getattr(scb, "provider_status_code", None) if phase == "error" else None,
++                "provider_error_type": getattr(scb, "provider_error_code", None) if phase == "error" else None,
+             }
+         )
+     return tuple(failures)
+diff --git a/opencollab/builtin_workflows/weave/_execution.py b/opencollab/builtin_workflows/weave/_execution.py
+index 06b66039..87d234f7 100644
+--- a/opencollab/builtin_workflows/weave/_execution.py
++++ b/opencollab/builtin_workflows/weave/_execution.py
+@@ -62,19 +62,27 @@ class _CaptureEnvironment(_Proxy):
+         return result
+ 
+ class _CommandProbe(_Proxy):
+-    def __init__(self) -> None:
++    def __init__(self, *, show_passed_output: bool, deadline: float) -> None:
+         super().__init__(evidence_tools("bash", headless=False)[0])
+         self.results: list[Any] = []
++        self.executed_command: str | None = None
++        self._show_passed_output = show_passed_output
++        self._deadline = deadline
+ 
+     async def execute_with_runtime(self, params: dict[str, Any], runtime: Any) -> str:
++        command = self._delegate.with_pass_reporting(params["command"], show_passed_output=self._show_passed_output)
++        remaining = self._deadline - time.monotonic()
++        if remaining <= 0:
++            return "Error: verification time exhausted before command execution."
+         captured = _Proxy(runtime)
+         environment = runtime.environment
+         captured.environment = _CaptureEnvironment(environment, self.results) if environment is not None else None
++        self.executed_command = command
++        params = params | {"command": command}
++        if math.isfinite(remaining):
++            params["timeout"] = remaining
+         return await self._delegate.execute_with_runtime(params, captured)
+ 
+-    def prepare_command(self, command: str, *, expected_output: str | None) -> str:
+-        return self._delegate.with_pass_reporting(command, show_passed_output=expected_output is not None)
+-
+     def requires_test_evidence(self, command: str) -> bool:
+         return any(self._delegate.invokes_pytest(_command_words(shlex.split(segment)))
+                    for segment in _command_segments(command))
+@@ -309,17 +317,13 @@ async def _verify_commands(ctx: Any, commands: Sequence[Any], seconds: float | N
+             row["reason"] = "unverified command or exhausted verification time"
+             checks.append(row)
+             continue
+-        tool = _CommandProbe()
+-        executed_command = tool.prepare_command(command, expected_output=expected)
+-        if executed_command != command:
+-            row["executed_command"] = executed_command
+-        params: dict[str, Any] = {"command": executed_command}
+-        if math.isfinite(remaining):
+-            params["timeout"] = remaining
+-        row["output"] = await ctx.execute_verification(tool, params)
++        tool = _CommandProbe(show_passed_output=expected is not None, deadline=deadline)
++        row["output"] = await ctx.execute_verification(tool, {"command": command})
+         records = list(tool.verification_records)
+         row["test_records"] = records
+         if tool.results:
++            if tool.executed_command != command:
++                row["executed_command"] = tool.executed_command
+             result = tool.results[-1]
+             row["executed"] = True
+             row["exit_code"] = result.returncode
+diff --git a/opencollab/domain/scheduler.py b/opencollab/domain/scheduler.py
+index a66f5621..e9d4d702 100644
+--- a/opencollab/domain/scheduler.py
++++ b/opencollab/domain/scheduler.py
+@@ -95,6 +95,8 @@ class SessionControlBlock:
+     state: SessionState
+     result: str = ""
+     answer: str | None = None
++    provider_error_code: str | None = None
++    provider_status_code: int | None = None
+ 
+ @dataclass
+ class SessionTable:
+diff --git a/tests/interfaces/test_sdk_runtime.py b/tests/interfaces/test_sdk_runtime.py
+index 2b81bbba..261314ee 100644
+--- a/tests/interfaces/test_sdk_runtime.py
++++ b/tests/interfaces/test_sdk_runtime.py
+@@ -14,6 +14,7 @@ from pathlib import Path
+ import pytest
+ 
+ from opencollab import OpenCollab, RunError, workflow
++from opencollab.adapters import _env_local, _env_vm
+ from opencollab.adapters.llm.types import LLMResponse, Usage
+ from opencollab.adapters.tools.bash import BashTool
+ from opencollab.application.workflow import WorkflowBudgetExceeded
+@@ -24,6 +25,7 @@ from opencollab.bootstrap import (
+     programmatic,
+ )
+ from opencollab.bootstrap.programmatic import ProgrammaticLifecycleError, ProgrammaticResult
++from opencollab.environments import VMConnection, VMEnvironment, local_environment
+ from opencollab.sdk import client as sdk_client
+ from tests.support.environment_test_support import local_environment_factory as local_environment_factory
+ 
+@@ -594,6 +596,58 @@ async def test_workflow_execution_failure_is_a_result(tmp_path: Path) -> None:
+     with pytest.raises(RunError, match="bad workflow"):
+         result.raise_for_status()
+ 
++@pytest.mark.parametrize(("backend", "content", "error_type", "message"), [
++    pytest.param("local-directory", "report\n", OSError, "atomic output target is not a regular file: report",
++                 id="local-directory"),
++    pytest.param(
++        "local", "\u754c" * 23, OSError, "local file exceeds write limit of 64 bytes: report", id="local-limit",
++    ),
++    pytest.param("vm", "\u754c" * 23, ValueError, "VM file exceeds write limit", id="vm-limit"),
++])
++async def test_workflow_write_rejection_preserves_public_error(
++    tmp_path, monkeypatch, backend, content, error_type, message,
++):
++    report = tmp_path / "report"
++    if backend == "vm":
++        environment = VMEnvironment(
++            VMConnection("guest", "worker"), str(tmp_path), state_directory="/var/tmp/oc-test",
++            run_id="rejected-workflow-write",
++        )
++        monkeypatch.setattr(_env_vm, "ENV_FILE_WRITE_LIMIT_BYTES", 64)
++
++        async def unexpected_rpc(payload):
++            pytest.fail(f"unexpected VM call {payload['method']}")
++
++        monkeypatch.setattr(environment, "_rpc", unexpected_rpc)
++    else:
++        environment = local_environment(tmp_path)
++        monkeypatch.setattr(_env_local, "LOCAL_FILE_WRITE_LIMIT_BYTES", 64)
++        if backend == "local-directory":
++            report.mkdir()
++
++    async def export_report(_ctx, _inputs):
++        await environment.write_file("report", content)
++
++    artifacts = tmp_path / "failed-workflow"
++    try:
++        result = await OpenCollab(tmp_path, environment=environment).workflow(
++            export_report, artifacts=artifacts, trace=False,
++        )
++    finally:
++        await environment.cleanup()
++    assert result.status == "failed"
++    assert result.reason == message
++    assert type(result.error) is error_type
++    assert result.error.__cause__ is None
++    manifest = json.loads((artifacts / "workflow.json").read_text())
++    assert manifest["status"] == "failed"
++    assert manifest["failure_type"] == error_type.__name__
++    assert manifest["evidence_complete"] is True
++    if backend == "local-directory":
++        assert list(report.iterdir()) == []
++    else:
++        assert not report.exists()
++
+ async def test_workflow_timeout_is_a_stopped_result(tmp_path: Path) -> None:
+     @workflow
+     async def blocked(_ctx, _inputs):
+diff --git a/tests/interfaces/test_sdk_team_filtered_reply.py b/tests/interfaces/test_sdk_team_filtered_reply.py
+index 1f77734b..e38bba04 100644
+--- a/tests/interfaces/test_sdk_team_filtered_reply.py
++++ b/tests/interfaces/test_sdk_team_filtered_reply.py
+@@ -9,6 +9,7 @@ from opencollab.adapters.env import LocalEnvironment
+ from opencollab.bootstrap import load_session
+ from opencollab.domain.agent import Agent
+ from tests.support.provider_sdk_http import completion_http_response, http_response, install_sdk_transport
++from tests.support.responses_provider_test_support import function_item, message_item
+ from tests.support.session_characterization_test_support import FakeLLMClient
+ 
+ _INTERIM = "I will inspect the inventory before reporting a subtotal."
+@@ -167,3 +168,158 @@ async def test_team_lead_returns_only_visible_filtered_text(
+ 
+     assert (result.output, result.status, result.reason, result.tokens) == (output, status, reason, 8)
+     assert len(requests) == 2
++
++
++@pytest.mark.parametrize(("initial_answer", "finish_reason", "content", "output"), [
++    pytest.param(_VISIBLE, "stop", "Updated subtotal.", "Updated subtotal.", id="completed-followup"),
++    pytest.param(_VISIBLE, "content_filter", None, _VISIBLE, id="empty-filter"),
++    pytest.param(_VISIBLE, "content_filter", _REFUSAL, _REFUSAL, id="visible-filter"),
++    pytest.param(None, "content_filter", None, None, id="interim-only"),
++])
++async def test_team_keeps_completed_lead_answer_after_empty_filtered_followup(
++    tmp_path, monkeypatch, initial_answer, finish_reason, content, output,
++):
++    monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", str(tmp_path / "usage.jsonl"))
++    monkeypatch.setenv("OPENCOLLAB_BUDGET_NUDGE_MODE", "off")
++    monkeypatch.setenv("OPENCOLLAB_WRITE_NUDGE_MODE", "off")
++    team = tmp_path / "team.yaml"
++    team.write_text(
++        "entry: lead\nroles:\n"
++        "  lead:\n    model: fixture-lead\n    prompt: Report the inventory.\n    tools: [message_agent]\n"
++        "  worker:\n    model: fixture-worker\n    prompt: Send delivery updates.\n    tools: [message_agent]\n"
++        "topology:\n  lead: [worker]\n  worker: [lead]\n",
++        encoding="utf-8",
++    )
++    notice = "The delivery audit is pending."
++    lead_requests = []
++    worker_requests = []
++
++    def message_call(call_id, to_role, text, interim=None):
++        return {"content": interim, "tool_calls": [{
++            "id": call_id, "type": "function", "function": {"name": "message_agent",
++                "arguments": json.dumps({"to_role": to_role, "summary": "Delivery status", "content": text}),
++            },
++        }]}
++
++    def handler(request):
++        body = json.loads(request.content)
++        model = body["model"]
++        messages = body["messages"]
++        if model == "fixture-worker":
++            worker_requests.append(messages)
++            if len(worker_requests) == 1:
++                return _chat_reply(request, model, 1, "tool_calls", message_call("notify-lead", "lead", notice))
++            assert any("Message queued to aid 0" in row["content"] for row in messages if row["role"] == "tool")
++            return completion_http_response(request, text="Notification sent.")
++        lead_requests.append(messages)
++        if any(notice in row.get("content", "") for row in messages if row["role"] == "user"):
++            return _chat_reply(request, model, len(lead_requests), finish_reason, {"content": content})
++        if len(lead_requests) == 1:
++            return _chat_reply(
++                request, model, 1, "tool_calls",
++                message_call("ask-worker", "worker", "Send a separate delivery update.", interim=_INTERIM),
++            )
++        return _chat_reply(request, model, len(lead_requests), "stop", {"content": initial_answer})
++
++    install_sdk_transport(monkeypatch, "openai", handler)
++    app = OpenCollab(
++        tmp_path, model="fixture-lead", provider="openai", api_key="controlled-test",  # pragma: allowlist secret
++        base_url="https://fixture.invalid/v1",
++        config={"llm_max_retries": 0, "wire_protocol": "chat_completions", "llm_stream_chat": False},
++    )
++    artifacts = tmp_path / "artifacts"
++    result = await app.team(
++        "Report the verified inventory subtotal.", config=team, artifacts=artifacts, trace=True,
++        use_worktrees=False, prebuild_team=True, serialize_turns=True, budget=100_000, timeout=5,
++    )
++    assert len(lead_requests) == (4 if initial_answer is None else 3)
++    assert len(worker_requests) == 2
++    rows = [json.loads(line) for line in (artifacts / "trajectory.jsonl").read_text(encoding="utf-8").splitlines()]
++    lead_completed = next(
++        row["step"] for row in rows if row["type"] == "agent_completed" and row["payload"]["aid"] == 0
++    )
++    worker_sent = next(
++        row["step"] for row in rows if row["type"] == "message_sent" and row["payload"]["from_aid"] == 1
++    )
++    assert lead_completed < worker_sent
++    filtered = finish_reason == "content_filter"
++    assert (result.output, result.status, result.reason) == (
++        output, "stopped" if filtered else "completed", _FILTER_REASON if filtered else None,
++    )
++
++
++@pytest.mark.parametrize(
++    ("code", "exception_type", "status_code"),
++    [
++        ("content_filter", "ResponsesTerminalEventError", None),
++        ("invalid_prompt", "ResponsesTerminalEventError", None),
++        ("rate_limit_exceeded", "ResponsesTransientEventError", 429),
++    ],
++)
++async def test_team_keeps_typed_responses_failure_metadata(tmp_path, monkeypatch, code, exception_type, status_code):
++    monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", str(tmp_path / "usage.jsonl"))
++    team = tmp_path / "team.yaml"
++    team.write_text(
++        "entry: lead\nroles:\n"
++        "  lead:\n    model: gpt-4o\n    prompt: Delegate the inventory review.\n    tools: [spawn_agent]\n"
++        "  reviewer:\n    model: gpt-4o-mini\n    prompt: Review the inventory.\n    tools: []\n"
++        "topology:\n  lead: [reviewer]\n",
++        encoding="utf-8",
++    )
++    requests = []
++
++    def handler(request):
++        body = json.loads(request.content)
++        assert request.url.path.endswith("/responses")
++        requests.append(body)
++        model = body["model"]
++        if len(requests) == 3:
++            assert model == "gpt-4o"
++            assert any(row.get("type") == "function_call_output" for row in body["input"])
++            return completion_http_response(request, text="Recorded the reviewer's outcome.")
++        status = "completed"
++        error = None
++        incomplete = None
++        if len(requests) == 1:
++            assert model == "gpt-4o"
++            items = [function_item("delegate", "spawn_agent", '{"role":"reviewer","task":"Review the subtotal."}')]
++        else:
++            assert len(requests) == 2 and model == "gpt-4o-mini"
++            if code == "content_filter":
++                status = "incomplete"
++                incomplete = {"reason": code}
++                items = [message_item(_VISIBLE)]
++            else:
++                status = "failed"
++                error = {"code": code, "message": "The inventory provider reported an error."}
++                items = []
++        response = {
++            "id": f"inventory-{len(requests)}", "object": "response", "model": model,
++            "status": status, "error": error, "incomplete_details": incomplete, "output": items,
++            "usage": {"input_tokens": 2, "output_tokens": 2, "total_tokens": 4},
++        }
++        events = [{"type": "response.output_item.done", "output_index": index, "item": item}
++                  for index, item in enumerate(items)]
++        events.append({"type": f"response.{status}", "response": response})
++        frames = "".join(f"data: {json.dumps(event)}\n\n" for event in events)
++        return http_response(request, 200, headers={"Content-Type": "text/event-stream"}, text=frames)
++
++    install_sdk_transport(monkeypatch, "openai", handler)
++    app = OpenCollab(
++        tmp_path, model="gpt-4o", provider="openai", api_key="controlled-test",  # pragma: allowlist secret
++        base_url="https://fixture.invalid/v1",
++        config={"llm_max_retries": 0, "wire_protocol": "responses"},
++    )
++    result = await app.team(
++        "Report the inventory subtotal.", config=team, trace=False, use_worktrees=False,
++        budget=100_000, timeout=5,
++    )
++
++    assert len(requests) == 3
++    assert (result.status, result.output, result.tokens) == ("completed", "Recorded the reviewer's outcome.", 12)
++    assert result.agent_failures == ({
++        "label": "reviewer",
++        "exception_type": exception_type,
++        "status_code": status_code,
++        "provider_error_type": code,
++    },)
+diff --git a/tests/runtime/test_authored_workflow_bridge.py b/tests/runtime/test_authored_workflow_bridge.py
+index 26a508ce..319bcc78 100644
+--- a/tests/runtime/test_authored_workflow_bridge.py
++++ b/tests/runtime/test_authored_workflow_bridge.py
+@@ -10,8 +10,9 @@ from types import SimpleNamespace
+ 
+ import pytest
+ 
++from opencollab.adapters import _env_local, _env_vm
+ from opencollab.adapters.candidate_workspace import EnvCandidateWorkspace
+-from opencollab.adapters.env import DockerEnvironment, LocalEnvironment
++from opencollab.adapters.env import DockerEnvironment, LocalEnvironment, VMEnvironment
+ from opencollab.adapters.hooks import ShellHookRunner
+ from opencollab.adapters.llm.client import LLMClient
+ from opencollab.adapters.llm.errors import TransientProviderError
+@@ -21,6 +22,7 @@ from opencollab.adapters.session_environments import SessionEnvironmentPool
+ from opencollab.adapters.tools import base
+ from opencollab.adapters.tools.bash import BashTool
+ from opencollab.adapters.tools.fs import FileWriteTool
++from opencollab.adapters.vm_config import VMConnection
+ from opencollab.application._session_run_shared import _TeamBudgetStop, _TokenBudgetStop
+ from opencollab.application.ports import (
+     ContextTokenEstimatorPort,
+@@ -58,6 +60,58 @@ def test_bridge_restores_usage_on_control_errors(error):
+     assert str(restored) == str(error)
+     assert vars(restored) == {**vars(error), "usage": usage}
+ 
++@pytest.mark.parametrize(("backend", "path", "content", "error_type", "message"), [
++    ("local", "oversized", "x" * 4097, OSError, "local file exceeds write limit of 4096 bytes: oversized"),
++    ("local", "directory", "payload", OSError, "atomic output target is not a regular file: directory"),
++    ("vm", "oversized", "x" * 4097, ValueError, "VM file exceeds write limit"),
++])
++async def test_bridge_write_rejection_restores_native_error(tmp_path, monkeypatch, backend, path, content,
++                                                           error_type, message):
++    monkeypatch.chdir(tmp_path)
++    (tmp_path / "directory").mkdir()
++    mailbox = LocalEnvironment(str(tmp_path))
++    destination = mailbox
++    if backend == "local":
++        monkeypatch.setattr(_env_local, "LOCAL_FILE_WRITE_LIMIT_BYTES", 4096)
++    else:
++        monkeypatch.setattr(_env_vm, "ENV_FILE_WRITE_LIMIT_BYTES", 4096)
++        destination = VMEnvironment(VMConnection("guest", "worker"), str(tmp_path),
++                                    state_directory="/var/tmp/oc-test", run_id="bridge-rejection")
++
++        async def unexpected_rpc(payload):
++            raise AssertionError(f"unexpected VM call {payload['method']}")
++
++        monkeypatch.setattr(destination, "_rpc", unexpected_rpc)
++
++    artifacts = tmp_path / "artifacts"
++    artifacts.mkdir()
++    bridge = AuthoredWorkflowBridge(
++        mailbox, str(artifacts), SessionEnvironmentPool(str(tmp_path), isolation="shared", base_environment=mailbox),
++        {}, ToolRuntime(mailbox, None, None), allow_unisolated_shell=True,
++    )
++    bridge._environments[1] = destination
++    client = BridgeClient(artifacts, bridge.options())
++    proxy = BridgeEnvironment(client, {"handle": 1, "workspace": destination.workspace, "process_isolated": False})
++
++    async def serve():
++        while True:
++            await bridge.poll()
++            await asyncio.sleep(0.005)
++
++    server = asyncio.create_task(serve())
++    try:
++        with pytest.raises(error_type, match=message) as error:
++            await proxy.write_file(path, content)
++        assert type(error.value) is error_type
++        reply = json.loads((artifacts / "bridge" / "1.json").read_text())
++        assert reply == {"error": {"type": error_type.__name__, "message": message}}
++        assert not (tmp_path / "oversized").exists()
++    finally:
++        server.cancel()
++        await asyncio.gather(server, return_exceptions=True)
++        await bridge.aclose()
++        await mailbox.cleanup()
++
+ 
+ @pytest.mark.parametrize("writer_kind", ["bridge", "authored-process", "tool-hook"])
+ async def test_managed_commands_keep_parked_candidate_bytes(tmp_path, monkeypatch, writer_kind):
+diff --git a/tests/runtime/test_observed_file_writes.py b/tests/runtime/test_observed_file_writes.py
+index b4eaf108..8df1ca95 100644
+--- a/tests/runtime/test_observed_file_writes.py
++++ b/tests/runtime/test_observed_file_writes.py
+@@ -1,14 +1,21 @@
+ """Observed writes resolve paths read-only and publish in one payload call."""
+ from __future__ import annotations
+ 
++import errno
+ import os
++import shlex
+ import subprocess
++import sys
++from types import SimpleNamespace
+ 
+ import pytest
+ 
+-from opencollab.adapters import safe_anchored_files
+-from opencollab.adapters._env_base import ExecResult
+-from opencollab.adapters.env import DockerEnvironment, LocalEnvironment
++from opencollab.adapters import _env_local, safe_anchored_files
++from opencollab.adapters._env_base import ENV_FILE_WRITE_LIMIT_BYTES, ExecResult, _is_write_rejected
++from opencollab.adapters.env import DockerEnvironment, LocalEnvironment, VMEnvironment
++from opencollab.adapters.vm_config import VMConnection
++from opencollab.domain.tool_facts import ToolFactsCollector
++from opencollab.tools import evidence_tools
+ 
+ 
+ def _file_state(target):
+@@ -157,6 +164,182 @@ async def test_observed_local_write_keeps_path_and_size_restrictions(tmp_path):
+     finally:
+         await env.cleanup()
+ 
++@pytest.mark.parametrize("create_parent", [False, True])
++async def test_nonregular_target_rejection_accounts_for_parent_creation(tmp_path, monkeypatch, create_parent):
++    parent = tmp_path / "parent"
++    target = parent / "target"
++    if create_parent:
++        mkdir = os.mkdir
++
++        def create_directory_with_target(path, mode=0o777, *, dir_fd=None):
++            mkdir(path, mode, dir_fd=dir_fd)
++            if path == "parent" and dir_fd is not None:
++                mkdir(target)
++
++        monkeypatch.setattr(safe_anchored_files.os, "mkdir", create_directory_with_target)
++    else:
++        target.mkdir(parents=True)
++    env = LocalEnvironment(str(tmp_path))
++    try:
++        with pytest.raises(OSError, match="target is not a regular file") as error:
++            await env.write_file_with_change("parent/target", "payload")
++        assert type(error.value) is OSError
++        assert _is_write_rejected(error.value) is not create_parent
++        assert target.is_dir() and not list(target.iterdir())
++    finally:
++        await env.cleanup()
++
++@pytest.mark.parametrize("operation", ["str_replace", "patch_rejected", "patch_published",
++                                       "str_replace_permission", "patch_permission"])
++async def test_local_rejected_and_late_failed_writes_keep_distinct_evidence(tmp_path, monkeypatch, operation):
++    target = tmp_path / "input.txt"
++    target.write_text("before\n")
++    (tmp_path / "pytest.ini").write_text("[pytest]\n")
++    (tmp_path / "test_input.py").write_text(
++        "from pathlib import Path\ndef test_input():\n    assert Path('input.txt').read_text() == 'before\\n'\n"
++    )
++    monkeypatch.setenv("PYTEST_DISABLE_PLUGIN_AUTOLOAD", "1")
++    monkeypatch.setenv("PYTEST_ADDOPTS", "")
++    monkeypatch.setattr(_env_local, "LOCAL_FILE_WRITE_LIMIT_BYTES", 64)
++    bash, write, patch = evidence_tools("bash", "file_write", "apply_patch", headless=False)
++    environment = LocalEnvironment(str(tmp_path))
++    observations = ToolFactsCollector()
++    runtime = SimpleNamespace(environment=environment, observations=observations, safety_policy=None)
++    test = "test_input.py::test_input"
++    command = f"{shlex.quote(sys.executable)} -m pytest -c pytest.ini -q -rA -p no:cacheprovider {test}"
++    published = operation == "patch_published"
++    permission = operation.endswith("_permission")
++    try:
++        assert "1 passed" in await bash.execute_with_runtime({"command": command}, runtime)
++        assert bash.verified_targets == {test}
++
++        if published:
++            real_fsync = os.fsync
++            directory = tmp_path.stat()
++
++            def fail_directory_fsync(fd):
++                entry = os.fstat(fd)
++                if (entry.st_dev, entry.st_ino) == (directory.st_dev, directory.st_ino):
++                    raise OSError(errno.EIO, "directory sync failed")
++                real_fsync(fd)
++
++            monkeypatch.setattr(safe_anchored_files.os, "fsync", fail_directory_fsync)
++        elif permission:
++            def deny_staging_mode(_fd, _mode):
++                raise PermissionError("staging mode denied")
++
++            monkeypatch.setattr(safe_anchored_files.os, "fchmod", deny_staging_mode)
++        updated = "after" if published or permission else "\u754c" * 23
++        params = {"path": "input.txt", "new_str": updated}
++        if operation.startswith("str_replace"):
++            tool, params = write, params | {"mode": "str_replace", "old_str": "before"}
++        else:
++            tool, params = patch, params | {"mode": "line_replace", "start_line": 1, "end_line": 1}
++
++        if permission:
++            assert await tool.execute_with_runtime(params, runtime) == "Error: staging mode denied"
++            assert not list(tmp_path.glob(".oc-*.tmp"))
++        else:
++            with pytest.raises(OSError, match="directory sync failed" if published else "write limit") as error:
++                await tool.execute_with_runtime(params, runtime)
++            assert type(error.value) is OSError
++            assert error.value.__cause__ is None
++            assert error.value.errno == (errno.EIO if published else None)
++        assert target.read_text() == ("after\n" if published else "before\n")
++        record, = bash.verification_records
++        assert record["applicability"] == ("unknown" if published else "current")
++        assert record["post_test_edits"] == (["input.txt"] if published else [])
++        assert bash.verified_targets == (set() if published else {test})
++        assert observations.close().content_changed is (None if published else False)
++    finally:
++        await environment.cleanup()
++
++@pytest.mark.parametrize("create_parents", [False, True])
++@pytest.mark.parametrize("backend", ["local", "docker"])
++async def test_long_leaf_failure_keeps_evidence_only_with_existing_parent(
++    tmp_path, monkeypatch, backend, create_parents,
++):
++    (tmp_path / "pytest.ini").write_text("[pytest]\n")
++    (tmp_path / "test_input.py").write_text(
++        "from pathlib import Path\ndef test_input():\n    assert not Path('added').exists()\n"
++    )
++    monkeypatch.setenv("PYTEST_DISABLE_PLUGIN_AUTOLOAD", "1")
++    monkeypatch.setenv("PYTEST_ADDOPTS", "")
++    local = LocalEnvironment(str(tmp_path))
++    environment = local
++    if backend == "docker":
++        environment = DockerEnvironment(workspace=local.workspace, container_id="a" * 64)
++        environment._attached_bound = True
++
++        async def run_locally(command, *, input_bytes=None, **_kwargs):
++            return await local.exec_cmd(command, input_bytes=input_bytes)
++
++        async def discard(temporary):
++            assert os.path.commonpath((temporary, local.workspace)) == local.workspace
++            await local.exec_cmd(f"rm -f -- {shlex.quote(temporary)}")
++
++        monkeypatch.setattr(environment, "_exec", run_locally)
++        monkeypatch.setattr(environment, "_discard_write_temporary", discard)
++    target = "test_input.py::test_input"
++    cmd = f"{shlex.quote(sys.executable)} -m pytest -c pytest.ini -q -rA -p no:cacheprovider {target}"
++    bash, write = evidence_tools("bash", "file_write", headless=False)
++    observations = ToolFactsCollector()
++    runtime = SimpleNamespace(environment=environment, observations=observations, safety_policy=None)
++    leaf = "x" * (os.pathconf(tmp_path, "PC_NAME_MAX") + 1)
++    path = f"added/subdir/{leaf}" if create_parents else leaf
++    try:
++        assert "1 passed" in await bash.execute_with_runtime({"command": cmd}, runtime)
++        with pytest.raises(OSError) as error:
++            await write.execute_with_runtime(
++                {"path": path, "mode": "create", "content": "payload", "overwrite": True}, runtime
++            )
++        assert type(error.value) is OSError
++        if backend == "local":
++            assert error.value.errno == errno.ENAMETOOLONG
++        assert _is_write_rejected(error.value) is not create_parents
++        assert (tmp_path / "added/subdir").is_dir() is create_parents
++        assert (await local.exec_cmd(cmd)).returncode == int(create_parents)
++        record, = bash.verification_records
++        assert record["applicability"] == ("unknown" if create_parents else "current")
++        assert record["post_test_edits"] == ([path] if create_parents else [])
++        assert bash.verified_targets == (set() if create_parents else {target})
++        assert observations.close().content_changed is (None if create_parents else False)
++    finally:
++        await local.cleanup()
++
++@pytest.mark.parametrize("phase", ["staging", "cleanup", "publication"])
++async def test_docker_shell_rejection_requires_clean_staging_before_publication(tmp_path, monkeypatch, phase):
++    target = tmp_path / "input.txt"
++    target.write_text("before")
++    tools = tmp_path / "commands"
++    tools.mkdir()
++    failures = {"staging": ("chmod",), "cleanup": ("chmod", "rm"), "publication": ("mv",)}
++    for command in failures[phase]:
++        script = tools / command
++        script.write_text("#!/bin/sh\nexit 1\n")
++        script.chmod(0o755)
++    monkeypatch.setenv("PATH", f"{tools}{os.pathsep}{os.environ['PATH']}")
++    env = DockerEnvironment(workspace=os.path.realpath(tmp_path), container_id="a" * 64)
++    env._attached_bound = True
++    fallback = []
++
++    async def run_locally(command, *, input_bytes=None, **_kwargs):
++        result = subprocess.run(["bash", "-c", command], input=input_bytes, capture_output=True, cwd=tmp_path)
++        return ExecResult(result.returncode, result.stdout.decode(), result.stderr.decode())
++
++    async def discard(temporary):
++        fallback.append(temporary)
++
++    monkeypatch.setattr(env, "_exec", run_locally)
++    monkeypatch.setattr(env, "_discard_write_temporary", discard)
++    with pytest.raises(OSError, match="write verification failed") as error:
++        await env.write_file_with_change("input.txt", "after")
++
++    assert _is_write_rejected(error.value) is (phase == "staging")
++    assert bool(fallback) is (phase != "staging")
++    assert bool(list(tmp_path.glob(".*.opencollab-write-*.tmp"))) is (phase == "cleanup")
++    assert target.read_text() == "before"
++
+ @pytest.mark.parametrize(("before", "content", "changed"), [
+     (None, "", True), (b"", "", False), (b"same", "same", False), (b"old", "new", True),
+     (b"longer", "short", True), (b"\xff\xfe", "text", True),
+@@ -189,6 +372,97 @@ async def test_docker_comparison_uses_one_real_shell_write(monkeypatch, tmp_path
+     assert "opencollab-write " in executions[1][0]
+     assert not list(tmp_path.glob(".*.opencollab-write-*.tmp"))
+ 
++@pytest.mark.parametrize("backend", ["docker", "vm"])
++@pytest.mark.parametrize("operation", ["overwrite", "patch", "remote-error"])
++async def test_remote_write_evidence_for_size_limits_and_publication_errors(tmp_path, monkeypatch, backend, operation):
++    path = tmp_path / "input.txt"
++    source = "VALUE\n" + "x" * (ENV_FILE_WRITE_LIMIT_BYTES - len("VALUE\n"))
++    path.write_text(source)
++    (tmp_path / "test_input.py").write_text(
++        "from pathlib import Path\ndef test_input():\n    assert Path('input.txt').read_text().startswith('VALUE')\n"
++    )
++    (tmp_path / "pytest.ini").write_text("[pytest]\n")
++    writes = []
++
++    def run_shell(command, payload=None):
++        child = subprocess.run(
++            ["bash", "-c", command], input=payload, capture_output=True, check=False, cwd=tmp_path,
++            env={**os.environ, "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "PYTEST_ADDOPTS": ""},
++        )
++        return ExecResult(child.returncode, child.stdout.decode(), child.stderr.decode())
++
++    if backend == "docker":
++        environment = DockerEnvironment(workspace=str(tmp_path), container_id="a" * 64)
++        environment._attached_bound = True
++        error_type = OSError
++
++        async def execute(command, *, input_bytes=None, **_kwargs):
++            result = run_shell(command, input_bytes)
++            if input_bytes is None:
++                return result
++            writes.append(input_bytes)
++            assert result.returncode == 0
++            return ExecResult(1, "", "publication receipt unavailable")
++
++        monkeypatch.setattr(environment, "_exec", execute)
++    else:
++        environment = VMEnvironment(VMConnection("guest", "worker"), str(tmp_path),
++                                    state_directory="/var/tmp/oc-test", run_id="evidence-test")
++        environment._identity = {"workspace": environment.workspace}
++        error_type = ValueError
++
++        async def rpc(payload):
++            if payload["method"] == "cancel":
++                return {"status": "cancelled"}
++            assert payload["method"] == "start"
++            request = payload["request"]
++            action, args = request["action"], request["args"]
++            if action == "lock":
++                return {"status": "running", "lock_acquired": True}
++            if action == "exec":
++                result = run_shell(args["cmd"])
++                value = {"returncode": result.returncode, "stdout": result.stdout, "stderr": result.stderr,
++                         "stdout_bytes": None}
++            elif action == "read":
++                value = path.read_text()
++            else:
++                assert action == "write"
++                writes.append(args["content"])
++                path.write_text(args["content"])
++                return {"status": "failed", "error": "ValueError", "message": "VM file exceeds write limit"}
++            return {"status": "completed", "value": value}
++
++        monkeypatch.setattr(environment, "_rpc", rpc)
++
++    bash, file_write, apply_patch = evidence_tools("bash", "file_write", "apply_patch", headless=False)
++    observations = ToolFactsCollector()
++    runtime = SimpleNamespace(environment=environment, observations=observations, safety_policy=None)
++    command = (f"{shlex.quote(sys.executable)} -m pytest -c pytest.ini -q -rA "
++               "-p no:cacheprovider test_input.py::test_input")
++    assert "1 passed" in await bash.execute_with_runtime({"command": command}, runtime)
++    targets = {"test_input.py::test_input"}
++    assert bash.verified_targets == targets
++    if operation == "patch":
++        tool, params = apply_patch, {"path": "input.txt", "mode": "line_replace", "start_line": 1,
++                                     "end_line": 1, "new_str": "LONGER_VALUE"}
++    else:
++        content = "different\n" if operation == "remote-error" else source + "a"
++        tool, params = file_write, {"path": "input.txt", "mode": "create", "content": content, "overwrite": True}
++
++    published = operation == "remote-error"
++    message = "write verification failed" if published and backend == "docker" else "exceeds write limit"
++    with pytest.raises(error_type, match=message) as error:
++        await tool.execute_with_runtime(params, runtime)
++    assert type(error.value) is error_type
++    assert len(writes) == int(published)
++    assert path.read_text() == ("different\n" if published else source)
++    record, = bash.verification_records
++    assert record["applicability"] == ("unknown" if published else "current")
++    assert record["post_test_edits"] == (["input.txt"] if published else [])
++    assert bash.verified_targets == (set() if published else targets)
++    assert observations.close().content_changed is (None if published else False)
++
++
+ @pytest.mark.parametrize("comparison", [
+     "exit 2",
+     'printf external > "$4.swap"; mv -f "$4.swap" "$4"; exit 0',
+diff --git a/tests/runtime/test_pooled_generation_timeout.py b/tests/runtime/test_pooled_generation_timeout.py
+index 89408eed..3c95e527 100644
+--- a/tests/runtime/test_pooled_generation_timeout.py
++++ b/tests/runtime/test_pooled_generation_timeout.py
+@@ -282,6 +282,150 @@ async def test_cooperative_interrupt_settles_before_the_model_slot_is_released(
+             await session.aclose()
+ 
+ 
++async def test_summary_observer_can_start_an_independent_pooled_request(
++    tmp_path, monkeypatch, local_environment_factory,
++):
++    previous_turn_cancel = asyncio.Event()
++    release_report = asyncio.Event()
++    requests = []
++    report_task = None
++
++    async def serve(request):
++        body = json.loads(request.content)
++        if body["model"] == "gpt-4o-mini":
++            text = "Independent report"
++        elif "create a detailed summary of the conversation" in body["messages"][-1]["content"]:
++            text = "<summary>Earlier context.</summary>"
++        else:
++            text = "Answer"
++        requests.append(text)
++        return completion_http_response(request, text=text)
++
++    install_sdk_transport(monkeypatch, "openai", serve)
++    monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", "")
++    config = dict(
++        api_key="controlled-test", base_url="https://test-model.invalid/v1",  # pragma: allowlist secret
++        max_retries=0, context_window=40_000,
++    )
++    async with (
++        LLMClient(**config, model="gpt-4o") as client,
++        LLMClient(**config, model="gpt-4o-mini", request_pool=str(tmp_path), request_capacity=1) as reporter,
++    ):
++        async def generate_report():
++            await release_report.wait()
++            return await reporter.complete([{"role": "user", "content": "Prepare a separate report."}])
++
++        def observe(event):
++            nonlocal report_task
++            if event.type == "usage" and event.data["purpose"] == "summary":
++                report_task = asyncio.create_task(generate_report())
++
++        session = build_session(
++            agent=Agent(name="answer", system_prompt="system"), llm=client,
++            env=local_environment_factory(str(tmp_path)), run_control=RunControl(on_event=observe),
++        )
++        session.messages = history()
++        try:
++            assert await asyncio.wait_for(session.run_loop(previous_turn_cancel), 2) == "Answer"
++            assert report_task is not None
++            previous_turn_cancel.set()
++            release_report.set()
++            assert (await asyncio.wait_for(report_task, 2)).content == "Independent report"
++            assert requests == ["<summary>Earlier context.</summary>", "Answer", "Independent report"]
++            assert session.used_tokens == 8
++        finally:
++            if report_task is not None:
++                report_task.cancel()
++                await asyncio.gather(report_task, return_exceptions=True)
++            await session.aclose()
++
++
++@pytest.mark.parametrize("source", ["turn", "session"])
++async def test_summary_observer_request_survives_cancellation_during_client_close(
++    tmp_path, monkeypatch, local_environment_factory, source,
++):
++    cancelled = asyncio.Event()
++    closing_summary = asyncio.Event()
++    release_close = asyncio.Event()
++    report_waiting = asyncio.Event()
++    requests = []
++    report_task = operation = None
++    pool = str(tmp_path)
++    summary_model = "gpt-4o"
++    close = LLMClient.close
++
++    async def close_client(client):
++        if client.model == summary_model and not closing_summary.is_set():
++            closing_summary.set()
++            await release_close.wait()
++        await close(client)
++
++    @asynccontextmanager
++    async def observe_slot(directory, capacity):
++        if directory == pool:
++            report_waiting.set()
++        async with request_slot(directory, capacity):
++            yield
++
++    async def serve(request):
++        body = json.loads(request.content)
++        if body["model"] == "gpt-4o-mini":
++            text = "Independent report"
++        elif "create a detailed summary of the conversation" in body["messages"][-1]["content"]:
++            text = "<summary>Earlier context.</summary>"
++        else:
++            text = "Answer"
++        requests.append(text)
++        return completion_http_response(request, text=text)
++
++    install_sdk_transport(monkeypatch, "openai", serve)
++    monkeypatch.setattr(LLMClient, "close", close_client)
++    monkeypatch.setattr(transport, "request_slot", observe_slot)
++    monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", "")
++    config = dict(
++        api_key="controlled-test", base_url="https://test-model.invalid/v1",  # pragma: allowlist secret
++        context_window=40_000,
++    )
++    async with LLMClient(
++        **config, model="gpt-4o-mini", max_retries=0, request_pool=pool, request_capacity=1,
++    ) as reporter:
++        def observe(event):
++            nonlocal report_task
++            if event.type == "usage" and event.data["purpose"] == "summary":
++                report_task = asyncio.create_task(
++                    reporter.complete([{"role": "user", "content": "Prepare a separate report."}])
++                )
++
++        session = build_session(
++            agent=Agent(name="answer", model=summary_model, system_prompt="system", llm_max_retries=0, **config),
++            env=local_environment_factory(str(tmp_path)), run_control=RunControl(on_event=observe),
++            default_cancel_event=cancelled if source == "session" else None,
++        )
++        session.messages = history()
++        try:
++            async with request_slot(pool, 1):
++                operation = asyncio.create_task(session.run_loop(cancelled if source == "turn" else None))
++                await asyncio.wait_for(closing_summary.wait(), 2)
++                await asyncio.wait_for(report_waiting.wait(), 2)
++                assert requests == ["<summary>Earlier context.</summary>"]
++                cancelled.set()
++            assert report_task is not None
++            assert (await asyncio.wait_for(report_task, 2)).content == "Independent report"
++            assert not operation.done()
++            release_close.set()
++            assert await asyncio.wait_for(operation, 2) == ""
++            assert session.state.terminal_reason == "interrupted by user"
++            assert session.used_tokens == 4
++            assert requests == ["<summary>Earlier context.</summary>", "Independent report"]
++        finally:
++            release_close.set()
++            tasks = [task for task in (operation, report_task) if task is not None]
++            for task in tasks:
++                task.cancel()
++            await asyncio.gather(*tasks, return_exceptions=True)
++            await session.aclose()
++
++
+ @pytest.mark.parametrize("summary", [False, True])
+ @pytest.mark.parametrize("proxy", [False, True], ids=["direct-client", "attribute-proxy"])
+ async def test_legacy_pooled_forwarder_keeps_its_wrapped_signature(
+diff --git a/tests/runtime/test_vm_environment.py b/tests/runtime/test_vm_environment.py
+index 1e3781a6..74dc05c8 100644
+--- a/tests/runtime/test_vm_environment.py
++++ b/tests/runtime/test_vm_environment.py
+@@ -5,11 +5,14 @@ import base64
+ import math
+ import sys
+ import threading
++from pathlib import Path
++from types import SimpleNamespace
+ 
+ import pytest
+ 
+ from opencollab import __version__
+-from opencollab.adapters import _env_process, _env_vm
++from opencollab.adapters import _env_process, _env_vm, _vm_remote
++from opencollab.adapters._env_base import _is_write_rejected
+ from opencollab.adapters.env import ExecResult, VMEnvironment, VMOperationError, VMTransportError
+ from opencollab.adapters.vm_config import VMConnection
+ 
+@@ -18,6 +21,58 @@ def _env():
+     return VMEnvironment(VMConnection("guest", "worker"), "/workspace/repo",
+                          state_directory="/var/tmp/oc-state", run_id="test")
+ 
++async def test_vm_guest_nonregular_write_keeps_oserror_receipt(tmp_path, monkeypatch):
++    workspace = tmp_path / "workspace"
++    workspace.mkdir()
++    (workspace / "directory").mkdir()
++    operation = tmp_path / "operation"
++    operation.mkdir()
++    info = workspace.stat()
++    identity = {"workspace": str(workspace), "device": info.st_dev, "inode": info.st_ino, "boot_id": "fixture"}
++    monkeypatch.setattr(_vm_remote, "_identity", lambda path: identity)
++    kernel = SimpleNamespace(prctl=lambda *args: 0)
++    monkeypatch.setattr(_vm_remote, "ctypes", SimpleNamespace(CDLL=lambda *args, **kwargs: kernel))
++    monkeypatch.setattr(_vm_remote.os, "pidfd_open", lambda *args: None, raising=False)
++    monkeypatch.setattr(_vm_remote.signal, "pidfd_send_signal", lambda *args: None, raising=False)
++    monkeypatch.setattr(_vm_remote, "_process", lambda pid: (0, 11, b"S"))
++    read_text = Path.read_text
++
++    def mock_boot_id(path, *args, **kwargs):
++        if str(path) == "/proc/sys/kernel/random/boot_id":
++            return "fixture"
++        return read_text(path, *args, **kwargs)
++
++    async def no_descendants():
++        pass
++
++    monkeypatch.setattr(Path, "read_text", mock_boot_id)
++    monkeypatch.setattr(_vm_remote, "_stop_descendants", no_descendants)
++    _vm_remote._write(operation, "request.json", {
++        "workspace": str(workspace), "identity": identity, "action": "write",
++        "args": {"path": "directory", "content": "payload"},
++    })
++    await _vm_remote._work(operation)
++    receipt = _vm_remote._read(operation, "result.json")
++    message = "atomic output target is not a regular file: directory"
++    assert receipt == {
++        "status": "failed", "error": "OSError", "message": message, "action": "write", "args": {},
++        "write_rejected": True,
++    }
++    with pytest.raises(OSError, match=message) as error:
++        await _env()._wait("operation", receipt)
++    assert type(error.value) is OSError
++    assert _is_write_rejected(error.value)
++
++@pytest.mark.parametrize("error_type", [OSError, ValueError, PermissionError])
++@pytest.mark.parametrize("reported", [False, True])
++async def test_vm_failed_write_preserves_existing_error_and_uses_optional_rejection(error_type, reported):
++    status = {"status": "failed", "error": error_type.__name__, "message": "write failed", "action": "write"}
++    if reported:
++        status["write_rejected"] = True
++    with pytest.raises(error_type, match="write failed") as error:
++        await _env()._wait("operation", status)
++    assert type(error.value) is error_type
++    assert _is_write_rejected(error.value) is reported
+ 
+ @pytest.mark.parametrize("kwargs", [{"host": "-oProxyCommand=evil"}, {"user": "a b"}, {"port": True},
+                                     {"port": 0}, {"connect_timeout": math.inf}, {"python": "a\nb"}])
+diff --git a/tests/tools/test_safe_anchored_files.py b/tests/tools/test_safe_anchored_files.py
+index 508ae4c0..f55d244b 100644
+--- a/tests/tools/test_safe_anchored_files.py
++++ b/tests/tools/test_safe_anchored_files.py
+@@ -5,6 +5,7 @@ import stat
+ 
+ import pytest
+ 
++from opencollab.adapters._env_base import _is_write_rejected
+ from opencollab.adapters.safe_anchored_files import (
+     create_regular_bytes_atomic_at,
+     open_directory_anchor,
+@@ -71,6 +72,36 @@ def test_atomic_write_failure_retains_target_and_removes_temporary(anchored_root
+     assert list(root.iterdir()) == ([target] if existing else [])
+ 
+ 
++@pytest.mark.parametrize("phase", ["staging", "cleanup", "publication"])
++def test_failed_atomic_write_marks_only_clean_prepublication_error(anchored_root, monkeypatch, phase):
++    root_fd, root = anchored_root
++    target = root / "target"
++    target.write_bytes(b"before")
++
++    def write(handle):
++        handle.write(b"after")
++        if phase != "publication":
++            raise OSError("staging")
++
++    def fail_cleanup(_name, **_kwargs):
++        raise OSError("cleanup")
++
++    def fail_publication(_source, _target, **_kwargs):
++        raise OSError("publication")
++
++    with monkeypatch.context() as scoped:
++        if phase == "cleanup":
++            scoped.setattr(os, "unlink", fail_cleanup)
++        elif phase == "publication":
++            scoped.setattr(os, "rename", fail_publication)
++        with pytest.raises(OSError, match=phase) as error:
++            write_regular_file_atomic_at(root_fd, root, target.name, write, max_bytes=32)
++
++    assert _is_write_rejected(error.value) is (phase == "staging")
++    assert bool(list(root.glob(".oc-*.tmp"))) is (phase == "cleanup")
++    assert target.read_bytes() == b"before"
++
++
+ @pytest.mark.parametrize("name_length", [16, 224])
+ @pytest.mark.parametrize("linked_component", ["target", "parent"])
+ def test_atomic_write_rejects_symlink_components(anchored_root, tmp_path, name_length, linked_component):
+diff --git a/tests/workflows/test_duo_candidate_applicability.py b/tests/workflows/test_duo_candidate_applicability.py
+index 0f3dd4a1..75b87245 100644
+--- a/tests/workflows/test_duo_candidate_applicability.py
++++ b/tests/workflows/test_duo_candidate_applicability.py
+@@ -11,6 +11,7 @@ import sys
+ import pytest
+ 
+ from opencollab import OpenCollab
++from opencollab.adapters._env_base import ENV_FILE_WRITE_LIMIT_BYTES
+ from opencollab.adapters.llm.types import LLMResponse, Usage
+ from opencollab.bootstrap import _workflow_runtime_session as workflow_session
+ 
+@@ -18,13 +19,19 @@ from opencollab.bootstrap import _workflow_runtime_session as workflow_session
+ def _git(path, *args):
+     return subprocess.run(["git", "-C", str(path), *args], check=True, capture_output=True, text=True).stdout
+ 
+-def _repository(path):
++def _repository(path, case):
+     path.mkdir()
+     (path / "module.py").write_text("VALUE = 0\n")
+     (path / "test_public.py").write_text(
+         "from module import VALUE\n\ndef test_expected_value():\n    assert VALUE == 2\n"
+     )
+     (path / ".gitignore").write_text("__pycache__/\n.tmp-tests/\n.pytest_cache/\n")
++    if case == "directory-rejection":
++        (path / "docs").mkdir()
++        (path / "docs" / "guide.md").write_text("Guide\n")
++    if case in {"oversized-write", "oversized-patch"}:
++        header = "START\n"
++        (path / "large.txt").write_text(header + "x" * (ENV_FILE_WRITE_LIMIT_BYTES - len(header)))
+     _git(path, "init", "-q")
+     _git(path, "config", "user.name", "Test")
+     _git(path, "config", "user.email", "test@example.invalid")
+@@ -61,7 +68,8 @@ def _actions(case, command):
+         b.append(run)
+     if case == "b-equivalent-retested":
+         b.append(("bash", {"command": command + " -vv"}))
+-    if case in {"fresh", "notes", "failed-edit", "noop-edit", "unchanged-write"}:
++    if case in {"fresh", "notes", "failed-edit", "noop-edit", "unchanged-write",
++                "directory-rejection", "oversized-write", "oversized-patch"}:
+         b = [_replace(0, 1), run]
+     if case == "notes":
+         a.append(("file_write", {"path": "notes.md", "mode": "create", "content": "Task notes\n"}))
+@@ -72,6 +80,14 @@ def _actions(case, command):
+     if case == "unchanged-write":
+         a.append(("file_write", {"path": "module.py", "mode": "create", "content": "VALUE = 2\n",
+                                  "overwrite": True}))
++    if case == "directory-rejection":
++        a.append(("file_write", {"path": "docs", "mode": "create", "content": "Guide\n", "overwrite": True}))
++    if case == "oversized-write":
++        a.append(("file_write", {"path": "large.txt", "mode": "str_replace", "old_str": "START",
++                                 "new_str": "longer header"}))
++    if case == "oversized-patch":
++        a.append(("apply_patch", {"path": "large.txt", "mode": "line_replace", "start_line": 1,
++                                  "end_line": 1, "new_str": "longer header"}))
+     if case in {"shell-stale", "shell-retested", "shell-read"}:
+         b = [_replace(0, 1), run]
+         command_after_test = "cat module.py" if case == "shell-read" else "printf 'VALUE = 3\\n' > module.py"
+@@ -120,6 +136,9 @@ class _ScriptedModel:
+     ("failed-edit", "A", True),
+     ("noop-edit", "A", True),
+     ("unchanged-write", "A", True),
++    ("directory-rejection", "A", True),
++    ("oversized-write", "A", True),
++    ("oversized-patch", "A", True),
+     ("shell-stale", "B", False),
+     ("shell-retested", "A", True),
+     ("shell-read", "A", False),
+@@ -128,7 +147,7 @@ async def test_duo_compares_execution_applicable_to_final_candidate(tmp_path, mo
+     monkeypatch.delenv("OPENCOLLAB_WORKFLOWS_DIR", raising=False)
+     monkeypatch.delenv("OPENCOLLAB_UNBOUNDED_LIMITS", raising=False)
+     repo = tmp_path / "repo"
+-    _repository(repo)
++    _repository(repo, case)
+     command = (f"PYTHONDONTWRITEBYTECODE=1 {shlex.quote(sys.executable)} -m pytest -q -rA "
+                "-p no:cacheprovider --basetemp=.tmp-tests test_public.py")
+     actions = _actions(case, command)
+@@ -158,6 +177,12 @@ async def test_duo_compares_execution_applicable_to_final_candidate(tmp_path, mo
+     b = output["candidates"]["B"]["public_test_records"]
+     assert (a[0]["exit_code"], a[0]["verified"]) == (0, True)
+     assert (b[0]["exit_code"], b[0]["verified"]) == (1, False)
++    if case in {"directory-rejection", "oversized-write", "oversized-patch"}:
++        expected_error = "target is not a regular file" if case == "directory-rejection" else "exceeds write limit"
++        a_tool_results = sessions[0][1].calls[-1]
++        assert any(message["role"] == "tool" and expected_error in message["content"] for message in a_tool_results)
++        assert a[0]["applicability"] == "current"
++        assert a[0]["post_test_edits"] == []
+     if case in {"shell-stale", "shell-retested", "shell-read"}:
+         assert a[0]["applicability"] == "unknown"
+         assert a[0]["post_test_edits"] == []
+diff --git a/tests/workflows/test_scheduler_restored_turn_cancellation.py b/tests/workflows/test_scheduler_restored_turn_cancellation.py
+index 643686cb..3bfada30 100644
+--- a/tests/workflows/test_scheduler_restored_turn_cancellation.py
++++ b/tests/workflows/test_scheduler_restored_turn_cancellation.py
+@@ -184,6 +184,34 @@ async def test_failed_restored_turn_keeps_error_visible_and_accepts_new_request(
+         await team.cleanup()
+         await close_original(original, old_factory, old_model, old_active)
+ 
++async def test_empty_filtered_turn_excludes_recovered_and_previous_public_answers(tmp_path):
++    path, original, old_factory, old_model, old_active = await saved_recovery(tmp_path, "queued")
++    team, _factory = make_scheduler(tmp_path, name="resumed")
++    model = FakeLLMClient([
++        llm_response(content="recovered answer"),
++        llm_response(finish_reason="content_filter"),
++        llm_response(content="completed answer"),
++        llm_response(finish_reason="content_filter"),
++    ])
++    restored = load_session(
++        str(path), agent=Agent(name="lead", system_prompt="Finish the task."), llm=model,
++        env=LocalEnvironment(str(tmp_path)),
++    )
++    team.register_lead(restored)
++    try:
++        with pytest.raises(SchedulerTurnError, match="provider filtered the output") as first:
++            await team.run("new request")
++        assert first.value.partial_answer is None
++        assert all(message.get("content") != "new request" for message in model.calls[0]["messages"])
++        assert await team.run("second request") == "completed answer"
++        with pytest.raises(SchedulerTurnError, match="provider filtered the output") as second:
++            await team.run("third request")
++        assert second.value.partial_answer is None
++        assert len(model.calls) == 4
++    finally:
++        await team.cleanup()
++        await close_original(original, old_factory, old_model, old_active)
++
+ @pytest.mark.parametrize(
+     ("replies", "expected_answer"),
+     [
+diff --git a/tests/workflows/test_weave_command_checks.py b/tests/workflows/test_weave_command_checks.py
+index a8e4a274..8217879a 100644
+--- a/tests/workflows/test_weave_command_checks.py
++++ b/tests/workflows/test_weave_command_checks.py
+@@ -2,24 +2,30 @@
+ 
+ from __future__ import annotations
+ 
++import asyncio
+ import shlex
+ import shutil
+ import sys
++import time
+ 
+ import pytest
+ 
+ from opencollab import OpenCollab
++from opencollab.adapters import _env_local
++from opencollab.adapters.env import LocalEnvironment
++from opencollab.application.workflow import WorkflowContext
+ from opencollab.builtin_workflows import WeaveAdapter
+ from opencollab.builtin_workflows.weave._execution import _static_printer_supplies, _verification_mode
+ from tests.workflows.test_weave_execution import FileModel
+ 
+ 
+-async def _check(workspace, command, seconds=10):
++async def _check(workspace, command, seconds=10, workflow_timeout=20):
+     async def flow(ctx, _args):
+-        check = await WeaveAdapter(check_commands=[command]).verify(ctx, None, seconds)
++        commands = command if isinstance(command, list) else [command]
++        check = await WeaveAdapter(check_commands=commands).verify(ctx, None, seconds)
+         return {"ok": check.ok, "executed": check.executed, "report": check.report}
+ 
+-    result = await OpenCollab(workspace, model="offline").workflow(flow, trace=False, timeout=20)
++    result = await OpenCollab(workspace, model="offline").workflow(flow, trace=False, timeout=workflow_timeout)
+     assert result.ok, result.reason
+     return result.output
+ 
+@@ -508,6 +514,83 @@ async def test_timed_out_behavior_probe_retains_execution_without_passing(tmp_pa
+     assert output["report"]["checks"][0]["exit_code"] != 0
+ 
+ 
++@pytest.mark.parametrize("with_followup", [False, True], ids=["single", "serial"])
++async def test_pytest_checks_complete_without_config_preflight(tmp_path, monkeypatch, with_followup):
++    (tmp_path / "selected.ini").write_text("[pytest]\naddopts = -rP\n", encoding="utf-8")
++    (tmp_path / "test_result.py").write_text(
++        "from pathlib import Path\n"
++        "def test_result():\n"
++        "    Path('test-executed').write_text('yes')\n"
++        "    print('Captured inventory total')\n",
++        encoding="utf-8",
++    )
++    command = (f"PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 {shlex.quote(sys.executable)} -m pytest "
++               "-c selected.ini -q -p no:cacheprovider test_result.py")
++    commands = [command]
++    if with_followup:
++        (tmp_path / "followup.ini").write_text("[pytest]\naddopts = -rP\n", encoding="utf-8")
++        (tmp_path / "test_followup.py").write_text(
++            "from pathlib import Path\n"
++            "def test_followup():\n"
++            "    Path('followup-executed').write_text('yes')\n"
++            "    print('Follow-up inventory total')\n",
++            encoding="utf-8",
++        )
++        commands.append(command.replace("selected.ini", "followup.ini").replace("test_result.py", "test_followup.py")
++                        + " -rP")
++    config_reads = []
++    read = _env_local.read_regular_bytes
++    exec_cmd = LocalEnvironment.exec_cmd
++    executed = []
++
++    def slow_config(root_fd, workspace, path, *args, **kwargs):
++        if str(path) == "selected.ini":
++            config_reads.append(path)
++            time.sleep(4.5)
++        return read(root_fd, workspace, path, *args, **kwargs)
++
++    async def record_execution(environment, cmd, timeout=120.0, **kwargs):
++        if cmd.startswith(command):
++            executed.append((cmd, timeout))
++        return await exec_cmd(environment, cmd, timeout=timeout, **kwargs)
++
++    monkeypatch.setattr(_env_local, "read_regular_bytes", slow_config)
++    monkeypatch.setattr(LocalEnvironment, "exec_cmd", record_execution)
++    output = await _check(tmp_path, commands, seconds=3, workflow_timeout=4)
++    row = output["report"]["checks"][0]
++    (actual_command, actual_timeout), = executed
++    assert 0 < actual_timeout <= 3
++    assert row["command"] == command
++    assert row["executed_command"] == actual_command == command + " -rap"
++    assert row["test_records"][0]["command"] == actual_command
++    assert output["executed"] and output["ok"]
++    assert (tmp_path / "test-executed").read_text() == "yes"
++    assert "Captured inventory total" not in row["output"]
++    assert config_reads == []
++    if with_followup:
++        assert (tmp_path / "followup-executed").read_text() == "yes"
++        assert "Follow-up inventory total" in output["report"]["checks"][1]["output"]
++
++
++async def test_expired_verification_deadline_does_not_start_pytest(tmp_path, monkeypatch):
++    (tmp_path / "test_result.py").write_text("def test_result():\n    assert True\n", encoding="utf-8")
++    command = (f"PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 {shlex.quote(sys.executable)} -m pytest "
++               "-q -p no:cacheprovider test_result.py")
++    execute_verification = WorkflowContext.execute_verification
++
++    async def delay_verification(context, tool, params):
++        await asyncio.sleep(0.15)
++        return await execute_verification(context, tool, params)
++
++    monkeypatch.setattr(WorkflowContext, "execute_verification", delay_verification)
++    output = await _check(tmp_path, command, seconds=0.1)
++    row, = output["report"]["checks"]
++    assert not output["executed"] and not output["ok"]
++    assert row["command"] == command
++    assert "executed_command" not in row
++    assert "verification time exhausted" in row["output"]
++
++
+ async def test_truncated_pytest_output_retains_failed_evidence(tmp_path, monkeypatch):
+     from opencollab.adapters import _env_local
+ 
+diff --git a/tests/workflows/test_weave_execution.py b/tests/workflows/test_weave_execution.py
+index c696d9ca..e0080558 100644
+--- a/tests/workflows/test_weave_execution.py
++++ b/tests/workflows/test_weave_execution.py
+@@ -162,6 +162,128 @@ async def test_native_tests_and_expected_output_jointly_verify_delivery(tmp_path
+     assert row["ok"] is (passed and row["matched"])
+     assert result.output["delivery_ok"] is row["ok"]
+ 
++@pytest.mark.parametrize(
++    ("filename", "config", "prefix", "options", "show_passed_output"),
++    [
++        pytest.param("pytest.ini", "[pytest]\n", "", "", False, id="default"),
++        pytest.param("selected.ini", "[pytest]\naddopts = -rA\n", "", "-c selected.ini", False, id="ini"),
++        pytest.param("selected.ini", "[pytest]\naddopts = -rA\n", "", "-c selected.ini -rP", True, id="ini-explicit"),
++        pytest.param(
++            "selected.ini", "[pytest] # options [shared]\naddopts = -rP\n", "", "-c selected.ini", False,
++            id="ini-section-comment",
++        ),
++        pytest.param(
++            "setup.cfg", "[tool:pytest]\naddopts = -rP\n", "", "--config-file=setup.cfg", False, id="cfg",
++        ),
++        pytest.param(
++            "pyproject.toml", '[tool.pytest.ini_options]\naddopts = "-rA"\n', "", "-c pyproject.toml",
++            False, id="toml",
++        ),
++        pytest.param(
++            "pytest.toml", '[pytest]\naddopts = ["-rP"]\n', "", "-c pytest.toml",
++            False, id="toml-array",
++            marks=pytest.mark.skipif(int(pytest.__version__.split(".")[0]) < 9, reason="native pytest TOML"),
++        ),
++        pytest.param("pytest.ini", "[pytest]\n", "PYTEST_ADDOPTS='-q -rA' ", "", False, id="environment-report"),
++        pytest.param("pytest.ini", "[pytest]\n", "env PYTEST_ADDOPTS='-qrP' ", "", False, id="env-wrapper-report"),
++        pytest.param("pytest.ini", "[pytest]\n", "PYTEST_ADDOPTS=-q ", "", False, id="environment-quiet"),
++        pytest.param(
++            "pytest.ini", "[pytest]\n", "PYTEST_ADDOPTS='-o addopts=-rP' ", "", False, id="environment-override",
++        ),
++        pytest.param(
++            "selected.ini", "[pytest]\naddopts = -rA\n", "", "-c selected.ini -o addopts=-rs",
++            True, id="override-config-report",
++        ),
++        pytest.param(
++            "selected.ini", "[pytest]\naddopts = -rA\n", "PYTEST_ADDOPTS='-c selected.ini' ", "-rs",
++            True, id="command-overrides-environment-config-report",
++        ),
++        pytest.param(
++            "pytest.ini", "[pytest]\n", "", '-r "$report_flags"', True, id="report-shell-variable",
++        ),
++        pytest.param(
++            "pytest.ini", "[pytest]\n", "", '-o "addopts=$report_options"',
++            True, id="override-shell-variable",
++        ),
++    ],
++)
++async def test_native_pytest_reporting_uses_explicit_command_options(
++    tmp_path, monkeypatch, filename, config, prefix, options, show_passed_output,
++):
++    monkeypatch.setenv("report_flags", "P")
++    monkeypatch.setenv("report_options", "-rP")
++    (tmp_path / filename).write_text(config, encoding="utf-8")
++    (tmp_path / "test_result.py").write_text(
++        "from pathlib import Path\n"
++        "def test_result():\n"
++        "    assert Path('result.txt').read_text() == 'correct\\n'\n"
++        "    print('Calculated inventory total is 42')\n",
++        encoding="utf-8",
++    )
++    command = (
++        f"{prefix}PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 {shlex.quote(sys.executable)} "
++        f"-B -m pytest -p no:cacheprovider {options} test_result.py"
++    )
++    result = await _client(tmp_path).workflow(
++        "weave", {
++            "groups": [{"id": "file", "prompt": "write-stage writes result.txt"}],
++            "check_commands": [command],
++            "config": {"max_steps": 4, "max_repair_rounds": 0},
++        }, llm=FileModel(initial="correct\n"), budget=20_000, limit_mode="explicit", trace=False,
++    )
++    assert result.ok and result.output["delivery_ok"]
++    row, = result.output["verification"]["report"]["checks"]
++    assert row["executed"] and row["exit_code"] == 0
++    assert "PASSED test_result.py::test_result" in row["output"]
++    assert ("Calculated inventory total is 42" in row["output"]) is show_passed_output
++
++@pytest.mark.parametrize(("prefix", "options", "config_options"), [
++    ("", "-c selected.ini", ""),
++    ("", "--config-file=selected.ini", ""),
++    ("PYTEST_ADDOPTS='-c selected.ini' ", "", ""),
++    ("PYTEST_ADDOPTS='-o cache_dir=.local-cache' ", "", ""),
++    ("PYTEST_ADDOPTS=-rs ", "", ""),
++    ("", "-c selected.ini", "addopts = -rP\n"),
++    ("PYTEST_ADDOPTS=-rP ", "", ""),
++    ("PYTEST_ADDOPTS=-rN ", "-c selected.ini", "addopts = -rP\n"),
++])
++async def test_native_pytest_concise_options_verify_nested_suite(tmp_path, prefix, options, config_options):
++    (tmp_path / "selected.ini").write_text("[pytest]\n" + config_options, encoding="utf-8")
++    (tmp_path / "child_suite.py").write_text(
++        "from pathlib import Path\n"
++        "def test_child():\n"
++        "    assert Path('result.txt').read_text() == 'correct\\n'\n"
++        "    Path('child-ran.txt').write_text('yes')\n",
++        encoding="utf-8",
++    )
++    child_args = ["-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "child_suite.py"]
++    (tmp_path / "test_harness.py").write_text(
++        "import os\n"
++        "import subprocess\n"
++        "import sys\n"
++        "def test_harness():\n"
++        "    env = {**os.environ, 'PYTEST_ADDOPTS': ''}\n"
++        f"    subprocess.run([sys.executable, *{child_args!r}], check=True, env=env)\n",
++        encoding="utf-8",
++    )
++    command = (
++        f"{prefix}PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 {shlex.quote(sys.executable)} "
++        f"-B -m pytest -p no:cacheprovider {options} test_harness.py"
++    )
++    result = await _client(tmp_path).workflow(
++        "weave", {
++            "groups": [{"id": "file", "prompt": "write-stage writes result.txt"}],
++            "check_commands": [command],
++            "config": {"max_steps": 4, "max_repair_rounds": 0},
++        }, llm=FileModel(initial="correct\n"), budget=20_000, limit_mode="explicit", trace=False,
++    )
++    assert result.ok and result.output["delivery_ok"]
++    assert (tmp_path / "child-ran.txt").read_text(encoding="utf-8") == "yes"
++    row, = result.output["verification"]["report"]["checks"]
++    assert row["exit_code"] == 0
++    assert row["executed_command"].endswith(" -rap")
++    assert "Captured stdout call" not in row["output"]
++
+ @pytest.mark.parametrize(("outer_color", "child_color", "child_passed", "outer_passed", "capture", "quiet_child"), [
+     ("no", "no", True, True, "", False),
+     ("no", "yes", True, True, "", False),

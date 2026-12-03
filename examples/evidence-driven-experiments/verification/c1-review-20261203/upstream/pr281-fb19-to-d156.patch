@@ -1,0 +1,420 @@
+diff --git a/opencollab/bootstrap/_workflow_runtime_manifest.py b/opencollab/bootstrap/_workflow_runtime_manifest.py
+index d754c0d3..150e02c2 100644
+--- a/opencollab/bootstrap/_workflow_runtime_manifest.py
++++ b/opencollab/bootstrap/_workflow_runtime_manifest.py
+@@ -112,6 +112,28 @@ def _save_workflow_manifest(path: str | os.PathLike[str], manifest: dict[str, An
+     finally:
+         _checkpoint_publication.reset(token)
+ 
++def _settle_workflow_manifest(
++    path: Path,
++    manifest: dict[str, Any],
++    *,
++    cleanup_succeeded: bool,
++    cleanup_failure_type: str | None,
++    cleanup_status: Literal["failed", "stopped"] | None = None,
++) -> None:
++    if not isinstance(manifest, dict):
++        raise OSError("workflow manifest is not a JSON object")
++    current_status = manifest.get("status")
++    if not cleanup_succeeded and cleanup_status is None and current_status not in {"failed", "stopped"}:
++        cleanup_status = "failed"
++    if cleanup_status is not None and cleanup_status != current_status:
++        manifest.update(
++            status=cleanup_status,
++            reason="cancelled" if cleanup_status == "stopped" else "environment_cleanup_failed",
++            failure_type=cleanup_failure_type,
++        )
++    manifest["evidence_complete"] = cleanup_succeeded
++    _save_workflow_manifest(path, manifest)
++
+ def _write_workflow_manifest(
+     save_dir: str,
+     *,
+diff --git a/opencollab/bootstrap/authored_workflow_runner.py b/opencollab/bootstrap/authored_workflow_runner.py
+index c189eb8c..b2b36a5c 100644
+--- a/opencollab/bootstrap/authored_workflow_runner.py
++++ b/opencollab/bootstrap/authored_workflow_runner.py
+@@ -18,13 +18,16 @@ from types import CodeType
+ from typing import Any
+ 
+ from opencollab.adapters.env import LocalEnvironment
++from opencollab.adapters.safe_files import read_regular_text
++from opencollab.adapters.storage import MAX_SESSION_SNAPSHOT_BYTES
+ from opencollab.application.async_timeout import await_owned_operation
+ from opencollab.application.run_control import RunControl, RunEvent
+ from opencollab.application.structured_output import StructuredOutputTool
+ from opencollab.application.submit_findings import SubmitFindingsTool
+ from opencollab.bootstrap._workflow_runtime_discovery import _workflow_package_spec
++from opencollab.bootstrap._workflow_runtime_manifest import _settle_workflow_manifest
+ from opencollab.bootstrap.authored_workflow_bridge import _CLEANUP_STARTED, BridgeClient, BridgeLLM
+-from opencollab.bootstrap.session_factory import build_session
++from opencollab.bootstrap.session_factory import WORKFLOW_MANIFEST_FILENAME, build_session
+ from opencollab.bootstrap.workflow_runtime import WorkflowRuntimeResult, run_workflow
+ 
+ 
+@@ -135,9 +138,13 @@ async def _run(request: dict[str, Any]) -> dict[str, Any]:
+         return session
+ 
+     cancelled_notes: tuple[str, ...] = ()
++    runtime_result: WorkflowRuntimeResult | None = None
++    workflow_failure: BaseException | None = None
++    environment_failure: BaseException | None = None
++    cleanup_cancellation: asyncio.CancelledError | None = None
+ 
+-    async def execute() -> Any:
+-        nonlocal cancelled_notes
++    async def execute() -> WorkflowRuntimeResult:
++        nonlocal cancelled_notes, runtime_result, workflow_failure, cleanup_cancellation
+         workspace = Path.cwd().resolve()
+         source = (workspace / request["source"]).resolve(strict=True)
+         source.relative_to(workspace)
+@@ -169,18 +176,27 @@ async def _run(request: dict[str, Any]) -> dict[str, Any]:
+         cleanup_timeout = request.get("cleanup_timeout", 2.0)
+         cleanup_owner = None
+ 
++        async def clean_environment() -> None:
++            nonlocal environment_failure
++            try:
++                await environment.cleanup()
++            except BaseException as failure:
++                environment_failure = failure
++                raise
++
+         def mark_cleanup_started() -> None:
+             with suppress(OSError):
+                 (artifacts / _CLEANUP_STARTED).touch()
+ 
+         try:
+-            return await run_workflow(
++            runtime_result = await run_workflow(
+                 flow, request["args"], cfg=request["config"], workspace=str(workspace),
+                 env=environment, cleanup_environment=True, budget=request["budget"],
+                 max_steps=request["max_steps"], max_concurrency=request["concurrency"],
+                 save_dir=str(artifacts), trace=False, run_id=request["id"],
+                 session_builder=build_child, return_details=True, limit_mode="explicit",
+                 format_output=_format_workflow_output,
++                defer_manifest_completion=True,
+                 cleanup_timeout=cleanup_timeout,
+                 on_cleanup_started=mark_cleanup_started,
+                 **({"isolation": request["bridge"]["isolation"],
+@@ -188,16 +204,24 @@ async def _run(request: dict[str, Any]) -> dict[str, Any]:
+                                               for name in request["bridge"]["strategies"]}}
+                    if bridge is not None else {}),
+             )
++            return runtime_result
+         except BaseException as failure:
++            workflow_failure = failure
+             if isinstance(failure, asyncio.CancelledError):
+                 # Python 3.10 can drop exception attributes at a Task boundary.
+                 cancelled_notes = tuple(getattr(failure, "__notes__", ()))
+-            result = getattr(failure, "runtime_result", None)
+-            cleanup_owner = getattr(result, "environment_cleanup_owner", None)
++            runtime_result = getattr(failure, "runtime_result", None)
++            cleanup_owner = getattr(runtime_result, "environment_cleanup_owner", None)
+             raise
+         finally:
+             if cleanup_owner is None:
+-                await environment.cleanup()
++                try:
++                    await await_owned_operation(clean_environment(), propagate_cancellation=True)
++                except asyncio.CancelledError as failure:
++                    cleanup_cancellation = failure
++                    budget_stopped = runtime_result is not None and runtime_result.stop_reason is not None
++                    if environment_failure is not None or (workflow_failure is None and not budget_stopped):
++                        raise
+             else:
+                 # asyncio.run cancels pending work when the runner exits.
+                 await await_owned_operation(asyncio.wait({cleanup_owner}, timeout=cleanup_timeout))
+@@ -225,6 +249,8 @@ async def _run(request: dict[str, Any]) -> dict[str, Any]:
+         )
+     except asyncio.CancelledError as exc:
+         notes = cancelled_notes or tuple(getattr(exc, "__notes__", ()))
++        if cleanup_cancellation is not None:
++            notes = (*cancelled_notes, *getattr(cleanup_cancellation, "__notes__", ()))
+         result.update(status="failed" if notes else "stopped", output=None,
+                       reason="cancelled", cleanup_errors=notes)
+     except _WorkflowOutputError as exc:
+@@ -236,15 +262,55 @@ async def _run(request: dict[str, Any]) -> dict[str, Any]:
+         await asyncio.gather(watcher, return_exceptions=True)
+         for sig in (signal.SIGINT, signal.SIGTERM):
+             loop.remove_signal_handler(sig)
++    if environment_failure is not None:
++        if cleanup_cancellation is not None:
++            result.update(
++                status="failed",
++                reason=f"{type(environment_failure).__name__}: {environment_failure}. "
++                "Workflow was cancelled during environment cleanup",
++            )
++        if workflow_failure is not None:
++            if isinstance(workflow_failure, asyncio.CancelledError):
++                if cleanup_cancellation is None:
++                    result["reason"] += ". Workflow execution was cancelled"
++            else:
++                diagnosis = f"{type(workflow_failure).__name__}: {workflow_failure}"
++                result["reason"] += f". Workflow execution also reported {diagnosis}"
++        elif runtime_result is not None and runtime_result.stop_reason is not None:
++            result["reason"] += f". Workflow execution stopped with {runtime_result.stop_reason}"
++        if runtime_result is not None:
++            result["agent_failures"] = runtime_result.agent_failures
+     result["tokens"] = tokens
+-    result["artifact_files"] = [item.name for item in artifacts.iterdir() if item.is_file() and re.fullmatch(
+-        r"(?:workflow\.json|\d+(?:_[^/\n]+)?\.json)(?:\.journal(?:\.lock)?)?", item.name,
+-    )]
+-    try:
++
++    def publish_result() -> None:
++        result["artifact_files"] = [item.name for item in artifacts.iterdir() if item.is_file() and re.fullmatch(
++            r"(?:workflow\.json|\d+(?:_[^/\n]+)?\.json)(?:\.journal(?:\.lock)?)?", item.name,
++        )]
+         _write_json(artifacts / "result.json", result)
++
++    try:
++        publish_result()
+     except (TypeError, ValueError) as exc:
+         result.update(status="failed", output=None, reason=f"workflow output is not JSON serializable: {exc}")
+-        _write_json(artifacts / "result.json", result)
++        publish_result()
++        return result
++    if runtime_result is not None and runtime_result.evidence_complete:
++        cleanup_error = environment_failure or cleanup_cancellation
++        manifest_path = artifacts / WORKFLOW_MANIFEST_FILENAME
++        try:
++            manifest = json.loads(read_regular_text(manifest_path, max_bytes=MAX_SESSION_SNAPSHOT_BYTES))
++            _settle_workflow_manifest(
++                manifest_path,
++                manifest,
++                cleanup_succeeded=environment_failure is None,
++                cleanup_failure_type=None if cleanup_error is None else type(cleanup_error).__name__,
++                cleanup_status=result["status"] if cleanup_error is not None else None,
++            )
++        except Exception as exc:
++            note = f"workflow manifest finalization failed: {type(exc).__name__}: {exc}"
++            reason = f"{result['reason']}. {note}" if result.get("reason") else note
++            result.update(status="failed", output=None, reason=reason)
++            publish_result()
+     return result
+ 
+ 
+diff --git a/opencollab/bootstrap/programmatic.py b/opencollab/bootstrap/programmatic.py
+index 007a0b69..672944ba 100644
+--- a/opencollab/bootstrap/programmatic.py
++++ b/opencollab/bootstrap/programmatic.py
+@@ -38,7 +38,7 @@ from opencollab.application.exception_notes import add_exception_note
+ from opencollab.application.ports import EnvironmentPort
+ from opencollab.application.run_control import RunControl
+ from opencollab.bootstrap._workflow_runtime_cleanup import _sticky_tracer_failure
+-from opencollab.bootstrap._workflow_runtime_manifest import _save_workflow_manifest, _snapshot_workflow_args
++from opencollab.bootstrap._workflow_runtime_manifest import _settle_workflow_manifest, _snapshot_workflow_args
+ from opencollab.bootstrap.agent_profiles import SingleAgentProfile, resolve_agent_profile
+ from opencollab.bootstrap.agent_runtime import (
+     AgentRuntimeLifecycleError,
+@@ -238,12 +238,10 @@ def _settle_programmatic_workflow_manifest(
+     path = artifacts / "workflow.json"
+     try:
+         manifest = _require_json_object(path, "workflow manifest")
+-        if not cleanup_succeeded and manifest.get("status") not in {"failed", "stopped"}:
+-            manifest["status"] = "failed"
+-            manifest["reason"] = "environment_cleanup_failed"
+-            manifest["failure_type"] = "ProgrammaticLifecycleError"
+-        manifest["evidence_complete"] = cleanup_succeeded
+-        _save_workflow_manifest(path, manifest)
++        _settle_workflow_manifest(
++            path, manifest, cleanup_succeeded=cleanup_succeeded,
++            cleanup_failure_type=None if cleanup_succeeded else "ProgrammaticLifecycleError",
++        )
+     except BaseException as exc:
+         return exc
+     return None
+diff --git a/tests/interfaces/test_authored_workflow_execution.py b/tests/interfaces/test_authored_workflow_execution.py
+index 260b103c..998a7d74 100644
+--- a/tests/interfaces/test_authored_workflow_execution.py
++++ b/tests/interfaces/test_authored_workflow_execution.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import asyncio
+ import json
+ import os
+ import subprocess
+@@ -8,11 +9,13 @@ from types import SimpleNamespace
+ 
+ import pytest
+ 
++from opencollab import OpenCollab
+ from opencollab.adapters._env_process import ProcessCleanupError
+ from opencollab.adapters._team_candidate_environment import _TeamCandidateEnvironment
+ from opencollab.adapters.env import LocalEnvironment, WorktreeEnvironment
+ from tests.interfaces.test_member_authored_workflow import _launch, _manager
+ from tests.support.paths import REPO_ROOT
++from tests.support.provider_sdk_http import completion_http_response, install_sdk_transport
+ 
+ 
+ @pytest.fixture(autouse=True)
+@@ -132,6 +135,166 @@ async def main(ctx, args):
+             await environment.cleanup()
+ 
+ 
++@pytest.mark.parametrize(("outcome", "cleanup_fails", "publication_fails"), [
++    pytest.param(outcome, cleanup_fails, False, id=f"{outcome}-{cleanup_fails}")
++    for outcome in ("completed", "failed", "stopped", "cancelled", "cancelled_while_cleaning")
++    for cleanup_fails in (False, True)
++] + [
++    pytest.param(outcome, False, True, id=f"{outcome}-disk-full")
++    for outcome in ("completed", "failed", "stopped")
++] + [
++    pytest.param(outcome, False, False, id=outcome)
++    for outcome in ("cancelled_while_cleaning_after_budget", "cancelled_while_cleaning_after_error")
++])
++async def test_authored_result_and_manifest_agree_after_environment_cleanup(
++    tmp_path, monkeypatch, outcome, cleanup_fails, publication_fails,
++):
++    (tmp_path / "authored.py").write_text('''
++import asyncio
++import errno
++from pathlib import Path
++
++from opencollab.application.workflow import WorkflowBudgetExceeded
++
++async def main(ctx, args):
++    reading = await ctx.agent("Count the inventory.", label="counter", tools=[])
++    Path("inventory.txt").write_text(reading)
++    environment = ctx._factory._env
++    scratch = Path(await environment.write_temp_file(reading, prefix="inventory-"))
++    Path("scratch-path.txt").write_text(str(scratch))
++    if args["cleanup_fails"]:
++        scratch.unlink()
++        scratch.mkdir()
++    if args["publication_fails"]:
++        replace_file = Path.replace
++
++        def replace_result(path, target):
++            if Path(target).name == "result.json":
++                raise OSError(errno.ENOSPC, "Native result publication ran out of space.")
++            return replace_file(path, target)
++
++        Path.replace = replace_result
++    if args["outcome"] == "cancelled":
++        Path("ready-to-stop").touch()
++        await asyncio.Future()
++    if args["outcome"].startswith("cancelled_while_cleaning"):
++        cleanup_files = environment._cleanup_files
++
++        async def pause_cleanup():
++            Path("ready-to-stop").touch()
++            while not Path("cleanup-release").exists():
++                await asyncio.sleep(0.01)
++            await cleanup_files()
++
++        environment._cleanup_files = pause_cleanup
++    if args["outcome"] in {"failed", "cancelled_while_cleaning_after_error"}:
++        raise ValueError("Inventory count must match the supplier record.")
++    if args["outcome"] in {"stopped", "cancelled_while_cleaning_after_budget"}:
++        raise WorkflowBudgetExceeded("No budget for another measurement.")
++    return {"shelves": [{"reading": int(reading)}]}
++''')
++    requests = []
++
++    def respond(request):
++        requests.append(request)
++        return completion_http_response(request, text="17", output_tokens=5)
++
++    install_sdk_transport(monkeypatch, "openai", respond)
++    environment = LocalEnvironment(str(tmp_path))
++    parent, tool, runtime = _manager(environment, budget=20_000)
++    parent.agent.api_key = __name__
++    parent.agent.base_url = "https://fixture.invalid/v1"
++    parent.agent.llm_max_retries = 0
++    saved = tmp_path / "saved"
++    saved.mkdir()
++    tool._save_dir = str(saved)
++    try:
++        child = await _launch(tool, runtime, args={
++            "cleanup_fails": cleanup_fails, "publication_fails": publication_fails, "outcome": outcome,
++        })
++        native = Path(child["artifacts"])
++
++        async def wait_for_file(path):
++            while not path.is_file():
++                await asyncio.sleep(0.01)
++
++        if outcome.startswith("cancelled"):
++            await asyncio.wait_for(wait_for_file(tmp_path / "ready-to-stop"), 10)
++            if outcome.startswith("cancelled_while_cleaning"):
++                async def release_cleanup():
++                    await asyncio.wait_for(wait_for_file(native / "stop"), 5)
++                    await asyncio.sleep(0.15)
++                    (tmp_path / "cleanup-release").touch()
++
++                collected, _ = await asyncio.gather(
++                    tool.execute_with_runtime({"action": "stop", "id": child["id"]}, runtime),
++                    release_cleanup(),
++                )
++            else:
++                collected = await tool.execute_with_runtime({"action": "stop", "id": child["id"]}, runtime)
++        else:
++            collected = await tool.execute_with_runtime({"action": "wait", "id": child["id"]}, runtime)
++        result = json.loads(collected)
++        exported = Path(result["artifacts"])
++        manifest = json.loads((exported / "workflow.json").read_text())
++        assert json.loads((exported / "result.json").read_text()) == result
++        assert json.loads((native / "workflow.json").read_text()) == manifest
++        assert (tmp_path / "inventory.txt").read_text() == "17"
++        assert len(requests) == 1
++        assert result["tokens"] == result["result"]["tokens"] == manifest["tokens_spent"] == 7
++        transcript, = exported.glob("*_counter.json")
++        assert transcript.with_suffix(".json.journal").is_file()
++        snapshot = OpenCollab.read_session_snapshot(transcript)
++        assert snapshot["session_state"]["used_tokens"] == 7
++        assert snapshot["messages"][-1]["content"] == "17"
++        scratch = Path((tmp_path / "scratch-path.txt").read_text())
++        assert scratch.exists() is cleanup_fails
++        child_result = result["result"]
++        if publication_fails:
++            assert result["status"] == child_result["status"] == "failed"
++            assert "Native result publication ran out of space" in child_result["reason"]
++            assert json.loads((exported / "process.json").read_text())["returncode"] != 0
++            assert (native / "result.json").exists() is False
++            assert manifest["status"] == outcome and manifest["evidence_complete"] is False
++            return
++        assert json.loads((native / "result.json").read_text()) == child_result
++        body_outcome = {
++            "cancelled_while_cleaning_after_budget": "stopped",
++            "cancelled_while_cleaning_after_error": "failed",
++        }.get(outcome, outcome)
++        expected = "failed" if cleanup_fails else ("stopped" if body_outcome.startswith("cancelled") else body_outcome)
++        assert result["status"] == result["result"]["status"] == manifest["status"] == expected
++        assert manifest["evidence_complete"] is (not cleanup_fails)
++        if cleanup_fails:
++            assert "OSError: failed to remove one or more environment temporary files" in child_result["reason"]
++            assert child_result["output"] is None
++        if body_outcome == "failed":
++            assert "ValueError: Inventory count must match the supplier record." in child_result["reason"]
++            assert manifest["reason"] == "workflow_exception"
++            assert manifest["failure_type"] == "ValueError"
++        elif cleanup_fails:
++            assert (manifest["reason"], manifest["failure_type"]) == ("environment_cleanup_failed", "OSError")
++            if body_outcome == "stopped":
++                assert "budget_exceeded" in child_result["reason"]
++            if outcome.startswith("cancelled"):
++                assert "cancelled" in child_result["reason"]
++        elif body_outcome == "stopped":
++            assert child_result["reason"] == manifest["reason"] == "budget_exceeded"
++            assert child_result["output"]["error"] == "No budget for another measurement."
++            assert child_result["output"]["tokens_spent"] == 7
++        elif outcome.startswith("cancelled"):
++            assert child_result["reason"] == manifest["reason"] == "cancelled"
++        else:
++            assert child_result["output"] == {"shelves": [{"reading": 17}]}
++            assert manifest["reason"] is None
++    finally:
++        (tmp_path / "cleanup-release").touch()
++        try:
++            await parent.aclose()
++        finally:
++            await environment.cleanup()
++
++
+ @pytest.mark.parametrize("failure", ["signature", "async-start"])
+ async def test_executor_start_failure_finishes_child_and_releases_budget(tmp_path, monkeypatch, failure):
+     (tmp_path / "authored.py").write_text("async def main(ctx, args):\n    return 1\n")

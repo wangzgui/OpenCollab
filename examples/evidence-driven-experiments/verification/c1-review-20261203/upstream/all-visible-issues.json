@@ -1,0 +1,89 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "issues": [
+      {
+        "id": null,
+        "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/283",
+        "title": "Team requests fail with Qwen/vLLM when startup context contains multiple system messages",
+        "issue_number": 283,
+        "body": "### What happened?\n\nThe first model request from a Python SDK Team failed against Qwen3.5-27B served by vLLM:\n\n```text\nHTTP 400\nSystem message must be at the beginning.\n```\n\nThe outgoing request contained three leading `system` messages followed by the user message. The three messages came from the Team role identity, team context, and project context. OpenCollab keeps these sources separate in `ContextPlan.startup_system_messages()`, and the OpenAI-compatible provider forwards them as separate messages.\n\nThe Qwen/vLLM chat template used by this endpoint accepts the startup instruction as one leading system message. As a result, a normal Team startup request is rejected before generation begins.\n\nI expected the provider integration to offer a compatibility path for OpenAI-compatible endpoints with this constraint.\n\nIn a local prototype, `_normalize_request_messages()` folds only contiguous leading, framework-authored, unnamed, plain-text system messages into one provider-facing message. OpenCollab's internal context sources remain separate. Using this message-folding approach, the same real endpoint returned HTTP 200.\n\nFor an upstream implementation, I suggest making this behavior opt-in or route-specific, since providers that already support multiple system messages may rely on the original message boundaries.\n\n### Steps to reproduce\n\nThe reproduction uses a local Mock API and the real OpenAI SDK request path. It covers both dynamically created and prebuilt Teams, and does not require an API key or a deployed Qwen model.\n\nReproduction directory:\n\nhttps://github.com/niuyizh/collabguard/tree/main/reproductions/qwen_vllm_system_messages\n\nClone both repositories into the same parent directory:\n\n```bash\ngit clone https://github.com/niuyizh/collabguard.git\ngit clone https://github.com/RISE-X-Lab/OpenCollab.git\ncd OpenCollab\ngit checkout 0d041faca476124d27f9e1d8ce9090decbfc166b\n\ncp ../collabguard/reproductions/qwen_vllm_system_messages/test_qwen_team_mock_issue.py tests/runtime/\n\nuv sync --locked --extra dev\nuv run --locked pytest -q -s tests/runtime/test_qwen_team_mock_issue.py\n```\n\nWithout the prototype, both Team forms send:\n\n```text\n[system, system, system, user] -> HTTP 400\n```\n\nApply the prototype and rerun:\n\n```bash\ngit apply ../collabguard/reproductions/qwen_vllm_system_messages/qwen-provider-prototype.patch\n\nEXPECT_FOLDED=1 uv run --locked pytest -q -s \\\n  tests/runtime/test_qwen_team_mock_issue.py \\\n  tests/runtime/test_llm_provider_requests.py\n```\n\nThe provider-facing request is then:\n\n```text\n[system, user] -> HTTP 200\n```\n\nThe unpatched reproduction passes six tests confirming the rejected request shape. After applying the prototype, the reproduction and the existing provider request suite pass 73 tests.\n\nHistorical real-endpoint evidence is included separately in the reproduction directory. In three repeated controls, requests with two leading system messages failed 3/3 times; folding them into one succeeded 3/3 times. The original Team request with three leading system messages also returned HTTP 400.\n\nThe real-endpoint result was recorded on `ba76e260`; the deterministic Mock API reproduction was run on `0d041fa`.\n\n### Orchestration mode\n\nTeam\n\n### Interface\n\nPython SDK\n\n### Model & provider\n\nQwen3.5-27B served by vLLM 0.30.0 through its OpenAI-compatible Chat Completions API\n\n### Relevant logs\n\n```shell\n# Historical real endpoint, unmodified provider request\nrequest roles: [system, system, system, user]\nHTTP 400\nSystem message must be at the beginning.\n\n# Historical real endpoint, provider-folded request\nrequest roles: [system, user]\nHTTP 200\n\n# Mock API reproduction\nunpatched: 6 passed\npatched reproduction plus provider request suite: 73 passed\n\nAll endpoint addresses, request identifiers, and credentials have been removed. The Mock API reproduction contains no secrets.\n```\n\n### OpenCollab version / commit\n\n0.9.6 / ba76e26005feb852916ce95cd7c4ade77b5dbdf1 for the historical real-endpoint result; 0d041faca476124d27f9e1d8ce9090decbfc166b for the Mock API reproduction",
+        "state": null,
+        "user": null,
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": null,
+        "created_at": null,
+        "updated_at": null,
+        "closed_at": null,
+        "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/283",
+        "display_title": "Team requests fail with Qwen/vLLM when startup context contains multiple system messages"
+      },
+      {
+        "id": null,
+        "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/277",
+        "title": "打开 allow_unisolated_shell 时，Duo 的候选可以通过 bash 读写自己 worktree 以外的地方",
+        "issue_number": 277,
+        "body": "### What happened?\n\nDuo 的示例打开了 `allow_unisolated_shell`，让候选能运行命令；`docs/duo.md` 也说明了这是在可信的本地工作区里允许执行 shell。但文档没有说明一个后果：打开后，候选的文件工具仍然会拒绝 worktree 以外的路径，`bash` 却不会，候选可以读另一个候选的 worktree，也可以往源工作区里写。\n\n| 操作 | `file_read` / `file_write` | `bash` |\n|---|---|---|\n| 读另一个候选的 worktree | 被拒绝 | 成功 |\n| 写源工作区 | 被拒绝 | 成功 |\n\n这和 `docs/duo.md` 说的 \"Duo V8 produces two isolated solutions\" 不一致，可能导致两个后果：一是候选改动了源工作区，运行被框架以 `source worktree changed during candidate` 中止；二是候选直接写进源工作区的代码会出现在最终交付的结果里，绕过了 Duo 的候选选择流程。\n\n**原因**\n\n`candidate_agent` 创建会话时写死了 `isolation=False`（[workflow_candidates.py#L324-L363](https://github.com/RISE-X-Lab/OpenCollab/blob/78ca8e37/opencollab/application/workflow_candidates.py#L324-L363)），候选只是同一环境里的 worktree，没有进程级隔离。即使整个运行放在容器里，所有候选也在同一个容器里（`docs/session-isolation.md`：\"A container-backed parent keeps its children inside that container.\"）。而普通会话可以用 `docker-session` 做到一个会话一个容器。\n\n**建议的修复**\n\n让 `candidate_agent` 遵守隔离设置，比如在 `docker-session` 下给每个候选单独一个容器，只挂载它自己的 worktree。\n在此之前可以先做一个缓解：给候选的 `bash` 加拦截，命令里出现指向源工作区或另一个候选 worktree 的绝对路径时拒绝执行。智能体越界大多不是有意的，而是执行命令时顺手用了绝对路径（比如 `cd /tmp/ws/repo && ...`），这类无意的越界都能被拦下。它拦不住相对路径或先写脚本再执行这类间接方式，所以只是缓解，不能代替进程级隔离。\n\n\n### Steps to reproduce\n\n离线复现，不需要模型 API。用一个按预设脚本回复的假模型，通过 `ctx.candidate_agent` 并行运行两个候选，`bash` 工具按 `allow_unisolated_shell=True` 时的方式提供（`builtin_tools(..., headless=False)`）：\n\n1. 候选 A 在自己的 worktree 里写 `answer.py`。\n2. 候选 B 用 `file_read` 按绝对路径读 A 的 `answer.py`：被拒绝（`path escapes local workspace`）。\n3. 候选 B 用 `file_write` 按绝对路径往源工作区写文件：被拒绝。\n4. 候选 B 用 `bash` 执行 `cat <A 的 answer.py 的绝对路径>`：成功，读到了 A 写的内容。\n5. 候选 B 用 `bash` 执行 `echo x > <源工作区的绝对路径>/planted.txt`：成功，源工作区里出现了这个文件。\n\n预期：第 4、5 步和第 2、3 步一样被拒绝。\n实际：第 4、5 步都成功。\n\n### Orchestration mode\n\nWorkflow\n\n### Interface\n\nPython SDK\n\n### Model & provider\n\n_No response_\n\n### Relevant logs\n\n```shell\nfile_read (sibling):  Error: path escapes local workspace: /tmp/opencollab-candidate-xn43nuax/answer.py\nfile_write (source):  Error: path escapes local workspace: /tmp/repro-f6menzzr/source/planted.txt\nbash cat (sibling):   Exit code: 0  stdout: SECRET_FROM_A = 42\nbash write (source):  Exit code: 0  (planted.txt exists in the source worktree)\n```\n\n### OpenCollab version / commit\n\n78ca8e37（当前 main 上同样存在）",
+        "state": null,
+        "user": null,
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": null,
+        "created_at": null,
+        "updated_at": null,
+        "closed_at": null,
+        "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/277",
+        "display_title": "打开 allow_unisolated_shell 时，Duo 的候选可以通过 bash 读写自己 worktree 以外的地方"
+      },
+      {
+        "id": null,
+        "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/276",
+        "title": "会话完成（DONE）后被重新唤醒、随后停下时，session_terminal 没有被记录",
+        "issue_number": 276,
+        "body": "### What happened?\n\nTeam 成员完成工作（DONE）后，可能被队友的消息重新唤醒、继续做一轮，最后因为 token 额度用完而停下（STOPPED）。第二次的结束状态不会写进 `trajectory.jsonl`，事件流里仍然只有第一次的 `done`。\n\n**原因**\n\n`SessionRun` 用标志 `_session_terminal_traced` 保证每个会话只写一条 `session_terminal`（[session_run.py#L160](https://github.com/RISE-X-Lab/OpenCollab/blob/78ca8e37/opencollab/application/session_run.py#L160)、[#L356-L358](https://github.com/RISE-X-Lab/OpenCollab/blob/78ca8e37/opencollab/application/session_run.py#L356-L358)）。本意是只读地重新进入已完成的会话时不重复记录，但这个标志置位后从不重置，所以真正新一轮工作的结束状态也被丢掉了。\n\n**建议的修复**\n\n在 `run_loop` 开始一轮新的真实工作时重置这个标志，只读重进时保持不变：\n\n```diff\n--- a/opencollab/application/session_run.py\n+++ b/opencollab/application/session_run.py\n@@ -327,6 +327,10 @@ class SessionRunUseCase(_SessionRunControlMixin, _SessionRunCompletionMixin):\n         else:\n             self._turn_start_message_index = len(self.state.messages)\n             self.state.start_active_turn(self._turn_start_message_index)\n+            # A new active turn can reach a new end state, e.g. a teammate that\n+            # a message wakes after DONE and that then exhausts its allowance.\n+            # Only the read-only DONE re-entry above keeps the earlier record.\n+            self._session_terminal_traced = False\n \n         if entry_phase is SessionPhase.AWAITING_EVENTS:\n             self._resume_from_awaiting()\n```\n\n加上这个修复后，下面“Steps to reproduce”里的新测试通过；原有的测试 `test_a_finished_session_re_entered_for_its_answer_does_not_sign_off_twice`（只读重进不重复记录）仍然通过；`tests/agents/test_session_run_loop.py` 全部 47 条测试通过。\n\n### Steps to reproduce\n\n离线复现，不需要模型 API。把下面的测试加到 `tests/agents/test_session_run_loop.py` 末尾（用的都是这个文件里已有的测试工具），在 `78ca8e37` 上运行会失败。\n\n```python\ndef test_a_finished_session_woken_by_new_work_records_its_later_stop():\n    tracer = FakeTracer()\n    state = SessionState(messages=[{\"role\": \"system\", \"content\": \"sys\"}, {\"role\": \"user\", \"content\": \"task\"}])\n    runner = build_runner(\n        state=state,\n        llm=FakeLLM([\n            llm_response(content=\"first answer\", total_tokens=5),\n            llm_response(content=\"second answer\", total_tokens=500),\n        ]),\n        tracer=tracer,\n        max_budget_tokens=200,\n    )\n\n    run(runner.run_loop())                                             # 第 1 轮：DONE\n    state.append_queued_external_user_turn(\"message from a teammate\")  # 被队友消息唤醒\n    run(runner.run_loop())                                             # 第 2 轮：超出额度，STOPPED\n\n    terminal = [s[\"payload\"] for s in tracer.steps if s[\"step_type\"] == \"session_terminal\"]\n    assert [p[\"phase\"] for p in terminal] == [\"done\", \"stopped\"]\n    assert state.phase is SessionPhase.STOPPED\n```\n\n```bash\npython -m pytest tests/agents/test_session_run_loop.py::test_a_finished_session_woken_by_new_work_records_its_later_stop\n```\n\n预期：两条结束记录，`[\"done\", \"stopped\"]`。\n实际：只有一条，测试失败：`AssertionError: assert ['done'] == ['done', 'stopped']`。\n\n### Orchestration mode\n\nTeam\n\n### Interface\n\nPython SDK\n\n### Model & provider\n\n_No response_\n\n### Relevant logs\n\n```shell\nAssertionError: assert ['done'] == ['done', 'stopped']\n```\n\n### OpenCollab version / commit\n\n78ca8e37（当前 main 上同样存在）",
+        "state": null,
+        "user": null,
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": null,
+        "created_at": null,
+        "updated_at": null,
+        "closed_at": null,
+        "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/276",
+        "display_title": "会话完成（DONE）后被重新唤醒、随后停下时，session_terminal 没有被记录"
+      },
+      {
+        "id": null,
+        "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/275",
+        "title": "[Withdrawn by author]",
+        "issue_number": 275,
+        "body": "Withdrawn by the author pending additional private validation.",
+        "state": null,
+        "user": null,
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": null,
+        "created_at": null,
+        "updated_at": null,
+        "closed_at": null,
+        "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/275",
+        "display_title": "[Withdrawn by author]"
+      }
+    ]
+  },
+  "isError": false
+}

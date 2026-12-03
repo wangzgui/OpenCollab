@@ -1,0 +1,19 @@
+{
+  "entry": "client",
+  "trigger": "normal",
+  "first_close": {
+    "returned": null
+  },
+  "second_close": {
+    "returned": null
+  },
+  "resource_closed_after_first": true,
+  "resource_closed_after_retry": true,
+  "events": [
+    "transport_close_enter",
+    "transport_close_complete"
+  ],
+  "model_requests": 0,
+  "synthetic_resource": true,
+  "manual_cleanup_runs_after_this_observation": true
+}

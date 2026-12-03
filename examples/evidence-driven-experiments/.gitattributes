@@ -22,3 +22,7 @@ verification/deep-source-audit/**/raw-results/** -text -whitespace
 verification/deep-source-audit/**/pr281-diff/** -text -whitespace
 verification/deep-source-audit/**/recorded-test-sources/** -text -whitespace
 verification/deep-source-audit/**/experimental_close_owner-v1.py.txt -text -whitespace
+# Preserve C1 observations and the actual reviewed upstream source diffs.
+verification/c1-review-20261203/raw-results/** -text -whitespace
+verification/c1-review-20261203/upstream/*.patch -text -whitespace
+verification/c1-review-20261203/upstream/source-reference/** -text -whitespace
