@@ -23,7 +23,7 @@ PYTHONPATH=/path/to/OpenCollab python reproduce_close.py --entry session --trigg
 PYTHONPATH=/path/to/OpenCollab python reproduce_close.py --entry client --trigger normal
 ```
 
-Both exit 0 with the synthetic resource closed. --entry client --trigger cleanup is rejected because close_session_resources is a Session helper. Every scenario cleans its synthetic file in finally.
+Both exit 0 with the synthetic resource closed. --entry client --trigger cleanup is rejected because close_session_resources is a Session helper. Every scenario cleans its synthetic file in finally. The JSON captures the state before that manual cleanup; the actual print happens after finally has completed.
 
 ## Native loopback supplement
 

@@ -2,7 +2,7 @@
 
 Run: python reproduce_close.py --entry session --trigger cleanup
 Exit 1 demonstrates an unclosed resource after the framework close and retry.
-Exit 0 is expected for --trigger normal. JSON is printed before manual cleanup.
+Exit 0 is expected for --trigger normal. JSON records state before manual cleanup.
 """
 from __future__ import annotations
 
