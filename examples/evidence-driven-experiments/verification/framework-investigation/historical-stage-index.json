@@ -1,0 +1,70 @@
+[
+  {
+    "stage": "MVP",
+    "evidence": [
+      "../upstream-attempt.xml",
+      "../raw"
+    ],
+    "observation": "Historical upstream snapshot-observation failure; private isolated retry passed.",
+    "attribution": "Not a stable framework defect; independent current rerun also passed.",
+    "current_check": "raw-results/historical-snapshot-rerun.xml"
+  },
+  {
+    "stage": "V0.1",
+    "evidence": [
+      "../v01-analysis.md",
+      "../v01-analysis.zh-CN.md",
+      "../v01-usage-ledger.json",
+      "../v02/historical-context.json",
+      "../../tests/fixtures/real_failures"
+    ],
+    "observation": "Candidate filename/import/dict-access mistakes; Single stopped at 106185 tokens because next input required 20088 with 13815 remaining.",
+    "attribution": "Application/model contracts and intended budget admission; not a core budget bug.",
+    "mitigation": "V0.2 deterministic specification/preflight, external memory and public RunControl thresholds."
+  },
+  {
+    "stage": "V0.2",
+    "evidence": [
+      "../v02-analysis.md",
+      "../v02-analysis.zh-CN.md",
+      "../../docs/v02-framework-investigation.md",
+      "../v02/tests/index.json"
+    ],
+    "observation": "Persistent text completion, task/profile permission mismatch, absent-schema recovery and context-management workarounds.",
+    "attribution": "Mixed application protocol and selected API composition limitation.",
+    "mitigation": "BudgetDecision.final_prompt, corrected application permissions, bounded evidence recovery, schema agents versus managed agents."
+  },
+  {
+    "stage": "GLM-4.6V compatibility",
+    "evidence": [
+      "../edma5/compatibility-ledger.json",
+      "../edma5/benchmark-manifest-authorized.json"
+    ],
+    "observation": "Compatibility and synthetic smoke records retain provider/protocol failures and costs.",
+    "attribution": "No specific core transport defect established; no live compatibility rerun in this stage."
+  },
+  {
+    "stage": "EDMA-5 original",
+    "evidence": [
+      "../edma5-evaluation.zh-CN.md",
+      "../edma5-failure-analysis.md",
+      "../edma5-resource-analysis.md",
+      "../edma5/final-results/retraining-forensics.json",
+      "../live-edma5-formal"
+    ],
+    "observation": "Three missing audit assessments and one semantic false alarm caused unchanged repeats; T2/T5 Single loop stops; three provider failures.",
+    "attribution": "Separate schema/control composition, application routing, model error and provider causes.",
+    "deep_inspection": "historical-evidence-index.json"
+  },
+  {
+    "stage": "Infrastructure replacement",
+    "evidence": [
+      "../edma5-infrastructure-replacement.zh-CN.md",
+      "../edma5-infrastructure-replacement/analysis/integrity.json",
+      "../edma5-infrastructure-replacement/analysis/resource-ledger-summary.json",
+      "../live-edma5-infrastructure-replacement"
+    ],
+    "observation": "Three initial zero-call starts failed due host budget adapter; corrected compensation and original failures all retained.",
+    "attribution": "Application evaluation harness error, not OpenCollab core; unknown reservations remain charged."
+  }
+]

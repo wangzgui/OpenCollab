@@ -1,0 +1,86 @@
+[
+  {
+    "run_id": "T3-r2-multi",
+    "experiment": "e001",
+    "original_publication": "../live-edma5-formal/T3-r2-multi/PUBLICATION.json",
+    "evidence_file": "raw-results/historical-final/T3-r2-multi-e001.json",
+    "classification": "invalid model output + legitimate budget stop + application recovery routing",
+    "direct_python_return_logged": false,
+    "successful_capture_count": 0,
+    "correction_model_calls": 0,
+    "failed_audit_tokens": 24622,
+    "extra_executor_calls": 1,
+    "extra_executor_tokens": 2710,
+    "duplicate_attempt_cost": {
+      "job_count": 1,
+      "matching_scopes": true,
+      "all_job_inputs_identical": true,
+      "runner_seconds": 9.133892821999325,
+      "pipeline_fit_seconds": 0.08587223600079597,
+      "cpu_seconds": 3.64405
+    }
+  },
+  {
+    "run_id": "T5-r2-multi",
+    "experiment": "e002",
+    "original_publication": "../live-edma5-formal/T5-r2-multi/PUBLICATION.json",
+    "evidence_file": "raw-results/historical-final/T5-r2-multi-e002.json",
+    "classification": "model semantic false alarm",
+    "direct_python_return_logged": false,
+    "successful_capture_count": 1,
+    "correction_model_calls": 0,
+    "failed_audit_tokens": 13937,
+    "extra_executor_calls": 1,
+    "extra_executor_tokens": 2946,
+    "duplicate_attempt_cost": {
+      "job_count": 1,
+      "matching_scopes": true,
+      "all_job_inputs_identical": true,
+      "runner_seconds": 7.351675756000077,
+      "pipeline_fit_seconds": 0.0177093740003329,
+      "cpu_seconds": 2.815016
+    }
+  },
+  {
+    "run_id": "T5-r3-multi",
+    "experiment": "e001",
+    "original_publication": "../live-edma5-formal/T5-r3-multi/PUBLICATION.json",
+    "evidence_file": "raw-results/historical-final/T5-r3-multi-e001.json",
+    "classification": "invalid model output + legitimate budget stop + application recovery routing",
+    "direct_python_return_logged": false,
+    "successful_capture_count": 0,
+    "correction_model_calls": 0,
+    "failed_audit_tokens": 23675,
+    "extra_executor_calls": 1,
+    "extra_executor_tokens": 2548,
+    "duplicate_attempt_cost": {
+      "job_count": 1,
+      "matching_scopes": true,
+      "all_job_inputs_identical": true,
+      "runner_seconds": 7.0506201929983945,
+      "pipeline_fit_seconds": 0.031378030998894246,
+      "cpu_seconds": 2.7477289999999996
+    }
+  },
+  {
+    "run_id": "T2-r2-multi",
+    "experiment": "e001",
+    "original_publication": "../live-edma5-formal/T2-r2-multi/PUBLICATION.json",
+    "evidence_file": "raw-results/historical-final/T2-r2-multi-e001.json",
+    "classification": "invalid model output + legitimate budget stop + application recovery routing",
+    "direct_python_return_logged": false,
+    "successful_capture_count": 0,
+    "correction_model_calls": 0,
+    "failed_audit_tokens": 21734,
+    "extra_executor_calls": 1,
+    "extra_executor_tokens": 3134,
+    "duplicate_attempt_cost": {
+      "job_count": 3,
+      "matching_scopes": true,
+      "all_job_inputs_identical": true,
+      "runner_seconds": 21.814997217999917,
+      "pipeline_fit_seconds": 0.20900435299972742,
+      "cpu_seconds": 8.235577
+    }
+  }
+]

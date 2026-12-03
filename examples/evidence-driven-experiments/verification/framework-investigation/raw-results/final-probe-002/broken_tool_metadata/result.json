@@ -1,0 +1,63 @@
+{
+  "case": "broken_tool_metadata",
+  "return_value": null,
+  "at_return": {
+    "sessions": [],
+    "agent_failures": [
+      {
+        "label": "reused-role",
+        "exception_type": "ValueError",
+        "status_code": null,
+        "provider_error_type": null
+      }
+    ],
+    "pending_cleanup_tasks": 0,
+    "simulated_workflow_tokens": 0,
+    "remaining_budget": 10000
+  },
+  "after_public_cleanup_wait": {
+    "sessions": [],
+    "agent_failures": [
+      {
+        "label": "reused-role",
+        "exception_type": "ValueError",
+        "status_code": null,
+        "provider_error_type": null
+      }
+    ],
+    "pending_cleanup_tasks": 0,
+    "simulated_workflow_tokens": 0,
+    "remaining_budget": 10000
+  },
+  "workflow": {
+    "status": "completed",
+    "reason": null,
+    "tokens": 0,
+    "agent_failures": [
+      {
+        "label": "reused-role",
+        "exception_type": "ValueError",
+        "status_code": null,
+        "provider_error_type": null
+      }
+    ]
+  },
+  "workflow_metrics": {
+    "run_id": "workflow-310d9f19cdab45f2bf0ede05de0f2847",
+    "steps": 0,
+    "sessions": 0,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": true,
+    "environment_cleanup_quiesced": true,
+    "environment_quiesced": true,
+    "cleanup_quiesced": true,
+    "execution_quiesced": true
+  },
+  "scripted_provider_calls": [],
+  "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests",
+  "trace_event_counts": {
+    "workflow_log": 1
+  },
+  "public_snapshot_inspection": []
+}

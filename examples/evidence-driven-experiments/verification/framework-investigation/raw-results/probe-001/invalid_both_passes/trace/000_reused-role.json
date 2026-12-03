@@ -1,0 +1,82 @@
+{
+  "snapshot_version": 1,
+  "aid": 0,
+  "role": "workflow_agent",
+  "model": "offline-scripted",
+  "session_state": {
+    "used_tokens": 26,
+    "context_tokens": 10,
+    "step_count": 2,
+    "markup_recovered": 0,
+    "recent_call_hashes": [],
+    "reads_since_last_edit": 0,
+    "has_landed_write": false,
+    "low_yield_since_progress": 0,
+    "distinct_evidence_count": 0,
+    "seen_result_hashes": [],
+    "scout_ledger": [],
+    "steps_since_progress": 1,
+    "wind_down_done": false,
+    "wind_down_attempts": 0,
+    "wind_down_token_mark": 0,
+    "budget_reserve_consumed": false,
+    "loop_blocked_since_progress": 0,
+    "loop_state": {
+      "version": 1,
+      "edit_seq": 0,
+      "blocked_rounds": 0,
+      "last_counted_step": -1,
+      "operations": {}
+    },
+    "write_effect_unknown": false,
+    "last_progress_unknown": false,
+    "phase": "done",
+    "terminal_reason": "completed",
+    "pending_events": [],
+    "pending_external_user_turn": null,
+    "active_turn_start_message_index": null,
+    "completed_turn_start_message_index": 2,
+    "pending_step_latency": null,
+    "submitted_summary": null,
+    "anthropic_history": null
+  },
+  "run_id": "workflow-de860d8e7b2c4fd792d47f0b245e8d11",
+  "_autosave_sequence": 4,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an autonomous agent invoked as one step of a larger workflow. Complete the task described in the user message. Use your tools as needed. Be concise and finish with a clear final answer.",
+      "timestamp": "2026-12-02T17:30:41.067428+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Submit an answer.\n\nFinish by calling the `structured_output` tool — do not answer in free text.\n\n[Budget: ~3k/3k tokens left, ~3 steps left.]",
+      "timestamp": "2026-12-02T17:30:41.068235+00:00"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "offline-call-0",
+          "type": "function",
+          "function": {
+            "name": "structured_output",
+            "arguments": "{\"answer\": 17}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T17:30:41.074557+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "offline-call-0",
+      "content": "schema validation failed: $.answer: expected type 'string', got 'integer'",
+      "timestamp": "2026-12-02T17:30:41.074789+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Ordinary text; no structured submission.",
+      "timestamp": "2026-12-02T17:30:41.077480+00:00"
+    }
+  ]
+}

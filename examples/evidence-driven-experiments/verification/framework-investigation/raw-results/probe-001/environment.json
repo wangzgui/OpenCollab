@@ -1,0 +1,16 @@
+{
+  "python": "3.11.14",
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.27",
+  "dependencies": {
+    "opencollab": "0.9.6",
+    "openai": "2.36.0",
+    "httpx": "0.28.1"
+  },
+  "schema_agent_signature": "(self, prompt: 'str', *, schema: 'dict[str, Any] | None' = None, label: 'str | None' = None, tools: 'Sequence[Any] | None' = None, isolation: 'bool | str | None' = None, tool_choice: 'Any' = None, thinking: 'bool | None' = None, timeout: 'float | None' = None, over_budget_ok: 'bool' = False, budget: 'int | None' = None, enforcement_strength: 'str' = 'off', commit_reserve: 'int | None' = None, harvest_fallback: 'str | None' = None) -> 'str | dict | None'",
+  "real_model_calls": 0,
+  "paid_ledger_modified": false,
+  "agent_run_signature": "(self, prompt: 'str', *, label: 'str | None' = None, tools: 'str | Sequence[Any] | None' = None, isolation: 'bool | str | None' = None, budget: 'int | None' = None, timeout: 'float | None' = None, max_steps: 'int | None' = None, system_prompt: 'str | None' = None, run_control: 'Any | None' = None, cleanup_timeout: 'float' = 2.0) -> 'WorkflowAgentResult'",
+  "agent_run_supports_schema": false,
+  "schema_agent_supports_run_control": false,
+  "run_control_public": true
+}

@@ -1,0 +1,40 @@
+{
+  "final-probe-tests.xml": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "18",
+    "time": "9.857",
+    "timestamp": "2026-12-03T10:31:19.671726+08:00",
+    "hostname": "LAPTOP-N7C2B5ST",
+    "failed_nodes": []
+  },
+  "upstream-targeted-tests.xml": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "2",
+    "skipped": "0",
+    "tests": "214",
+    "time": "33.290",
+    "timestamp": "2026-12-03T01:41:27.181326+08:00",
+    "hostname": "LAPTOP-N7C2B5ST",
+    "failed_nodes": [
+      "tests.interfaces.test_sdk_workflow_agent_run.test_explicit_mode_and_injected_llm_reach_candidate_child",
+      "tests.interfaces.test_sdk_workflow_agent_run.test_isolated_build_failure_reports_shared_workspace_readiness"
+    ]
+  },
+  "historical-snapshot-rerun.xml": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "1",
+    "time": "20.675",
+    "timestamp": "2026-12-03T01:46:49.015178+08:00",
+    "hostname": "LAPTOP-N7C2B5ST",
+    "failed_nodes": []
+  },
+  "scope": "Targeted investigation checks, not a rerun or replacement of frozen EDMA-5 results.",
+  "real_model_requests": 0
+}

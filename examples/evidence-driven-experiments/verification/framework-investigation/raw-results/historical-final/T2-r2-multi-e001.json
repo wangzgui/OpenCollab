@@ -1,0 +1,582 @@
+{
+  "run_id": "T2-r2-multi",
+  "experiment": "e001",
+  "audit_window": [
+    1796220530.1309295,
+    1796220547.2668486
+  ],
+  "audit_session_ids": [
+    2,
+    3
+  ],
+  "sessions": [
+    {
+      "file": "002_auditor.json",
+      "aid": 2,
+      "phase": "stopped",
+      "terminal_reason": "budget exhausted before model call: conservative input reservation requires 10398 of 10266 remaining tokens, leaving no output headroom",
+      "used_tokens": 21734,
+      "step_count": 4,
+      "state_keys": [
+        "active_turn_start_message_index",
+        "anthropic_history",
+        "budget_reserve_consumed",
+        "completed_turn_start_message_index",
+        "context_tokens",
+        "distinct_evidence_count",
+        "has_landed_write",
+        "last_progress_unknown",
+        "loop_blocked_since_progress",
+        "loop_state",
+        "low_yield_since_progress",
+        "markup_recovered",
+        "pending_events",
+        "pending_external_user_turn",
+        "pending_step_latency",
+        "phase",
+        "reads_since_last_edit",
+        "recent_call_hashes",
+        "scout_ledger",
+        "seen_result_hashes",
+        "step_count",
+        "steps_since_progress",
+        "submitted_summary",
+        "terminal_reason",
+        "used_tokens",
+        "wind_down_attempts",
+        "wind_down_done",
+        "wind_down_token_mark",
+        "write_effect_unknown"
+      ],
+      "message_count": 11,
+      "last_assistant_text": "I will now read the execution and runner metadata to complete the audit.\n",
+      "last_tool_results": [
+        "{\"artifact_id\": \"e001.a0.runner.json\", \"content\": {\"cleanup_complete\": true, \"container_id\": \"a57cf5857c1d322e0ac2688672351aaaf8ae91aee9c736b7c20064d1548f0551\", \"exit_code\": 0, \"image_id\": \"sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a\", \"input_hashes\": {\"candidate.py\": \"d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc\", \"config.json\": \"c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0\", \"evaluation.csv\": \"635cefff5347346eec116a5cb2dcfc02764948d7f410e20067c105d63d8e9d98\", \"train.csv\": \"c879c63f3c018e2597bf8955a617a34a5aa981d9a63c23e0abdee71ecb90f14a\", \"worker.py\": \"f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7\"}, \"isolation_inspected\": true, \"limits\": {\"cpus\": 1, \"memory\": \"2g\", \"pids\": 64}, \"oom_killed\": false, \"output_copy_ok\": true, \"seconds\": 7.06913446300041, \"timed_out\": false}}",
+        "schema validation failed: $.required_pass_citations: unexpected property",
+        "{\"artifact_id\": \"e001.a0.execution.json\", \"content\": {\"card_id\": \"e001\", \"code_sha256\": \"d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc\", \"features\": [\"age\", \"rectal_temp\", \"pulse\", \"respiratory_rate\", \"temp_of_extremities\", \"peripheral_pulse\", \"mucous_membrane\", \"capillary_refill_time\", \"pain\", \"peristalsis\", \"abdominal_distention\", \"nasogastric_tube\", \"nasogastric_reflux\", \"nasogastric_reflux_ph\", \"rectal_exam_feces\", \"abdomen\", \"packed_cell_volume\", \"total_protein\", \"abdomo_appearance\", \"abdomo_protein\"], \"model\": \"linear\", \"model_format\": \"edma-v02-pipeline-and-transforms\", \"parameters\": {\"C\": 1.0}, \"partition\": \"validation\", \"pipeline\": \"Pipeline(steps=[('preprocess',\\n                 ColumnTransformer(transformers=[('numeric',\\n                                                  Pipeline(steps=[('impute',\\n                                                                   SimpleImputer(keep_empty_features=True)),\\n                                                                  ('scale',\\n                                                                   StandardScaler()),\\n                                                                  ('features',\\n                                                                   'passthrough')]),\\n                                                  ['rectal_temp', 'pulse',\\n                                                   'respiratory_rate',\\n                                                   'nasogastric_reflux_ph',\\n                                                   'packed_cell_volume',\\n                                                   'total_protein',\\n                                                   'abdomo_protein']),\\n                                                 ('categorical',\\n                                                  Pipeline(steps=[(...\\n                                                                   OneHotEncoder(handle_unknown='ignore',\\n                                                                                 sparse_output=False))]),\\n                                                  ['age', 'temp_of_extremities',\\n                                                   'peripheral_pulse',\\n                                                   'mucous_membrane',\\n                                                   'capillary_refill_time',\\n                                                   'pain', 'peristalsis',\\n                                                   'abdominal_distention',\\n                                                   'nasogastric_tube',\\n                                                   'nasogastric_reflux',\\n                                                   'rectal_exam_feces',\\n                                                   'abdomen',\\n                                                   'abdomo_appearance'])])),\\n                ('model', LogisticRegression(max_iter=1000, random_state=42))])\", \"prediction_rows\": 333, \"preprocessing\": {\"numeric_imputation\": \"mean\", \"polynomial_degree\": 1, \"scaling\": \"standard\"}, \"resolved_model_parameters\": {\"C\": 1.0, \"class_weight\": null, \"dual\": false, \"fit_intercept\": true, \"intercept_scaling\": 1, \"l1_ratio\": null, \"max_iter\": 1000, \"multi_class\": \"deprecated\", \"n_jobs\": null, \"penalty\": \"l2\", \"random_state\": 42, \"solver\": \"lbfgs\", \"tol\": 0.0001, \"verbose\": 0, \"warm_start\": false}, \"resources\": {\"cpu_seconds\": 2.779819, \"max_rss_kb\": 163580, \"pipeline_fit_seconds\": 0.07665663300031156}, \"seed\": 42, \"split_id\": \"439c5ce8b07c3e26b4186b55398ef2c1ffe9bd6a953dadecded5d9f893ac35a7\", \"train_rows\": 661, \"training_scope\": \"configured_training_partition\", \"transforms\": [], \"versions\": {\"numpy\": \"2.2.6\", \"pandas\": \"2.2.3\", \"python\": \"3.11.14\", \"sklearn\": \"1.6.1\"}}}"
+      ]
+    },
+    {
+      "file": "003_auditor.json",
+      "aid": 3,
+      "phase": "stopped",
+      "terminal_reason": "budget exhausted before model call: conservative input reservation requires 15019 of 10266 remaining tokens, leaving no output headroom",
+      "used_tokens": 0,
+      "step_count": 0,
+      "state_keys": [
+        "active_turn_start_message_index",
+        "anthropic_history",
+        "budget_reserve_consumed",
+        "completed_turn_start_message_index",
+        "context_tokens",
+        "distinct_evidence_count",
+        "has_landed_write",
+        "last_progress_unknown",
+        "loop_blocked_since_progress",
+        "loop_state",
+        "low_yield_since_progress",
+        "markup_recovered",
+        "pending_events",
+        "pending_external_user_turn",
+        "pending_step_latency",
+        "phase",
+        "reads_since_last_edit",
+        "recent_call_hashes",
+        "scout_ledger",
+        "seen_result_hashes",
+        "step_count",
+        "steps_since_progress",
+        "submitted_summary",
+        "terminal_reason",
+        "used_tokens",
+        "wind_down_attempts",
+        "wind_down_done",
+        "wind_down_token_mark",
+        "write_effect_unknown"
+      ],
+      "message_count": 12,
+      "last_assistant_text": "I will now read the execution and runner metadata to complete the audit.\n",
+      "last_tool_results": [
+        "{\"artifact_id\": \"e001.a0.runner.json\", \"content\": {\"cleanup_complete\": true, \"container_id\": \"a57cf5857c1d322e0ac2688672351aaaf8ae91aee9c736b7c20064d1548f0551\", \"exit_code\": 0, \"image_id\": \"sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a\", \"input_hashes\": {\"candidate.py\": \"d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc\", \"config.json\": \"c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0\", \"evaluation.csv\": \"635cefff5347346eec116a5cb2dcfc02764948d7f410e20067c105d63d8e9d98\", \"train.csv\": \"c879c63f3c018e2597bf8955a617a34a5aa981d9a63c23e0abdee71ecb90f14a\", \"worker.py\": \"f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7\"}, \"isolation_inspected\": true, \"limits\": {\"cpus\": 1, \"memory\": \"2g\", \"pids\": 64}, \"oom_killed\": false, \"output_copy_ok\": true, \"seconds\": 7.06913446300041, \"timed_out\": false}}",
+        "schema validation failed: $.required_pass_citations: unexpected property",
+        "{\"artifact_id\": \"e001.a0.execution.json\", \"content\": {\"card_id\": \"e001\", \"code_sha256\": \"d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc\", \"features\": [\"age\", \"rectal_temp\", \"pulse\", \"respiratory_rate\", \"temp_of_extremities\", \"peripheral_pulse\", \"mucous_membrane\", \"capillary_refill_time\", \"pain\", \"peristalsis\", \"abdominal_distention\", \"nasogastric_tube\", \"nasogastric_reflux\", \"nasogastric_reflux_ph\", \"rectal_exam_feces\", \"abdomen\", \"packed_cell_volume\", \"total_protein\", \"abdomo_appearance\", \"abdomo_protein\"], \"model\": \"linear\", \"model_format\": \"edma-v02-pipeline-and-transforms\", \"parameters\": {\"C\": 1.0}, \"partition\": \"validation\", \"pipeline\": \"Pipeline(steps=[('preprocess',\\n                 ColumnTransformer(transformers=[('numeric',\\n                                                  Pipeline(steps=[('impute',\\n                                                                   SimpleImputer(keep_empty_features=True)),\\n                                                                  ('scale',\\n                                                                   StandardScaler()),\\n                                                                  ('features',\\n                                                                   'passthrough')]),\\n                                                  ['rectal_temp', 'pulse',\\n                                                   'respiratory_rate',\\n                                                   'nasogastric_reflux_ph',\\n                                                   'packed_cell_volume',\\n                                                   'total_protein',\\n                                                   'abdomo_protein']),\\n                                                 ('categorical',\\n                                                  Pipeline(steps=[(...\\n                                                                   OneHotEncoder(handle_unknown='ignore',\\n                                                                                 sparse_output=False))]),\\n                                                  ['age', 'temp_of_extremities',\\n                                                   'peripheral_pulse',\\n                                                   'mucous_membrane',\\n                                                   'capillary_refill_time',\\n                                                   'pain', 'peristalsis',\\n                                                   'abdominal_distention',\\n                                                   'nasogastric_tube',\\n                                                   'nasogastric_reflux',\\n                                                   'rectal_exam_feces',\\n                                                   'abdomen',\\n                                                   'abdomo_appearance'])])),\\n                ('model', LogisticRegression(max_iter=1000, random_state=42))])\", \"prediction_rows\": 333, \"preprocessing\": {\"numeric_imputation\": \"mean\", \"polynomial_degree\": 1, \"scaling\": \"standard\"}, \"resolved_model_parameters\": {\"C\": 1.0, \"class_weight\": null, \"dual\": false, \"fit_intercept\": true, \"intercept_scaling\": 1, \"l1_ratio\": null, \"max_iter\": 1000, \"multi_class\": \"deprecated\", \"n_jobs\": null, \"penalty\": \"l2\", \"random_state\": 42, \"solver\": \"lbfgs\", \"tol\": 0.0001, \"verbose\": 0, \"warm_start\": false}, \"resources\": {\"cpu_seconds\": 2.779819, \"max_rss_kb\": 163580, \"pipeline_fit_seconds\": 0.07665663300031156}, \"seed\": 42, \"split_id\": \"439c5ce8b07c3e26b4186b55398ef2c1ffe9bd6a953dadecded5d9f893ac35a7\", \"train_rows\": 661, \"training_scope\": \"configured_training_partition\", \"transforms\": [], \"versions\": {\"numpy\": \"2.2.6\", \"pandas\": \"2.2.3\", \"python\": \"3.11.14\", \"sklearn\": \"1.6.1\"}}}"
+      ]
+    }
+  ],
+  "structured_correction_created": true,
+  "workflow_logs": [],
+  "errors_and_terminals": [
+    {
+      "step": 18,
+      "timestamp": 1796220530.143284,
+      "run_id": "workflow-b2d31132a56c48bd9b961a1fbe1d4f62",
+      "aid": 1,
+      "role": "workflow_agent",
+      "type": "session_terminal",
+      "payload": {
+        "aid": 1,
+        "role": "workflow_agent",
+        "phase": "done",
+        "terminal_reason": "submitted",
+        "step_count": 1,
+        "max_steps": 12,
+        "step_ceiling_reached": false,
+        "used_tokens": 1325,
+        "max_budget_tokens": 32000
+      },
+      "metrics": {
+        "tokens": 0,
+        "latency_s": 0.0
+      }
+    },
+    {
+      "step": 33,
+      "timestamp": 1796220544.3024168,
+      "run_id": "workflow-b2d31132a56c48bd9b961a1fbe1d4f62",
+      "aid": 2,
+      "role": "workflow_agent",
+      "type": "tool_error",
+      "payload": {
+        "tool": "structured_output",
+        "error": "schema_validation_failed",
+        "detail": "schema validation failed: $.required_pass_citations: unexpected property",
+        "tool_call_id": "call_-7023741644725810249",
+        "batch_rejected": false,
+        "batch_index": 0,
+        "batch_size": 1
+      },
+      "metrics": {
+        "tokens": 0,
+        "latency_s": 0.0
+      }
+    },
+    {
+      "step": 39,
+      "timestamp": 1796220547.1314416,
+      "run_id": "workflow-b2d31132a56c48bd9b961a1fbe1d4f62",
+      "aid": 2,
+      "role": "workflow_agent",
+      "type": "session_terminal",
+      "payload": {
+        "aid": 2,
+        "role": "workflow_agent",
+        "phase": "stopped",
+        "terminal_reason": "budget exhausted before model call: conservative input reservation requires 10398 of 10266 remaining tokens, leaving no output headroom",
+        "step_count": 4,
+        "max_steps": 12,
+        "step_ceiling_reached": false,
+        "used_tokens": 21734,
+        "max_budget_tokens": 32000
+      },
+      "metrics": {
+        "tokens": 0,
+        "latency_s": 0.0
+      }
+    },
+    {
+      "step": 43,
+      "timestamp": 1796220547.1923664,
+      "run_id": "workflow-b2d31132a56c48bd9b961a1fbe1d4f62",
+      "aid": 3,
+      "role": "workflow_agent",
+      "type": "session_terminal",
+      "payload": {
+        "aid": 3,
+        "role": "workflow_agent",
+        "phase": "stopped",
+        "terminal_reason": "budget exhausted before model call: conservative input reservation requires 15019 of 10266 remaining tokens, leaving no output headroom",
+        "step_count": 0,
+        "max_steps": 12,
+        "step_ceiling_reached": false,
+        "used_tokens": 0,
+        "max_budget_tokens": 10266
+      },
+      "metrics": {
+        "tokens": 0,
+        "latency_s": 0.0
+      }
+    }
+  ],
+  "calls": [
+    {
+      "trace_step": 24,
+      "aid": 2,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "input_tokens": 4269,
+        "output_tokens": 35,
+        "total_tokens": 4304,
+        "cache_read_tokens": 43,
+        "cache_creation_tokens": 0,
+        "uncached_input_tokens": 4226,
+        "estimated": false,
+        "raw_usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 4269,
+          "total_tokens": 4304,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 43
+          }
+        }
+      },
+      "session_step": 1,
+      "content": "I will now read the execution and runner metadata to complete the audit.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023743259633514975",
+          "name": "read_evidence",
+          "arguments": "{\"artifact_id\": \"e001.a0.execution.json\"}"
+        }
+      ],
+      "request_tool_choice": null
+    },
+    {
+      "trace_step": 28,
+      "aid": 2,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "input_tokens": 5173,
+        "output_tokens": 33,
+        "total_tokens": 5206,
+        "cache_read_tokens": 314,
+        "cache_creation_tokens": 0,
+        "uncached_input_tokens": 4859,
+        "estimated": false,
+        "raw_usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 5173,
+          "total_tokens": 5206,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 314
+          }
+        }
+      },
+      "session_step": 2,
+      "content": "I will now read the runner metadata to complete the audit.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023741644725812058",
+          "name": "read_evidence",
+          "arguments": "{\"artifact_id\": \"e001.a0.runner.json\"}"
+        }
+      ],
+      "request_tool_choice": null
+    },
+    {
+      "trace_step": 32,
+      "aid": 2,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "input_tokens": 5653,
+        "output_tokens": 430,
+        "total_tokens": 6083,
+        "cache_read_tokens": 43,
+        "cache_creation_tokens": 0,
+        "uncached_input_tokens": 5610,
+        "estimated": false,
+        "raw_usage": {
+          "completion_tokens": 430,
+          "prompt_tokens": 5653,
+          "total_tokens": 6083,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 43
+          }
+        }
+      },
+      "session_step": 3,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_-7023741644725810249",
+          "name": "structured_output",
+          "arguments": "{\"verdict\": \"PASS\", \"issue\": \"none\", \"findings\": [{\"claim\": \"The experiment implements a linear model with standard preprocessing (mean imputation, standard scaling, one-hot encoding) and correctly includes the nasogastric_tube feature as specified in the hypothesis. The pipeline configuration matches the card parameters (C=1.0, polynomial_degree=1, scaling=standard).\", \"evidence\": [\"e001.a0.code.py\", \"e001.a0.execution.json\"]}, {\"claim\": \"Deterministic checks passed: all validation checks succeeded, including pipeline builder policy, prediction shape, and valid probabilities. The execution completed successfully with exit code 0, within resource limits (2.78 CPU seconds, 1.6GB max RSS).\", \"evidence\": [\"e001.a0.validation.json\", \"e001.a0.execution.json\", \"e001.a0.runner.json\"]}, {\"claim\": \"The experiment achieved an accuracy of 0.667 on validation data with 3-fold stratified group CV, demonstrating baseline performance for the linear model with all features including nasogastric_tube. No causal claims are made beyond the controlled comparison described in the hypothesis.\", \"evidence\": [\"e001.a0.validation.json\", \"e001.a0.execution.json\"]}], \"next_action\": \"No further action required. The experiment successfully established a linear baseline with all features including nasogastric_tube as intended. The results provide a reference point for future comparisons testing whether adding a missing indicator improves performance.\", \"reviewed_artifacts\": {\"code\": \"e001.a0.code.py\", \"validation\": \"e001.a0.validation.json\", \"execution\": \"e001.a0.execution.json\", \"runner\": \"e001.a0.runner.json\"}, \"required_pass_citations\": [\"e001.a0.code.py\", \"e001.a0.validation.json\", \"e001.a0.execution.json\", \"e001.a0.runner.json\"]}"
+        }
+      ],
+      "request_tool_choice": null
+    },
+    {
+      "trace_step": 36,
+      "aid": 2,
+      "finish_reason": "tool_calls",
+      "usage": {
+        "input_tokens": 6106,
+        "output_tokens": 35,
+        "total_tokens": 6141,
+        "cache_read_tokens": 112,
+        "cache_creation_tokens": 0,
+        "uncached_input_tokens": 5994,
+        "estimated": false,
+        "raw_usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 6106,
+          "total_tokens": 6141,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 112
+          }
+        }
+      },
+      "session_step": 4,
+      "content": "I will now read the execution and runner metadata to complete the audit.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7023736490765052035",
+          "name": "read_evidence",
+          "arguments": "{\"artifact_id\": \"e001.a0.execution.json\"}"
+        }
+      ],
+      "request_tool_choice": null
+    }
+  ],
+  "first_audit_artifact": {
+    "findings": [],
+    "next_action": "Auditor did not submit a valid assessment",
+    "origin": "llm",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  "attempts": {
+    "0": {
+      "input_hashes": {
+        "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+        "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+        "evaluation.csv": "635cefff5347346eec116a5cb2dcfc02764948d7f410e20067c105d63d8e9d98",
+        "train.csv": "c879c63f3c018e2597bf8955a617a34a5aa981d9a63c23e0abdee71ecb90f14a",
+        "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+      },
+      "validation_passed": true,
+      "value": 0.6670783114891877,
+      "runner": {
+        "cleanup_complete": true,
+        "container_id": "a57cf5857c1d322e0ac2688672351aaaf8ae91aee9c736b7c20064d1548f0551",
+        "exit_code": 0,
+        "image_id": "sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a",
+        "input_hashes": {
+          "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+          "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+          "evaluation.csv": "635cefff5347346eec116a5cb2dcfc02764948d7f410e20067c105d63d8e9d98",
+          "train.csv": "c879c63f3c018e2597bf8955a617a34a5aa981d9a63c23e0abdee71ecb90f14a",
+          "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+        },
+        "isolation_inspected": true,
+        "limits": {
+          "cpus": 1,
+          "memory": "2g",
+          "pids": 64
+        },
+        "oom_killed": false,
+        "output_copy_ok": true,
+        "seconds": 7.06913446300041,
+        "timed_out": false
+      },
+      "resources": {
+        "pipeline_fit_seconds": 0.07665663300031156,
+        "cpu_seconds": 2.779819,
+        "max_rss_kb": 163580
+      },
+      "jobs": [
+        {
+          "scope": ".fold-1",
+          "artifact": "e001.a0.fold-1.runner.json",
+          "input_hashes": {
+            "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+            "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+            "evaluation.csv": "e3e4a9a967c7b5fe0cffe93612a341dfc930c11c61557f1d64368a1cca6c945d",
+            "train.csv": "8a9cf44b236f7d2a8e61c91d3375656f1c4f2f87be0922880e09476293419721",
+            "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+          },
+          "runner_seconds": 7.718985573000282,
+          "resources": {
+            "pipeline_fit_seconds": 0.07208019700010482,
+            "cpu_seconds": 2.945792,
+            "max_rss_kb": 163128
+          }
+        },
+        {
+          "scope": ".fold-2",
+          "artifact": "e001.a0.fold-2.runner.json",
+          "input_hashes": {
+            "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+            "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+            "evaluation.csv": "36c68a4af9094871040e9ae35bb54895af74b1d284524280c765a25a3bd49dcf",
+            "train.csv": "775de161335cd04d93a1c0daeee5975cb21e1bd1c2cd74b8bf51ef1d4fa46206",
+            "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+          },
+          "runner_seconds": 7.693242096000176,
+          "resources": {
+            "pipeline_fit_seconds": 0.05492205799964722,
+            "cpu_seconds": 2.8543,
+            "max_rss_kb": 163708
+          }
+        },
+        {
+          "scope": "base",
+          "artifact": "e001.a0.runner.json",
+          "input_hashes": {
+            "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+            "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+            "evaluation.csv": "635cefff5347346eec116a5cb2dcfc02764948d7f410e20067c105d63d8e9d98",
+            "train.csv": "c879c63f3c018e2597bf8955a617a34a5aa981d9a63c23e0abdee71ecb90f14a",
+            "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+          },
+          "runner_seconds": 7.06913446300041,
+          "resources": {
+            "pipeline_fit_seconds": 0.07665663300031156,
+            "cpu_seconds": 2.779819,
+            "max_rss_kb": 163580
+          }
+        }
+      ]
+    },
+    "1": {
+      "input_hashes": {
+        "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+        "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+        "evaluation.csv": "635cefff5347346eec116a5cb2dcfc02764948d7f410e20067c105d63d8e9d98",
+        "train.csv": "c879c63f3c018e2597bf8955a617a34a5aa981d9a63c23e0abdee71ecb90f14a",
+        "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+      },
+      "validation_passed": true,
+      "value": 0.6670783114891877,
+      "runner": {
+        "cleanup_complete": true,
+        "container_id": "aae1021ceea2f4c3b3a04ce11215f57174d60a385181f318b784d9b678c9ebef",
+        "exit_code": 0,
+        "image_id": "sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a",
+        "input_hashes": {
+          "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+          "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+          "evaluation.csv": "635cefff5347346eec116a5cb2dcfc02764948d7f410e20067c105d63d8e9d98",
+          "train.csv": "c879c63f3c018e2597bf8955a617a34a5aa981d9a63c23e0abdee71ecb90f14a",
+          "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+        },
+        "isolation_inspected": true,
+        "limits": {
+          "cpus": 1,
+          "memory": "2g",
+          "pids": 64
+        },
+        "oom_killed": false,
+        "output_copy_ok": true,
+        "seconds": 7.7248682389999885,
+        "timed_out": false
+      },
+      "resources": {
+        "pipeline_fit_seconds": 0.0771190369996475,
+        "cpu_seconds": 2.870478,
+        "max_rss_kb": 163664
+      },
+      "jobs": [
+        {
+          "scope": ".fold-1",
+          "artifact": "e001.a1.fold-1.runner.json",
+          "input_hashes": {
+            "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+            "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+            "evaluation.csv": "e3e4a9a967c7b5fe0cffe93612a341dfc930c11c61557f1d64368a1cca6c945d",
+            "train.csv": "8a9cf44b236f7d2a8e61c91d3375656f1c4f2f87be0922880e09476293419721",
+            "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+          },
+          "runner_seconds": 7.081480906000252,
+          "resources": {
+            "pipeline_fit_seconds": 0.06844842100053938,
+            "cpu_seconds": 2.703798,
+            "max_rss_kb": 163184
+          }
+        },
+        {
+          "scope": ".fold-2",
+          "artifact": "e001.a1.fold-2.runner.json",
+          "input_hashes": {
+            "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+            "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+            "evaluation.csv": "36c68a4af9094871040e9ae35bb54895af74b1d284524280c765a25a3bd49dcf",
+            "train.csv": "775de161335cd04d93a1c0daeee5975cb21e1bd1c2cd74b8bf51ef1d4fa46206",
+            "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+          },
+          "runner_seconds": 7.0086480729996765,
+          "resources": {
+            "pipeline_fit_seconds": 0.06343689499954053,
+            "cpu_seconds": 2.661301,
+            "max_rss_kb": 163692
+          }
+        },
+        {
+          "scope": "base",
+          "artifact": "e001.a1.runner.json",
+          "input_hashes": {
+            "candidate.py": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+            "config.json": "c34bcb272df307e1fe75cf6a1f79388da0d747cebef41491c0ded23fe9a479f0",
+            "evaluation.csv": "635cefff5347346eec116a5cb2dcfc02764948d7f410e20067c105d63d8e9d98",
+            "train.csv": "c879c63f3c018e2597bf8955a617a34a5aa981d9a63c23e0abdee71ecb90f14a",
+            "worker.py": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7"
+          },
+          "runner_seconds": 7.7248682389999885,
+          "resources": {
+            "pipeline_fit_seconds": 0.0771190369996475,
+            "cpu_seconds": 2.870478,
+            "max_rss_kb": 163664
+          }
+        }
+      ]
+    }
+  },
+  "successful_structured_tool_executions_in_window": 0,
+  "historical_python_return_value_directly_logged": false,
+  "return_value_basis": "Infer from capture traces, terminal snapshots and pinned return branches; not direct instrumentation",
+  "correction_provider_calls": 0,
+  "extra_executor_calls": 1,
+  "extra_executor_tokens": 3134,
+  "duplicate_attempt_cost": {
+    "job_count": 3,
+    "matching_scopes": true,
+    "all_job_inputs_identical": true,
+    "runner_seconds": 21.814997217999917,
+    "pipeline_fit_seconds": 0.20900435299972742,
+    "cpu_seconds": 8.235577
+  },
+  "controller_events": [
+    {
+      "attempt": 0,
+      "experiment": "e001",
+      "origin": "llm",
+      "time": 1796220547.2668486,
+      "type": "audit_completed",
+      "verdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "evidence": "e001.a0.audit.json",
+      "experiment": "e001",
+      "failure_type": "evidence",
+      "time": 1796220547.271026,
+      "type": "audit_disposition",
+      "verdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "action": "code_repair",
+      "attempt": 0,
+      "experiment": "e001",
+      "time": 1796220547.2740378,
+      "type": "recovery"
+    },
+    {
+      "attempt": 1,
+      "experiment": "e001",
+      "origin": "llm",
+      "time": 1796220592.260796,
+      "type": "audit_completed",
+      "verdict": "PASS"
+    }
+  ],
+  "audit_window_reported_tokens": 21734
+}

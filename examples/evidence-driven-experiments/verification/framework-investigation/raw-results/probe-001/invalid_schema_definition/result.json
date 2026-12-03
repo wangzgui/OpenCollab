@@ -1,0 +1,41 @@
+{
+  "case": "invalid_schema_definition",
+  "raised": {
+    "type": "ValueError",
+    "message": "structured output schema is unsupported: $schema.properties.answer.type: unsupported schema type 'unsupported'"
+  },
+  "at_return": {
+    "sessions": [],
+    "agent_failures": [],
+    "pending_cleanup_tasks": 0,
+    "simulated_workflow_tokens": 0,
+    "remaining_budget": 10000
+  },
+  "after_public_cleanup_wait": {
+    "sessions": [],
+    "agent_failures": [],
+    "pending_cleanup_tasks": 0,
+    "simulated_workflow_tokens": 0,
+    "remaining_budget": 10000
+  },
+  "workflow": {
+    "status": "completed",
+    "reason": null,
+    "tokens": 0
+  },
+  "workflow_metrics": {
+    "run_id": "workflow-78f96b5548c7465483e121b2baa41777",
+    "steps": 0,
+    "sessions": 0,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": true,
+    "environment_cleanup_quiesced": true,
+    "environment_quiesced": true,
+    "cleanup_quiesced": true,
+    "execution_quiesced": true
+  },
+  "scripted_provider_calls": [],
+  "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests",
+  "public_snapshot_inspection": []
+}

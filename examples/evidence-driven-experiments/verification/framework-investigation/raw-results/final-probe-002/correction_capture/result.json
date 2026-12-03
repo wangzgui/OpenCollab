@@ -1,0 +1,210 @@
+{
+  "case": "correction_capture",
+  "return_value": {
+    "answer": "yes"
+  },
+  "at_return": {
+    "sessions": [
+      {
+        "aid": 0,
+        "phase": "done",
+        "terminal_reason": "completed",
+        "simulated_tokens": 13,
+        "steps": 1,
+        "pending_cleanup_tasks": 0
+      },
+      {
+        "aid": 1,
+        "phase": "stopped",
+        "terminal_reason": "interrupted by user",
+        "simulated_tokens": 13,
+        "steps": 1,
+        "pending_cleanup_tasks": 0
+      }
+    ],
+    "agent_failures": [],
+    "pending_cleanup_tasks": 0,
+    "simulated_workflow_tokens": 26,
+    "remaining_budget": 9974
+  },
+  "after_public_cleanup_wait": {
+    "sessions": [
+      {
+        "aid": 0,
+        "phase": "done",
+        "terminal_reason": "completed",
+        "simulated_tokens": 13,
+        "steps": 1,
+        "pending_cleanup_tasks": 0
+      },
+      {
+        "aid": 1,
+        "phase": "stopped",
+        "terminal_reason": "interrupted by user",
+        "simulated_tokens": 13,
+        "steps": 1,
+        "pending_cleanup_tasks": 0
+      }
+    ],
+    "agent_failures": [],
+    "pending_cleanup_tasks": 0,
+    "simulated_workflow_tokens": 26,
+    "remaining_budget": 9974
+  },
+  "workflow": {
+    "status": "completed",
+    "reason": null,
+    "tokens": 26,
+    "agent_failures": []
+  },
+  "workflow_metrics": {
+    "run_id": "workflow-944db4acc5b2463d81ca710177d2cd4d",
+    "steps": 2,
+    "sessions": 2,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": true,
+    "environment_cleanup_quiesced": true,
+    "environment_quiesced": true,
+    "cleanup_quiesced": true,
+    "execution_quiesced": true
+  },
+  "scripted_provider_calls": [
+    {
+      "call": 1,
+      "tools": [
+        "structured_output"
+      ],
+      "tool_choice": null,
+      "max_output_tokens": 256,
+      "message_count": 2
+    },
+    {
+      "call": 2,
+      "tools": [
+        "structured_output"
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "structured_output"
+        }
+      },
+      "max_output_tokens": 256,
+      "message_count": 4
+    }
+  ],
+  "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests",
+  "trace_event_counts": {
+    "session.history_compaction": 2,
+    "workflow_agent_started": 2,
+    "context_shaping": 2,
+    "llm_call_started": 2,
+    "llm_call": 2,
+    "session_terminal": 2,
+    "tool_exec": 1
+  },
+  "public_snapshot_inspection": [
+    {
+      "file": "000_reused-role.json",
+      "session_state": {
+        "used_tokens": 13,
+        "context_tokens": 10,
+        "step_count": 1,
+        "markup_recovered": 0,
+        "recent_call_hashes": [],
+        "reads_since_last_edit": 0,
+        "has_landed_write": false,
+        "low_yield_since_progress": 0,
+        "distinct_evidence_count": 0,
+        "seen_result_hashes": [],
+        "scout_ledger": [],
+        "steps_since_progress": 0,
+        "wind_down_done": false,
+        "wind_down_attempts": 0,
+        "wind_down_token_mark": 0,
+        "budget_reserve_consumed": false,
+        "loop_blocked_since_progress": 0,
+        "loop_state": {
+          "version": 1,
+          "edit_seq": 0,
+          "blocked_rounds": 0,
+          "last_counted_step": -1,
+          "operations": {}
+        },
+        "write_effect_unknown": false,
+        "last_progress_unknown": false,
+        "phase": "done",
+        "terminal_reason": "completed",
+        "pending_events": [],
+        "pending_external_user_turn": null,
+        "active_turn_start_message_index": null,
+        "completed_turn_start_message_index": 2,
+        "pending_step_latency": null,
+        "submitted_summary": null,
+        "anthropic_history": null
+      },
+      "message_count": 3
+    },
+    {
+      "file": "001_reused-role.json",
+      "session_state": {
+        "used_tokens": 13,
+        "context_tokens": 10,
+        "step_count": 1,
+        "markup_recovered": 0,
+        "recent_call_hashes": [
+          "24b801d3a6d8448da9d2c767dbb27aa4"
+        ],
+        "reads_since_last_edit": 0,
+        "has_landed_write": false,
+        "low_yield_since_progress": 0,
+        "distinct_evidence_count": 1,
+        "seen_result_hashes": [
+          "24b801d3a6d8448da9d2c767dbb27aa4",
+          "b34511277e5c184fee3c755c256c9c89"
+        ],
+        "scout_ledger": [
+          {
+            "tool": "structured_output",
+            "target": "{\"answer\": \"yes\"}",
+            "outcome": "hit",
+            "snippet": "Recorded. Structured output accepted. Your task is complete."
+          }
+        ],
+        "steps_since_progress": 0,
+        "wind_down_done": false,
+        "wind_down_attempts": 0,
+        "wind_down_token_mark": 0,
+        "budget_reserve_consumed": false,
+        "loop_blocked_since_progress": 0,
+        "loop_state": {
+          "version": 1,
+          "edit_seq": 0,
+          "blocked_rounds": 0,
+          "last_counted_step": 1,
+          "operations": {}
+        },
+        "write_effect_unknown": false,
+        "last_progress_unknown": false,
+        "phase": "stopped",
+        "terminal_reason": "interrupted by user",
+        "pending_events": [],
+        "pending_external_user_turn": null,
+        "active_turn_start_message_index": null,
+        "completed_turn_start_message_index": null,
+        "pending_step_latency": null,
+        "submitted_summary": null,
+        "anthropic_history": null,
+        "loop_checkpoint_results": [
+          {
+            "role": "tool",
+            "tool_call_id": "offline-call-1",
+            "content": "Recorded. Structured output accepted. Your task is complete."
+          }
+        ]
+      },
+      "message_count": 7
+    }
+  ]
+}

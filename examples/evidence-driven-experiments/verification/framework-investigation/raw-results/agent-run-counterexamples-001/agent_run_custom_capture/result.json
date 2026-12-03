@@ -1,0 +1,227 @@
+{
+  "case": "agent_run_custom_capture",
+  "agent_run_result": {
+    "output": "Ordinary text; no structured submission.",
+    "status": "completed",
+    "reason": null,
+    "tokens": 26,
+    "steps": 2,
+    "session_id": "6b52bd9c067e4d059424aeb8d004cd81",
+    "hard_budget_tokens": 3000,
+    "soft_budget_tokens": 3000,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "custom_tool_payload": {
+    "answer": "yes"
+  },
+  "run_control_events": [
+    {
+      "type": "context_shaping",
+      "aid": 0,
+      "session_id": "6b52bd9c067e4d059424aeb8d004cd81",
+      "used_tokens": 0,
+      "data": {
+        "emergency": false,
+        "rung": "none",
+        "tokens_before": 233,
+        "tokens_after": 233
+      }
+    },
+    {
+      "type": "usage",
+      "aid": 0,
+      "session_id": "6b52bd9c067e4d059424aeb8d004cd81",
+      "used_tokens": 13,
+      "data": {
+        "total_tokens": 13,
+        "input_tokens": 10,
+        "output_tokens": 3,
+        "purpose": "completion",
+        "late": false,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": null,
+        "estimated": false,
+        "error_type": null
+      }
+    },
+    {
+      "type": "context_shaping",
+      "aid": 0,
+      "session_id": "6b52bd9c067e4d059424aeb8d004cd81",
+      "used_tokens": 13,
+      "data": {
+        "emergency": false,
+        "rung": "none",
+        "tokens_before": 170,
+        "tokens_after": 170
+      }
+    },
+    {
+      "type": "usage",
+      "aid": 0,
+      "session_id": "6b52bd9c067e4d059424aeb8d004cd81",
+      "used_tokens": 26,
+      "data": {
+        "total_tokens": 13,
+        "input_tokens": 10,
+        "output_tokens": 3,
+        "purpose": "completion",
+        "late": false,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": null,
+        "estimated": false,
+        "error_type": null
+      }
+    },
+    {
+      "type": "session_stopped",
+      "aid": 0,
+      "session_id": "6b52bd9c067e4d059424aeb8d004cd81",
+      "used_tokens": 26,
+      "data": {
+        "phase": "done",
+        "reason": "completed",
+        "pending_provider_requests": 0
+      }
+    },
+    {
+      "type": "cleanup_completed",
+      "aid": 0,
+      "session_id": "6b52bd9c067e4d059424aeb8d004cd81",
+      "used_tokens": 26,
+      "data": {
+        "pending_provider_requests": 0
+      }
+    }
+  ],
+  "return_value": "Ordinary text; no structured submission.",
+  "at_return": {
+    "sessions": [
+      {
+        "aid": 0,
+        "phase": "done",
+        "terminal_reason": "completed",
+        "simulated_tokens": 26,
+        "steps": 2,
+        "pending_cleanup_tasks": 0
+      }
+    ],
+    "agent_failures": [],
+    "pending_cleanup_tasks": 0,
+    "simulated_workflow_tokens": 26,
+    "remaining_budget": 9974
+  },
+  "after_public_cleanup_wait": {
+    "sessions": [
+      {
+        "aid": 0,
+        "phase": "done",
+        "terminal_reason": "completed",
+        "simulated_tokens": 26,
+        "steps": 2,
+        "pending_cleanup_tasks": 0
+      }
+    ],
+    "agent_failures": [],
+    "pending_cleanup_tasks": 0,
+    "simulated_workflow_tokens": 26,
+    "remaining_budget": 9974
+  },
+  "workflow": {
+    "status": "completed",
+    "reason": null,
+    "tokens": 26
+  },
+  "workflow_metrics": {
+    "run_id": "workflow-f511a7078a4e4d8f8f49edd499eeeff1",
+    "steps": 2,
+    "sessions": 1,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": true,
+    "environment_cleanup_quiesced": true,
+    "environment_quiesced": true,
+    "cleanup_quiesced": true,
+    "execution_quiesced": true
+  },
+  "scripted_provider_calls": [
+    {
+      "call": 1,
+      "tools": [
+        "submit_answer"
+      ],
+      "tool_choice": null,
+      "max_output_tokens": 256,
+      "message_count": 2
+    },
+    {
+      "call": 2,
+      "tools": [
+        "submit_answer"
+      ],
+      "tool_choice": null,
+      "max_output_tokens": 256,
+      "message_count": 5
+    }
+  ],
+  "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests",
+  "public_snapshot_inspection": [
+    {
+      "file": "000_reused-role.json",
+      "session_state": {
+        "used_tokens": 26,
+        "context_tokens": 10,
+        "step_count": 2,
+        "markup_recovered": 0,
+        "recent_call_hashes": [
+          "a811319b5f00443bf18643bac97b1458"
+        ],
+        "reads_since_last_edit": 0,
+        "has_landed_write": false,
+        "low_yield_since_progress": 0,
+        "distinct_evidence_count": 1,
+        "seen_result_hashes": [
+          "0e78b35484eeed6d474d6d9e2ee256af",
+          "a811319b5f00443bf18643bac97b1458"
+        ],
+        "scout_ledger": [
+          {
+            "tool": "submit_answer",
+            "target": "{\"answer\": \"yes\"}",
+            "outcome": "hit",
+            "snippet": "Captured. Finish in text."
+          }
+        ],
+        "steps_since_progress": 0,
+        "wind_down_done": false,
+        "wind_down_attempts": 0,
+        "wind_down_token_mark": 0,
+        "budget_reserve_consumed": false,
+        "loop_blocked_since_progress": 0,
+        "loop_state": {
+          "version": 1,
+          "edit_seq": 0,
+          "blocked_rounds": 0,
+          "last_counted_step": 1,
+          "operations": {}
+        },
+        "write_effect_unknown": false,
+        "last_progress_unknown": false,
+        "phase": "done",
+        "terminal_reason": "completed",
+        "pending_events": [],
+        "pending_external_user_turn": null,
+        "active_turn_start_message_index": null,
+        "completed_turn_start_message_index": 2,
+        "pending_step_latency": null,
+        "submitted_summary": null,
+        "anthropic_history": null
+      },
+      "message_count": 5
+    }
+  ]
+}

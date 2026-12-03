@@ -15,3 +15,5 @@ verification/edma5/*.ps1.txt -whitespace
 verification/live-edma5-infrastructure-replacement/** -whitespace
 verification/edma5-infrastructure-replacement/*.xml -whitespace
 verification/edma5-infrastructure-replacement/*.ps1.txt -whitespace
+# Keep offline SDK traces and historical diagnostics byte-for-byte.
+verification/framework-investigation/raw-results/** -text -whitespace

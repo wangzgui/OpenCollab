@@ -1,0 +1,944 @@
+{
+  "checked_at": "2026-12-03T02:27:33.365Z",
+  "main_sha": "0d041faca476124d27f9e1d8ce9090decbfc166b",
+  "main_matches_pin": true,
+  "searches": [
+    {
+      "query": "repo:RISE-X-Lab/OpenCollab structured",
+      "state": "all",
+      "limit": 100,
+      "results": [
+        {
+          "number": 284,
+          "title": "fix: fold startup system messages per route",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/284"
+        },
+        {
+          "number": 274,
+          "title": "fix: preserve test evidence and session outcomes",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/274"
+        },
+        {
+          "number": 281,
+          "title": "fix: preserve autosave and runtime recovery",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/281"
+        },
+        {
+          "number": 273,
+          "title": "fix: preserve workflow state and runtime resource ownership",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/273"
+        },
+        {
+          "number": 258,
+          "title": "fix(session): preserve snapshot runtime ownership and policies",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/258"
+        },
+        {
+          "number": 248,
+          "title": "test: remove redundant checks covered by behavioral regressions",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/248"
+        },
+        {
+          "number": 53,
+          "title": "fix(shaping): validate compaction and structured results",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/53"
+        },
+        {
+          "number": 244,
+          "title": "feat(runtime): manage member-authored child runs",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/244"
+        },
+        {
+          "number": 31,
+          "title": "fix(llm): bound structured correction retry time",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/31"
+        },
+        {
+          "number": 117,
+          "title": "refactor(tests): 按运行能力整理测试目录与共用准备代码",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/117"
+        },
+        {
+          "number": 71,
+          "title": "fix(llm): preserve DeepSeek max reasoning effort",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/71"
+        },
+        {
+          "number": 45,
+          "title": "fix(llm): tolerate null tool arguments in usage fallback",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/45"
+        },
+        {
+          "number": 47,
+          "title": "fix(llm): tolerate null tool arguments in usage fallback",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/47"
+        },
+        {
+          "number": 43,
+          "title": "fix: resolve audited medium-risk OpenCollab bugs",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/43"
+        },
+        {
+          "number": 67,
+          "title": "feat(llm): add Responses API reasoning transport",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/67"
+        },
+        {
+          "number": 70,
+          "title": "chore: prepare OpenCollab 0.5.0 release",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/70"
+        },
+        {
+          "number": 38,
+          "title": "docs: align changelog with v0.4.1 baseline",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/38"
+        },
+        {
+          "number": 60,
+          "title": "fix(llm): harden compatible gateway response handling",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/60"
+        },
+        {
+          "number": 55,
+          "title": "fix(runtime): make persistence and observability bounded",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/55"
+        },
+        {
+          "number": 56,
+          "title": "fix(session): preserve tool and provider contracts",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/56"
+        },
+        {
+          "number": 51,
+          "title": "fix(workflow): harden orchestration and message flow",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/51"
+        },
+        {
+          "number": 81,
+          "title": "feat: seat a declared team, align its budget and shell, and record the handoff",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/81"
+        },
+        {
+          "number": 57,
+          "title": "fix(scheduler): close messaging and cancellation lifecycle gaps",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/57"
+        },
+        {
+          "number": 52,
+          "title": "fix(session): make lifecycle and restore state durable",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/52"
+        },
+        {
+          "number": 23,
+          "title": "fix(runtime): 修复受限输出与 K2.7 多轮执行一致性",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/23"
+        },
+        {
+          "number": 54,
+          "title": "fix(bootstrap): tighten configuration and SDK boundaries",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/54"
+        },
+        {
+          "number": 19,
+          "title": "fix(harness): 加固评测完整性并拆分独立评测仓库",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/19"
+        }
+      ]
+    },
+    {
+      "query": "repo:RISE-X-Lab/OpenCollab schema",
+      "state": "all",
+      "limit": 100,
+      "results": [
+        {
+          "number": 165,
+          "title": "fix(tools): 预检整批拒绝的工具调用逐条写入 tool_error 记录",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/165"
+        },
+        {
+          "number": 230,
+          "title": "docs: consolidate contributor and runtime guidance",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/230"
+        },
+        {
+          "number": 249,
+          "title": "fix(runtime): align model-visible tools with configured capabilities",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/249"
+        },
+        {
+          "number": 248,
+          "title": "test: remove redundant checks covered by behavioral regressions",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/248"
+        },
+        {
+          "number": 141,
+          "title": "fix(duo): 升级 V5 裁决语义并明确工作树交付职责",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/141"
+        },
+        {
+          "number": 281,
+          "title": "fix: preserve autosave and runtime recovery",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/281"
+        },
+        {
+          "number": 88,
+          "title": "fix(llm): include tools in Responses usage estimates",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/88"
+        },
+        {
+          "number": 51,
+          "title": "fix(workflow): harden orchestration and message flow",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/51"
+        },
+        {
+          "number": 55,
+          "title": "fix(runtime): make persistence and observability bounded",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/55"
+        },
+        {
+          "number": 72,
+          "title": "fix(llm): align contracts across providers",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/72"
+        },
+        {
+          "number": 117,
+          "title": "refactor(tests): 按运行能力整理测试目录与共用准备代码",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/117"
+        },
+        {
+          "number": 65,
+          "title": "fix(runtime): preserve reviewed failure and restore contracts",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/65"
+        },
+        {
+          "number": 53,
+          "title": "fix(shaping): validate compaction and structured results",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/53"
+        },
+        {
+          "number": 41,
+          "title": "fix: resolve all audited high-risk OpenCollab bugs",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/41"
+        },
+        {
+          "number": 40,
+          "title": "fix: resolve all audited high-risk OpenCollab bugs",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/40"
+        },
+        {
+          "number": 39,
+          "title": "fix(llm): honor Anthropic thinking configuration",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/39"
+        },
+        {
+          "number": 42,
+          "title": "fix: resolve all audited high-risk OpenCollab bugs",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/42"
+        },
+        {
+          "number": 83,
+          "title": "feat: hold one resource equal, and count the other",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/83"
+        },
+        {
+          "number": 14,
+          "title": "feat: add team-config skill (interactive team blueprint)",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/14"
+        },
+        {
+          "number": 52,
+          "title": "fix(session): make lifecycle and restore state durable",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/52"
+        },
+        {
+          "number": 186,
+          "title": "fix(runtime): 修复候选交付、CLI 配置与用量记录",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/186"
+        },
+        {
+          "number": 56,
+          "title": "fix(session): preserve tool and provider contracts",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/56"
+        },
+        {
+          "number": 74,
+          "title": "fix: harden session durability, workspace boundaries, and Responses capabilities",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/74"
+        },
+        {
+          "number": 19,
+          "title": "fix(harness): 加固评测完整性并拆分独立评测仓库",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/19"
+        },
+        {
+          "number": 57,
+          "title": "fix(scheduler): close messaging and cancellation lifecycle gaps",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/57"
+        },
+        {
+          "number": 43,
+          "title": "fix: resolve audited medium-risk OpenCollab bugs",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/43"
+        }
+      ]
+    },
+    {
+      "query": "repo:RISE-X-Lab/OpenCollab agent_run",
+      "state": "all",
+      "limit": 100,
+      "results": [
+        {
+          "number": 212,
+          "title": "docs: 同步双语指南并修正工作流运行说明",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/212"
+        },
+        {
+          "number": 236,
+          "title": "fix: preserve candidate delivery and session results",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/236"
+        }
+      ]
+    },
+    {
+      "query": "repo:RISE-X-Lab/OpenCollab RunControl",
+      "state": "all",
+      "limit": 100,
+      "results": [
+        {
+          "number": 212,
+          "title": "docs: 同步双语指南并修正工作流运行说明",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/212"
+        },
+        {
+          "number": 202,
+          "title": "feat(workflow): 支持受控 Single2 实例与完整运行结果",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/202"
+        },
+        {
+          "number": 201,
+          "title": "feat(sdk): 增加按次会话额度控制与轻量事件",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/201"
+        },
+        {
+          "number": 281,
+          "title": "fix: preserve autosave and runtime recovery",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/281"
+        },
+        {
+          "number": 236,
+          "title": "fix: preserve candidate delivery and session results",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/236"
+        }
+      ]
+    },
+    {
+      "query": "repo:RISE-X-Lab/OpenCollab compaction",
+      "state": "all",
+      "limit": 100,
+      "results": [
+        {
+          "number": 266,
+          "title": "docs(wiki): document OpenCollab 0.9.6",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/266"
+        },
+        {
+          "number": 167,
+          "title": "feat(team): 在 team 文件中声明每个 agent 使用的 context policy",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/167"
+        },
+        {
+          "number": 53,
+          "title": "fix(shaping): validate compaction and structured results",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/53"
+        },
+        {
+          "number": 257,
+          "title": "fix: resolve audited runtime and workflow defects",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/257"
+        },
+        {
+          "number": 273,
+          "title": "fix: preserve workflow state and runtime resource ownership",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/273"
+        },
+        {
+          "number": 117,
+          "title": "refactor(tests): 按运行能力整理测试目录与共用准备代码",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/117"
+        },
+        {
+          "number": 166,
+          "title": "feat(trace): 每条轨迹记录带写入它的 agent 的 aid 与 role",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/166"
+        },
+        {
+          "number": 78,
+          "title": "chore(docs): drop the Claude-specific repo notes",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/78"
+        },
+        {
+          "number": 65,
+          "title": "fix(runtime): preserve reviewed failure and restore contracts",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/65"
+        },
+        {
+          "number": 81,
+          "title": "feat: seat a declared team, align its budget and shell, and record the handoff",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/81"
+        },
+        {
+          "number": 72,
+          "title": "fix(llm): align contracts across providers",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/72"
+        },
+        {
+          "number": 44,
+          "title": "fix(adapters): land audited adapter-layer bug fixes (batch 1/N)",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/44"
+        },
+        {
+          "number": 74,
+          "title": "fix: harden session durability, workspace boundaries, and Responses capabilities",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/74"
+        },
+        {
+          "number": 83,
+          "title": "feat: hold one resource equal, and count the other",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/83"
+        },
+        {
+          "number": 281,
+          "title": "fix: preserve autosave and runtime recovery",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/281"
+        },
+        {
+          "number": 48,
+          "title": "fix: land audited high-risk core remainder",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/48"
+        },
+        {
+          "number": 248,
+          "title": "test: remove redundant checks covered by behavioral regressions",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/248"
+        },
+        {
+          "number": 42,
+          "title": "fix: resolve all audited high-risk OpenCollab bugs",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/42"
+        },
+        {
+          "number": 56,
+          "title": "fix(session): preserve tool and provider contracts",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/56"
+        },
+        {
+          "number": 51,
+          "title": "fix(workflow): harden orchestration and message flow",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/51"
+        }
+      ]
+    },
+    {
+      "query": "repo:RISE-X-Lab/OpenCollab \"tool loop\"",
+      "state": "all",
+      "limit": 100,
+      "results": [
+        {
+          "number": 149,
+          "title": "fix(runtime): 依据执行事实修正循环检测与复验机会",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/149"
+        },
+        {
+          "number": 254,
+          "title": "docs(help): rewrite Chinese guides for readers new to OC",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/254"
+        },
+        {
+          "number": 9,
+          "title": "添加 SWE 评测状态层与检查点恢复",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/9"
+        },
+        {
+          "number": 7,
+          "title": "添加 LLM 用量记录与测试",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/7"
+        },
+        {
+          "number": 55,
+          "title": "fix(runtime): make persistence and observability bounded",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/55"
+        }
+      ]
+    },
+    {
+      "query": "repo:RISE-X-Lab/OpenCollab \"failure reason\"",
+      "state": "all",
+      "limit": 100,
+      "results": [
+        {
+          "number": 281,
+          "title": "fix: preserve autosave and runtime recovery",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/281"
+        },
+        {
+          "number": 28,
+          "title": "feat: 补全 OCE 迁移所需的公共能力",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/28"
+        }
+      ]
+    },
+    {
+      "query": "repo:RISE-X-Lab/OpenCollab 恢复",
+      "state": "all",
+      "limit": 100,
+      "results": [
+        {
+          "number": 198,
+          "title": "fix(runtime): 修复候选交付、工具选择与预算预估",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/198"
+        },
+        {
+          "number": 227,
+          "title": "feat(examples): 新增 io2code_oc 示例（用 reconstruct 工作流重建 IO2CodeBench 隐藏程序）",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/227"
+        },
+        {
+          "number": 187,
+          "title": "fix(runtime): 修复计费、取消恢复与候选工作区边界",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/187"
+        },
+        {
+          "number": 192,
+          "title": "fix(runtime): 修复会话状态、文件交付与请求配置",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/192"
+        },
+        {
+          "number": 181,
+          "title": "fix: 修复会话恢复、候选交付和模型接入缺陷",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/181"
+        },
+        {
+          "number": 218,
+          "title": "fix: 根据实际用量校准上下文压缩估算",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/218"
+        },
+        {
+          "number": 223,
+          "title": "fix: 修复五项工具、会话与工作流问题",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/223"
+        },
+        {
+          "number": 186,
+          "title": "fix(runtime): 修复候选交付、CLI 配置与用量记录",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/186"
+        },
+        {
+          "number": 166,
+          "title": "feat(trace): 每条轨迹记录带写入它的 agent 的 aid 与 role",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/166"
+        },
+        {
+          "number": 149,
+          "title": "fix(runtime): 依据执行事实修正循环检测与复验机会",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/149"
+        },
+        {
+          "number": 185,
+          "title": "fix(runtime): 补齐迟到用量保存、后台候选归属和日期型号解析",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/185"
+        },
+        {
+          "number": 130,
+          "title": "chore(integration): 记录 ICLR 全量吸收与后续合并关系",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/130"
+        },
+        {
+          "number": 124,
+          "title": "feat: 贯通流式配置与会话预算观测",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/124"
+        },
+        {
+          "number": 182,
+          "title": "fix: 修复追加审阅中的保存、候选和协议缺陷",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/182"
+        },
+        {
+          "number": 236,
+          "title": "fix: preserve candidate delivery and session results",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/236"
+        },
+        {
+          "number": 178,
+          "title": "fix: 修复工作流与接口缺陷并补齐审阅问题",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/178"
+        },
+        {
+          "number": 151,
+          "title": "chore(release): 发布 OpenCollab 0.8.4",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/151"
+        },
+        {
+          "number": 165,
+          "title": "fix(tools): 预检整批拒绝的工具调用逐条写入 tool_error 记录",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/165"
+        },
+        {
+          "number": 175,
+          "title": "fix(scripts): 协作 team 启动脚本不再给声明了额度的 team 文件传 token 池",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/175"
+        },
+        {
+          "number": 193,
+          "title": "chore(release): 发布 OpenCollab 0.9.2",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/193"
+        },
+        {
+          "number": 191,
+          "title": "fix(runtime): 修复预算归还与文件编辑等四项问题",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/191"
+        },
+        {
+          "number": 170,
+          "title": "feat(team): 每次 team run 生成唯一 run id 并写入轨迹、清单与结果",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/170"
+        },
+        {
+          "number": 138,
+          "title": "fix(worktree): 修复清理重试与配置报错",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/138"
+        },
+        {
+          "number": 217,
+          "title": "fix: 修复 OpenCollab 的九十八项使用问题",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/217"
+        },
+        {
+          "number": 152,
+          "title": "chore(integration): 同步 OpenCollab 0.8.4 主分支",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/152"
+        },
+        {
+          "number": 122,
+          "title": "fix(scheduler): 在队友异常停止后唤醒等待回复的发送者",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/122"
+        },
+        {
+          "number": 167,
+          "title": "feat(team): 在 team 文件中声明每个 agent 使用的 context policy",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/167"
+        },
+        {
+          "number": 168,
+          "title": "feat(team): 在 team 文件中按 role 声明相互独立的 token 额度",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/168"
+        },
+        {
+          "number": 129,
+          "title": "docs: 补充团队配置与运行能力说明",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/129"
+        },
+        {
+          "number": 128,
+          "title": "feat: 接入单体镜像团队与工具拓扑配置",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/128"
+        },
+        {
+          "number": 127,
+          "title": "feat: 接入双候选与镜像团队配置",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/127"
+        },
+        {
+          "number": 212,
+          "title": "docs: 同步双语指南并修正工作流运行说明",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/212"
+        },
+        {
+          "number": 126,
+          "title": "feat: 接入交接角色配置与卡片生成脚本",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/126"
+        },
+        {
+          "number": 154,
+          "title": "feat: 将 ICLR 审稿分支完整集成到主分支",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/154"
+        },
+        {
+          "number": 155,
+          "title": "chore(release): 发布 OpenCollab 0.9.0",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/155"
+        },
+        {
+          "number": 106,
+          "title": "feat(workflow): 支持工作流统一选择 Single2 执行配置",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/106"
+        },
+        {
+          "number": 221,
+          "title": "test: 精简重复测试并补强行为验证",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/221"
+        },
+        {
+          "number": 173,
+          "title": "fix: 修复运行、候选与配置缺陷并补齐回归",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/173"
+        },
+        {
+          "number": 125,
+          "title": "feat: 接入团队角色配置与候选交付工具",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/125"
+        },
+        {
+          "number": 101,
+          "title": "fix(docker): 延长容器控制命令等待时间",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/101"
+        },
+        {
+          "number": 174,
+          "title": "feat(teams): 公开 team 文件声明的按 role token 额度与 context policy",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/174"
+        },
+        {
+          "number": 141,
+          "title": "fix(duo): 升级 V5 裁决语义并明确工作树交付职责",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/141"
+        },
+        {
+          "number": 180,
+          "title": "feat(sdk): 每次 agent、workflow 运行生成唯一 run id，三种运行都接受调用方传入的 run_id",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/180"
+        },
+        {
+          "number": 164,
+          "title": "fix: 逐项修复25个已确认的框架问题",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/164"
+        },
+        {
+          "number": 188,
+          "title": "docs: 对齐当前使用指南与开发文档",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/188"
+        },
+        {
+          "number": 96,
+          "title": "feat(runtime): 将维护版评测运行能力整合至最新主分支",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/96"
+        },
+        {
+          "number": 95,
+          "title": "feat!: 移除内置 run_tests 工具",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/95"
+        },
+        {
+          "number": 36,
+          "title": "docs: humanize public documentation",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/36"
+        },
+        {
+          "number": 18,
+          "title": "revert(harness): 撤销两次评测修复以重新审查",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/18"
+        },
+        {
+          "number": 9,
+          "title": "添加 SWE 评测状态层与检查点恢复",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/9"
+        },
+        {
+          "number": 32,
+          "title": "feat(llm): 增加 Responses API 模型适配",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/32"
+        },
+        {
+          "number": 33,
+          "title": "feat(llm): 增加 Responses API 模型适配",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/33"
+        },
+        {
+          "number": 34,
+          "title": "feat(llm): add Responses API adapter and provider failure budget",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/34"
+        },
+        {
+          "number": 20,
+          "title": "fix(core): 加固运行完整性并建立稳定 SDK 边界",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/20"
+        },
+        {
+          "number": 74,
+          "title": "fix: harden session durability, workspace boundaries, and Responses capabilities",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/74"
+        },
+        {
+          "number": 19,
+          "title": "fix(harness): 加固评测完整性并拆分独立评测仓库",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/19"
+        },
+        {
+          "number": 16,
+          "title": "fix(harness): 修复评测完整性并降低运行时技术债",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/16"
+        },
+        {
+          "number": 43,
+          "title": "fix: resolve audited medium-risk OpenCollab bugs",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/43"
+        },
+        {
+          "number": 28,
+          "title": "feat: 补全 OCE 迁移所需的公共能力",
+          "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/28"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": null,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/283",
+      "title": "Team requests fail with Qwen/vLLM when startup context contains multiple system messages",
+      "issue_number": 283,
+      "body": "### What happened?\n\nThe first model request from a Python SDK Team failed against Qwen3.5-27B served by vLLM:\n\n```text\nHTTP 400\nSystem message must be at the beginning.\n```\n\nThe outgoing request contained three leading `system` messages followed by the user message. The three messages came from the Team role identity, team context, and project context. OpenCollab keeps these sources separate in `ContextPlan.startup_system_messages()`, and the OpenAI-compatible provider forwards them as separate messages.\n\nThe Qwen/vLLM chat template used by this endpoint accepts the startup instruction as one leading system message. As a result, a normal Team startup request is rejected before generation begins.\n\nI expected the provider integration to offer a compatibility path for OpenAI-compatible endpoints with this constraint.\n\nIn a local prototype, `_normalize_request_messages()` folds only contiguous leading, framework-authored, unnamed, plain-text system messages into one provider-facing message. OpenCollab's internal context sources remain separate. Using this message-folding approach, the same real endpoint returned HTTP 200.\n\nFor an upstream implementation, I suggest making this behavior opt-in or route-specific, since providers that already support multiple system messages may rely on the original message boundaries.\n\n### Steps to reproduce\n\nThe reproduction uses a local Mock API and the real OpenAI SDK request path. It covers both dynamically created and prebuilt Teams, and does not require an API key or a deployed Qwen model.\n\nReproduction directory:\n\nhttps://github.com/niuyizh/collabguard/tree/main/reproductions/qwen_vllm_system_messages\n\nClone both repositories into the same parent directory:\n\n```bash\ngit clone https://github.com/niuyizh/collabguard.git\ngit clone https://github.com/RISE-X-Lab/OpenCollab.git\ncd OpenCollab\ngit checkout 0d041faca476124d27f9e1d8ce9090decbfc166b\n\ncp ../collabguard/reproductions/qwen_vllm_system_messages/test_qwen_team_mock_issue.py tests/runtime/\n\nuv sync --locked --extra dev\nuv run --locked pytest -q -s tests/runtime/test_qwen_team_mock_issue.py\n```\n\nWithout the prototype, both Team forms send:\n\n```text\n[system, system, system, user] -> HTTP 400\n```\n\nApply the prototype and rerun:\n\n```bash\ngit apply ../collabguard/reproductions/qwen_vllm_system_messages/qwen-provider-prototype.patch\n\nEXPECT_FOLDED=1 uv run --locked pytest -q -s \\\n  tests/runtime/test_qwen_team_mock_issue.py \\\n  tests/runtime/test_llm_provider_requests.py\n```\n\nThe provider-facing request is then:\n\n```text\n[system, user] -> HTTP 200\n```\n\nThe unpatched reproduction passes six tests confirming the rejected request shape. After applying the prototype, the reproduction and the existing provider request suite pass 73 tests.\n\nHistorical real-endpoint evidence is included separately in the reproduction directory. In three repeated controls, requests with two leading system messages failed 3/3 times; folding them into one succeeded 3/3 times. The original Team request with three leading system messages also returned HTTP 400.\n\nThe real-endpoint result was recorded on `ba76e260`; the deterministic Mock API reproduction was run on `0d041fa`.\n\n### Orchestration mode\n\nTeam\n\n### Interface\n\nPython SDK\n\n### Model & provider\n\nQwen3.5-27B served by vLLM 0.30.0 through its OpenAI-compatible Chat Completions API\n\n### Relevant logs\n\n```shell\n# Historical real endpoint, unmodified provider request\nrequest roles: [system, system, system, user]\nHTTP 400\nSystem message must be at the beginning.\n\n# Historical real endpoint, provider-folded request\nrequest roles: [system, user]\nHTTP 200\n\n# Mock API reproduction\nunpatched: 6 passed\npatched reproduction plus provider request suite: 73 passed\n\nAll endpoint addresses, request identifiers, and credentials have been removed. The Mock API reproduction contains no secrets.\n```\n\n### OpenCollab version / commit\n\n0.9.6 / ba76e26005feb852916ce95cd7c4ade77b5dbdf1 for the historical real-endpoint result; 0d041faca476124d27f9e1d8ce9090decbfc166b for the Mock API reproduction",
+      "state": null,
+      "user": null,
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": null,
+      "created_at": null,
+      "updated_at": null,
+      "closed_at": null,
+      "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/283",
+      "display_title": "Team requests fail with Qwen/vLLM when startup context contains multiple system messages"
+    },
+    {
+      "id": null,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/277",
+      "title": "打开 allow_unisolated_shell 时，Duo 的候选可以通过 bash 读写自己 worktree 以外的地方",
+      "issue_number": 277,
+      "body": "### What happened?\n\nDuo 的示例打开了 `allow_unisolated_shell`，让候选能运行命令；`docs/duo.md` 也说明了这是在可信的本地工作区里允许执行 shell。但文档没有说明一个后果：打开后，候选的文件工具仍然会拒绝 worktree 以外的路径，`bash` 却不会，候选可以读另一个候选的 worktree，也可以往源工作区里写。\n\n| 操作 | `file_read` / `file_write` | `bash` |\n|---|---|---|\n| 读另一个候选的 worktree | 被拒绝 | 成功 |\n| 写源工作区 | 被拒绝 | 成功 |\n\n这和 `docs/duo.md` 说的 \"Duo V8 produces two isolated solutions\" 不一致，可能导致两个后果：一是候选改动了源工作区，运行被框架以 `source worktree changed during candidate` 中止；二是候选直接写进源工作区的代码会出现在最终交付的结果里，绕过了 Duo 的候选选择流程。\n\n**原因**\n\n`candidate_agent` 创建会话时写死了 `isolation=False`（[workflow_candidates.py#L324-L363](https://github.com/RISE-X-Lab/OpenCollab/blob/78ca8e37/opencollab/application/workflow_candidates.py#L324-L363)），候选只是同一环境里的 worktree，没有进程级隔离。即使整个运行放在容器里，所有候选也在同一个容器里（`docs/session-isolation.md`：\"A container-backed parent keeps its children inside that container.\"）。而普通会话可以用 `docker-session` 做到一个会话一个容器。\n\n**建议的修复**\n\n让 `candidate_agent` 遵守隔离设置，比如在 `docker-session` 下给每个候选单独一个容器，只挂载它自己的 worktree。\n在此之前可以先做一个缓解：给候选的 `bash` 加拦截，命令里出现指向源工作区或另一个候选 worktree 的绝对路径时拒绝执行。智能体越界大多不是有意的，而是执行命令时顺手用了绝对路径（比如 `cd /tmp/ws/repo && ...`），这类无意的越界都能被拦下。它拦不住相对路径或先写脚本再执行这类间接方式，所以只是缓解，不能代替进程级隔离。\n\n\n### Steps to reproduce\n\n离线复现，不需要模型 API。用一个按预设脚本回复的假模型，通过 `ctx.candidate_agent` 并行运行两个候选，`bash` 工具按 `allow_unisolated_shell=True` 时的方式提供（`builtin_tools(..., headless=False)`）：\n\n1. 候选 A 在自己的 worktree 里写 `answer.py`。\n2. 候选 B 用 `file_read` 按绝对路径读 A 的 `answer.py`：被拒绝（`path escapes local workspace`）。\n3. 候选 B 用 `file_write` 按绝对路径往源工作区写文件：被拒绝。\n4. 候选 B 用 `bash` 执行 `cat <A 的 answer.py 的绝对路径>`：成功，读到了 A 写的内容。\n5. 候选 B 用 `bash` 执行 `echo x > <源工作区的绝对路径>/planted.txt`：成功，源工作区里出现了这个文件。\n\n预期：第 4、5 步和第 2、3 步一样被拒绝。\n实际：第 4、5 步都成功。\n\n### Orchestration mode\n\nWorkflow\n\n### Interface\n\nPython SDK\n\n### Model & provider\n\n_No response_\n\n### Relevant logs\n\n```shell\nfile_read (sibling):  Error: path escapes local workspace: /tmp/opencollab-candidate-xn43nuax/answer.py\nfile_write (source):  Error: path escapes local workspace: /tmp/repro-f6menzzr/source/planted.txt\nbash cat (sibling):   Exit code: 0  stdout: SECRET_FROM_A = 42\nbash write (source):  Exit code: 0  (planted.txt exists in the source worktree)\n```\n\n### OpenCollab version / commit\n\n78ca8e37（当前 main 上同样存在）",
+      "state": null,
+      "user": null,
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": null,
+      "created_at": null,
+      "updated_at": null,
+      "closed_at": null,
+      "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/277",
+      "display_title": "打开 allow_unisolated_shell 时，Duo 的候选可以通过 bash 读写自己 worktree 以外的地方"
+    },
+    {
+      "id": null,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/276",
+      "title": "会话完成（DONE）后被重新唤醒、随后停下时，session_terminal 没有被记录",
+      "issue_number": 276,
+      "body": "### What happened?\n\nTeam 成员完成工作（DONE）后，可能被队友的消息重新唤醒、继续做一轮，最后因为 token 额度用完而停下（STOPPED）。第二次的结束状态不会写进 `trajectory.jsonl`，事件流里仍然只有第一次的 `done`。\n\n**原因**\n\n`SessionRun` 用标志 `_session_terminal_traced` 保证每个会话只写一条 `session_terminal`（[session_run.py#L160](https://github.com/RISE-X-Lab/OpenCollab/blob/78ca8e37/opencollab/application/session_run.py#L160)、[#L356-L358](https://github.com/RISE-X-Lab/OpenCollab/blob/78ca8e37/opencollab/application/session_run.py#L356-L358)）。本意是只读地重新进入已完成的会话时不重复记录，但这个标志置位后从不重置，所以真正新一轮工作的结束状态也被丢掉了。\n\n**建议的修复**\n\n在 `run_loop` 开始一轮新的真实工作时重置这个标志，只读重进时保持不变：\n\n```diff\n--- a/opencollab/application/session_run.py\n+++ b/opencollab/application/session_run.py\n@@ -327,6 +327,10 @@ class SessionRunUseCase(_SessionRunControlMixin, _SessionRunCompletionMixin):\n         else:\n             self._turn_start_message_index = len(self.state.messages)\n             self.state.start_active_turn(self._turn_start_message_index)\n+            # A new active turn can reach a new end state, e.g. a teammate that\n+            # a message wakes after DONE and that then exhausts its allowance.\n+            # Only the read-only DONE re-entry above keeps the earlier record.\n+            self._session_terminal_traced = False\n \n         if entry_phase is SessionPhase.AWAITING_EVENTS:\n             self._resume_from_awaiting()\n```\n\n加上这个修复后，下面“Steps to reproduce”里的新测试通过；原有的测试 `test_a_finished_session_re_entered_for_its_answer_does_not_sign_off_twice`（只读重进不重复记录）仍然通过；`tests/agents/test_session_run_loop.py` 全部 47 条测试通过。\n\n### Steps to reproduce\n\n离线复现，不需要模型 API。把下面的测试加到 `tests/agents/test_session_run_loop.py` 末尾（用的都是这个文件里已有的测试工具），在 `78ca8e37` 上运行会失败。\n\n```python\ndef test_a_finished_session_woken_by_new_work_records_its_later_stop():\n    tracer = FakeTracer()\n    state = SessionState(messages=[{\"role\": \"system\", \"content\": \"sys\"}, {\"role\": \"user\", \"content\": \"task\"}])\n    runner = build_runner(\n        state=state,\n        llm=FakeLLM([\n            llm_response(content=\"first answer\", total_tokens=5),\n            llm_response(content=\"second answer\", total_tokens=500),\n        ]),\n        tracer=tracer,\n        max_budget_tokens=200,\n    )\n\n    run(runner.run_loop())                                             # 第 1 轮：DONE\n    state.append_queued_external_user_turn(\"message from a teammate\")  # 被队友消息唤醒\n    run(runner.run_loop())                                             # 第 2 轮：超出额度，STOPPED\n\n    terminal = [s[\"payload\"] for s in tracer.steps if s[\"step_type\"] == \"session_terminal\"]\n    assert [p[\"phase\"] for p in terminal] == [\"done\", \"stopped\"]\n    assert state.phase is SessionPhase.STOPPED\n```\n\n```bash\npython -m pytest tests/agents/test_session_run_loop.py::test_a_finished_session_woken_by_new_work_records_its_later_stop\n```\n\n预期：两条结束记录，`[\"done\", \"stopped\"]`。\n实际：只有一条，测试失败：`AssertionError: assert ['done'] == ['done', 'stopped']`。\n\n### Orchestration mode\n\nTeam\n\n### Interface\n\nPython SDK\n\n### Model & provider\n\n_No response_\n\n### Relevant logs\n\n```shell\nAssertionError: assert ['done'] == ['done', 'stopped']\n```\n\n### OpenCollab version / commit\n\n78ca8e37（当前 main 上同样存在）",
+      "state": null,
+      "user": null,
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": null,
+      "created_at": null,
+      "updated_at": null,
+      "closed_at": null,
+      "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/276",
+      "display_title": "会话完成（DONE）后被重新唤醒、随后停下时，session_terminal 没有被记录"
+    },
+    {
+      "id": null,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/275",
+      "title": "[Withdrawn by author]",
+      "issue_number": 275,
+      "body": "Withdrawn by the author pending additional private validation.",
+      "state": null,
+      "user": null,
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": null,
+      "created_at": null,
+      "updated_at": null,
+      "closed_at": null,
+      "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/275",
+      "display_title": "[Withdrawn by author]"
+    }
+  ],
+  "related_prs": [
+    {
+      "number": 201,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/201",
+      "state": "closed",
+      "merged": true,
+      "head": "85a1d2e58bba7fc814fe448ac0d4a7b2b3c47141",
+      "updated_at": "2026-10-10T16:23:57Z",
+      "title": "feat(sdk): 增加按次会话额度控制与轻量事件",
+      "body_excerpt": "## 改动\n\n为公开 `agent` 与 `agent2` 增加按次运行的 `RunControl`。宿主可以读取实际用量、在授权硬额度内提高同一会话的软额度，并接收轻量运行事件。\n\n额度决策覆盖停止预检、实际请求预留和响应后的边界。提示追加后重新估算输入。消费事件包含普通响应、摘要、带 usage 的异常和取消后的延迟返回。接收器错误保留诊断，原记账和清理继续执行。\n\n接近软额度时即可运行策略，避免提前压缩可用输出长度。异步策略等待期间收到事件式取消后，在提交建议及发出模型请求前重新检查取消状态，沿用原中断语义。用量事件携带原缓存和推理字段，总量仍按原输入加输出计算。\n\n可选上下文阈值与工具取消清理时间也按次配置，支持同一进程中不同任务分别设置。已有调用保持默认行为。\n\n这是 r6 迁移系列的第 2 份 PR，基于 #200 便于按顺序审阅。工作流接入由后续 PR 提供。\n\n## 验证\n\n新增 54 项定向回归通过，覆盖真实公开 SDK 会话、本机 HTTP 请求、软硬额度、摘要、错误与晚到用量、并发配置和取消清理。\n\n四项新增取消回归覆盖预检、请求预留和合法及非法建议，取消后的真实 provider 调用均为零。\n\n全仓 Ruff、四项架构检查和依赖检查通过。完整测试由本 PR 的 CI 对当前组合提交执行。\n\n## 第二轮对抗复核\n\n修复自动摘要把宿主额度策略错误当作普通摘要服务故障吞掉的问题。非法额度决定或宿主策略异常现在沿失败路径返回，普通摘要服务异常继续使用原 fallback。真实 HTTP 对照从错误拒绝后继续完成的 9 次请求，修正为拒绝后失败并在 4 次请求停止；普通 HTTP 503 摘要故障对照仍能完成。\n"
+    },
+    {
+      "number": 202,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/202",
+      "state": "closed",
+      "merged": true,
+      "head": "57ab873c511a7794786407aa5fb419ff2fdea7e4",
+      "updated_at": "2026-10-10T16:24:02Z",
+      "title": "feat(workflow): 支持受控 Single2 实例与完整运行结果",
+      "body_excerpt": "## 改动\n\n新增 `ctx.agent_run`，为原生 Workflow 提供逐实例的输出、停止原因、用量、步骤、身份及清理状态。它沿用工作流的会话登记、预算租约和取消管理，并允许每个实例显式配置提示、步骤与 RunControl。\n\n实例使用实际获授硬额度，软额度在该授权范围内调整。超时后等待该实例的晚到用量与清理，工作区未稳定时阻止继续生成和检查。\n\n公开 Workflow 入口增加调用方 LLM 注入和按次 `limit_mode`。显式有限模式贯穿候选子工作流，保留默认无限环境设置的原行为。借用客户端按现有所有权归还调用方。\n\n这是 r6 系列第 3 份 PR，依赖 #201。后续比赛 DW 使用该入口建立多个独立 Single2 实例。\n\n## 验证\n\n15 项新增真实 SDK 回归覆盖独立上下文、共享应用文件、原提示、实际授予额度、软额度事件、有限与无限并行、候选子工作流、步骤停止、超时晚到用量及清理未完成保护，同时覆盖会话关闭后的观察错误、原生命名工具和外部取消。\n\n最终公开接口、候选环境与运行控制组合 71 项通过。全仓 Ruff、架构检查与依赖检查通过。完整测试交由当前提交的 CI 执行。\n\n## 第二轮对抗复核\n\n共享目录仍有迟到写入时，其他调用的 workspace_ready 现在反映整个共享目录状态，同时保留当前调用自己的 cleanup_complete。候选创建和采纳复用同一环境检查，并在相关异步等待后重新确认。实际复现中的候选采纳原先会成功后被迟到写入覆盖，现在采纳被拒绝且原候选保留。健康调用及已开始运行的独立候选对照仍完成。组合公开接口与运行控制回归 71 项通过。\n"
+    },
+    {
+      "number": 212,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/212",
+      "state": "closed",
+      "merged": true,
+      "head": "b5725d87b64eeb3bc19a44fe23c2849b0d2417f1",
+      "updated_at": "2026-10-11T07:42:13Z",
+      "title": "docs: 同步双语指南并修正工作流运行说明",
+      "body_excerpt": "最新英文首页和赛事示例已经介绍 Weave 与直接 SDK 调用，中文版本仍遗漏部分入口和操作步骤。另有几处运行说明沿用了旧行为，会影响 SDK 接续、预算控制和用量事件的理解。\n\n这次同步中英文已有内容，并按当前源码与离线执行结果修正说明。\n\n| 文档问题 | 修订结果 |\n| --- | --- |\n| 中文首页缺少 Weave 示例和指南入口 | 补齐指南入口，中英文统一简述内置 Weave、赛事格式适配和比赛第一名 |\n| Duo 文档称内置注册表只有 duo | 中英文同步为 duo 与 weave |\n| Duo 与 Mini Edict 中文缺少行为条件 | 补齐证据适用状态、裁决复查、提示引导与选中部门含义 |\n| 赛事中文指南遗漏 SDK、参数和测试步骤 | 对齐英文代码示例、环境参数、依赖与验证说明 |\n| 直接 SDK 接续漏写 resume | 补入 resume=True、原 run_id 与剩余额度要求 |\n| 端口和平台存储说明失准 | 明确 PORT 默认3000、Vite 的 ARC_WEB_PORT 和 JSON store |\n| RunControl 把底层每次重试说成独立事件 | 明确会话层请求与传输重试合并计账的关系 |\n| 无上限设置说明遗漏 explicit 模式 | 说明显式模式保留工作流与代理额度 |\n| 新增功能与发布版边界不清楚 | 明确 Weave、RunControl 和 agent_run 在 v0.9.3 之后加入，提供当前源码安装路径 |\n| 团队交付和测试入口说明滞后 | 区分原实验的提交交接与当前补丁恢复，补齐受控实例指南入口及 ARC-Bench 测试范围 |\n\n关键文案通过实际离线调用确认。省略 SDK resume 会触发既有运行错误，加入后恢复原状态与18个已用token。两次底层传输尝试产生一次 request预算回调和一次usage事件，共计47个token。显式额度模式在无限环境开关开启时保留5000工作流额度和2000代理额度。\n\n完整 Python 测试 5952 passed、21 skipped，Ruff、架构、依赖和空白检查通过。最终文档相关检查 11 项通过，67 份文档中的 224 个本地链接及锚点全部可达。三组双语可执行示例对应，SDK 示例可编译。\n\n实际导出 109 文件的提交 ZIP，核对根入口、版本信息、配套 wheel 和双语 README 后，在源码目录外新环境按 requirements.txt 安装，main.py --help 成功，已安装包可发现 duo 与 weave。变更按双语、赛事说明、运行语义、发布边界和首页获奖介绍拆成五个提交。\n\n此前四个提交的11项远端检查全部通过，涵盖Python 3.10–3.14、macOS、浏览器与SQLite、分发产物及secrets。最后一个提交按用户要求简化首页两段文字，224个本地链接与锚点和空白检查再次通过。\n"
+    },
+    {
+      "number": 236,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/236",
+      "state": "closed",
+      "merged": true,
+      "head": "470e1b9b9c0e4646d1b9ee45288a3d4f8b0c5ede",
+      "updated_at": "2026-11-06T15:27:51Z",
+      "title": "fix: preserve candidate delivery and session results",
+      "body_excerpt": "Reconstruct 在评分记录缺失或示例重复时可能给出错误的候选判断。候选工作区也可能因 Git 索引提示、忽略规则、换行转换、过滤器、子模块或符号链接而交付与测试时不同的内容。此 PR 让评分要求完整证据，让候选捕获与采纳保留实际测试过的文件内容，并在无法完整交付新增嵌入仓库时保留候选供重新处理。\n\n取消和恢复路径现在会等待已归属的 Git 操作完成，清理中断的工作区登记，同时保留来源仓库的独立改动。会话快照保留已接受的提交答案、已完成的普通工具输出和原有消息顺序。混合延迟工具与即时工具的批次恢复时，已保存的即时结果先进入对应调用，剩余中断调用再得到明确结果。\n\n恢复队友收件箱后，若父会话已经进入等待子任务状态，即使原驱动任务刚结束，调度器仍会等该回合完成再接收新的用户请求。候选运行期间才启用的 Git 换行转换也会触发来源物理字节检查，避免测试过的脚本在采纳后因来源脚本变成 CRLF 而失效。\n\n子模块物理检查会区分转换设置变化与模块是否在候选开始时已初始化。原有模块按 Git 原始树比较内容，运行中才初始化的模块继续被识别为新增依赖并保留候选。\n\n来源已有 CRLF 文件而用户只调整 Git 规范化设置时，候选比较会结合 Git 暂存条目身份与实际物理内容，允许没有改动文件或索引的候选继续交付。真实来源修改、未解决合并条目变化及 HEAD 变化仍会被识别。\n\nDuo 与 Team 的候选选择使用当前代码及当前审阅来源。候选取消后不会留下部分交付内容，审阅失败后的清理也会保留仍被依赖的工作区。嵌套工作流能及时响应取消并等待关联任务清理。\n\n模型凭据按实际端点选择。DashScope 与 Model Studio 域名保持专用密钥隔离，PAI EAS 等普通 OpenAI 兼容端点可继续使用 `OPENAI_API_KEY`。原生 Anthropic bearer token 仍按其原生认证方式发送。\n\n同一进程创建多个 Anthropic SDK 对象时，每个对象现在保留创建时的 Bearer 凭据，后续调用不会转用另一个对象更新后的环境变量。`adopt` 采纳含子模块升级的提交时会同步已初始化的子模块到目标 gitlink，并在本地缺少目标对象或用户修改可能被覆盖时保持原工作区。\n\nAnthropic Bearer 凭据也会从工作目录的 `configs/.env` 读取。显式凭据优先，其后依次选择 Anthropic 专用 API key、专用 Bearer token 和通用 key。SDK、Team CLI 和工作流 CLI 使用同一份已解析配置。隔离候选在源子模块设置 `update=none` 时仍显式检出已初始化的本地版本，使工作流和 Team 候选能读取源程序使用的依赖。\n\n兼容启动脚本也接受环境变量或 `configs/.env` 中的 `ANTHROPIC_AUTH_TOKEN`，帮助文字与缺少凭据时的提示随之更新。\n\n每项修复都有原失败场景和正常对照。测试使用真实临时 Git 仓库、公开 SDK 入口、原生模型协议请求、Duo 和 Team 候选、工具执行与会话恢复。合并后的定向测试、Ruff、导入约束、依赖检查和逐提交密钥历史检查均已通过。完整 Python 版本矩阵由该 PR 的 CI 验证。\n\n完整 Python 矩阵的原作业时限会在测试已运行到末尾时中断部分版本。最近一次 30 分钟上限又使 3.10、3.13 和 3.14 在进度约 97%、92% 和 97% 时取消，现调整为 40 分钟以完成原有测试。\n\nDuo 候选仅改变共享 Git 换行配置时，来源文件和索引保持原样，采纳检查现在依据保存的来源内容继续执行。来源文件、暂存区、未跟踪文件、子模块或提交真正变化时仍会阻止采纳。新增公开 Duo 回归覆盖配置切换和实际来源修改。\n\n完整矩阵指出一处既有测试的错误消息断言与实际子模块保护消息不一致。断言已按实际消息修正，两种删除或替换子模块场景均重新通过。\n\n带 `assume-unchanged`、`skip-worktree` 或 `core.filemode=false` 的子模块现进入真实文件字节与执行权限比较。此前候选可在测试中输出 `42`，采纳后同一程序输出 `1`；现有保护会在这"
+    },
+    {
+      "number": 159,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/159",
+      "state": "closed",
+      "merged": true,
+      "head": "45d634c070be05280f2c137760aa849ba1478dd1",
+      "updated_at": "2026-10-04T15:58:44Z",
+      "title": "fix(runtime): 保留角色与轨迹故障的结构化根因",
+      "body_excerpt": "角色异常被包装、轨迹写入错误被异步记录后，原始 errno 会在公共运行结果中丢失。评测侧因此可能只看到 RunError 或普通 OSError，难以识别磁盘耗尽等设施故障。\n\n此改动为存在嵌套异常或 OS 错误码的角色失败保存有限长度的 exception_chain，包含异常类型、模块、整数 errno 与 HTTP 状态码。显式 cause、有效 context 和异常组成员都能保留。SDK 继续按字段白名单复制记录，消息正文、文件路径和请求内容保持在原诊断材料中。普通角色失败记录保持原有字段形式。\n\n异步轨迹写入者同时记录首次写入故障的 errno，单 agent、team 和 workflow 的持久化边界继续通过明确的错误报告失败，并将错误码沿异常原因传给调用方。已有失败快照得到独立复制，避免调用方修改观察记录影响内部状态。\n\n验证已完成，全套测试 4086 项通过，Ruff 全仓检查通过，四项架构导入检查全部通过。新增测试包含真实轨迹写入线程的 ENOSPC、EDQUOT、EIO，公共 SDK 工作流结果，异常组和环形原因链，SDK 敏感字段过滤及独立快照。\n"
+    },
+    {
+      "number": 149,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/149",
+      "state": "closed",
+      "merged": true,
+      "head": "0b9e780d1d5f7c5a556e9054f47cc8bebccf7f42",
+      "updated_at": "2026-10-01T13:09:10Z",
+      "title": "fix(runtime): 依据执行事实修正循环检测与复验机会",
+      "body_excerpt": "### 追加修复\n\n最新提交 `0b9e780d` 修复包含延迟工具的混合批次遗漏已完成进展的问题。已确认的编辑和新证据会在后续复验保存检查点之前更新警告状态，活动快照恢复后继续采用正确计数。未知的重复结果保留原警告，完整模型批次的证据与 step 标记仍累计一次。同步和混合批次共用原进展判断。\n\n新增四项回归覆盖编辑、新证据、未知结果对照，以及混合批次完整结束时的单次累计。修复前编辑与新证据两项均失败，修复后通过。相关定向测试 **114 passed**，最新提交的完整测试 **3261 passed**。Ruff、依赖检查、四项架构检查和差异检查均通过。该提交的 SSH 签名已由 GitHub 验证，当前提交的远端 CI 已全部通过。\n\n模型成功编辑代码后，最近 200 条记录中的旧测试命令仍会触发循环拦截。同一轮中的三个拦截又会立即结束会话，模型无法读取反馈后调整。这个 PR 让确认编辑后的旧操作获得一次有限复验，按原模型工具批次累计停止次数，并修正执行状态与内容变化的记录。\n\n原生 Bash 上报实际退出码和超时，编辑工具报告确认变化或内容未变。相同内容覆盖保留物理写入行为。操作身份保留命令正文与语义参数，真实超时后增加有效执行时限可获得一次恢复机会。窗口内的额外额度在执行前消费，经过保存与恢复仍保持已消费。未决操作身份和窗口内的恢复额度不会为腾出容量而丢失。\n\n同步与延迟工具在原模型批次上只累计一次停止计数。未知效果只对自身保持中立，同批已确认的重复拦截继续累计。旧终态保持，旧活动快照的调用次数迁为一次已发生的警告，新的按轮状态随后完整保存。\n\n### 验证\n\n此前提交 `0f55b5d5` 的完整 pytest 得到 **3257 passed**，耗时 127.22 秒。GitHub 的 10 项检查全部通过，覆盖 Python 3.10 至 3.14、macOS、分发包、标题、文件卫生和安全扫描。两个提交的 SSH 签名均由 GitHub 验证。定向验证已覆盖同批编辑后复测、真实超时恢复、外层 deadline、原样覆盖、并发事实隔离、保存失败、中途取消、前缀结果恢复、未决身份保留以及真实循环停止。Ruff、依赖检查、四项架构检查与原有敏感信息历史检查已经通过。\n\n源码包与 wheel 构建成功，包内新模块和源码分发中的回归测试已逐字节核对，独立环境可安装 OC 与 OCE 0.8.3 并加载公开入口。\n\n### 性能对照\n\n提供可选择旧、新源码目录的零模型对照脚本，交替测量普通工具处理、满窗口处理、真实本地工具与保存后的复验。常规 Bash 沿用原执行结果，观察式 Docker 写入沿用同一次远端执行，内存状态保持有界。Docker 写入命令已在真实 shell 中演练，本机 Docker daemon 当前不可用。\n\n此前提交 `0f55b5d5` 与 0.8.3 在同一主机交替运行三对零模型测量，下面是各轮中位数的中位数。单位均为微秒。\n\n| 场景 | 0.8.3 | 当前提交 | 差值 |\n| --- | --- | --- | --- |\n| 纯处理，200窗口单调用 | 84.25 | 92.08 | +7.83 |\n| 真实 Bash | 4831.90 | 6188.65 | +1356.75 |\n| 文件读取 | 341.21 | 334.56 | -6.65 |\n| 4 KiB 无变化覆盖 | 844.38 | 912.79 | +68.42 |\n| 4 MiB 无变化覆盖 | 41683.00 | 43762.96 | +2079.96 |\n\n为检查短命令的系统波动，另做五对、每轮每场景 60 个样本的复测，Bash 中位数为旧实现 4873.29 微秒、当前提交 4765.38 微秒。上述小样本和扩大样本均保留，不能把任一轮的单个差值当成所有环境的固定开销。\n\n被允许的复验单独统计，因为它包含原先被拦掉的实际命令与持久保存。变化反映新增准确记录的成本与本地运行波动，真实模型通过率和总 token 的对照仍需在隔离评测中验证。\n\n详细测量方法见 `docs/development/tool-loop-progress.md`，复现命令为 `uv run python scripts/benchm"
+    },
+    {
+      "number": 281,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/281",
+      "state": "open",
+      "merged": false,
+      "head": "07c5cc24687c418294bac4f08b5d352fd8ec4d16",
+      "updated_at": "2026-12-03T01:36:53Z",
+      "title": "fix: preserve autosave and runtime recovery",
+      "body_excerpt": "## Summary\n\nRoll a full autosave journal into a durable snapshot and keep the stored state when a checkpoint cannot fit. After the snapshot is durable, retry cleanup of covered records without rejecting an equivalent append. An export over an older autosave preserves the source cursor so it can resume the original session. Keep scheduled compaction diagnostic after a durable append. A terminal save still syncs the base and can leave journal records already covered by it.\n\nSettle suspended Team turns and retain completed child results on shutdown. Preserve cancellation or the deadline when cleanup fails, with the cleanup error attached. Wait for candidate-owned cleanup before propagating cancellation.\n\nReclaim released workflow budget when a model request needs it, including inside candidate workflows. Keep explicit limits authoritative and preserve capacity for sibling roles. Reuse a released collection allowance for the capture-only correction after accounting for exploration already billed. Return a validated structured payload when only the terminal checkpoint exceeds the caller deadline. When an enforced scout continues exploring, preserve its submission reserve and use the protected submit path if budget or the exploration step limit stops further exploration. Preserve truncated output and restore the submit-only tools when continuing a protected submission.\n\nRetry a truncated reply with visible text only when the repeated input and a larger output allowance fit the role's current grant. A reply with no usable output can reclaim released shared budget through the existing recovery policy. Keep the first partial when a recoverable retry fails or returns only reasoning. Retain its billed trace on a terminal error or cancellation. Record late completions in the orches"
+    }
+  ],
+  "limitations": "Public indexed searches, up to 100 matches/query. Withdrawn/deleted/private material and unindexed comments cannot be ruled out. Read-only; no submission."
+}

@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="214" time="33.290" timestamp="2026-12-03T01:41:27.181326+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_returns_dict_on_capture" time="0.029" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_retries_once_then_succeeds" time="0.003" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_retries_once_after_transient_first_pass_error" time="0.003" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_returns_none_after_failed_retry" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_structured_context_overflow_returns_without_second_request" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_no_call_at_all_returns_none" time="0.004" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_retry_tokens_counted_in_budget" time="0.005" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_capture_stops_runaway_session" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_run_loop_receives_set_cancel_event" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_self_correction_stops_at_capture" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_appends_instruction_to_prompt" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_free_text_stop_triggers_forced_retry" time="0.003" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_schema_first_pass_capture_skips_forced_retry" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_forced_retry_session_is_single_tool_and_required" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_forced_retry_carries_first_pass_exploration" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_schema_and_plain_agents_agree_on_the_reasoning_setting" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_rejects_reserved_external_tool_before_build[structured_output]" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_rejects_reserved_external_tool_before_build[STRUCTURED_OUTPUT]" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_rejects_reserved_external_tool_before_build[submit_findings]" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_rejects_reserved_external_tool_before_build[\uff53\uff55\uff42\uff4d\uff49\uff54\uff3f\uff46\uff49\uff4e\uff44\uff49\uff4e\uff47\uff53]" time="0.005" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_agent_rejects_normalized_duplicate_tools_before_build" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_time_low_true_when_within_margin" time="0.001" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_time_low_false_when_ample_time" time="0.001" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_time_low_false_unbounded" time="0.001" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_forced_retry_keys_off_empty_capture_not_prose" time="0.002" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_schema_satisfied_predicate" time="0.001" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_structured_retry_carries_history_through_declared_state_port" time="0.001" /><testcase classname="tests.workflows.test_workflow_structured_output" name="test_forced_commit_retry_window_is_the_caller_s_remaining_time" time="0.001" /><testcase classname="tests.workflows.test_workflow_structured_retry_cleanup" name="test_structured_retry_requires_the_prior_model_to_finish[False]" time="0.185" /><testcase classname="tests.workflows.test_workflow_structured_retry_cleanup" name="test_structured_retry_requires_the_prior_model_to_finish[True]" time="0.084" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_real_workflow_creates_fresh_single2_sessions_and_uses_borrowed_llm" time="0.077" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_shared_application_survives_between_real_tool_sessions" time="0.044" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_explicit_finite_mode_survives_global_unbounded_setting" time="0.024" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_actual_grants_bound_competing_agent_runs" time="0.015" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_stage_timeout_waits_for_late_usage_before_next_stage" time="1.049" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_step_limit_is_reported_instead_of_success" time="0.038" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_run_control_receives_actual_grant_and_matches_usage_events" time="0.018" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_explicit_mode_and_injected_llm_reach_candidate_child" time="0.010"><failure message="FileNotFoundError: [Errno 2] No such file or directory: 'git'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-86/test_explicit_mode_and_injecte0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7652217b8050&gt;
+
+    @pytest.mark.asyncio
+    async def test_explicit_mode_and_injected_llm_reach_candidate_child(tmp_path, monkeypatch):
+        (tmp_path / "source.txt").write_text("initial\n")
+        for args in (("init", "-q"), ("add", "source.txt"),
+                     ("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
+                      "commit", "-qm", "initial")):
+&gt;           subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+tests/interfaces/test_sdk_workflow_agent_run.py:242: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: 255 args: ['git', 'init', '-q']&gt;
+args = ['git', 'init', '-q'], executable = b'git', preexec_fn = None
+close_fds = True, pass_fds = ()
+cwd = PosixPath('/tmp/pytest-of-root/pytest-86/test_explicit_mode_and_injecte0')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 18, c2pwrite = 19, errread = 20, errwrite = 21
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread &gt; 2)
+                and (c2pwrite == -1 or c2pwrite &gt; 2)
+                and (errwrite == -1 or errwrite &gt; 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask &lt; 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write &lt; 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) &gt; 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+&gt;                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1955: FileNotFoundError</failure></testcase><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_incomplete_cleanup_stops_later_generation_and_verification" time="0.126" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_call_result_includes_cleanup_observer_failure_and_finishes_receiver" time="0.035" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_named_tools_work_without_a_workflow_profile" time="0.029" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_cancelled_writer_cannot_race_a_later_verification" time="0.051" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_concurrent_result_reports_shared_workspace_readiness[False]" time="0.019" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_concurrent_result_reports_shared_workspace_readiness[True]" time="0.141" /><testcase classname="tests.interfaces.test_sdk_workflow_agent_run" name="test_isolated_build_failure_reports_shared_workspace_readiness" time="0.010"><failure message="FileNotFoundError: [Errno 2] No such file or directory: 'git'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-86/test_isolated_build_failure_re0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7652217b68d0&gt;
+
+    @pytest.mark.asyncio
+    async def test_isolated_build_failure_reports_shared_workspace_readiness(tmp_path, monkeypatch):
+        (tmp_path / "source.txt").write_text("initial\n")
+        for args in (("init", "-q"), ("add", "source.txt"),
+                     ("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
+                      "commit", "-qm", "initial")):
+&gt;           subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+tests/interfaces/test_sdk_workflow_agent_run.py:463: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: 255 args: ['git', 'init', '-q']&gt;
+args = ['git', 'init', '-q'], executable = b'git', preexec_fn = None
+close_fds = True, pass_fds = ()
+cwd = PosixPath('/tmp/pytest-of-root/pytest-86/test_isolated_build_failure_re0')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 18, c2pwrite = 19, errread = 20, errwrite = 21
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread &gt; 2)
+                and (c2pwrite == -1 or c2pwrite &gt; 2)
+                and (errwrite == -1 or errwrite &gt; 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask &lt; 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write &lt; 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) &gt; 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+&gt;                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1955: FileNotFoundError</failure></testcase><testcase classname="tests.workflows.test_role_failure_evidence" name="test_role_preserves_wrapped_storage_errno_without_sensitive_text" time="0.025" /><testcase classname="tests.workflows.test_role_failure_evidence" name="test_implicit_context_and_exception_group_branches_are_preserved" time="0.001" /><testcase classname="tests.workflows.test_role_failure_evidence" name="test_explicit_cause_excludes_suppressed_unrelated_context" time="0.001" /><testcase classname="tests.workflows.test_role_failure_evidence" name="test_cyclic_and_deep_chains_are_bounded" time="0.001" /><testcase classname="tests.workflows.test_role_failure_evidence" name="test_failure_snapshots_cannot_mutate_later_observations" time="0.001" /><testcase classname="tests.workflows.test_role_failure_evidence" name="test_nested_http_response_records_numeric_status_without_body" time="0.001" /><testcase classname="tests.workflows.test_role_failure_evidence" name="test_plain_existing_record_shape_and_non_numeric_codes_are_preserved" time="0.001" /><testcase classname="tests.workflows.test_role_failure_evidence" name="test_public_workflow_result_exposes_role_error_chain" time="0.009" /><testcase classname="tests.workflows.test_role_failure_evidence" name="test_public_projection_filters_extra_chain_payload_and_copies_nodes" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_control_clips_initial_soft_allowance_and_emits_with_either_trace_mode[False]" time="0.123" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_control_clips_initial_soft_allowance_and_emits_with_either_trace_mode[True]" time="0.109" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_soft_allowance_extension_continues_the_same_sdk_session" time="0.016" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_illegal_runtime_budget_suggestions_fail_before_the_next_provider_attempt[90]" time="0.010" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_illegal_runtime_budget_suggestions_fail_before_the_next_provider_attempt[201]" time="0.012" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_illegal_runtime_budget_suggestions_fail_before_the_next_provider_attempt[None]" time="0.011" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_illegal_runtime_budget_suggestions_fail_before_the_next_provider_attempt[True]" time="0.010" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_hard_exhaustion_keeps_ordinary_budget_stop" time="0.011" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_final_prompt_is_present_in_current_http_request_and_reserves_input[False]" time="1.916" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_final_prompt_is_present_in_current_http_request_and_reserves_input[True]" time="0.507" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_summary_spend_reaches_soft_cap_and_next_request_uses_host_extension" time="0.020" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_summary_budget_policy_failure_stops_before_fallback_answer[invalid_decision]" time="0.017" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_summary_budget_policy_failure_stops_before_fallback_answer[callback_error]" time="0.032" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_usage_on_provider_exception_is_accounted_and_emitted_once[False]" time="0.014" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_usage_on_provider_exception_is_accounted_and_emitted_once[True]" time="0.021" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_late_usage_keeps_original_receiver_while_same_client_runs_again[False]" time="0.028" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_late_usage_keeps_original_receiver_while_same_client_runs_again[True]" time="0.028" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_receiver_failure_keeps_accounting_and_cleanup_and_reports_observation_error" time="0.011" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_history_cap_uses_existing_window_rules[40000-None-expected0]" time="0.002" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_history_cap_uses_existing_window_rules[40000-4000-expected1]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_history_cap_uses_existing_window_rules[40000-9000-expected2]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_history_cap_uses_existing_window_rules[None-4000-expected3]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_history_cap_rejects_invalid_values[0]" time="0.002" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_history_cap_rejects_invalid_values[1]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_history_cap_rejects_invalid_values[True]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_history_cap_rejects_invalid_values[1.5]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_history_cap_rejects_invalid_values[4000]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_parallel_sessions_apply_independent_history_caps_and_record_effective_values" time="0.207" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_policy_can_hold_soft_cap_and_stop_after_retaining_prior_usage" time="0.010" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_completed_summary_at_precheck_can_extend_before_local_stop" time="0.019" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_each_retry_reserves_again_and_reports_each_attempt_usage[context]" time="0.013" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_each_retry_reserves_again_and_reports_each_attempt_usage[tool_choice]" time="0.014" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_run_control_obeys_single2_unbounded_configuration_priority[False]" time="0.015" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_run_control_obeys_single2_unbounded_configuration_priority[True]" time="0.012" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_late_summary_accounting_retains_original_receiver[False]" time="0.023" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_late_summary_accounting_retains_original_receiver[True]" time="0.023" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_parallel_sdk_calls_own_their_tool_cancellation_cleanup_timeout" time="0.016" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_tool_cleanup_timeout_rejects_invalid_values[0]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_tool_cleanup_timeout_rejects_invalid_values[-1]" time="0.002" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_tool_cleanup_timeout_rejects_invalid_values[True]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_tool_cleanup_timeout_rejects_invalid_values[nan]" time="0.002" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_tool_cleanup_timeout_rejects_invalid_values[inf]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_tool_cleanup_timeout_rejects_invalid_values[10]" time="0.001" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_output_minimum_is_exposed_before_a_request_that_cannot_fit" time="0.014" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_policy_callback_exception_preserves_accounted_usage_and_finishes_cleanup" time="0.015" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_holding_soft_cap_after_response_overspend_keeps_ordinary_budget_stop" time="0.015" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_progress_policy_can_extend_before_minimum_output_is_exhausted[precheck-450000-20000]" time="0.014" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_progress_policy_can_extend_before_minimum_output_is_exhausted[request-400000-90000]" time="0.013" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_no_progress_closing_prompt_reaches_http_before_soft_cap_is_exhausted" time="0.542" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_usage_events_preserve_cache_reasoning_and_estimation_without_adding_cache_to_total" time="0.011" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_event_cancellation_during_budget_await_stops_before_provider[600-precheck]" time="0.007" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_event_cancellation_during_budget_await_stops_before_provider[600-request]" time="0.007" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_event_cancellation_during_budget_await_stops_before_provider[1500-precheck]" time="0.008" /><testcase classname="tests.interfaces.test_sdk_run_control" name="test_event_cancellation_during_budget_await_stops_before_provider[1500-request]" time="0.007" /><testcase classname="tests.interfaces.test_sdk_run_control_cleanup" name="test_cleanup_event_follows_real_tool_finally[False]" time="0.112" /><testcase classname="tests.interfaces.test_sdk_run_control_cleanup" name="test_cleanup_event_follows_real_tool_finally[True]" time="0.215" /><testcase classname="tests.interfaces.test_sdk_run_control_cleanup" name="test_failed_owned_provider_close_retains_error_without_cleanup_event" time="0.012" /><testcase classname="tests.interfaces.test_sdk_run_control_cleanup" name="test_late_provider_usage_keeps_receiver_through_new_subscriber_work" time="0.088" /><testcase classname="tests.runtime.test_shaping" name="test_oversize_tool_result_is_truncated_to_budget_with_reference" time="0.014" /><testcase classname="tests.runtime.test_shaping" name="test_under_budget_tool_result_is_untouched" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_non_tool_messages_pass_through_even_when_huge" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_shaper_does_not_mutate_input" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_any_size_result_fits_budget" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_reactive_clear_keeps_new_result_when_provider_reuses_call_id" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_reactive_shapers_reject_inconsistent_thresholds[kwargs0]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_reactive_shapers_reject_inconsistent_thresholds[kwargs1]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_reactive_shapers_reject_inconsistent_thresholds[kwargs2]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_reactive_shapers_reject_inconsistent_thresholds[kwargs3]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_reactive_shapers_reject_inconsistent_thresholds[kwargs4]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_reactive_shapers_reject_inconsistent_thresholds[kwargs5]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_tool_result_budget_rejects_invalid_limits[True]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_tool_result_budget_rejects_invalid_limits[0]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_tool_result_budget_rejects_invalid_limits[-1]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_tool_result_budget_rejects_invalid_limits[1.5]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_tool_result_budget_rejects_invalid_limits[nan]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_tiny_tool_result_budgets_remain_hard_caps[1]" time="0.002" /><testcase classname="tests.runtime.test_shaping" name="test_tiny_tool_result_budgets_remain_hard_caps[5]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_tiny_tool_result_budgets_remain_hard_caps[20]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_tiny_tool_result_budgets_remain_hard_caps[100]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_empty_pipeline_is_identity" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_pipeline_applies_shapers_in_order" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_noop_below_trigger_returns_input_identity" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_preserves_reasoning_only_tool_group_when_it_cannot_split_safely" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_drops_old_tool_turns_when_over_trigger" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_brings_view_under_target_anti_thrash_headroom" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_preserves_tool_pairing" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_preserves_hybrid_assistant_text_when_dropping_tool_payload" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_leaves_malformed_tool_exchanges_untouched[malformed_results0]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_leaves_malformed_tool_exchanges_untouched[malformed_results1]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_leaves_malformed_tool_exchanges_untouched[malformed_results2]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_snip_does_not_mutate_input" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_disabled_when_no_summarizer" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_replaces_old_span_with_visible_marker" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_preserves_tool_pairing_at_group_boundary" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_does_not_mutate_input" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_rejects_summary_that_grows_view" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_accepts_strict_reduction_that_misses_target" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_reuses_summary_for_unchanged_segment" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_cache_invalidates_on_segment_or_summarizer_key_change" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_reuses_summary_when_only_kept_tool_group_grows" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_summary_cache_is_bounded_lru" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_does_not_cache_fallback_or_failed_summary" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_lazy_degradation_snip_sufficient_skips_autocompact" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_lazy_degradation_snip_insufficient_triggers_autocompact" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_never_folds_a_pinned_source_into_the_summary" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_autocompact_can_shed_low_priority_system_source_by_provenance" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_forced_shape_compacts_even_below_trigger" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_forced_shape_restores_forced_flag_after" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_forced_shape_still_never_folds_pinned_source" time="0.002" /><testcase classname="tests.runtime.test_shaping" name="test_forced_shape_through_pipeline_reaches_nested_layers" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_compaction_estimate_still_counts_reasoning_content" time="0.003" /><testcase classname="tests.runtime.test_shaping" name="test_old_history_snip_removes_native_calls_with_their_results[legacy]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_old_history_snip_removes_native_calls_with_their_results[anthropic]" time="0.001" /><testcase classname="tests.runtime.test_shaping" name="test_old_history_snip_removes_native_calls_with_their_results[responses]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_ordinary_calls_keep_the_original_threshold" time="0.020" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_confirmed_edit_allows_only_one_old_command_and_another_edit_renews_it" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_normal_execution_after_edit_already_consumes_the_edit_opportunity" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_write_tools_and_independent_operations_never_receive_edit_permissions" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_unknown_unchanged_and_failed_writes_do_not_advance_edit_sequence[facts0]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_unknown_unchanged_and_failed_writes_do_not_advance_edit_sequence[facts1]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_unknown_unchanged_and_failed_writes_do_not_advance_edit_sequence[facts2]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_partial_write_followed_by_failure_is_still_a_confirmed_edit" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_a_mutating_bash_cannot_renew_its_own_permission" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_edit_and_two_same_commands_in_one_batch_only_dispatch_once" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_real_timeouts_offer_one_strictly_larger_recovery" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_combined_permissions_are_spent_by_the_same_dispatch" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_unknown_timeout_text_and_normal_failure_never_offer_timeout_recovery" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_invalid_timeout_does_not_issue_a_recovery[True]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_invalid_timeout_does_not_issue_a_recovery[0]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_invalid_timeout_does_not_issue_a_recovery[-1]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_invalid_timeout_does_not_issue_a_recovery[inf]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_invalid_timeout_does_not_issue_a_recovery[nan]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_invalid_timeout_does_not_issue_a_recovery[120]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_inflight_and_late_results_cannot_alter_current_execution" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_restore_keeps_consumed_inflight_permission_until_explicit_resolution" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_progress_requires_confirmed_state_improvement" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_completed_validation_is_finite_even_when_later_output_keeps_changing" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_failed_execution_followed_by_success_is_finite_progress" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_operation_state_remains_bounded_and_prunes_only_absent_keys" time="0.005" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_clone_and_snapshot_round_trip_do_not_share_mutable_state" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_legacy_call_counts_migrate_to_one_known_round[0-0]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_legacy_call_counts_migrate_to_one_known_round[1-1]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_legacy_call_counts_migrate_to_one_known_round[3-1]" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_legacy_call_counts_migrate_to_one_known_round[99-1]" time="0.002" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_round_trip_and_pruning_filter_malformed_snapshot_fields" time="0.001" /><testcase classname="tests.tools.test_tool_loop_policy" name="test_user_turn_checkpoint_rolls_back_and_new_turn_resets_policy" time="0.001" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_confirmed_edit_allows_one_retest_without_recounting_the_call[False]" time="0.052" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_confirmed_edit_allows_one_retest_without_recounting_the_call[True]" time="0.039" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_same_content_overwrite_keeps_physical_write_without_progress_reward" time="0.018" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_noop_overwrite_cannot_reopen_an_exhausted_read" time="0.032" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_timeout_drift_preserves_actual_parameters_but_shares_repeat_identity" time="0.023" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_two_actual_timeouts_allow_one_larger_attempt_and_no_further_credit" time="0.351" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_timeout_epsilon_after_exhausted_recovery_stays_blocked" time="0.153" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_requested_timeout_above_the_outer_deadline_does_not_buy_recovery" time="0.076" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_printing_timeout_text_and_exiting_124_does_not_grant_recovery" time="0.012" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_variable_output_cannot_create_recovery_credits" time="0.013" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_quoted_shell_commands_keep_distinct_execution_semantics" time="0.014" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_custom_tool_named_bash_retains_its_timeout_parameter" time="0.004" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_fresh_read_evidence_resets_warning_when_an_old_operation_is_blocked" time="0.029" /><testcase classname="tests.tools.test_loop_progress_regressions" name="test_unknown_bash_effect_cannot_mask_confirmed_repeat_blocks" time="0.027" /></testsuite></testsuites>

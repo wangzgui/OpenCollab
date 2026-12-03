@@ -1,0 +1,1627 @@
+[
+  {
+    "file": "opencollab/application/workflow.py",
+    "sha256": "fcb20375f90155e41658e988053e40e9939a61afb859e20a66436853c0b3129c",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/workflow.py",
+    "definitions": [
+      {
+        "name": "_failure_exception_chain",
+        "line": 102,
+        "end_line": 130
+      },
+      {
+        "name": "WorkflowContext",
+        "line": 132,
+        "end_line": 781
+      },
+      {
+        "name": "__init__",
+        "line": 154,
+        "end_line": 229
+      },
+      {
+        "name": "execute_verification",
+        "line": 231,
+        "end_line": 242
+      },
+      {
+        "name": "tree_changed",
+        "line": 244,
+        "end_line": 258
+      },
+      {
+        "name": "source_changed",
+        "line": 260,
+        "end_line": 277
+      },
+      {
+        "name": "diff",
+        "line": 279,
+        "end_line": 294
+      },
+      {
+        "name": "tokens_spent",
+        "line": 296,
+        "end_line": 298
+      },
+      {
+        "name": "tokens_remaining",
+        "line": 300,
+        "end_line": 302
+      },
+      {
+        "name": "sessions",
+        "line": 305,
+        "end_line": 311
+      },
+      {
+        "name": "agent_failures",
+        "line": 314,
+        "end_line": 316
+      },
+      {
+        "name": "trace_failures",
+        "line": 319,
+        "end_line": 321
+      },
+      {
+        "name": "_trace_step",
+        "line": 323,
+        "end_line": 336
+      },
+      {
+        "name": "_build_workflow_session",
+        "line": 338,
+        "end_line": 402
+      },
+      {
+        "name": "release_isolated_workspaces",
+        "line": 404,
+        "end_line": 414
+      },
+      {
+        "name": "_record_agent_failure",
+        "line": 416,
+        "end_line": 441
+      },
+      {
+        "name": "_agent_failure_filtered",
+        "line": 444,
+        "end_line": 445
+      },
+      {
+        "name": "_agent_output_filtered",
+        "line": 448,
+        "end_line": 453
+      },
+      {
+        "name": "wait_for_pending_cleanup",
+        "line": 455,
+        "end_line": 473
+      },
+      {
+        "name": "pending_cleanup_tasks",
+        "line": 476,
+        "end_line": 497
+      },
+      {
+        "name": "seconds_left",
+        "line": 499,
+        "end_line": 508
+      },
+      {
+        "name": "time_low",
+        "line": 510,
+        "end_line": 518
+      },
+      {
+        "name": "agent",
+        "line": 520,
+        "end_line": 651
+      },
+      {
+        "name": "_run_agent",
+        "line": 653,
+        "end_line": 698
+      },
+      {
+        "name": "_run_session_turn",
+        "line": 700,
+        "end_line": 727
+      },
+      {
+        "name": "_internal_commit_deadline",
+        "line": 729,
+        "end_line": 736
+      },
+      {
+        "name": "_track_session",
+        "line": 738,
+        "end_line": 746
+      },
+      {
+        "name": "_active_call_has_pending_cleanup",
+        "line": 748,
+        "end_line": 758
+      },
+      {
+        "name": "_raise_if_environment_revoked",
+        "line": 760,
+        "end_line": 764
+      },
+      {
+        "name": "phase",
+        "line": 766,
+        "end_line": 769
+      },
+      {
+        "name": "log",
+        "line": 771,
+        "end_line": 773
+      },
+      {
+        "name": "_emit",
+        "line": 775,
+        "end_line": 781
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/workflow_structured.py",
+    "sha256": "ab1373d2a92d7eb7ec50876373e65f4448b70694a954e02c5ee57bb0401f3ab8",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/workflow_structured.py",
+    "definitions": [
+      {
+        "name": "_named_tool_choice",
+        "line": 38,
+        "end_line": 44
+      },
+      {
+        "name": "_schema_satisfied",
+        "line": 47,
+        "end_line": 60
+      },
+      {
+        "name": "_structured_retry_timeout",
+        "line": 63,
+        "end_line": 64
+      },
+      {
+        "name": "WorkflowStructuredMixin",
+        "line": 67,
+        "end_line": 278
+      },
+      {
+        "name": "_run_structured_agent",
+        "line": 70,
+        "end_line": 174
+      },
+      {
+        "name": "_forced_structured_commit",
+        "line": 176,
+        "end_line": 240
+      },
+      {
+        "name": "_carry_exploration",
+        "line": 243,
+        "end_line": 278
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/workflow_agent_run.py",
+    "sha256": "5e11204a6e53bcb229d2411d1e9360b5805b3ede655c1a3dbffe3e94cf97e9bc",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/workflow_agent_run.py",
+    "definitions": [
+      {
+        "name": "WorkflowAgentResult",
+        "line": 18,
+        "end_line": 31
+      },
+      {
+        "name": "WorkflowAgentRunMixin",
+        "line": 33,
+        "end_line": 206
+      },
+      {
+        "name": "_settle_agent_run",
+        "line": 36,
+        "end_line": 53
+      },
+      {
+        "name": "agent_run",
+        "line": 55,
+        "end_line": 206
+      },
+      {
+        "name": "execute",
+        "line": 105,
+        "end_line": 197
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/workflow_budget.py",
+    "sha256": "5d6c3a971add0b976fe5cff122930dc46928ce36701fd3737642b254e18360ef",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/workflow_budget.py",
+    "definitions": [
+      {
+        "name": "_unbounded_limits_enabled",
+        "line": 19,
+        "end_line": 23
+      },
+      {
+        "name": "_positive_concurrency",
+        "line": 24,
+        "end_line": 33
+      },
+      {
+        "name": "_positive_budget",
+        "line": 35,
+        "end_line": 39
+      },
+      {
+        "name": "WorkflowBudget",
+        "line": 41,
+        "end_line": 83
+      },
+      {
+        "name": "_BudgetEscapeState",
+        "line": 86,
+        "end_line": 90
+      },
+      {
+        "name": "_BudgetLease",
+        "line": 93,
+        "end_line": 105
+      },
+      {
+        "name": "_ConcurrencyPermit",
+        "line": 108,
+        "end_line": 112
+      },
+      {
+        "name": "WorkflowBudgetMixin",
+        "line": 114,
+        "end_line": 283
+      },
+      {
+        "name": "__init__",
+        "line": 44,
+        "end_line": 48
+      },
+      {
+        "name": "total",
+        "line": 51,
+        "end_line": 52
+      },
+      {
+        "name": "spent",
+        "line": 54,
+        "end_line": 55
+      },
+      {
+        "name": "_track_session",
+        "line": 57,
+        "end_line": 62
+      },
+      {
+        "name": "remaining",
+        "line": 64,
+        "end_line": 74
+      },
+      {
+        "name": "reserve",
+        "line": 76,
+        "end_line": 77
+      },
+      {
+        "name": "release",
+        "line": 79,
+        "end_line": 83
+      },
+      {
+        "name": "remaining",
+        "line": 101,
+        "end_line": 105
+      },
+      {
+        "name": "_refresh_budget_lease",
+        "line": 117,
+        "end_line": 136
+      },
+      {
+        "name": "_session_budget",
+        "line": 138,
+        "end_line": 148
+      },
+      {
+        "name": "_capped_session_budget",
+        "line": 150,
+        "end_line": 160
+      },
+      {
+        "name": "_trace_budget_decision",
+        "line": 162,
+        "end_line": 200
+      },
+      {
+        "name": "_acquire_budget_lease",
+        "line": 202,
+        "end_line": 283
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/run_control.py",
+    "sha256": "ad36d419264206fe314e19c05b9c82d0c9193be908892fd74f68034d53b5f51d",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/run_control.py",
+    "definitions": [
+      {
+        "name": "BudgetSnapshot",
+        "line": 23,
+        "end_line": 33
+      },
+      {
+        "name": "BudgetDecision",
+        "line": 36,
+        "end_line": 38
+      },
+      {
+        "name": "RunEvent",
+        "line": 41,
+        "end_line": 48
+      },
+      {
+        "name": "RunControl",
+        "line": 51,
+        "end_line": 79
+      },
+      {
+        "name": "_RunCancelled",
+        "line": 81,
+        "end_line": 82
+      },
+      {
+        "name": "_raise_if_request_admission_cancelled",
+        "line": 84,
+        "end_line": 87
+      },
+      {
+        "name": "_RunControlPolicyError",
+        "line": 89,
+        "end_line": 90
+      },
+      {
+        "name": "_SessionRunControlMixin",
+        "line": 92,
+        "end_line": 277
+      },
+      {
+        "name": "__post_init__",
+        "line": 64,
+        "end_line": 79
+      },
+      {
+        "name": "_run_cancellation_requested",
+        "line": 93,
+        "end_line": 97
+      },
+      {
+        "name": "_raise_if_run_cancelled",
+        "line": 99,
+        "end_line": 101
+      },
+      {
+        "name": "_observe_request_admission_cancellation",
+        "line": 104,
+        "end_line": 114
+      },
+      {
+        "name": "_stop_for_run_cancellation",
+        "line": 116,
+        "end_line": 117
+      },
+      {
+        "name": "_initialize_run_control",
+        "line": 119,
+        "end_line": 137
+      },
+      {
+        "name": "observation_errors",
+        "line": 140,
+        "end_line": 141
+      },
+      {
+        "name": "_emit_run_event",
+        "line": 143,
+        "end_line": 165
+      },
+      {
+        "name": "_observe_runtime_event",
+        "line": 167,
+        "end_line": 169
+      },
+      {
+        "name": "_record_usage_event",
+        "line": 171,
+        "end_line": 181
+      },
+      {
+        "name": "_decide_run_budget",
+        "line": 183,
+        "end_line": 236
+      },
+      {
+        "name": "_record_run_terminal",
+        "line": 238,
+        "end_line": 244
+      },
+      {
+        "name": "finish_run_control",
+        "line": 246,
+        "end_line": 256
+      },
+      {
+        "name": "_run_cleanup_task_done",
+        "line": 258,
+        "end_line": 260
+      },
+      {
+        "name": "_finish_run_control_if_quiesced",
+        "line": 262,
+        "end_line": 277
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/structured_output.py",
+    "sha256": "ddf4864910940b0286b409a4f142379efab8a6217f7e3f947dba5a450be17982",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/structured_output.py",
+    "definitions": [
+      {
+        "name": "StructuredOutputTool",
+        "line": 28,
+        "end_line": 93
+      },
+      {
+        "name": "__init__",
+        "line": 46,
+        "end_line": 64
+      },
+      {
+        "name": "to_openai_schema",
+        "line": 66,
+        "end_line": 74
+      },
+      {
+        "name": "execute_with_runtime",
+        "line": 76,
+        "end_line": 93
+      }
+    ]
+  },
+  {
+    "file": "opencollab/bootstrap/_workflow_runtime_session.py",
+    "sha256": "0eb4237c4d17e93b89c858280fb5e1d1a78d79df73bf08479750fd94506e074f",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/bootstrap/_workflow_runtime_session.py",
+    "definitions": [
+      {
+        "name": "_CandidateSourceTreeProbe",
+        "line": 50,
+        "end_line": 71
+      },
+      {
+        "name": "WorkflowSessionFactory",
+        "line": 73,
+        "end_line": 507
+      },
+      {
+        "name": "build_workflow_context",
+        "line": 509,
+        "end_line": 644
+      },
+      {
+        "name": "_resolve_spec_fn",
+        "line": 646,
+        "end_line": 650
+      },
+      {
+        "name": "__init__",
+        "line": 53,
+        "end_line": 55
+      },
+      {
+        "name": "diff",
+        "line": 57,
+        "end_line": 61
+      },
+      {
+        "name": "changed",
+        "line": 63,
+        "end_line": 66
+      },
+      {
+        "name": "changed_excluding",
+        "line": 68,
+        "end_line": 71
+      },
+      {
+        "name": "__init__",
+        "line": 83,
+        "end_line": 188
+      },
+      {
+        "name": "model_request_window",
+        "line": 190,
+        "end_line": 191
+      },
+      {
+        "name": "environment_revoked",
+        "line": 194,
+        "end_line": 195
+      },
+      {
+        "name": "_next_aid",
+        "line": 197,
+        "end_line": 213
+      },
+      {
+        "name": "_save_path",
+        "line": 215,
+        "end_line": 224
+      },
+      {
+        "name": "acquire_environment",
+        "line": 226,
+        "end_line": 241
+      },
+      {
+        "name": "acquire_isolated_env",
+        "line": 243,
+        "end_line": 271
+      },
+      {
+        "name": "release_isolated_envs",
+        "line": 273,
+        "end_line": 325
+      },
+      {
+        "name": "build_workflow_session",
+        "line": 327,
+        "end_line": 433
+      },
+      {
+        "name": "_profile_prompt",
+        "line": 435,
+        "end_line": 470
+      },
+      {
+        "name": "execute_verification",
+        "line": 472,
+        "end_line": 507
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/context_pressure.py",
+    "sha256": "a2e675cf6c6364561d12ece0586116c6526f6e2e88f65fa8de8f2982d7168242",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/context_pressure.py",
+    "definitions": [
+      {
+        "name": "ContextPressure",
+        "line": 10,
+        "end_line": 85
+      },
+      {
+        "name": "__init__",
+        "line": 26,
+        "end_line": 28
+      },
+      {
+        "name": "_key",
+        "line": 31,
+        "end_line": 33
+      },
+      {
+        "name": "clear",
+        "line": 35,
+        "end_line": 36
+      },
+      {
+        "name": "__call__",
+        "line": 38,
+        "end_line": 39
+      },
+      {
+        "name": "_weight",
+        "line": 41,
+        "end_line": 43
+      },
+      {
+        "name": "observe_request",
+        "line": 45,
+        "end_line": 56
+      },
+      {
+        "name": "observe_output",
+        "line": 58,
+        "end_line": 73
+      },
+      {
+        "name": "_measured",
+        "line": 76,
+        "end_line": 85
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/shaping/pipeline.py",
+    "sha256": "cc86a015fb9fbbbaa34b7abdceac99ed9d03c4c710d00e32c883fa71a604d3a6",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/shaping/pipeline.py",
+    "definitions": [
+      {
+        "name": "_HistoryShapingStage",
+        "line": 47,
+        "end_line": 48
+      },
+      {
+        "name": "_history_shaping_stage",
+        "line": 57,
+        "end_line": 65
+      },
+      {
+        "name": "_record_history_shaping",
+        "line": 68,
+        "end_line": 73
+      },
+      {
+        "name": "context_token_estimator",
+        "line": 77,
+        "end_line": 83
+      },
+      {
+        "name": "require_nonnegative_int",
+        "line": 86,
+        "end_line": 89
+      },
+      {
+        "name": "require_positive_int",
+        "line": 92,
+        "end_line": 95
+      },
+      {
+        "name": "history_trigger_target",
+        "line": 98,
+        "end_line": 129
+      },
+      {
+        "name": "approx_messages_tokens",
+        "line": 132,
+        "end_line": 141
+      },
+      {
+        "name": "_forced_layers",
+        "line": 145,
+        "end_line": 174
+      },
+      {
+        "name": "forced_shape",
+        "line": 177,
+        "end_line": 191
+      },
+      {
+        "name": "_rung_label",
+        "line": 194,
+        "end_line": 197
+      },
+      {
+        "name": "ShaperPipeline",
+        "line": 200,
+        "end_line": 323
+      },
+      {
+        "name": "_group_spans",
+        "line": 326,
+        "end_line": 345
+      },
+      {
+        "name": "matched_tool_result_occurrences",
+        "line": 348,
+        "end_line": 394
+      },
+      {
+        "name": "is_complete_tool_exchange",
+        "line": 397,
+        "end_line": 417
+      },
+      {
+        "name": "span_is_safe_to_compact",
+        "line": 420,
+        "end_line": 430
+      },
+      {
+        "name": "_droppable_region",
+        "line": 433,
+        "end_line": 445
+      },
+      {
+        "name": "ctx_priority",
+        "line": 448,
+        "end_line": 451
+      },
+      {
+        "name": "is_pinned",
+        "line": 454,
+        "end_line": 457
+      },
+      {
+        "name": "pinned_free_region",
+        "line": 460,
+        "end_line": 483
+      },
+      {
+        "name": "__init__",
+        "line": 207,
+        "end_line": 208
+      },
+      {
+        "name": "shape",
+        "line": 210,
+        "end_line": 217
+      },
+      {
+        "name": "ashape",
+        "line": 219,
+        "end_line": 228
+      },
+      {
+        "name": "ashape_with_report",
+        "line": 230,
+        "end_line": 257
+      },
+      {
+        "name": "shape_with_report",
+        "line": 259,
+        "end_line": 295
+      },
+      {
+        "name": "_run_rung",
+        "line": 297,
+        "end_line": 323
+      },
+      {
+        "name": "group_has_pinned",
+        "line": 474,
+        "end_line": 476
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/shaping/reactive.py",
+    "sha256": "f114642ab162a53666b25c58912027ffc1ee5373b63c055383d135f61990c0a0",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/shaping/reactive.py",
+    "definitions": [
+      {
+        "name": "_ReactiveHistoryShaper",
+        "line": 50,
+        "end_line": 79
+      },
+      {
+        "name": "ToolOutputClearShaper",
+        "line": 81,
+        "end_line": 155
+      },
+      {
+        "name": "_snipped_exchange_text",
+        "line": 157,
+        "end_line": 178
+      },
+      {
+        "name": "OldHistorySnipShaper",
+        "line": 180,
+        "end_line": 241
+      },
+      {
+        "name": "AutoCompactShaper",
+        "line": 243,
+        "end_line": 400
+      },
+      {
+        "name": "__init__",
+        "line": 55,
+        "end_line": 74
+      },
+      {
+        "name": "_over_trigger",
+        "line": 76,
+        "end_line": 79
+      },
+      {
+        "name": "__init__",
+        "line": 101,
+        "end_line": 113
+      },
+      {
+        "name": "shape",
+        "line": 115,
+        "end_line": 134
+      },
+      {
+        "name": "_indices_to_clear",
+        "line": 136,
+        "end_line": 155
+      },
+      {
+        "name": "shape",
+        "line": 196,
+        "end_line": 241
+      },
+      {
+        "name": "__init__",
+        "line": 263,
+        "end_line": 274
+      },
+      {
+        "name": "_summary_cache_key",
+        "line": 276,
+        "end_line": 290
+      },
+      {
+        "name": "_summarize",
+        "line": 292,
+        "end_line": 300
+      },
+      {
+        "name": "_asummarize",
+        "line": 302,
+        "end_line": 311
+      },
+      {
+        "name": "_cache_summary",
+        "line": 313,
+        "end_line": 321
+      },
+      {
+        "name": "shape",
+        "line": 323,
+        "end_line": 331
+      },
+      {
+        "name": "ashape",
+        "line": 333,
+        "end_line": 342
+      },
+      {
+        "name": "_cached_prefix_view",
+        "line": 344,
+        "end_line": 362
+      },
+      {
+        "name": "_compact_region",
+        "line": 364,
+        "end_line": 379
+      },
+      {
+        "name": "_replace_region",
+        "line": 381,
+        "end_line": 400
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/shaping/eager.py",
+    "sha256": "180eecf5c74a78d893ddb623a0df1776ea40b503bbe6b1cc54db1a92199f58cc",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/shaping/eager.py",
+    "definitions": [
+      {
+        "name": "_stub_for_call",
+        "line": 37,
+        "end_line": 48
+      },
+      {
+        "name": "_as_dict",
+        "line": 51,
+        "end_line": 60
+      },
+      {
+        "name": "_range_label",
+        "line": 63,
+        "end_line": 76
+      },
+      {
+        "name": "_call_target",
+        "line": 79,
+        "end_line": 96
+      },
+      {
+        "name": "EagerToolOutputClearShaper",
+        "line": 99,
+        "end_line": 169
+      },
+      {
+        "name": "__init__",
+        "line": 108,
+        "end_line": 116
+      },
+      {
+        "name": "shape",
+        "line": 118,
+        "end_line": 137
+      },
+      {
+        "name": "_stubs_for_old_results",
+        "line": 139,
+        "end_line": 169
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/compaction_prompt.py",
+    "sha256": "b5b7bf8bc5233e5780a86abfdd81423604dffd40295f6758bb0005edbc043d65",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/compaction_prompt.py",
+    "definitions": [
+      {
+        "name": "get_compact_prompt",
+        "line": 83,
+        "end_line": 88
+      },
+      {
+        "name": "format_compact_summary",
+        "line": 90,
+        "end_line": 107
+      },
+      {
+        "name": "transcript_recovery_note",
+        "line": 109,
+        "end_line": 115
+      },
+      {
+        "name": "build_continuation_message",
+        "line": 117,
+        "end_line": 143
+      },
+      {
+        "name": "build_summary_request",
+        "line": 145,
+        "end_line": 156
+      }
+    ]
+  },
+  {
+    "file": "opencollab/bootstrap/context_policy.py",
+    "sha256": "27ba85ea2d417a059176d7773b8d07304e6c6fc43941f0beabe07e04a7f5e7ee",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/bootstrap/context_policy.py",
+    "definitions": [
+      {
+        "name": "ContextPolicy",
+        "line": 16,
+        "end_line": 41
+      },
+      {
+        "name": "_normalize_name",
+        "line": 43,
+        "end_line": 44
+      },
+      {
+        "name": "resolve_context_policy",
+        "line": 46,
+        "end_line": 67
+      },
+      {
+        "name": "__post_init__",
+        "line": 23,
+        "end_line": 30
+      },
+      {
+        "name": "history_compaction",
+        "line": 33,
+        "end_line": 34
+      },
+      {
+        "name": "shaper_options",
+        "line": 36,
+        "end_line": 41
+      }
+    ]
+  },
+  {
+    "file": "opencollab/domain/tool_loops.py",
+    "sha256": "3ccdbdcbf53d86ef84d92b338ec66faa1534fa1cd2c50dc191f544922ffb961c",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/domain/tool_loops.py",
+    "definitions": [
+      {
+        "name": "_nonnegative_int",
+        "line": 16,
+        "end_line": 17
+      },
+      {
+        "name": "_positive_timeout",
+        "line": 19,
+        "end_line": 26
+      },
+      {
+        "name": "_OperationState",
+        "line": 29,
+        "end_line": 36
+      },
+      {
+        "name": "LoopState",
+        "line": 39,
+        "end_line": 263
+      },
+      {
+        "name": "clone",
+        "line": 52,
+        "end_line": 53
+      },
+      {
+        "name": "prune",
+        "line": 55,
+        "end_line": 59
+      },
+      {
+        "name": "reserve",
+        "line": 61,
+        "end_line": 132
+      },
+      {
+        "name": "finish",
+        "line": 134,
+        "end_line": 187
+      },
+      {
+        "name": "to_dict",
+        "line": 189,
+        "end_line": 207
+      },
+      {
+        "name": "from_dict",
+        "line": 210,
+        "end_line": 263
+      }
+    ]
+  },
+  {
+    "file": "opencollab/domain/tool_facts.py",
+    "sha256": "0a1ba74097a55e29197288d0fd4bae50c08881c81e5d4345ff492e225247a299",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/domain/tool_facts.py",
+    "definitions": [
+      {
+        "name": "ToolFacts",
+        "line": 9,
+        "end_line": 16
+      },
+      {
+        "name": "ToolFactsCollector",
+        "line": 18,
+        "end_line": 63
+      },
+      {
+        "name": "__init__",
+        "line": 21,
+        "end_line": 23
+      },
+      {
+        "name": "record_execution",
+        "line": 25,
+        "end_line": 33
+      },
+      {
+        "name": "record_write",
+        "line": 35,
+        "end_line": 51
+      },
+      {
+        "name": "record_timeout",
+        "line": 53,
+        "end_line": 55
+      },
+      {
+        "name": "record_submission",
+        "line": 57,
+        "end_line": 59
+      },
+      {
+        "name": "close",
+        "line": 61,
+        "end_line": 63
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/_tool_loop_execution.py",
+    "sha256": "0c3d4ee9c41e0ff81fc0c93733b75103511a9a6e83d729cab0762c0ceda4242a",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/_tool_loop_execution.py",
+    "definitions": [
+      {
+        "name": "_workspace_sensitive",
+        "line": 14,
+        "end_line": 15
+      },
+      {
+        "name": "_controlled_timeout",
+        "line": 17,
+        "end_line": 27
+      },
+      {
+        "name": "_apply_completed_prefix_progress",
+        "line": 29,
+        "end_line": 50
+      },
+      {
+        "name": "_LoopBatch",
+        "line": 52,
+        "end_line": 152
+      },
+      {
+        "name": "__init__",
+        "line": 53,
+        "end_line": 59
+      },
+      {
+        "name": "append",
+        "line": 61,
+        "end_line": 72
+      },
+      {
+        "name": "_policy",
+        "line": 74,
+        "end_line": 81
+      },
+      {
+        "name": "reserve",
+        "line": 83,
+        "end_line": 107
+      },
+      {
+        "name": "_apply_completed_prefix",
+        "line": 109,
+        "end_line": 116
+      },
+      {
+        "name": "checkpoint",
+        "line": 119,
+        "end_line": 124
+      },
+      {
+        "name": "sync_completed_prefix",
+        "line": 126,
+        "end_line": 128
+      },
+      {
+        "name": "finish",
+        "line": 130,
+        "end_line": 148
+      },
+      {
+        "name": "publish",
+        "line": 150,
+        "end_line": 152
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/tool_execution.py",
+    "sha256": "9aa10b46011579805480193d352de1ac6a86ff2a35197e23491f48e9032917b4",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/tool_execution.py",
+    "definitions": [
+      {
+        "name": "_require_positive_finite_timeout",
+        "line": 51,
+        "end_line": 60
+      },
+      {
+        "name": "_result_content_hash",
+        "line": 90,
+        "end_line": 92
+      },
+      {
+        "name": "_card_target",
+        "line": 98,
+        "end_line": 112
+      },
+      {
+        "name": "_card_snippet",
+        "line": 114,
+        "end_line": 117
+      },
+      {
+        "name": "_intrinsic_low_yield",
+        "line": 119,
+        "end_line": 132
+      },
+      {
+        "name": "_first_shell_word",
+        "line": 134,
+        "end_line": 144
+      },
+      {
+        "name": "_has_unquoted_output_redirect",
+        "line": 146,
+        "end_line": 198
+      },
+      {
+        "name": "_bash_likely_mutates",
+        "line": 200,
+        "end_line": 280
+      },
+      {
+        "name": "_preflight_error_code",
+        "line": 291,
+        "end_line": 298
+      },
+      {
+        "name": "CallbackPermissionPolicy",
+        "line": 300,
+        "end_line": 305
+      },
+      {
+        "name": "ToolExecutionUseCase",
+        "line": 307,
+        "end_line": 750
+      },
+      {
+        "name": "__init__",
+        "line": 301,
+        "end_line": 302
+      },
+      {
+        "name": "confirm",
+        "line": 304,
+        "end_line": 305
+      },
+      {
+        "name": "__init__",
+        "line": 308,
+        "end_line": 349
+      },
+      {
+        "name": "pending_cleanup_tasks",
+        "line": 352,
+        "end_line": 356
+      },
+      {
+        "name": "process",
+        "line": 358,
+        "end_line": 595
+      },
+      {
+        "name": "preflight_tool_batch",
+        "line": 597,
+        "end_line": 662
+      },
+      {
+        "name": "preflight_rejection_result",
+        "line": 664,
+        "end_line": 715
+      },
+      {
+        "name": "parse_tool_args",
+        "line": 717,
+        "end_line": 726
+      },
+      {
+        "name": "tool_call_hash",
+        "line": 728,
+        "end_line": 742
+      },
+      {
+        "name": "count_recent_similar_calls",
+        "line": 744,
+        "end_line": 747
+      },
+      {
+        "name": "find_tool",
+        "line": 749,
+        "end_line": 750
+      }
+    ]
+  },
+  {
+    "file": "opencollab/application/tool_execution_runtime.py",
+    "sha256": "4aa1056a83454a12f5ce61d39491e026f3195655afe2f4aa56767d9fc37c97cb",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/application/tool_execution_runtime.py",
+    "definitions": [
+      {
+        "name": "_serialized_json_bytes",
+        "line": 31,
+        "end_line": 35
+      },
+      {
+        "name": "_budgeted_metadata",
+        "line": 37,
+        "end_line": 51
+      },
+      {
+        "name": "sanitize_observation_args",
+        "line": 53,
+        "end_line": 69
+      },
+      {
+        "name": "_sanitize_observation_value",
+        "line": 71,
+        "end_line": 187
+      },
+      {
+        "name": "_positive_env_float",
+        "line": 189,
+        "end_line": 194
+      },
+      {
+        "name": "_ToolExecutionTimeoutError",
+        "line": 196,
+        "end_line": 197
+      },
+      {
+        "name": "DeferredCall",
+        "line": 213,
+        "end_line": 216
+      },
+      {
+        "name": "ToolRuntime",
+        "line": 219,
+        "end_line": 232
+      },
+      {
+        "name": "ToolExecutionRuntimeMixin",
+        "line": 234,
+        "end_line": 587
+      },
+      {
+        "name": "confirm_fn",
+        "line": 228,
+        "end_line": 229
+      },
+      {
+        "name": "ask_fn",
+        "line": 231,
+        "end_line": 232
+      },
+      {
+        "name": "environment_revoked",
+        "line": 236,
+        "end_line": 237
+      },
+      {
+        "name": "execute_tool",
+        "line": 239,
+        "end_line": 311
+      },
+      {
+        "name": "_await_execution_task",
+        "line": 314,
+        "end_line": 321
+      },
+      {
+        "name": "_cleanup_caller_cancelled_execution",
+        "line": 323,
+        "end_line": 325
+      },
+      {
+        "name": "_cleanup_timed_out_execution",
+        "line": 327,
+        "end_line": 344
+      },
+      {
+        "name": "_await_owned_cleanup_despite_cancellation",
+        "line": 346,
+        "end_line": 350
+      },
+      {
+        "name": "_wait_task",
+        "line": 352,
+        "end_line": 356
+      },
+      {
+        "name": "_track_pending_cleanup",
+        "line": 358,
+        "end_line": 363
+      },
+      {
+        "name": "_revoke_environment",
+        "line": 365,
+        "end_line": 375
+      },
+      {
+        "name": "_abort_environment_bounded",
+        "line": 377,
+        "end_line": 409
+      },
+      {
+        "name": "_task_failure",
+        "line": 412,
+        "end_line": 419
+      },
+      {
+        "name": "_tool_display_name",
+        "line": 421,
+        "end_line": 422
+      },
+      {
+        "name": "tool_execution_timeout",
+        "line": 424,
+        "end_line": 432
+      },
+      {
+        "name": "_tool_default_timeout",
+        "line": 434,
+        "end_line": 438
+      },
+      {
+        "name": "_numeric_timeout",
+        "line": 440,
+        "end_line": 449
+      },
+      {
+        "name": "tool_runtime",
+        "line": 451,
+        "end_line": 459
+      },
+      {
+        "name": "execute_deferred",
+        "line": 461,
+        "end_line": 517
+      },
+      {
+        "name": "_remember_deferred_outcome",
+        "line": 519,
+        "end_line": 523
+      },
+      {
+        "name": "_trace_short_circuit",
+        "line": 525,
+        "end_line": 543
+      },
+      {
+        "name": "_emit_observation",
+        "line": 545,
+        "end_line": 550
+      },
+      {
+        "name": "_trace_observation",
+        "line": 552,
+        "end_line": 558
+      },
+      {
+        "name": "trace_payload",
+        "line": 560,
+        "end_line": 584
+      },
+      {
+        "name": "tool_result_message",
+        "line": 586,
+        "end_line": 587
+      }
+    ]
+  },
+  {
+    "file": "opencollab/sdk/result.py",
+    "sha256": "a8c13fc2971b7605093b60f9dd37c71966252d4b31ecab77bbc7f97fc01f366f",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/sdk/result.py",
+    "definitions": [
+      {
+        "name": "RunError",
+        "line": 11,
+        "end_line": 16
+      },
+      {
+        "name": "RunResult",
+        "line": 19,
+        "end_line": 41
+      },
+      {
+        "name": "__init__",
+        "line": 14,
+        "end_line": 16
+      },
+      {
+        "name": "ok",
+        "line": 32,
+        "end_line": 34
+      },
+      {
+        "name": "raise_for_status",
+        "line": 36,
+        "end_line": 41
+      }
+    ]
+  },
+  {
+    "file": "opencollab/sdk/client.py",
+    "sha256": "a794dd5231cfb04f53f9f4ffe596deb60f8fde74c9adb57581d0f60adaf7b93b",
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/blob/0d041faca476124d27f9e1d8ce9090decbfc166b/opencollab/sdk/client.py",
+    "definitions": [
+      {
+        "name": "_positive_int",
+        "line": 30,
+        "end_line": 33
+      },
+      {
+        "name": "_positive_timeout",
+        "line": 35,
+        "end_line": 43
+      },
+      {
+        "name": "_required_positive_timeout",
+        "line": 45,
+        "end_line": 49
+      },
+      {
+        "name": "_unbounded_limits_requested",
+        "line": 51,
+        "end_line": 57
+      },
+      {
+        "name": "_non_empty",
+        "line": 59,
+        "end_line": 62
+      },
+      {
+        "name": "_optional_run_id",
+        "line": 64,
+        "end_line": 66
+      },
+      {
+        "name": "_path",
+        "line": 68,
+        "end_line": 74
+      },
+      {
+        "name": "_public_agent_failure",
+        "line": 76,
+        "end_line": 92
+      },
+      {
+        "name": "_public_result",
+        "line": 94,
+        "end_line": 105
+      },
+      {
+        "name": "OpenCollab",
+        "line": 107,
+        "end_line": 526
+      },
+      {
+        "name": "__init__",
+        "line": 110,
+        "end_line": 154
+      },
+      {
+        "name": "configuration",
+        "line": 157,
+        "end_line": 198
+      },
+      {
+        "name": "create_model_client",
+        "line": 200,
+        "end_line": 204
+      },
+      {
+        "name": "read_session_snapshot",
+        "line": 207,
+        "end_line": 211
+      },
+      {
+        "name": "agent",
+        "line": 213,
+        "end_line": 307
+      },
+      {
+        "name": "agent2",
+        "line": 309,
+        "end_line": 316
+      },
+      {
+        "name": "team",
+        "line": 318,
+        "end_line": 404
+      },
+      {
+        "name": "workflow",
+        "line": 406,
+        "end_line": 526
+      }
+    ]
+  }
+]

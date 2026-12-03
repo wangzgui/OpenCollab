@@ -1,0 +1,389 @@
+[
+  {
+    "case": "valid_capture",
+    "return_value": {
+      "answer": "yes"
+    },
+    "raised": null,
+    "provider_calls": 1,
+    "session_count": 1,
+    "session_terminal_reasons": [
+      "interrupted by user"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "prose_without_capture",
+    "return_value": null,
+    "raised": null,
+    "provider_calls": 2,
+    "session_count": 2,
+    "session_terminal_reasons": [
+      "completed",
+      "completed"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "correction_capture",
+    "return_value": {
+      "answer": "yes"
+    },
+    "raised": null,
+    "provider_calls": 2,
+    "session_count": 2,
+    "session_terminal_reasons": [
+      "completed",
+      "interrupted by user"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "invalid_then_valid",
+    "return_value": {
+      "answer": "yes"
+    },
+    "raised": null,
+    "provider_calls": 2,
+    "session_count": 1,
+    "session_terminal_reasons": [
+      "interrupted by user"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "invalid_both_passes",
+    "return_value": null,
+    "raised": null,
+    "provider_calls": 4,
+    "session_count": 2,
+    "session_terminal_reasons": [
+      "completed",
+      "completed"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "timeout",
+    "return_value": null,
+    "raised": null,
+    "provider_calls": 1,
+    "session_count": 1,
+    "session_terminal_reasons": [
+      null
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 3,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "context_overflow",
+    "return_value": null,
+    "raised": null,
+    "provider_calls": 2,
+    "session_count": 1,
+    "session_terminal_reasons": [
+      "context overflow: prompt exceeds the model context window even after compaction"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "provider_error",
+    "return_value": null,
+    "raised": null,
+    "provider_calls": 2,
+    "session_count": 2,
+    "session_terminal_reasons": [
+      "RuntimeError: offline injected transport failure",
+      "RuntimeError: offline injected transport failure"
+    ],
+    "exception_records": [
+      {
+        "label": "reused-role",
+        "exception_type": "RuntimeError",
+        "status_code": null,
+        "provider_error_type": null
+      },
+      {
+        "label": "reused-role",
+        "exception_type": "RuntimeError",
+        "status_code": null,
+        "provider_error_type": null
+      }
+    ],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "budget_stop",
+    "return_value": null,
+    "raised": null,
+    "provider_calls": 0,
+    "session_count": 2,
+    "session_terminal_reasons": [
+      "budget exhausted before model call: conservative input reservation requires 100 of 20 remaining tokens, leaving no output headroom",
+      "budget exhausted before model call: conservative input reservation requires 100 of 20 remaining tokens, leaving no output headroom"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "invalid_schema_definition",
+    "return_value": null,
+    "raised": {
+      "type": "ValueError",
+      "message": "structured output schema is unsupported: $schema.properties.answer.type: unsupported schema type 'unsupported'"
+    },
+    "provider_calls": 0,
+    "session_count": 0,
+    "session_terminal_reasons": [],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "broken_tool_metadata",
+    "return_value": null,
+    "raised": null,
+    "provider_calls": 0,
+    "session_count": 0,
+    "session_terminal_reasons": [],
+    "exception_records": [
+      {
+        "label": "reused-role",
+        "exception_type": "ValueError",
+        "status_code": null,
+        "provider_error_type": null
+      }
+    ],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "caller_cancellation",
+    "return_value": null,
+    "raised": null,
+    "provider_calls": 1,
+    "session_count": 1,
+    "session_terminal_reasons": [
+      "cancelled"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 4,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": true,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "agent_run_prose",
+    "return_value": "Ordinary text; no structured submission.",
+    "raised": null,
+    "provider_calls": 1,
+    "session_count": 1,
+    "session_terminal_reasons": [
+      "completed"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": {
+      "output": "Ordinary text; no structured submission.",
+      "status": "completed",
+      "reason": null,
+      "tokens": 13,
+      "steps": 1,
+      "session_id": "f170b04a2d8e4136a8fa694f8b145c59",
+      "hard_budget_tokens": 3000,
+      "soft_budget_tokens": 3000,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "agent_run_budget",
+    "return_value": "",
+    "raised": null,
+    "provider_calls": 0,
+    "session_count": 1,
+    "session_terminal_reasons": [
+      "budget exhausted before model call: conservative input reservation requires 100 of 20 remaining tokens, leaving no output headroom"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 100 of 20 remaining tokens, leaving no output headroom",
+      "tokens": 0,
+      "steps": 0,
+      "session_id": "ec09c59bdae14ce99ee5bea43211e137",
+      "hard_budget_tokens": 20,
+      "soft_budget_tokens": 20,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "agent_run_timeout",
+    "return_value": null,
+    "raised": null,
+    "provider_calls": 1,
+    "session_count": 1,
+    "session_terminal_reasons": [
+      "cancelled"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": {
+      "output": null,
+      "status": "stopped",
+      "reason": "timeout",
+      "tokens": 0,
+      "steps": 1,
+      "session_id": "4ebc8c2db83a4ec1a4615d39a5e3a81c",
+      "hard_budget_tokens": 3000,
+      "soft_budget_tokens": 3000,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "agent_run_custom_capture",
+    "return_value": "Ordinary text; no structured submission.",
+    "raised": null,
+    "provider_calls": 2,
+    "session_count": 1,
+    "session_terminal_reasons": [
+      "completed"
+    ],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": {
+      "output": "Ordinary text; no structured submission.",
+      "status": "completed",
+      "reason": null,
+      "tokens": 26,
+      "steps": 2,
+      "session_id": "14f49a6bed044dc9b6071999d09551d5",
+      "hard_budget_tokens": 3000,
+      "soft_budget_tokens": 3000,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "custom_tool_payload": {
+      "answer": "yes"
+    },
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  },
+  {
+    "case": "agent_run_reserved_capture",
+    "return_value": null,
+    "raised": {
+      "type": "ValueError",
+      "message": "tool name 'structured_output' at index 0 collides with reserved tool name 'structured_output'"
+    },
+    "provider_calls": 0,
+    "session_count": 0,
+    "session_terminal_reasons": [],
+    "exception_records": [],
+    "cleanup_pending_at_return": 0,
+    "cleanup_pending_after_wait": 0,
+    "workflow_status": "completed",
+    "caller_cancellation_propagated": false,
+    "agent_run_result": null,
+    "custom_tool_payload": null,
+    "token_kind": "simulated Usage(10, 3) per returned response; zero paid/API requests"
+  }
+]

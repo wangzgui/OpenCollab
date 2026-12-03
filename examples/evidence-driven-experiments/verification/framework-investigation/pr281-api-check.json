@@ -1,0 +1,14 @@
+[
+  {
+    "path": "opencollab/application/workflow_agent_run.py",
+    "head": "f439c26c4de5f419f063dd06d6c0a30a8f9252eb",
+    "signature": "async def agent_run(\n        self,\n        prompt: str,\n        *,\n        label: str | None = None,\n        tools: str | Sequence[Any] | None = None,\n        isolation: bool | str | None = None,\n        budget: int | None = None,\n        timeout: float | None = None,\n        max_steps: int | None = None,\n        system_prompt: str | None = None,\n        run_control: Any | None = None,\n        cleanup_timeout: float = 2.0,\n    ) -> WorkflowAgentResult:\n        ",
+    "schema_supported": false
+  },
+  {
+    "path": "opencollab/application/workflow.py",
+    "head": "f439c26c4de5f419f063dd06d6c0a30a8f9252eb",
+    "signature": "async def agent(\n        self,\n        prompt: str,\n        *,\n        schema: dict[str, Any] | None = None,\n        label: str | None = None,\n        tools: str | Sequence[Any] | None = None,\n        isolation: bool | str | None = None,\n        tool_choice: Any = None,\n        thinking: bool | None = None,\n        timeout: float | None = None,\n        over_budget_ok: bool = False,\n        budget: int | None = None,\n        enforcement_strength: str = ENFORCEMENT_OFF,\n        commit_reserve: int | None = None,\n        harvest_fallback: str | None = None,\n    ) -> str | dict | None:\n        ",
+    "schema_supported": true
+  }
+]

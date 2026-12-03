@@ -1,0 +1,101 @@
+{
+  "snapshot_version": 1,
+  "aid": 0,
+  "role": "workflow_agent",
+  "model": "offline-scripted",
+  "session_state": {
+    "used_tokens": 13,
+    "context_tokens": 10,
+    "step_count": 1,
+    "markup_recovered": 0,
+    "recent_call_hashes": [
+      "24b801d3a6d8448da9d2c767dbb27aa4"
+    ],
+    "reads_since_last_edit": 0,
+    "has_landed_write": false,
+    "low_yield_since_progress": 0,
+    "distinct_evidence_count": 1,
+    "seen_result_hashes": [
+      "24b801d3a6d8448da9d2c767dbb27aa4",
+      "b34511277e5c184fee3c755c256c9c89"
+    ],
+    "scout_ledger": [
+      {
+        "tool": "structured_output",
+        "target": "{\"answer\": \"yes\"}",
+        "outcome": "hit",
+        "snippet": "Recorded. Structured output accepted. Your task is complete."
+      }
+    ],
+    "steps_since_progress": 0,
+    "wind_down_done": false,
+    "wind_down_attempts": 0,
+    "wind_down_token_mark": 0,
+    "budget_reserve_consumed": false,
+    "loop_blocked_since_progress": 0,
+    "loop_state": {
+      "version": 1,
+      "edit_seq": 0,
+      "blocked_rounds": 0,
+      "last_counted_step": 1,
+      "operations": {}
+    },
+    "write_effect_unknown": false,
+    "last_progress_unknown": false,
+    "phase": "stopped",
+    "terminal_reason": "interrupted by user",
+    "pending_events": [],
+    "pending_external_user_turn": null,
+    "active_turn_start_message_index": null,
+    "completed_turn_start_message_index": null,
+    "pending_step_latency": null,
+    "submitted_summary": null,
+    "anthropic_history": null,
+    "loop_checkpoint_results": [
+      {
+        "role": "tool",
+        "tool_call_id": "offline-call-0",
+        "content": "Recorded. Structured output accepted. Your task is complete."
+      }
+    ]
+  },
+  "run_id": "workflow-ed0f4d7d0d104ebfbc0fd0ea5c671f9b",
+  "_autosave_sequence": 4,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an autonomous agent invoked as one step of a larger workflow. Complete the task described in the user message. Use your tools as needed. Be concise and finish with a clear final answer.",
+      "timestamp": "2026-12-02T17:30:40.450897+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Submit an answer.\n\nFinish by calling the `structured_output` tool — do not answer in free text.\n\n[Budget: ~3k/3k tokens left, ~3 steps left.]",
+      "timestamp": "2026-12-02T17:30:40.452058+00:00"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "offline-call-0",
+          "type": "function",
+          "function": {
+            "name": "structured_output",
+            "arguments": "{\"answer\": \"yes\"}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T17:30:40.458497+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "offline-call-0",
+      "content": "Recorded. Structured output accepted. Your task is complete.",
+      "timestamp": "2026-12-02T17:30:40.460441+00:00"
+    },
+    {
+      "role": "system",
+      "content": "[Session interrupted by user]",
+      "timestamp": "2026-12-02T17:30:40.461590+00:00"
+    }
+  ]
+}

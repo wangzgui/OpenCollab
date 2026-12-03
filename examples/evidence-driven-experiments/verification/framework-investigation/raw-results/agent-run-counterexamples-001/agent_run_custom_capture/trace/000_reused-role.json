@@ -1,0 +1,94 @@
+{
+  "snapshot_version": 1,
+  "aid": 0,
+  "role": "workflow_agent",
+  "model": "offline-scripted",
+  "session_state": {
+    "used_tokens": 26,
+    "context_tokens": 10,
+    "step_count": 2,
+    "markup_recovered": 0,
+    "recent_call_hashes": [
+      "a811319b5f00443bf18643bac97b1458"
+    ],
+    "reads_since_last_edit": 0,
+    "has_landed_write": false,
+    "low_yield_since_progress": 0,
+    "distinct_evidence_count": 1,
+    "seen_result_hashes": [
+      "0e78b35484eeed6d474d6d9e2ee256af",
+      "a811319b5f00443bf18643bac97b1458"
+    ],
+    "scout_ledger": [
+      {
+        "tool": "submit_answer",
+        "target": "{\"answer\": \"yes\"}",
+        "outcome": "hit",
+        "snippet": "Captured. Finish in text."
+      }
+    ],
+    "steps_since_progress": 0,
+    "wind_down_done": false,
+    "wind_down_attempts": 0,
+    "wind_down_token_mark": 0,
+    "budget_reserve_consumed": false,
+    "loop_blocked_since_progress": 0,
+    "loop_state": {
+      "version": 1,
+      "edit_seq": 0,
+      "blocked_rounds": 0,
+      "last_counted_step": 1,
+      "operations": {}
+    },
+    "write_effect_unknown": false,
+    "last_progress_unknown": false,
+    "phase": "done",
+    "terminal_reason": "completed",
+    "pending_events": [],
+    "pending_external_user_turn": null,
+    "active_turn_start_message_index": null,
+    "completed_turn_start_message_index": 2,
+    "pending_step_latency": null,
+    "submitted_summary": null,
+    "anthropic_history": null
+  },
+  "run_id": "workflow-f511a7078a4e4d8f8f49edd499eeeff1",
+  "_autosave_sequence": 4,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an autonomous agent invoked as one step of a larger workflow. Complete the task described in the user message. Use your tools as needed. Be concise and finish with a clear final answer.",
+      "timestamp": "2026-12-02T17:39:04.140461+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Submit an answer.\n\n[Budget: ~3k/3k tokens left, ~3 steps left.]",
+      "timestamp": "2026-12-02T17:39:04.141179+00:00"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "offline-call-0",
+          "type": "function",
+          "function": {
+            "name": "submit_answer",
+            "arguments": "{\"answer\": \"yes\"}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-02T17:39:04.146278+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "offline-call-0",
+      "content": "Captured. Finish in text.",
+      "timestamp": "2026-12-02T17:39:04.148295+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Ordinary text; no structured submission.",
+      "timestamp": "2026-12-02T17:39:04.151754+00:00"
+    }
+  ]
+}
