@@ -90,6 +90,7 @@ class LLMClient:
     supports_request_admission = _NATIVE_REQUEST_ADMISSION
     supports_attempt_usage = _NATIVE_COMPLETION_CAPABILITY
     supports_usage_settlement = _NATIVE_COMPLETION_CAPABILITY
+    supports_close_continuation = True
 
     def __init__(
         self,

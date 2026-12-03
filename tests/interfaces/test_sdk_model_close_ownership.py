@@ -26,6 +26,8 @@ async def test_bounded_sdk_cleanup_preserves_transport_owner(tmp_path, monkeypat
         return session
 
     class Model(FakeLLMClient):
+        supports_close_continuation = True
+
         def __init__(self, **kwargs):
             super().__init__([llm_response(content="finished")])
             self.close_calls = 0

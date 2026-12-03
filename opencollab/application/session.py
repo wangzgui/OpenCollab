@@ -282,7 +282,11 @@ class Session:
     async def aclose(self) -> None:
         """Release the owned model transport after its last session snapshot closes."""
         await self._close_owned_runtimes()
-        await self._model_close.wait(self._close_model)
+        if getattr(self._llm, "supports_close_continuation", False) is True:
+            await self._model_close.wait(self._close_model)
+        else:
+            # Existing custom ports may use cancellation as their close signal.
+            await self._close_model()
 
     async def _close_model(self) -> None:
         if self._llm_close_error is not None:

@@ -73,7 +73,7 @@ transport once. A snapshot can continue model requests after its source or
 sibling closes. A model injected through `build_session(llm=...)` remains owned
 by its caller, who closes it after all sessions finish.
 
-Cancelling a caller waiting on `Session.aclose()` or native `LLMClient.close()`
+Cancelling a caller waiting on a native model's `Session.aclose()` or `LLMClient.close()`
 stops that wait without cancelling the retained transport close. A later call
 waits for the same operation; it does not restart the transport or release a
 shared reference twice. Transport-originated close failures remain sticky and
@@ -83,6 +83,12 @@ are raised on subsequent calls. Session `pending_close_tasks` and native client
 than cancelled by higher-level cleanup. Bounded cleanup can still report failure
 while closure is pending. Keep the event loop alive to let it settle; an
 indefinitely blocked provider or event-loop shutdown cannot guarantee release.
+
+Custom model ports retain their existing cancellation behavior by default. A port
+that wants Session to retain its close across waiter cancellation can declare
+`supports_close_continuation = True`. This opt-in is appropriate when cancellation
+must not be used to signal the port to finish closing. It does not change who owns
+an injected model, or guarantee that a provider can physically release a resource.
 
 The snapshot acquires its model reference after its state and runtime
 collaborators have copied successfully. Failed construction cleans up its
