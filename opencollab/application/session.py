@@ -257,12 +257,13 @@ class Session:
     @property
     def pending_cleanup_tasks(self) -> tuple[asyncio.Task[Any], ...]:
         """Execution and subscriber work that must finish before teardown."""
-        owned = {*self.pending_execution_tasks, *self.event_bus.pending_tasks, *self._model_close.pending}
+        closing = set(self._model_close.pending)
+        owned = {*self.pending_execution_tasks, *self.event_bus.pending_tasks, *closing}
         try:
             current = asyncio.current_task()
         except RuntimeError:
             current = None
-        return tuple(task for task in owned if not task.done() and task is not current)
+        return tuple(task for task in owned if not task.done() and not (task in closing and task is current))
 
     @property
     def persistence_errors(self) -> tuple[Exception, ...]:

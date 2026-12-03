@@ -16,6 +16,7 @@ from opencollab.adapters.llm.client import LLMClient
 from opencollab.application.session_lifecycle import close_session_resources
 from opencollab.bootstrap import build_session, container, snapshot_session
 from opencollab.domain.agent import Agent
+from tests.support.session_characterization_test_support import llm_response
 
 
 class _Transport(httpx.MockTransport):
@@ -275,3 +276,25 @@ async def test_real_socket_closes_after_cancelled_waiter(tmp_path, monkeypatch, 
         for task in remaining:
             task.cancel()
         await asyncio.gather(*remaining, return_exceptions=True)
+
+
+async def test_cleanup_observation_keeps_current_execution_owner(tmp_path):
+    observed = {}
+
+    class Model:
+        async def complete(self, messages, **kwargs):
+            current = asyncio.current_task()
+            observed['execution'] = current in session.pending_execution_tasks
+            observed['cleanup'] = current in session.pending_cleanup_tasks
+            return llm_response(content='finished')
+
+    session = build_session(
+        agent=Agent(name='offline', system_prompt='Return the marker.', tools=[]),
+        env=LocalEnvironment(str(tmp_path)), llm=Model(),
+    )
+    try:
+        await session.add_user_message('finish')
+        assert await session.run_loop() == 'finished'
+        assert observed == {'execution': True, 'cleanup': True}
+    finally:
+        await session.aclose()
