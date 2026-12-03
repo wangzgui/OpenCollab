@@ -47,6 +47,7 @@ from opencollab.application.ports import (
     _LegacyCompletionMessage,
     _native_completion_controls,
 )
+from opencollab.application.resource_close import ResourceClose
 from opencollab.domain.token_estimation import estimate_request_tokens
 
 # Native data-residency endpoints share the OpenAI model parameter rules.
@@ -161,6 +162,7 @@ class LLMClient:
             )
         self._context_window = context_window
         self._closed = False
+        self._transport_close = ResourceClose()
 
         warn_provider_near_miss(provider)
         if is_anthropic(provider):
@@ -265,8 +267,16 @@ class LLMClient:
         return sum(max(0, self.estimate_request_tokens([message], **kwargs) - framing)
                    for message in messages)
 
+    @property
+    def pending_cleanup_tasks(self) -> tuple[asyncio.Task[BaseException | None], ...]:
+        """Owned transport closure still settling after a caller stops waiting."""
+        return self._transport_close.pending
+
     async def close(self) -> None:
         """Close the owned provider transport exactly once."""
+        await self._transport_close.wait(self._close_transport)
+
+    async def _close_transport(self) -> None:
         if self._closed:
             return
         self._closed = True

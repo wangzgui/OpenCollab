@@ -73,6 +73,17 @@ transport once. A snapshot can continue model requests after its source or
 sibling closes. A model injected through `build_session(llm=...)` remains owned
 by its caller, who closes it after all sessions finish.
 
+Cancelling a caller waiting on `Session.aclose()` or native `LLMClient.close()`
+stops that wait without cancelling the retained transport close. A later call
+waits for the same operation; it does not restart the transport or release a
+shared reference twice. Transport-originated close failures remain sticky and
+are raised on subsequent calls. Session `pending_close_tasks` and native client
+`pending_cleanup_tasks` expose unfinished closure for observation. Session
+`pending_cleanup_tasks` also includes it. These owners must be awaited rather
+than cancelled by higher-level cleanup. Bounded cleanup can still report failure
+while closure is pending. Keep the event loop alive to let it settle; an
+indefinitely blocked provider or event-loop shutdown cannot guarantee release.
+
 The snapshot acquires its model reference after its state and runtime
 collaborators have copied successfully. Failed construction cleans up its
 forked environment. Shared model ownership retains a reference count, allowing

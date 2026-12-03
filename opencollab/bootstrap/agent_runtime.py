@@ -93,10 +93,11 @@ async def _wait_session_tasks(session: Any, timeout: float) -> bool:
 
 async def _terminate_session_tasks(session: Any, timeout: float) -> bool:
     """Cancel overdue session owners and wait one bounded phase for quiescence."""
+    closing = set(getattr(session, "pending_close_tasks", ()))
     pending = {
         task
         for task in session.pending_cleanup_tasks
-        if not task.done() and task is not asyncio.current_task()
+        if not task.done() and task is not asyncio.current_task() and task not in closing
     }
     if pending:
         pending = await await_owned_operation(

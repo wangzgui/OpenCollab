@@ -27,6 +27,7 @@ from opencollab.application.ports import (
     SnapshotStorePort,
     TracePort,
 )
+from opencollab.application.resource_close import ResourceClose
 from opencollab.application.session_run import SessionRunUseCase
 from opencollab.application.session_snapshot import (
     _restore_active_turn_start,
@@ -149,6 +150,7 @@ class Session:
         self._shared_llm_ownership: _SharedLLMOwnership | None = None
         self._llm_closed = False
         self._llm_close_error: BaseException | None = None
+        self._model_close = ResourceClose()
         self._terminal_checkpoint_error: Exception | None = None
         self._auto_save_sequence = 0
         self._auto_save_reserved_sequence = 0
@@ -248,10 +250,19 @@ class Session:
         return tuple(task for task in owned if not task.done())
 
     @property
+    def pending_close_tasks(self) -> tuple[asyncio.Task[BaseException | None], ...]:
+        """Irreversible model closure to wait for, rather than cancel on timeout."""
+        return self._model_close.pending
+
+    @property
     def pending_cleanup_tasks(self) -> tuple[asyncio.Task[Any], ...]:
         """Execution and subscriber work that must finish before teardown."""
-        owned = {*self.pending_execution_tasks, *self.event_bus.pending_tasks}
-        return tuple(task for task in owned if not task.done())
+        owned = {*self.pending_execution_tasks, *self.event_bus.pending_tasks, *self._model_close.pending}
+        try:
+            current = asyncio.current_task()
+        except RuntimeError:
+            current = None
+        return tuple(task for task in owned if not task.done() and task is not current)
 
     @property
     def persistence_errors(self) -> tuple[Exception, ...]:
@@ -271,6 +282,9 @@ class Session:
     async def aclose(self) -> None:
         """Release the owned model transport after its last session snapshot closes."""
         await self._close_owned_runtimes()
+        await self._model_close.wait(self._close_model)
+
+    async def _close_model(self) -> None:
         if self._llm_close_error is not None:
             raise self._llm_close_error
         if not self._owns_llm or self._llm_closed:

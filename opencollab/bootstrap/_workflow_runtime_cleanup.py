@@ -115,8 +115,10 @@ def _session_persistence_succeeded(ctx: WorkflowContext) -> bool:
     return all(not getattr(session, "persistence_errors", ()) for session in ctx.sessions)
 
 async def _abort_session_environments(ctx: WorkflowContext, *, timeout: float) -> bool:
+    closing = {task for session in ctx.sessions for task in getattr(session, "pending_close_tasks", ())}
     for task in ctx.pending_cleanup_tasks:
-        task.cancel()
+        if task not in closing:
+            task.cancel()
     if not getattr(ctx, "_cleanup_environment", True):
         return True
     environments = _session_environments(ctx)
