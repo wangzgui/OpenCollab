@@ -1,0 +1,518 @@
+[
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 1,
+    "case": "session-cleanup",
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "trigger": "cleanup",
+      "first_close": {
+        "returned": false
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": false,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 1,
+    "case": "session-caller",
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "trigger": "caller",
+      "first_close": {
+        "raised": "CancelledError",
+        "message": "explicit caller cancellation"
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": false,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 1,
+    "case": "client-caller",
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "trigger": "caller",
+      "first_close": {
+        "raised": "CancelledError",
+        "message": "explicit caller cancellation"
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": false,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 1,
+    "case": "session-normal",
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "trigger": "normal",
+      "first_close": {
+        "returned": null
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": true,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 1,
+    "case": "client-normal",
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "trigger": "normal",
+      "first_close": {
+        "returned": null
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": true,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 1,
+    "case": "socket-gated",
+    "exit_code": 0,
+    "observation": {
+      "transport": "AsyncHTTPTransport",
+      "native_socket_fd_after_retry": -1,
+      "httpx_closed_after_retry": true,
+      "peer_observed_eof": true,
+      "first_exception": "CancelledError",
+      "second_exception": "NoneType",
+      "requests": [
+        "GET /probe (loopback only)"
+      ],
+      "model_requests": 0,
+      "event_gate_injected_at": "AnyIOStream.aclose"
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 1,
+    "case": "socket-normal",
+    "exit_code": 0,
+    "observation": {
+      "transport": "AsyncHTTPTransport",
+      "native_socket_fd_after_retry": -1,
+      "httpx_closed_after_retry": true,
+      "peer_observed_eof": true,
+      "first_exception": "NoneType",
+      "second_exception": "NoneType",
+      "requests": [
+        "GET /probe (loopback only)"
+      ],
+      "model_requests": 0,
+      "event_gate_injected_at": null
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 2,
+    "case": "session-cleanup",
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "trigger": "cleanup",
+      "first_close": {
+        "returned": false
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": false,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 2,
+    "case": "session-caller",
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "trigger": "caller",
+      "first_close": {
+        "raised": "CancelledError",
+        "message": "explicit caller cancellation"
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": false,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 2,
+    "case": "client-caller",
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "trigger": "caller",
+      "first_close": {
+        "raised": "CancelledError",
+        "message": "explicit caller cancellation"
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": false,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 2,
+    "case": "session-normal",
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "trigger": "normal",
+      "first_close": {
+        "returned": null
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": true,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 2,
+    "case": "client-normal",
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "trigger": "normal",
+      "first_close": {
+        "returned": null
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": true,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 2,
+    "case": "socket-gated",
+    "exit_code": 0,
+    "observation": {
+      "transport": "AsyncHTTPTransport",
+      "native_socket_fd_after_retry": -1,
+      "httpx_closed_after_retry": true,
+      "peer_observed_eof": true,
+      "first_exception": "CancelledError",
+      "second_exception": "NoneType",
+      "requests": [
+        "GET /probe (loopback only)"
+      ],
+      "model_requests": 0,
+      "event_gate_injected_at": "AnyIOStream.aclose"
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 2,
+    "case": "socket-normal",
+    "exit_code": 0,
+    "observation": {
+      "transport": "AsyncHTTPTransport",
+      "native_socket_fd_after_retry": -1,
+      "httpx_closed_after_retry": true,
+      "peer_observed_eof": true,
+      "first_exception": "NoneType",
+      "second_exception": "NoneType",
+      "requests": [
+        "GET /probe (loopback only)"
+      ],
+      "model_requests": 0,
+      "event_gate_injected_at": null
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 3,
+    "case": "session-cleanup",
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "trigger": "cleanup",
+      "first_close": {
+        "returned": false
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": false,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 3,
+    "case": "session-caller",
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "trigger": "caller",
+      "first_close": {
+        "raised": "CancelledError",
+        "message": "explicit caller cancellation"
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": false,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 3,
+    "case": "client-caller",
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "trigger": "caller",
+      "first_close": {
+        "raised": "CancelledError",
+        "message": "explicit caller cancellation"
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": false,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 3,
+    "case": "session-normal",
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "trigger": "normal",
+      "first_close": {
+        "returned": null
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": true,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 3,
+    "case": "client-normal",
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "trigger": "normal",
+      "first_close": {
+        "returned": null
+      },
+      "second_close": {
+        "returned": null
+      },
+      "resource_closed_after_first": true,
+      "resource_closed_after_retry": true,
+      "events": [
+        "transport_close_enter",
+        "transport_close_complete"
+      ],
+      "model_requests": 0,
+      "synthetic_resource": true,
+      "manual_cleanup_runs_after_this_observation": true
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 3,
+    "case": "socket-gated",
+    "exit_code": 0,
+    "observation": {
+      "transport": "AsyncHTTPTransport",
+      "native_socket_fd_after_retry": -1,
+      "httpx_closed_after_retry": true,
+      "peer_observed_eof": true,
+      "first_exception": "CancelledError",
+      "second_exception": "NoneType",
+      "requests": [
+        "GET /probe (loopback only)"
+      ],
+      "model_requests": 0,
+      "event_gate_injected_at": "AnyIOStream.aclose"
+    }
+  },
+  {
+    "source": "after-final",
+    "source_path": "/root/.cache/c1-production-20261203/after-final",
+    "repeat": 3,
+    "case": "socket-normal",
+    "exit_code": 0,
+    "observation": {
+      "transport": "AsyncHTTPTransport",
+      "native_socket_fd_after_retry": -1,
+      "httpx_closed_after_retry": true,
+      "peer_observed_eof": true,
+      "first_exception": "NoneType",
+      "second_exception": "NoneType",
+      "requests": [
+        "GET /probe (loopback only)"
+      ],
+      "model_requests": 0,
+      "event_gate_injected_at": null
+    }
+  }
+]

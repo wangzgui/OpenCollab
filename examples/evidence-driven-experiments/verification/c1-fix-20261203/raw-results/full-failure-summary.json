@@ -1,0 +1,94 @@
+{
+  "suite": {
+    "name": "pytest",
+    "errors": "24",
+    "failures": "435",
+    "skipped": "43",
+    "tests": "6957",
+    "time": "2407.913",
+    "timestamp": "2026-12-03T20:57:40.008463+08:00",
+    "hostname": "LAPTOP-N7C2B5ST"
+  },
+  "common_messages": [
+    [
+      "AssertionError: candidate symlink configuration failed: error: unknown option `type=bool'",
+      32
+    ],
+    [
+      "AssertionError: assert 2 == 0",
+      27
+    ],
+    [
+      "RuntimeError: submodule worktree skip settings failed: error: unknown option `type=bool'",
+      27
+    ],
+    [
+      "ValueError: not enough values to unpack (expected 1, got 0)",
+      21
+    ],
+    [
+      "TimeoutError",
+      16
+    ],
+    [
+      "AssertionError: assert 2 == 1",
+      14
+    ],
+    [
+      "AssertionError: TimeoutError",
+      14
+    ],
+    [
+      "AssertionError: team cleanup or trajectory persistence failed: RuntimeError: technical scheduler cleanup failed: worktree pool release failed or timed out",
+      12
+    ],
+    [
+      "RuntimeError: team source contents capture failed: unsafe repository Git configuration: core.fsmonitor",
+      10
+    ],
+    [
+      "AssertionError: assert False",
+      8
+    ],
+    [
+      "AssertionError: /usr/bin/env: 'bash\\r': No such file or directory",
+      7
+    ],
+    [
+      "RuntimeError: container worktree diff extraction failed: unsafe repository Git configuration: core.fsmonitor",
+      7
+    ]
+  ],
+  "last_failures": [
+    {
+      "class": "tests.runtime.test_session_lifecycle",
+      "name": "test_sdk_reports_actual_owned_client_close_result[complete]",
+      "message": "opencollab.sdk.result.RunError: agent cleanup or persistence did not quiesce"
+    },
+    {
+      "class": "tests.runtime.test_skill_store",
+      "name": "test_bundled_sequence_diagram_skill_is_discoverable",
+      "message": "AssertionError: assert 'Turn a softw...ts captured).' == 'Turn a softw...ts captured).'\n  \n  Skipping 69 identical leading characters in diff, use -v to show\n  - in flow, a\n  + in flow, a\n  ?           +\n  - checkout saga, a queue pipeline, a deploy sequence \u2014 into a STYLED UML sequence\n  + checkout saga, a queue pipeline, a deploy sequence \u2014 into a STYLED UML sequence...\n  \n  ...Full output truncated (372 lines hidden), use '-vv' to show"
+    },
+    {
+      "class": "tests.runtime.test_team_candidate_delivery",
+      "name": "test_retained_team_candidate_can_export_after_abort",
+      "message": "RuntimeError: team source contents capture failed: unsafe repository Git configuration: core.fsmonitor"
+    },
+    {
+      "class": "tests.runtime.test_team_candidate_delivery",
+      "name": "test_followup_captures_preserve_bytes_user_edits_and_empty_reverts[True]",
+      "message": "RuntimeError: team source contents capture failed: unsafe repository Git configuration: core.fsmonitor"
+    },
+    {
+      "class": "tests.runtime.test_team_candidate_delivery",
+      "name": "test_followup_conflict_retains_increment_and_retries_atomically[True]",
+      "message": "RuntimeError: team source contents capture failed: unsafe repository Git configuration: core.fsmonitor"
+    },
+    {
+      "class": "tests.runtime.test_team_candidate_delivery",
+      "name": "test_parallel_increments_conflict_and_next_teammates[True]",
+      "message": "RuntimeError: team source contents capture failed: unsafe repository Git configuration: core.fsmonitor"
+    }
+  ]
+}

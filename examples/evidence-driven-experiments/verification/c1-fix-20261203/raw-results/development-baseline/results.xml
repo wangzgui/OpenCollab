@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="0" tests="14" time="103.549" timestamp="2026-12-03T23:57:50.510027+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.agents.test_session_snapshot_runtime" name="test_snapshot_authored_workflow_processes_belong_to_each_session[False-branch]" time="19.421" /><testcase classname="tests.agents.test_session_snapshot_runtime" name="test_snapshot_authored_workflow_processes_belong_to_each_session[True-source]" time="19.798" /><testcase classname="tests.agents.test_session_snapshot_runtime" name="test_snapshot_authored_workflow_processes_belong_to_each_session[True-branch]" time="19.209" /><testcase classname="tests.runtime.test_authored_workflow_bridge" name="test_managed_commands_keep_parked_candidate_bytes[authored-process]" time="9.839" /><testcase classname="tests.runtime.test_storage_multiprocess" name="test_checkpoint_and_append_are_serialized_across_processes" time="10.036"><failure message="threading.BrokenBarrierError">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-181/test_checkpoint_and_append_are0')
+
+    def test_checkpoint_and_append_are_serialized_across_processes(tmp_path: Path) -&gt; None:
+        path = tmp_path / "race.json"
+        store = SessionStore()
+        store.append_snapshot_delta(
+            str(path),
+            sequence=2,
+            replace_from=0,
+            messages=_BASE_MESSAGES,
+            meta=_META,
+        )
+        context = multiprocessing.get_context("spawn")
+        published = context.Barrier(2)
+        append_attempted = context.Barrier(2)
+        release_checkpoint = context.Event()
+        append_completed = context.Event()
+        checkpoint = context.Process(
+            target=_checkpoint_worker,
+            args=(str(path), published, release_checkpoint),
+        )
+        append: multiprocessing.Process | None = None
+        append_completed_before_release = False
+        try:
+            checkpoint.start()
+&gt;           published.wait(timeout=10)
+
+tests/runtime/test_storage_multiprocess.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/threading.py:697: in wait
+    self._wait(timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;multiprocessing.synchronize.Barrier at 0x728013c1a850: broken&gt;
+timeout = 10
+
+    def _wait(self, timeout):
+        if not self._cond.wait_for(lambda : self._state != 0, timeout):
+            #timed out.  Break the barrier
+            self._break()
+&gt;           raise BrokenBarrierError
+E           threading.BrokenBarrierError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/threading.py:735: BrokenBarrierError</failure></testcase><testcase classname="tests.runtime.test_storage_multiprocess" name="test_readonly_lock_handle_waits_for_checkpoint_across_processes" time="10.014"><failure message="threading.BrokenBarrierError">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-181/test_readonly_lock_handle_wait0')
+
+    def test_readonly_lock_handle_waits_for_checkpoint_across_processes(tmp_path: Path) -&gt; None:
+        path = tmp_path / "race.json"
+        store = SessionStore()
+        store.append_snapshot_delta(
+            str(path), sequence=2, replace_from=0, messages=_BASE_MESSAGES, meta=_META,
+        )
+        lock = tmp_path / "race.json.journal.lock"
+        original_inode = lock.stat().st_ino
+        context = multiprocessing.get_context("spawn")
+        published = context.Barrier(2)
+        read_attempted = context.Barrier(2)
+        release_checkpoint = context.Event()
+        read_completed = context.Event()
+        result = context.Queue()
+        checkpoint = context.Process(
+            target=_checkpoint_worker, args=(str(path), published, release_checkpoint),
+        )
+        reader: multiprocessing.Process | None = None
+        completed_before_release = False
+        try:
+            checkpoint.start()
+&gt;           published.wait(timeout=10)
+
+tests/runtime/test_storage_multiprocess.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/threading.py:697: in wait
+    self._wait(timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;multiprocessing.synchronize.Barrier at 0x728013c61e50: broken&gt;
+timeout = 10
+
+    def _wait(self, timeout):
+        if not self._cond.wait_for(lambda : self._state != 0, timeout):
+            #timed out.  Break the barrier
+            self._break()
+&gt;           raise BrokenBarrierError
+E           threading.BrokenBarrierError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/threading.py:735: BrokenBarrierError</failure></testcase><testcase classname="tests.runtime.test_vm_archive" name="test_archive_preserves_binary_names_symlinks_modes_and_empty_files" time="0.039"><failure message="ValueError: chmod: cannot use dir_fd and follow_symlinks together">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-181/test_archive_preserves_binary_0')
+
+    def test_archive_preserves_binary_names_symlinks_modes_and_empty_files(tmp_path):
+        source = tmp_path / "source"
+        source.mkdir(mode=0o775)
+        name = "a space\nand\tunicode-\u4e2d\u6587-" + (os.fsdecode(b"\xff") if sys.platform == "linux" else "legal")
+        data = source / name
+        data.write_bytes(b"\0\xff" * 1000000)
+        data.chmod(0o775)
+        (source / "empty").touch()
+        (source / "link").symlink_to(name)
+        (source / "subdirectory").mkdir()
+        archive = tmp_path / "archive.tar"
+        with archive.open("wb") as output:
+            pack(source, output, directory=True)
+        previous = os.umask(0o077)
+        try:
+            payload = unpack(archive, tmp_path / "staging", directory=True)
+            target = tmp_path / "target"
+            target.mkdir()
+            original_inode = target.stat().st_ino
+&gt;           publish(payload, target, directory=True)
+
+tests/runtime/test_vm_archive.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = PosixPath('/tmp/pytest-of-root/pytest-181/test_archive_preserves_binary_0/staging/payload')
+destination = PosixPath('/tmp/pytest-of-root/pytest-181/test_archive_preserves_binary_0/target')
+
+    def publish(payload: Path, destination: str | Path, *, directory: bool) -&gt; None:
+        source_parent, source_name = _absolute_parent(payload)
+        parent, name = _absolute_parent(destination, create=True)
+        try:
+            if directory:
+                try:
+                    os.mkdir(name, 0o700, dir_fd=parent)
+                except FileExistsError:
+                    pass
+                target = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+                source_mode = stat.S_IMODE(os.stat(source_name, dir_fd=source_parent, follow_symlinks=False).st_mode)
+&gt;               os.chmod(source_name, source_mode | 0o700, dir_fd=source_parent, follow_symlinks=False)
+E               ValueError: chmod: cannot use dir_fd and follow_symlinks together
+
+opencollab/adapters/_vm_archive.py:142: ValueError</failure></testcase><testcase classname="tests.runtime.test_vm_archive" name="test_directory_publication_rejects_existing_content" time="0.004"><failure message="ValueError: chmod: cannot use dir_fd and follow_symlinks together">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-181/test_directory_publication_rej0')
+
+    def test_directory_publication_rejects_existing_content(tmp_path):
+        source = tmp_path / "source"
+        source.mkdir()
+        target = tmp_path / "target"
+        target.mkdir()
+        (target / "existing").write_text("keep")
+        with pytest.raises(FileExistsError, match="empty"):
+&gt;           publish(source, target, directory=True)
+
+tests/runtime/test_vm_archive.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = PosixPath('/tmp/pytest-of-root/pytest-181/test_directory_publication_rej0/source')
+destination = PosixPath('/tmp/pytest-of-root/pytest-181/test_directory_publication_rej0/target')
+
+    def publish(payload: Path, destination: str | Path, *, directory: bool) -&gt; None:
+        source_parent, source_name = _absolute_parent(payload)
+        parent, name = _absolute_parent(destination, create=True)
+        try:
+            if directory:
+                try:
+                    os.mkdir(name, 0o700, dir_fd=parent)
+                except FileExistsError:
+                    pass
+                target = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+                source_mode = stat.S_IMODE(os.stat(source_name, dir_fd=source_parent, follow_symlinks=False).st_mode)
+&gt;               os.chmod(source_name, source_mode | 0o700, dir_fd=source_parent, follow_symlinks=False)
+E               ValueError: chmod: cannot use dir_fd and follow_symlinks together
+
+opencollab/adapters/_vm_archive.py:142: ValueError</failure></testcase><testcase classname="tests.runtime.test_vm_archive" name="test_publication_accepts_only_its_owned_staging_inside_empty_destination" time="0.006"><failure message="ValueError: chmod: cannot use dir_fd and follow_symlinks together">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-181/test_publication_accepts_only_0')
+
+    def test_publication_accepts_only_its_owned_staging_inside_empty_destination(tmp_path):
+        target = tmp_path / "destination"
+        payload = target / ".oc-vm-import-owned" / "contents" / "payload"
+        payload.mkdir(parents=True)
+        (payload / "file").write_text("copied")
+&gt;       publish(payload, target, directory=True)
+
+tests/runtime/test_vm_archive.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = PosixPath('/tmp/pytest-of-root/pytest-181/test_publication_accepts_only_0/destination/.oc-vm-import-owned/contents/payload')
+destination = PosixPath('/tmp/pytest-of-root/pytest-181/test_publication_accepts_only_0/destination')
+
+    def publish(payload: Path, destination: str | Path, *, directory: bool) -&gt; None:
+        source_parent, source_name = _absolute_parent(payload)
+        parent, name = _absolute_parent(destination, create=True)
+        try:
+            if directory:
+                try:
+                    os.mkdir(name, 0o700, dir_fd=parent)
+                except FileExistsError:
+                    pass
+                target = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+                source_mode = stat.S_IMODE(os.stat(source_name, dir_fd=source_parent, follow_symlinks=False).st_mode)
+&gt;               os.chmod(source_name, source_mode | 0o700, dir_fd=source_parent, follow_symlinks=False)
+E               ValueError: chmod: cannot use dir_fd and follow_symlinks together
+
+opencollab/adapters/_vm_archive.py:142: ValueError</failure></testcase><testcase classname="tests.tools.test_docker_text_encoding" name="test_docker_command_output_still_displays_non_utf8" time="0.045"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x728013c2aaf0&gt;('�')&#10; +    where &lt;built-in method startswith of str object at 0x728013c2aaf0&gt; = 'mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done                    bash &quot;$shellflag&quot; &quot;$command&quot;\n'.startswith&#10; +      where 'mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done                    bash &quot;$shellflag&quot; &quot;$command&quot;\n' = ExecResult(returncode=0, stdout='�', stderr='mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done        ...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).stderr">docker_runtime = (ToolRuntime(environment=&lt;opencollab.adapters._env_docker.DockerEnvironment object at 0x7280119c3dd0&gt;, safety_policy=N...ions=None), [{'command': "export OC_TEXT_ENCODING_PROBE=wrapped\nprintf '\\351'; printf '\\377' &gt;&amp;2", 'write': False}])
+
+    async def test_docker_command_output_still_displays_non_utf8(docker_runtime):
+        runtime, _calls = docker_runtime
+    
+        result = await runtime.environment.exec_cmd("printf '\\351'; printf '\\377' &gt;&amp;2")
+    
+        assert result.returncode == 0
+        assert result.stdout == "�"
+&gt;       assert result.stderr.startswith("�")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x728013c2aaf0&gt;('�')
+E        +    where &lt;built-in method startswith of str object at 0x728013c2aaf0&gt; = 'mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done                    bash "$shellflag" "$command"\n'.startswith
+E        +      where 'mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done                    bash "$shellflag" "$command"\n' = ExecResult(returncode=0, stdout='�', stderr='mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done        ...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).stderr
+
+tests/tools/test_docker_text_encoding.py:303: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_adoption_recovery" name="test_public_sdk_restores_changed_ancestor_permissions[readonly-True-False]" time="2.286"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang0/chmod.log'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7280119c1690&gt;
+physical = False, change = 'readonly', sibling = True
+
+    @pytest.mark.parametrize("physical", [False, True])
+    @pytest.mark.parametrize("change,sibling", [
+        ("rename", False), ("rename", True), ("readonly", True), ("readonly-root", True),
+    ])
+    async def test_public_sdk_restores_changed_ancestor_permissions(tmp_path, monkeypatch, physical, change, sibling):
+        repo = _repository(tmp_path, physical=physical, cache=True)
+        (repo / "old/nested").mkdir(parents=True)
+        helper = repo / "old/nested/helper.py"
+        helper.write_text("VALUE = 1\n")
+        _git(repo, "add", "old/nested/helper.py")
+        (repo / "old").chmod(0o750)
+        (repo / "old/nested").chmod(0o500 if change == "readonly" else 0o710)
+        if sibling:
+            (repo / "old/sibling.txt").write_text("shared contents\n")
+        if change == "readonly-root":
+            repo.chmod(0o500)
+        root_mode = stat.S_IMODE(repo.stat().st_mode)
+        before = _contents(repo)
+        index = (repo / ".git/index").read_bytes()
+        environment = LocalEnvironment(str(repo))
+        commands = tmp_path / "commands"
+        commands.mkdir()
+        log = tmp_path / "chmod.log"
+        chmod = shutil.which("chmod")
+        assert chmod is not None
+        (commands / "chmod").write_text(
+            f'#!/bin/sh\nprintf \'%s\\0\' "$@" &gt;&gt; {shlex.quote(str(log))}\n'
+            f'exec {shlex.quote(chmod)} "$@"\n'
+        )
+        (commands / "chmod").chmod(0o755)
+        execute = environment.exec_cmd
+    
+        async def recorded(command, timeout=120.0, **kwargs):
+            if command.startswith("failed=0;"):
+                command = f"PATH={shlex.quote(str(commands) + os.pathsep + os.environ['PATH'])}; " + command
+            return await execute(command, timeout, **kwargs)
+    
+        monkeypatch.setattr(environment, "exec_cmd", recorded)
+    
+        async def edit(child, inputs):
+            folder = Path(child.workspace_root)
+            if change == "rename":
+                (folder / "old/nested/helper.py").rename(folder / "old/nested/renamed.py")
+            else:
+                (folder / "old/nested/helper.py").write_text("VALUE = 42\n")
+            _flatten(folder)
+            assert _run(folder) == "42\n"
+            return "tested"
+    
+        async def flow(ctx, inputs):
+            candidate = await ctx.candidate_workflow(edit, {}, label="ancestor-permissions")
+            if change == "rename":
+                assert "rename from old/nested/helper.py" in candidate.effective_diff
+            with pytest.raises(RuntimeError, match="Directory not empty|Permission denied|Is a directory"):
+                await ctx.adopt_candidate(candidate)
+            assert _contents(repo) == before
+            assert not environment.revoked
+            return "recovered"
+    
+        try:
+            result = await OpenCollab(repo, environment=environment).workflow(flow, trace=False)
+            assert result.ok, result.reason
+            assert (repo / ".git/index").read_bytes() == index
+            originals, _ = _detached_files(repo / ".git")
+            assert originals[repo / "settings/defaults.py"] == before["settings/defaults.py"][2]
+&gt;           chmod_paths = [Path(value.decode()) for value in log.read_bytes().split(b"\0")[2::3] if value]
+                                                             ^^^^^^^^^^^^^^^^
+
+tests/workflows/test_candidate_adoption_recovery.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang0/chmod.log')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang0/chmod.log'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.workflows.test_candidate_adoption_recovery" name="test_public_sdk_restores_changed_ancestor_permissions[readonly-True-True]" time="3.209"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang1/chmod.log'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x728011961b50&gt;
+physical = True, change = 'readonly', sibling = True
+
+    @pytest.mark.parametrize("physical", [False, True])
+    @pytest.mark.parametrize("change,sibling", [
+        ("rename", False), ("rename", True), ("readonly", True), ("readonly-root", True),
+    ])
+    async def test_public_sdk_restores_changed_ancestor_permissions(tmp_path, monkeypatch, physical, change, sibling):
+        repo = _repository(tmp_path, physical=physical, cache=True)
+        (repo / "old/nested").mkdir(parents=True)
+        helper = repo / "old/nested/helper.py"
+        helper.write_text("VALUE = 1\n")
+        _git(repo, "add", "old/nested/helper.py")
+        (repo / "old").chmod(0o750)
+        (repo / "old/nested").chmod(0o500 if change == "readonly" else 0o710)
+        if sibling:
+            (repo / "old/sibling.txt").write_text("shared contents\n")
+        if change == "readonly-root":
+            repo.chmod(0o500)
+        root_mode = stat.S_IMODE(repo.stat().st_mode)
+        before = _contents(repo)
+        index = (repo / ".git/index").read_bytes()
+        environment = LocalEnvironment(str(repo))
+        commands = tmp_path / "commands"
+        commands.mkdir()
+        log = tmp_path / "chmod.log"
+        chmod = shutil.which("chmod")
+        assert chmod is not None
+        (commands / "chmod").write_text(
+            f'#!/bin/sh\nprintf \'%s\\0\' "$@" &gt;&gt; {shlex.quote(str(log))}\n'
+            f'exec {shlex.quote(chmod)} "$@"\n'
+        )
+        (commands / "chmod").chmod(0o755)
+        execute = environment.exec_cmd
+    
+        async def recorded(command, timeout=120.0, **kwargs):
+            if command.startswith("failed=0;"):
+                command = f"PATH={shlex.quote(str(commands) + os.pathsep + os.environ['PATH'])}; " + command
+            return await execute(command, timeout, **kwargs)
+    
+        monkeypatch.setattr(environment, "exec_cmd", recorded)
+    
+        async def edit(child, inputs):
+            folder = Path(child.workspace_root)
+            if change == "rename":
+                (folder / "old/nested/helper.py").rename(folder / "old/nested/renamed.py")
+            else:
+                (folder / "old/nested/helper.py").write_text("VALUE = 42\n")
+            _flatten(folder)
+            assert _run(folder) == "42\n"
+            return "tested"
+    
+        async def flow(ctx, inputs):
+            candidate = await ctx.candidate_workflow(edit, {}, label="ancestor-permissions")
+            if change == "rename":
+                assert "rename from old/nested/helper.py" in candidate.effective_diff
+            with pytest.raises(RuntimeError, match="Directory not empty|Permission denied|Is a directory"):
+                await ctx.adopt_candidate(candidate)
+            assert _contents(repo) == before
+            assert not environment.revoked
+            return "recovered"
+    
+        try:
+            result = await OpenCollab(repo, environment=environment).workflow(flow, trace=False)
+            assert result.ok, result.reason
+            assert (repo / ".git/index").read_bytes() == index
+            originals, _ = _detached_files(repo / ".git")
+            assert originals[repo / "settings/defaults.py"] == before["settings/defaults.py"][2]
+&gt;           chmod_paths = [Path(value.decode()) for value in log.read_bytes().split(b"\0")[2::3] if value]
+                                                             ^^^^^^^^^^^^^^^^
+
+tests/workflows/test_candidate_adoption_recovery.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang1/chmod.log')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang1/chmod.log'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.workflows.test_candidate_adoption_recovery" name="test_public_sdk_restores_changed_ancestor_permissions[readonly-root-True-False]" time="2.715"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang2/chmod.log'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x728013c59c90&gt;
+physical = False, change = 'readonly-root', sibling = True
+
+    @pytest.mark.parametrize("physical", [False, True])
+    @pytest.mark.parametrize("change,sibling", [
+        ("rename", False), ("rename", True), ("readonly", True), ("readonly-root", True),
+    ])
+    async def test_public_sdk_restores_changed_ancestor_permissions(tmp_path, monkeypatch, physical, change, sibling):
+        repo = _repository(tmp_path, physical=physical, cache=True)
+        (repo / "old/nested").mkdir(parents=True)
+        helper = repo / "old/nested/helper.py"
+        helper.write_text("VALUE = 1\n")
+        _git(repo, "add", "old/nested/helper.py")
+        (repo / "old").chmod(0o750)
+        (repo / "old/nested").chmod(0o500 if change == "readonly" else 0o710)
+        if sibling:
+            (repo / "old/sibling.txt").write_text("shared contents\n")
+        if change == "readonly-root":
+            repo.chmod(0o500)
+        root_mode = stat.S_IMODE(repo.stat().st_mode)
+        before = _contents(repo)
+        index = (repo / ".git/index").read_bytes()
+        environment = LocalEnvironment(str(repo))
+        commands = tmp_path / "commands"
+        commands.mkdir()
+        log = tmp_path / "chmod.log"
+        chmod = shutil.which("chmod")
+        assert chmod is not None
+        (commands / "chmod").write_text(
+            f'#!/bin/sh\nprintf \'%s\\0\' "$@" &gt;&gt; {shlex.quote(str(log))}\n'
+            f'exec {shlex.quote(chmod)} "$@"\n'
+        )
+        (commands / "chmod").chmod(0o755)
+        execute = environment.exec_cmd
+    
+        async def recorded(command, timeout=120.0, **kwargs):
+            if command.startswith("failed=0;"):
+                command = f"PATH={shlex.quote(str(commands) + os.pathsep + os.environ['PATH'])}; " + command
+            return await execute(command, timeout, **kwargs)
+    
+        monkeypatch.setattr(environment, "exec_cmd", recorded)
+    
+        async def edit(child, inputs):
+            folder = Path(child.workspace_root)
+            if change == "rename":
+                (folder / "old/nested/helper.py").rename(folder / "old/nested/renamed.py")
+            else:
+                (folder / "old/nested/helper.py").write_text("VALUE = 42\n")
+            _flatten(folder)
+            assert _run(folder) == "42\n"
+            return "tested"
+    
+        async def flow(ctx, inputs):
+            candidate = await ctx.candidate_workflow(edit, {}, label="ancestor-permissions")
+            if change == "rename":
+                assert "rename from old/nested/helper.py" in candidate.effective_diff
+            with pytest.raises(RuntimeError, match="Directory not empty|Permission denied|Is a directory"):
+                await ctx.adopt_candidate(candidate)
+            assert _contents(repo) == before
+            assert not environment.revoked
+            return "recovered"
+    
+        try:
+            result = await OpenCollab(repo, environment=environment).workflow(flow, trace=False)
+            assert result.ok, result.reason
+            assert (repo / ".git/index").read_bytes() == index
+            originals, _ = _detached_files(repo / ".git")
+            assert originals[repo / "settings/defaults.py"] == before["settings/defaults.py"][2]
+&gt;           chmod_paths = [Path(value.decode()) for value in log.read_bytes().split(b"\0")[2::3] if value]
+                                                             ^^^^^^^^^^^^^^^^
+
+tests/workflows/test_candidate_adoption_recovery.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang2/chmod.log')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang2/chmod.log'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.workflows.test_candidate_adoption_recovery" name="test_public_sdk_restores_changed_ancestor_permissions[readonly-root-True-True]" time="3.877"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang3/chmod.log'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x728013d45990&gt;
+physical = True, change = 'readonly-root', sibling = True
+
+    @pytest.mark.parametrize("physical", [False, True])
+    @pytest.mark.parametrize("change,sibling", [
+        ("rename", False), ("rename", True), ("readonly", True), ("readonly-root", True),
+    ])
+    async def test_public_sdk_restores_changed_ancestor_permissions(tmp_path, monkeypatch, physical, change, sibling):
+        repo = _repository(tmp_path, physical=physical, cache=True)
+        (repo / "old/nested").mkdir(parents=True)
+        helper = repo / "old/nested/helper.py"
+        helper.write_text("VALUE = 1\n")
+        _git(repo, "add", "old/nested/helper.py")
+        (repo / "old").chmod(0o750)
+        (repo / "old/nested").chmod(0o500 if change == "readonly" else 0o710)
+        if sibling:
+            (repo / "old/sibling.txt").write_text("shared contents\n")
+        if change == "readonly-root":
+            repo.chmod(0o500)
+        root_mode = stat.S_IMODE(repo.stat().st_mode)
+        before = _contents(repo)
+        index = (repo / ".git/index").read_bytes()
+        environment = LocalEnvironment(str(repo))
+        commands = tmp_path / "commands"
+        commands.mkdir()
+        log = tmp_path / "chmod.log"
+        chmod = shutil.which("chmod")
+        assert chmod is not None
+        (commands / "chmod").write_text(
+            f'#!/bin/sh\nprintf \'%s\\0\' "$@" &gt;&gt; {shlex.quote(str(log))}\n'
+            f'exec {shlex.quote(chmod)} "$@"\n'
+        )
+        (commands / "chmod").chmod(0o755)
+        execute = environment.exec_cmd
+    
+        async def recorded(command, timeout=120.0, **kwargs):
+            if command.startswith("failed=0;"):
+                command = f"PATH={shlex.quote(str(commands) + os.pathsep + os.environ['PATH'])}; " + command
+            return await execute(command, timeout, **kwargs)
+    
+        monkeypatch.setattr(environment, "exec_cmd", recorded)
+    
+        async def edit(child, inputs):
+            folder = Path(child.workspace_root)
+            if change == "rename":
+                (folder / "old/nested/helper.py").rename(folder / "old/nested/renamed.py")
+            else:
+                (folder / "old/nested/helper.py").write_text("VALUE = 42\n")
+            _flatten(folder)
+            assert _run(folder) == "42\n"
+            return "tested"
+    
+        async def flow(ctx, inputs):
+            candidate = await ctx.candidate_workflow(edit, {}, label="ancestor-permissions")
+            if change == "rename":
+                assert "rename from old/nested/helper.py" in candidate.effective_diff
+            with pytest.raises(RuntimeError, match="Directory not empty|Permission denied|Is a directory"):
+                await ctx.adopt_candidate(candidate)
+            assert _contents(repo) == before
+            assert not environment.revoked
+            return "recovered"
+    
+        try:
+            result = await OpenCollab(repo, environment=environment).workflow(flow, trace=False)
+            assert result.ok, result.reason
+            assert (repo / ".git/index").read_bytes() == index
+            originals, _ = _detached_files(repo / ".git")
+            assert originals[repo / "settings/defaults.py"] == before["settings/defaults.py"][2]
+&gt;           chmod_paths = [Path(value.decode()) for value in log.read_bytes().split(b"\0")[2::3] if value]
+                                                             ^^^^^^^^^^^^^^^^
+
+tests/workflows/test_candidate_adoption_recovery.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang3/chmod.log')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-181/test_public_sdk_restores_chang3/chmod.log'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase></testsuite></testsuites>

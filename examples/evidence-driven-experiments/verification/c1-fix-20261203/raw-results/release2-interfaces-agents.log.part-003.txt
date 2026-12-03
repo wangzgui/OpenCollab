@@ -1,0 +1,1615 @@
+SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'python3'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1955: FileNotFoundError
+------------------------------ Captured log call -------------------------------
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/opencollab-wt-ra4b8vxe/
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 836, in cleanup
+    await self._cleanup()
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 853, in _cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-ra4b8vxe/
+ERROR    opencollab.application._scheduler_cleanup:_scheduler_cleanup.py:364 worktree pool release failed: environment pool cleanup failed; retry state retained: /tmp/opencollab-wt-ra4b8vxe/: RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-ra4b8vxe/
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/opencollab-wt-ra4b8vxe/
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 836, in cleanup
+    await self._cleanup()
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 853, in _cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-ra4b8vxe/
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/opencollab-wt-ra4b8vxe/
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 836, in cleanup
+    await self._cleanup()
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 853, in _cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-ra4b8vxe/
+_ test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-api-container] _
+
+local_environment_factory = <function local_environment_factory.<locals>.create at 0x78f7209f3e20>
+worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru...truncated_failed_patch_re13/repo', '--', 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78f7236f3c50>
+backend = 'container', ending = 'api', trace = True, prebuilt = True
+
+    @pytest.mark.parametrize("backend", ["local", "container"])
+    @pytest.mark.parametrize("ending", ["api", "stopped"])
+    @pytest.mark.parametrize("trace", [False, True])
+    @pytest.mark.parametrize("prebuilt", [False, True])
+    async def test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown(local_environment_factory,
+        worktree_transport, tmp_path, monkeypatch, backend, ending, trace, prebuilt,
+    ):
+        payload = "".join(f"line {index} \u4e2d\u6587 & <tag> value\n" for index in range(1800))
+        observed = await _run_team(local_environment_factory,
+            tmp_path, monkeypatch, backend=backend, ending=ending, trace=trace,
+            prebuilt=prebuilt, payload=payload,
+        )
+        env = observed["env"]
+        workspace = Path(env.workspace)
+        try:
+            assert observed["result"].agent_failures
+            assert observed["captures"] == 1
+            assert (workspace / "payload.txt").read_text() == payload
+            if prebuilt:
+                notices = [message["content"].split("</team-notice>", 1)[0] + "</team-notice>"
+                           for message in observed["scheduler"]._sessions[0].messages
+                           if "<team-notice " in str(message.get("content"))]
+                assert len(notices) == 1
+                assert len(notices[0].encode()) <= MAX_TEAMMATE_MESSAGE_BYTES
+                delivered = ET.fromstring(notices[0]).text
+            else:
+                delivered = observed["parent_result"]
+                assert "chars truncated" in delivered
+            assert str(workspace) in delivered and "retained" in delivered
+            for session in observed["scheduler"]._sessions.values():
+                assert session._llm._closed
+            for _ in range(2):
+                with pytest.raises(OSError, match="retry state retained"):
+                    await observed["pool"].release()
+                assert (workspace / "payload.txt").read_text() == payload
+            patch = await env.get_diff()
+            assert env.recovery_location is None
+>           apply_and_execute(observed["repo"], patch)
+
+tests/interfaces/test_sdk_partial_worktree_delivery.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support/worktree_delivery_support.py:37: in apply_and_execute
+    executed = subprocess.run(
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['python3', '/tmp/pytest-of-root/pytest-165/te...>
+args = ['python3', '/tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13/repo/solution.py']
+executable = b'python3', preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = None, env = None, startupinfo = None, creationflags = 0, shell = False
+p2cread = -1, p2cwrite = -1, c2pread = 15, c2pwrite = 16, errread = 17
+errwrite = 18, restore_signals = True, gid = None, gids = None, uid = None
+umask = -1, start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'python3'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1955: FileNotFoundError
+------------------------------ Captured log call -------------------------------
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13/worktrees/opencollab-coder-c84a9e3ad144-35c5ce49
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_container_worktree.py", line 365, in cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13/worktrees/opencollab-coder-c84a9e3ad144-35c5ce49
+ERROR    opencollab.application._scheduler_cleanup:_scheduler_cleanup.py:364 worktree pool release failed: environment pool cleanup failed; retry state retained: /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13/worktrees/opencollab-coder-c84a9e3ad144-35c5ce49: RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13/worktrees/opencollab-coder-c84a9e3ad144-35c5ce49
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13/worktrees/opencollab-coder-c84a9e3ad144-35c5ce49
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_container_worktree.py", line 365, in cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13/worktrees/opencollab-coder-c84a9e3ad144-35c5ce49
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13/worktrees/opencollab-coder-c84a9e3ad144-35c5ce49
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_container_worktree.py", line 365, in cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re13/worktrees/opencollab-coder-c84a9e3ad144-35c5ce49
+_ test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-stopped-local] _
+
+local_environment_factory = <function local_environment_factory.<locals>.create at 0x78f7237bb420>
+worktree_transport = []
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re14')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78f72066c310>
+backend = 'local', ending = 'stopped', trace = True, prebuilt = True
+
+    @pytest.mark.parametrize("backend", ["local", "container"])
+    @pytest.mark.parametrize("ending", ["api", "stopped"])
+    @pytest.mark.parametrize("trace", [False, True])
+    @pytest.mark.parametrize("prebuilt", [False, True])
+    async def test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown(local_environment_factory,
+        worktree_transport, tmp_path, monkeypatch, backend, ending, trace, prebuilt,
+    ):
+        payload = "".join(f"line {index} \u4e2d\u6587 & <tag> value\n" for index in range(1800))
+        observed = await _run_team(local_environment_factory,
+            tmp_path, monkeypatch, backend=backend, ending=ending, trace=trace,
+            prebuilt=prebuilt, payload=payload,
+        )
+        env = observed["env"]
+        workspace = Path(env.workspace)
+        try:
+            assert observed["result"].agent_failures
+            assert observed["captures"] == 1
+            assert (workspace / "payload.txt").read_text() == payload
+            if prebuilt:
+                notices = [message["content"].split("</team-notice>", 1)[0] + "</team-notice>"
+                           for message in observed["scheduler"]._sessions[0].messages
+                           if "<team-notice " in str(message.get("content"))]
+                assert len(notices) == 1
+                assert len(notices[0].encode()) <= MAX_TEAMMATE_MESSAGE_BYTES
+                delivered = ET.fromstring(notices[0]).text
+            else:
+                delivered = observed["parent_result"]
+                assert "chars truncated" in delivered
+            assert str(workspace) in delivered and "retained" in delivered
+            for session in observed["scheduler"]._sessions.values():
+                assert session._llm._closed
+            for _ in range(2):
+                with pytest.raises(OSError, match="retry state retained"):
+                    await observed["pool"].release()
+                assert (workspace / "payload.txt").read_text() == payload
+            patch = await env.get_diff()
+            assert env.recovery_location is None
+>           apply_and_execute(observed["repo"], patch)
+
+tests/interfaces/test_sdk_partial_worktree_delivery.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support/worktree_delivery_support.py:37: in apply_and_execute
+    executed = subprocess.run(
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['python3', '/tmp/pytest-of-root/pytest-165/te...>
+args = ['python3', '/tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re14/repo/solution.py']
+executable = b'python3', preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = None, env = None, startupinfo = None, creationflags = 0, shell = False
+p2cread = -1, p2cwrite = -1, c2pread = 16, c2pwrite = 17, errread = 19
+errwrite = 20, restore_signals = True, gid = None, gids = None, uid = None
+umask = -1, start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'python3'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1955: FileNotFoundError
+------------------------------ Captured log call -------------------------------
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/opencollab-wt-crjdtpng/
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 836, in cleanup
+    await self._cleanup()
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 853, in _cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-crjdtpng/
+ERROR    opencollab.application._scheduler_cleanup:_scheduler_cleanup.py:364 worktree pool release failed: environment pool cleanup failed; retry state retained: /tmp/opencollab-wt-crjdtpng/: RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-crjdtpng/
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/opencollab-wt-crjdtpng/
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 836, in cleanup
+    await self._cleanup()
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 853, in _cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-crjdtpng/
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/opencollab-wt-crjdtpng/
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 836, in cleanup
+    await self._cleanup()
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_worktree.py", line 853, in _cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-crjdtpng/
+_ test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-stopped-container] _
+
+local_environment_factory = <function local_environment_factory.<locals>.create at 0x78f7273db100>
+worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru...truncated_failed_patch_re15/repo', '--', 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78f720728e90>
+backend = 'container', ending = 'stopped', trace = True, prebuilt = True
+
+    @pytest.mark.parametrize("backend", ["local", "container"])
+    @pytest.mark.parametrize("ending", ["api", "stopped"])
+    @pytest.mark.parametrize("trace", [False, True])
+    @pytest.mark.parametrize("prebuilt", [False, True])
+    async def test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown(local_environment_factory,
+        worktree_transport, tmp_path, monkeypatch, backend, ending, trace, prebuilt,
+    ):
+        payload = "".join(f"line {index} \u4e2d\u6587 & <tag> value\n" for index in range(1800))
+        observed = await _run_team(local_environment_factory,
+            tmp_path, monkeypatch, backend=backend, ending=ending, trace=trace,
+            prebuilt=prebuilt, payload=payload,
+        )
+        env = observed["env"]
+        workspace = Path(env.workspace)
+        try:
+            assert observed["result"].agent_failures
+            assert observed["captures"] == 1
+            assert (workspace / "payload.txt").read_text() == payload
+            if prebuilt:
+                notices = [message["content"].split("</team-notice>", 1)[0] + "</team-notice>"
+                           for message in observed["scheduler"]._sessions[0].messages
+                           if "<team-notice " in str(message.get("content"))]
+                assert len(notices) == 1
+                assert len(notices[0].encode()) <= MAX_TEAMMATE_MESSAGE_BYTES
+                delivered = ET.fromstring(notices[0]).text
+            else:
+                delivered = observed["parent_result"]
+                assert "chars truncated" in delivered
+            assert str(workspace) in delivered and "retained" in delivered
+            for session in observed["scheduler"]._sessions.values():
+                assert session._llm._closed
+            for _ in range(2):
+                with pytest.raises(OSError, match="retry state retained"):
+                    await observed["pool"].release()
+                assert (workspace / "payload.txt").read_text() == payload
+            patch = await env.get_diff()
+            assert env.recovery_location is None
+>           apply_and_execute(observed["repo"], patch)
+
+tests/interfaces/test_sdk_partial_worktree_delivery.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support/worktree_delivery_support.py:37: in apply_and_execute
+    executed = subprocess.run(
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['python3', '/tmp/pytest-of-root/pytest-165/te...>
+args = ['python3', '/tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15/repo/solution.py']
+executable = b'python3', preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = None, env = None, startupinfo = None, creationflags = 0, shell = False
+p2cread = -1, p2cwrite = -1, c2pread = 15, c2pwrite = 16, errread = 17
+errwrite = 18, restore_signals = True, gid = None, gids = None, uid = None
+umask = -1, start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'python3'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/subprocess.py:1955: FileNotFoundError
+------------------------------ Captured log call -------------------------------
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15/worktrees/opencollab-coder-c84a9e3ad144-b30086ec
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_container_worktree.py", line 365, in cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15/worktrees/opencollab-coder-c84a9e3ad144-b30086ec
+ERROR    opencollab.application._scheduler_cleanup:_scheduler_cleanup.py:364 worktree pool release failed: environment pool cleanup failed; retry state retained: /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15/worktrees/opencollab-coder-c84a9e3ad144-b30086ec: RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15/worktrees/opencollab-coder-c84a9e3ad144-b30086ec
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15/worktrees/opencollab-coder-c84a9e3ad144-b30086ec
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_container_worktree.py", line 365, in cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15/worktrees/opencollab-coder-c84a9e3ad144-b30086ec
+WARNING  opencollab.adapters.worktree_pool:worktree_pool.py:327 environment cleanup failed for /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15/worktrees/opencollab-coder-c84a9e3ad144-b30086ec
+Traceback (most recent call last):
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/c1-production-20261203/after-final-clean/opencollab/adapters/_env_container_worktree.py", line 365, in cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/pytest-of-root/pytest-165/test_truncated_failed_patch_re15/worktrees/opencollab-coder-c84a9e3ad144-b30086ec
+_ test_snapshot_authored_workflow_processes_belong_to_each_session[False-source] _
+
+    async def wait():
+        while not path.exists():
+>           await asyncio.sleep(0.01)
+
+tests/agents/test_session_snapshot_runtime.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.01, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay <= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+>           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-165/test_snapshot_authored_workflo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78f72023be10>
+close_first = 'source', narrowed = False
+
+    @pytest.mark.parametrize("close_first", ["source", "branch"])
+    @pytest.mark.parametrize("narrowed", [False, True])
+    async def test_snapshot_authored_workflow_processes_belong_to_each_session(
+        tmp_path, monkeypatch, close_first, narrowed,
+    ):
+        monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", os.devnull)
+        workspace = tmp_path / "source"
+        workspace.mkdir()
+        (workspace / "authored.py").write_text('''import asyncio
+    import os
+    from pathlib import Path
+    
+    async def main(ctx, args):
+        Path("entered").write_text(str(os.getpid()))
+        try:
+            await asyncio.sleep(300)
+        finally:
+            Path("cleaned").write_text("complete")
+    ''')
+        config = SpawnConfig(model="gpt-4o", provider="openai", api_key=None, base_url=None,
+                             llm_timeout=60, tracer=None, event_bus=EventBus(), permission_policy=None)
+        tool = AuthoredWorkflowTool(lambda: source, config, None, allow_unisolated_shell=True)
+        source = build_session(
+            agent=Agent(name="parent", system_prompt="Run a workflow.", tools=[BashTool(), tool]),
+            env=_ForkableEnvironment(str(workspace)), llm=_FileModel(), max_budget_tokens=1000,
+        )
+        branch = None
+        try:
+            with pytest.raises(ValueError, match="unknown child"):
+                await tool.execute_with_runtime({"action": "status", "id": "unknown"}, ToolRuntime(source.env, None, None))
+            if narrowed:
+                source.agent.tools = []
+            branch = snapshot_session(source)
+            if narrowed:
+                assert branch.agent.tools == []
+                for session in (source, branch):
+                    await session.add_user_message("Run the owned workflow.")
+            branch_manager = branch.agent.find_tool("manage_workflow")
+            assert branch_manager is branch.runner._initial_agent_tools[-1]
+            children, pids = {}, {}
+            for label, session in (("source", source), ("branch", branch)):
+                manager = session.agent.find_tool("manage_workflow")
+                launched = json.loads(await manager.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 400,
+                }, ToolRuntime(session.env, None, None)))
+>               await _wait_file(Path(session.env.workspace) / "entered")
+
+tests/agents/test_session_snapshot_runtime.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/agents/test_session_snapshot_runtime.py:324: in _wait_file
+    await asyncio.wait_for(wait(), 10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = <Task cancelled name='Task-213024' coro=<_wait_file.<locals>.wait() done, defined at /root/.cache/c1-production-20261203/after-final-clean/tests/agents/test_session_snapshot_runtime.py:321>>
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout <= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+>                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError
+_ test_snapshot_authored_workflow_processes_belong_to_each_session[False-branch] _
+
+    async def wait():
+        while not path.exists():
+>           await asyncio.sleep(0.01)
+
+tests/agents/test_session_snapshot_runtime.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.01, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay <= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+>           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-165/test_snapshot_authored_workflo1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78f720324e10>
+close_first = 'branch', narrowed = False
+
+    @pytest.mark.parametrize("close_first", ["source", "branch"])
+    @pytest.mark.parametrize("narrowed", [False, True])
+    async def test_snapshot_authored_workflow_processes_belong_to_each_session(
+        tmp_path, monkeypatch, close_first, narrowed,
+    ):
+        monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", os.devnull)
+        workspace = tmp_path / "source"
+        workspace.mkdir()
+        (workspace / "authored.py").write_text('''import asyncio
+    import os
+    from pathlib import Path
+    
+    async def main(ctx, args):
+        Path("entered").write_text(str(os.getpid()))
+        try:
+            await asyncio.sleep(300)
+        finally:
+            Path("cleaned").write_text("complete")
+    ''')
+        config = SpawnConfig(model="gpt-4o", provider="openai", api_key=None, base_url=None,
+                             llm_timeout=60, tracer=None, event_bus=EventBus(), permission_policy=None)
+        tool = AuthoredWorkflowTool(lambda: source, config, None, allow_unisolated_shell=True)
+        source = build_session(
+            agent=Agent(name="parent", system_prompt="Run a workflow.", tools=[BashTool(), tool]),
+            env=_ForkableEnvironment(str(workspace)), llm=_FileModel(), max_budget_tokens=1000,
+        )
+        branch = None
+        try:
+            with pytest.raises(ValueError, match="unknown child"):
+                await tool.execute_with_runtime({"action": "status", "id": "unknown"}, ToolRuntime(source.env, None, None))
+            if narrowed:
+                source.agent.tools = []
+            branch = snapshot_session(source)
+            if narrowed:
+                assert branch.agent.tools == []
+                for session in (source, branch):
+                    await session.add_user_message("Run the owned workflow.")
+            branch_manager = branch.agent.find_tool("manage_workflow")
+            assert branch_manager is branch.runner._initial_agent_tools[-1]
+            children, pids = {}, {}
+            for label, session in (("source", source), ("branch", branch)):
+                manager = session.agent.find_tool("manage_workflow")
+                launched = json.loads(await manager.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 400,
+                }, ToolRuntime(session.env, None, None)))
+>               await _wait_file(Path(session.env.workspace) / "entered")
+
+tests/agents/test_session_snapshot_runtime.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/agents/test_session_snapshot_runtime.py:324: in _wait_file
+    await asyncio.wait_for(wait(), 10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = <Task cancelled name='Task-213271' coro=<_wait_file.<locals>.wait() done, defined at /root/.cache/c1-production-20261203/after-final-clean/tests/agents/test_session_snapshot_runtime.py:321>>
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout <= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+>                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError
+_ test_snapshot_authored_workflow_processes_belong_to_each_session[True-source] _
+
+    async def wait():
+        while not path.exists():
+>           await asyncio.sleep(0.01)
+
+tests/agents/test_session_snapshot_runtime.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.01, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay <= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+>           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-165/test_snapshot_authored_workflo2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78f7203ddd90>
+close_first = 'source', narrowed = True
+
+    @pytest.mark.parametrize("close_first", ["source", "branch"])
+    @pytest.mark.parametrize("narrowed", [False, True])
+    async def test_snapshot_authored_workflow_processes_belong_to_each_session(
+        tmp_path, monkeypatch, close_first, narrowed,
+    ):
+        monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", os.devnull)
+        workspace = tmp_path / "source"
+        workspace.mkdir()
+        (workspace / "authored.py").write_text('''import asyncio
+    import os
+    from pathlib import Path
+    
+    async def main(ctx, args):
+        Path("entered").write_text(str(os.getpid()))
+        try:
+            await asyncio.sleep(300)
+        finally:
+            Path("cleaned").write_text("complete")
+    ''')
+        config = SpawnConfig(model="gpt-4o", provider="openai", api_key=None, base_url=None,
+                             llm_timeout=60, tracer=None, event_bus=EventBus(), permission_policy=None)
+        tool = AuthoredWorkflowTool(lambda: source, config, None, allow_unisolated_shell=True)
+        source = build_session(
+            agent=Agent(name="parent", system_prompt="Run a workflow.", tools=[BashTool(), tool]),
+            env=_ForkableEnvironment(str(workspace)), llm=_FileModel(), max_budget_tokens=1000,
+        )
+        branch = None
+        try:
+            with pytest.raises(ValueError, match="unknown child"):
+                await tool.execute_with_runtime({"action": "status", "id": "unknown"}, ToolRuntime(source.env, None, None))
+            if narrowed:
+                source.agent.tools = []
+            branch = snapshot_session(source)
+            if narrowed:
+                assert branch.agent.tools == []
+                for session in (source, branch):
+                    await session.add_user_message("Run the owned workflow.")
+            branch_manager = branch.agent.find_tool("manage_workflow")
+            assert branch_manager is branch.runner._initial_agent_tools[-1]
+            children, pids = {}, {}
+            for label, session in (("source", source), ("branch", branch)):
+                manager = session.agent.find_tool("manage_workflow")
+                launched = json.loads(await manager.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 400,
+                }, ToolRuntime(session.env, None, None)))
+>               await _wait_file(Path(session.env.workspace) / "entered")
+
+tests/agents/test_session_snapshot_runtime.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/agents/test_session_snapshot_runtime.py:324: in _wait_file
+    await asyncio.wait_for(wait(), 10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = <Task cancelled name='Task-213510' coro=<_wait_file.<locals>.wait() done, defined at /root/.cache/c1-production-20261203/after-final-clean/tests/agents/test_session_snapshot_runtime.py:321>>
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout <= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+>                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError
+_ test_snapshot_authored_workflow_processes_belong_to_each_session[True-branch] _
+
+    async def wait():
+        while not path.exists():
+>           await asyncio.sleep(0.01)
+
+tests/agents/test_session_snapshot_runtime.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.01, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay <= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+>           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-165/test_snapshot_authored_workflo3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78f721ebc5d0>
+close_first = 'branch', narrowed = True
+
+    @pytest.mark.parametrize("close_first", ["source", "branch"])
+    @pytest.mark.parametrize("narrowed", [False, True])
+    async def test_snapshot_authored_workflow_processes_belong_to_each_session(
+        tmp_path, monkeypatch, close_first, narrowed,
+    ):
+        monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", os.devnull)
+        workspace = tmp_path / "source"
+        workspace.mkdir()
+        (workspace / "authored.py").write_text('''import asyncio
+    import os
+    from pathlib import Path
+    
+    async def main(ctx, args):
+        Path("entered").write_text(str(os.getpid()))
+        try:
+            await asyncio.sleep(300)
+        finally:
+            Path("cleaned").write_text("complete")
+    ''')
+        config = SpawnConfig(model="gpt-4o", provider="openai", api_key=None, base_url=None,
+                             llm_timeout=60, tracer=None, event_bus=EventBus(), permission_policy=None)
+        tool = AuthoredWorkflowTool(lambda: source, config, None, allow_unisolated_shell=True)
+        source = build_session(
+            agent=Agent(name="parent", system_prompt="Run a workflow.", tools=[BashTool(), tool]),
+            env=_ForkableEnvironment(str(workspace)), llm=_FileModel(), max_budget_tokens=1000,
+        )
+        branch = None
+        try:
+            with pytest.raises(ValueError, match="unknown child"):
+                await tool.execute_with_runtime({"action": "status", "id": "unknown"}, ToolRuntime(source.env, None, None))
+            if narrowed:
+                source.agent.tools = []
+            branch = snapshot_session(source)
+            if narrowed:
+                assert branch.agent.tools == []
+                for session in (source, branch):
+                    await session.add_user_message("Run the owned workflow.")
+            branch_manager = branch.agent.find_tool("manage_workflow")
+            assert branch_manager is branch.runner._initial_agent_tools[-1]
+            children, pids = {}, {}
+            for label, session in (("source", source), ("branch", branch)):
+                manager = session.agent.find_tool("manage_workflow")
+                launched = json.loads(await manager.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 400,
+                }, ToolRuntime(session.env, None, None)))
+>               await _wait_file(Path(session.env.workspace) / "entered")
+
+tests/agents/test_session_snapshot_runtime.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/agents/test_session_snapshot_runtime.py:324: in _wait_file
+    await asyncio.wait_for(wait(), 10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = <Task cancelled name='Task-213749' coro=<_wait_file.<locals>.wait() done, defined at /root/.cache/c1-production-20261203/after-final-clean/tests/agents/test_session_snapshot_runtime.py:321>>
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout <= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+>                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError
+=========================== short test summary info ============================
+FAILED tests/interfaces/test_sdk_default_team_delivery.py::test_default_team_executes_with_initialized_dependency[local]
+FAILED tests/interfaces/test_sdk_default_team_delivery.py::test_default_team_executes_with_initialized_dependency[container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[False-normal-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[False-normal-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[False-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[False-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[False-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[False-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[True-normal-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[True-normal-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[True-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[True-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[True-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_delivers_partial_changes_and_preserves_failure[True-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-normal-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-normal-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-normal-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-normal-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-normal-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-normal-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-normal-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-normal-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_prebuilt_sender_receives_small_failed_patch[False-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_prebuilt_sender_receives_small_failed_patch[False-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_prebuilt_sender_receives_small_failed_patch[False-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_prebuilt_sender_receives_small_failed_patch[False-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_prebuilt_sender_receives_small_failed_patch[True-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_prebuilt_sender_receives_small_failed_patch[True-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_prebuilt_sender_receives_small_failed_patch[True-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_prebuilt_sender_receives_small_failed_patch[True-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-False-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-False-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-False-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-False-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-True-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-True-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-True-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-True-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-False-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-False-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-False-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-False-stopped-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-api-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-api-container]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-stopped-local]
+FAILED tests/interfaces/test_sdk_partial_worktree_delivery.py::test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-stopped-container]
+FAILED tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[False-source]
+FAILED tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[False-branch]
+FAILED tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[True-source]
+FAILED tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[True-branch]
+66 failed, 2479 passed, 12 skipped in 1469.79s (0:24:29)

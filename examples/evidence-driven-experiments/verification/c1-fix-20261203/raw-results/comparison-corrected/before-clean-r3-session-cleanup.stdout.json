@@ -1,0 +1,20 @@
+{
+  "entry": "session",
+  "trigger": "cleanup",
+  "first_close": {
+    "returned": false
+  },
+  "second_close": {
+    "raised": "CancelledError",
+    "message": ""
+  },
+  "resource_closed_after_first": false,
+  "resource_closed_after_retry": false,
+  "events": [
+    "transport_close_enter",
+    "transport_close_interrupted"
+  ],
+  "model_requests": 0,
+  "synthetic_resource": true,
+  "manual_cleanup_runs_after_this_observation": true
+}

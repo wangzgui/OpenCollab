@@ -1,0 +1,206 @@
+[
+  {
+    "source": "before",
+    "entry": "client",
+    "repeat": 1,
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 0,
+      "elapsed_seconds": 0.004554563999988659,
+      "tracemalloc_peak_bytes": 1000,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "after",
+    "entry": "client",
+    "repeat": 1,
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 200,
+      "elapsed_seconds": 0.02378553300002295,
+      "tracemalloc_peak_bytes": 122000,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "before",
+    "entry": "session",
+    "repeat": 1,
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 0,
+      "elapsed_seconds": 0.013529043999994883,
+      "tracemalloc_peak_bytes": 2128,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "after",
+    "entry": "session",
+    "repeat": 1,
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 400,
+      "elapsed_seconds": 0.08054168600000366,
+      "tracemalloc_peak_bytes": 259840,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "before",
+    "entry": "client",
+    "repeat": 2,
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 0,
+      "elapsed_seconds": 0.002948613999990357,
+      "tracemalloc_peak_bytes": 1000,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "after",
+    "entry": "client",
+    "repeat": 2,
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 200,
+      "elapsed_seconds": 0.023265849999972943,
+      "tracemalloc_peak_bytes": 122000,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "before",
+    "entry": "session",
+    "repeat": 2,
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 0,
+      "elapsed_seconds": 0.014794719000008172,
+      "tracemalloc_peak_bytes": 2128,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "after",
+    "entry": "session",
+    "repeat": 2,
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 400,
+      "elapsed_seconds": 0.06569783200001211,
+      "tracemalloc_peak_bytes": 259840,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "before",
+    "entry": "client",
+    "repeat": 3,
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 0,
+      "elapsed_seconds": 0.003100205000009737,
+      "tracemalloc_peak_bytes": 1000,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "after",
+    "entry": "client",
+    "repeat": 3,
+    "exit_code": 0,
+    "observation": {
+      "entry": "client",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 200,
+      "elapsed_seconds": 0.02368445199999769,
+      "tracemalloc_peak_bytes": 122000,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "before",
+    "entry": "session",
+    "repeat": 3,
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 0,
+      "elapsed_seconds": 0.01463771999999608,
+      "tracemalloc_peak_bytes": 2128,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  },
+  {
+    "source": "after",
+    "entry": "session",
+    "repeat": 3,
+    "exit_code": 0,
+    "observation": {
+      "entry": "session",
+      "clients": 200,
+      "close_calls": 400,
+      "created_tasks": 400,
+      "elapsed_seconds": 0.060774024000011195,
+      "tracemalloc_peak_bytes": 259840,
+      "all_http_clients_closed": true,
+      "model_requests": 0,
+      "measurement": "close phase only, native MockTransport, tracemalloc enabled"
+    }
+  }
+]

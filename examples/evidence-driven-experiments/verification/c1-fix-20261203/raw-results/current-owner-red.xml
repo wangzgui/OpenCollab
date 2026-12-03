@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="10.206" timestamp="2026-12-03T22:17:01.892944+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.runtime.test_owned_model_close" name="test_cleanup_observation_keeps_current_execution_owner" time="0.178"><failure message="AssertionError: assert {'cleanup': F...cution': True} == {'cleanup': T...cution': True}&#10;  &#10;  Omitting 1 identical items, use -vv to show&#10;  Differing items:&#10;  {'cleanup': False} != {'cleanup': True}&#10;  Use -v to get more diff">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-162/test_cleanup_observation_keeps0')
+
+    async def test_cleanup_observation_keeps_current_execution_owner(tmp_path):
+        observed = {}
+    
+        class Model:
+            async def complete(self, messages, **kwargs):
+                current = asyncio.current_task()
+                observed['execution'] = current in session.pending_execution_tasks
+                observed['cleanup'] = current in session.pending_cleanup_tasks
+                return llm_response(content='finished')
+    
+        session = build_session(
+            agent=Agent(name='offline', system_prompt='Return the marker.', tools=[]),
+            env=LocalEnvironment(str(tmp_path)), llm=Model(),
+        )
+        try:
+            await session.add_user_message('finish')
+            assert await session.run_loop() == 'finished'
+&gt;           assert observed == {'execution': True, 'cleanup': True}
+E           AssertionError: assert {'cleanup': F...cution': True} == {'cleanup': T...cution': True}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Differing items:
+E             {'cleanup': False} != {'cleanup': True}
+E             Use -v to get more diff
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/tests/runtime/test_owned_model_close.py:298: AssertionError</failure></testcase></testsuite></testsuites>

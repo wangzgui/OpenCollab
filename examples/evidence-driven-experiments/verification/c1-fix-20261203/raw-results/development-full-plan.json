@@ -1,0 +1,24 @@
+{
+  "groups": {
+    "interfaces": [
+      "tests/interfaces"
+    ],
+    "agents-runtime": [
+      "tests/agents",
+      "tests/runtime"
+    ],
+    "workflows": [
+      "tests/workflows"
+    ],
+    "tools-packaging-examples": [
+      "tests/tools",
+      "tests/packaging",
+      "examples/mini-edict/tests",
+      "examples/arcbench-evolution-r6/tests",
+      "examples/io2code_oc/tests"
+    ]
+  },
+  "source_commit": "c2be613124529c093b9693e1b63e53c387c8a3a9",
+  "environment": "venv/bin and uv/uvx on subprocess PATH; same existing locked venv; private checkout .venv symlink",
+  "max_seconds_per_group": 1200
+}

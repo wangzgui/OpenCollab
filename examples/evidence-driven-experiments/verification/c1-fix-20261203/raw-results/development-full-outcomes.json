@@ -1,0 +1,39 @@
+[
+  {
+    "label": "development-full-interfaces",
+    "exit_code": 2,
+    "timed_out": true,
+    "targets": [
+      "tests/interfaces"
+    ]
+  },
+  {
+    "label": "development-full-agents-runtime",
+    "exit_code": -15,
+    "timed_out": true,
+    "targets": [
+      "tests/agents",
+      "tests/runtime"
+    ]
+  },
+  {
+    "label": "development-full-workflows",
+    "exit_code": 2,
+    "timed_out": true,
+    "targets": [
+      "tests/workflows"
+    ]
+  },
+  {
+    "label": "development-full-tools-packaging-examples",
+    "exit_code": 1,
+    "timed_out": false,
+    "targets": [
+      "tests/tools",
+      "tests/packaging",
+      "examples/mini-edict/tests",
+      "examples/arcbench-evolution-r6/tests",
+      "examples/io2code_oc/tests"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "source": "/root/.cache/c1-production-20261203/after-final-clean",
+  "groups": {
+    "interfaces-agents": [
+      "tests/interfaces",
+      "tests/agents"
+    ],
+    "runtime": [
+      "tests/runtime"
+    ],
+    "remaining": [
+      "tests/tools",
+      "tests/workflows",
+      "tests/packaging",
+      "examples/mini-edict/tests",
+      "examples/arcbench-evolution-r6/tests",
+      "examples/io2code_oc/tests"
+    ]
+  },
+  "per_group_wall_seconds": 1800,
+  "policy": "Timeout remains incomplete; no failed test is removed or reclassified"
+}

@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="83" time="32.340" timestamp="2026-12-03T20:41:33.893423+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.runtime.test_owned_model_close" name="test_native_close_survives_waiter_cancellation[normal-session]" time="0.055"><failure message="TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_native_close_survives_wai0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x79264308cd10&gt;
+entry = 'session', trigger = 'normal'
+
+    @pytest.mark.parametrize("entry", ["session", "client"])
+    @pytest.mark.parametrize("trigger", ["normal", "caller", "concurrent", "repeated_cancel"])
+    async def test_native_close_survives_waiter_cancellation(tmp_path, monkeypatch, entry, trigger):
+        transport = _Transport()
+&gt;       owner, close = _entry(tmp_path, monkeypatch, entry, transport)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/runtime/test_owned_model_close.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_native_close_survives_wai0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x79264308cd10&gt;
+entry = 'session'
+transport = &lt;tests.runtime.test_owned_model_close._Transport object at 0x7926414b6fd0&gt;
+
+    def _entry(tmp_path, monkeypatch, entry, transport):
+        client = _client(monkeypatch, transport)
+        if entry == "client":
+            return client, client.close
+        monkeypatch.setattr(container, "LLMClient", lambda **_kw: client)
+&gt;       session = build_session(agent=Agent(name="offline", tools=[]), env=LocalEnvironment(str(tmp_path)))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'
+
+tests/runtime/test_owned_model_close.py:56: TypeError</failure></testcase><testcase classname="tests.runtime.test_owned_model_close" name="test_native_close_survives_waiter_cancellation[normal-client]" time="0.005" /><testcase classname="tests.runtime.test_owned_model_close" name="test_native_close_survives_waiter_cancellation[caller-session]" time="0.005"><failure message="TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_native_close_survives_wai2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7926415be010&gt;
+entry = 'session', trigger = 'caller'
+
+    @pytest.mark.parametrize("entry", ["session", "client"])
+    @pytest.mark.parametrize("trigger", ["normal", "caller", "concurrent", "repeated_cancel"])
+    async def test_native_close_survives_waiter_cancellation(tmp_path, monkeypatch, entry, trigger):
+        transport = _Transport()
+&gt;       owner, close = _entry(tmp_path, monkeypatch, entry, transport)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/runtime/test_owned_model_close.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_native_close_survives_wai2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7926415be010&gt;
+entry = 'session'
+transport = &lt;tests.runtime.test_owned_model_close._Transport object at 0x7926414cd950&gt;
+
+    def _entry(tmp_path, monkeypatch, entry, transport):
+        client = _client(monkeypatch, transport)
+        if entry == "client":
+            return client, client.close
+        monkeypatch.setattr(container, "LLMClient", lambda **_kw: client)
+&gt;       session = build_session(agent=Agent(name="offline", tools=[]), env=LocalEnvironment(str(tmp_path)))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'
+
+tests/runtime/test_owned_model_close.py:56: TypeError</failure></testcase><testcase classname="tests.runtime.test_owned_model_close" name="test_native_close_survives_waiter_cancellation[caller-client]" time="0.005" /><testcase classname="tests.runtime.test_owned_model_close" name="test_native_close_survives_waiter_cancellation[concurrent-session]" time="0.005"><failure message="TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_native_close_survives_wai4')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x792641341650&gt;
+entry = 'session', trigger = 'concurrent'
+
+    @pytest.mark.parametrize("entry", ["session", "client"])
+    @pytest.mark.parametrize("trigger", ["normal", "caller", "concurrent", "repeated_cancel"])
+    async def test_native_close_survives_waiter_cancellation(tmp_path, monkeypatch, entry, trigger):
+        transport = _Transport()
+&gt;       owner, close = _entry(tmp_path, monkeypatch, entry, transport)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/runtime/test_owned_model_close.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_native_close_survives_wai4')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x792641341650&gt;
+entry = 'session'
+transport = &lt;tests.runtime.test_owned_model_close._Transport object at 0x792641340e50&gt;
+
+    def _entry(tmp_path, monkeypatch, entry, transport):
+        client = _client(monkeypatch, transport)
+        if entry == "client":
+            return client, client.close
+        monkeypatch.setattr(container, "LLMClient", lambda **_kw: client)
+&gt;       session = build_session(agent=Agent(name="offline", tools=[]), env=LocalEnvironment(str(tmp_path)))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'
+
+tests/runtime/test_owned_model_close.py:56: TypeError</failure></testcase><testcase classname="tests.runtime.test_owned_model_close" name="test_native_close_survives_waiter_cancellation[concurrent-client]" time="0.006" /><testcase classname="tests.runtime.test_owned_model_close" name="test_native_close_survives_waiter_cancellation[repeated_cancel-session]" time="0.005"><failure message="TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_native_close_survives_wai6')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7926414cf8d0&gt;
+entry = 'session', trigger = 'repeated_cancel'
+
+    @pytest.mark.parametrize("entry", ["session", "client"])
+    @pytest.mark.parametrize("trigger", ["normal", "caller", "concurrent", "repeated_cancel"])
+    async def test_native_close_survives_waiter_cancellation(tmp_path, monkeypatch, entry, trigger):
+        transport = _Transport()
+&gt;       owner, close = _entry(tmp_path, monkeypatch, entry, transport)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/runtime/test_owned_model_close.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_native_close_survives_wai6')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7926414cf8d0&gt;
+entry = 'session'
+transport = &lt;tests.runtime.test_owned_model_close._Transport object at 0x7926414cee90&gt;
+
+    def _entry(tmp_path, monkeypatch, entry, transport):
+        client = _client(monkeypatch, transport)
+        if entry == "client":
+            return client, client.close
+        monkeypatch.setattr(container, "LLMClient", lambda **_kw: client)
+&gt;       session = build_session(agent=Agent(name="offline", tools=[]), env=LocalEnvironment(str(tmp_path)))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'
+
+tests/runtime/test_owned_model_close.py:56: TypeError</failure></testcase><testcase classname="tests.runtime.test_owned_model_close" name="test_native_close_survives_waiter_cancellation[repeated_cancel-client]" time="0.005" /><testcase classname="tests.runtime.test_owned_model_close" name="test_cleanup_deadline_retains_pending_owner" time="0.004"><failure message="TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_cleanup_deadline_retains_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x792641336350&gt;
+
+    async def test_cleanup_deadline_retains_pending_owner(tmp_path, monkeypatch):
+        transport = _Transport()
+&gt;       session, close = _entry(tmp_path, monkeypatch, "session", transport)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/runtime/test_owned_model_close.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_cleanup_deadline_retains_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x792641336350&gt;
+entry = 'session'
+transport = &lt;tests.runtime.test_owned_model_close._Transport object at 0x792641336ad0&gt;
+
+    def _entry(tmp_path, monkeypatch, entry, transport):
+        client = _client(monkeypatch, transport)
+        if entry == "client":
+            return client, client.close
+        monkeypatch.setattr(container, "LLMClient", lambda **_kw: client)
+&gt;       session = build_session(agent=Agent(name="offline", tools=[]), env=LocalEnvironment(str(tmp_path)))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'
+
+tests/runtime/test_owned_model_close.py:56: TypeError</failure></testcase><testcase classname="tests.runtime.test_owned_model_close" name="test_transport_failure_identity_is_sticky[error0-session]" time="0.004"><failure message="TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_transport_failure_identit0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7926415c7090&gt;
+entry = 'session', error = OSError('transport failed')
+
+    @pytest.mark.parametrize("entry", ["session", "client"])
+    @pytest.mark.parametrize("error", [OSError("transport failed"), asyncio.CancelledError("transport cancelled")])
+    async def test_transport_failure_identity_is_sticky(tmp_path, monkeypatch, entry, error):
+        transport = _Transport(error)
+&gt;       _, close = _entry(tmp_path, monkeypatch, entry, transport)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/runtime/test_owned_model_close.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_transport_failure_identit0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7926415c7090&gt;
+entry = 'session'
+transport = &lt;tests.runtime.test_owned_model_close._Transport object at 0x792641348c10&gt;
+
+    def _entry(tmp_path, monkeypatch, entry, transport):
+        client = _client(monkeypatch, transport)
+        if entry == "client":
+            return client, client.close
+        monkeypatch.setattr(container, "LLMClient", lambda **_kw: client)
+&gt;       session = build_session(agent=Agent(name="offline", tools=[]), env=LocalEnvironment(str(tmp_path)))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'
+
+tests/runtime/test_owned_model_close.py:56: TypeError</failure></testcase><testcase classname="tests.runtime.test_owned_model_close" name="test_transport_failure_identity_is_sticky[error0-client]" time="0.004" /><testcase classname="tests.runtime.test_owned_model_close" name="test_transport_failure_identity_is_sticky[error1-session]" time="0.005"><failure message="TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_transport_failure_identit2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x792641351d90&gt;
+entry = 'session', error = CancelledError('transport cancelled')
+
+    @pytest.mark.parametrize("entry", ["session", "client"])
+    @pytest.mark.parametrize("error", [OSError("transport failed"), asyncio.CancelledError("transport cancelled")])
+    async def test_transport_failure_identity_is_sticky(tmp_path, monkeypatch, entry, error):
+        transport = _Transport(error)
+&gt;       _, close = _entry(tmp_path, monkeypatch, entry, transport)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/runtime/test_owned_model_close.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_transport_failure_identit2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x792641351d90&gt;
+entry = 'session'
+transport = &lt;tests.runtime.test_owned_model_close._Transport object at 0x792641352ed0&gt;
+
+    def _entry(tmp_path, monkeypatch, entry, transport):
+        client = _client(monkeypatch, transport)
+        if entry == "client":
+            return client, client.close
+        monkeypatch.setattr(container, "LLMClient", lambda **_kw: client)
+&gt;       session = build_session(agent=Agent(name="offline", tools=[]), env=LocalEnvironment(str(tmp_path)))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Agent.__init__() missing 1 required positional argument: 'system_prompt'
+
+tests/runtime/test_owned_model_close.py:56: TypeError</failure></testcase><testcase classname="tests.runtime.test_owned_model_close" name="test_transport_failure_identity_is_sticky[error1-client]" time="0.004" /><testcase classname="tests.runtime.test_owned_model_close" name="test_pending_close_is_retained_after_public_owner_is_dropped" time="0.080"><failure message="AssertionError: assert &lt;opencollab.application.resource_close.ResourceClose object at 0x792641337250&gt; is None&#10; +  where &lt;opencollab.application.resource_close.ResourceClose object at 0x792641337250&gt; = &lt;weakref at 0x7926414c7bf0; to 'ResourceClose' at 0x792641337250&gt;()">async def test_pending_close_is_retained_after_public_owner_is_dropped():
+        entered, release, finished = asyncio.Event(), asyncio.Event(), asyncio.Event()
+    
+        async def close():
+            entered.set()
+            await release.wait()
+            finished.set()
+    
+        owner = ResourceClose()
+        reference = weakref.ref(owner)
+        waiter = asyncio.create_task(owner.wait(close))
+        await entered.wait()
+        waiter.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await waiter
+        del waiter, owner
+        gc.collect()
+        # The operation, rather than its facade, is retained until settlement.
+&gt;       assert reference() is None
+E       AssertionError: assert &lt;opencollab.application.resource_close.ResourceClose object at 0x792641337250&gt; is None
+E        +  where &lt;opencollab.application.resource_close.ResourceClose object at 0x792641337250&gt; = &lt;weakref at 0x7926414c7bf0; to 'ResourceClose' at 0x792641337250&gt;()
+
+tests/runtime/test_owned_model_close.py:151: AssertionError</failure></testcase><testcase classname="tests.runtime.test_owned_model_close" name="test_resource_close_registry_releases_completed_tasks" time="0.002" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_native_snapshot_model_survives_either_session_close[source-False]" time="1.572" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_native_snapshot_model_survives_either_session_close[source-True]" time="0.056" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_native_snapshot_model_survives_either_session_close[branch-False]" time="0.058" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_native_snapshot_model_survives_either_session_close[branch-True]" time="0.055" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_native_snapshot_model_survives_either_session_close[alive-False]" time="0.055" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_native_snapshot_model_survives_either_session_close[alive-True]" time="0.051" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_source_close_keeps_inflight_native_snapshot_request_alive" time="0.026" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order0]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order1]" time="0.015" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order2]" time="0.015" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order3]" time="0.012" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order4]" time="0.016" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order5]" time="0.014" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order6]" time="0.013" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order7]" time="0.014" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order8]" time="0.014" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order9]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order10]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order11]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order12]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order13]" time="0.012" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order14]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order15]" time="0.015" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order16]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order17]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order18]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order19]" time="0.016" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order20]" time="0.012" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order21]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order22]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_siblings_and_descendants_close_model_after_last_owner[order23]" time="0.012" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_concurrent_snapshot_closes_release_each_owner_once" time="0.013" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_failed_snapshot_leaves_no_model_owner[fork]" time="0.006" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_failed_snapshot_leaves_no_model_owner[context]" time="0.011" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_live_snapshot_does_not_retain_closed_source_session" time="0.094" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_last_snapshot_close_retains_model_close_failure[error0]" time="0.007" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_last_snapshot_close_retains_model_close_failure[error1]" time="0.007" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_refuses_released_model_owner[False]" time="0.006" /><testcase classname="tests.agents.test_session_snapshot_model_lifetime" name="test_snapshot_refuses_released_model_owner[True]" time="0.008" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[normal-success-False-False]" time="0.172" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[normal-success-False-True]" time="0.161" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[cancel-success-False-False]" time="0.155" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[cancel-success-False-True]" time="0.193" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[cancel-success-True-False]" time="0.210" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[cancel-success-True-True]" time="0.156" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[timeout-success-False-False]" time="0.153" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[timeout-success-False-True]" time="0.167" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[timeout-success-True-False]" time="0.144" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[timeout-success-True-True]" time="0.168" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[cancel-error-False-False]" time="0.187" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[cancel-error-False-True]" time="0.153" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[timeout-error-True-False]" time="0.145" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[timeout-error-True-True]" time="0.135" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[cancel-cancelled-False-False]" time="0.139" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[cancel-cancelled-False-True]" time="0.157" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[timeout-cancelled-False-False]" time="0.136" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_only_successful_abandoned_response_once[timeout-cancelled-False-True]" time="0.139" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_late_usage_autosave_failure_remains_visible[cancel]" time="0.129" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_late_usage_autosave_failure_remains_visible[timeout]" time="0.137" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_late_summary_usage_is_automatically_saved[cancel]" time="0.068" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_late_summary_usage_is_automatically_saved[timeout]" time="0.091" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_session_accounts_provider_success_when_cancellation_races_with_completion" time="0.009" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_scheduler_preserves_child_usage_after_parent_cancellation[False]" time="0.150" /><testcase classname="tests.runtime.test_cancelled_provider_usage" name="test_scheduler_preserves_child_usage_after_parent_cancellation[True]" time="0.108" /><testcase classname="tests.interfaces.test_sdk_run_control_cleanup" name="test_cleanup_event_follows_real_tool_finally[False]" time="0.208" /><testcase classname="tests.interfaces.test_sdk_run_control_cleanup" name="test_cleanup_event_follows_real_tool_finally[True]" time="0.211" /><testcase classname="tests.interfaces.test_sdk_run_control_cleanup" name="test_failed_owned_provider_close_retains_error_without_cleanup_event" time="0.019" /><testcase classname="tests.interfaces.test_sdk_run_control_cleanup" name="test_late_provider_usage_keeps_receiver_through_new_subscriber_work" time="0.116" /></testsuite></testsuites>

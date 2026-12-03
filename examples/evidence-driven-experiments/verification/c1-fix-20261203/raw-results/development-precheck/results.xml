@@ -1,0 +1,1261 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="14" skipped="0" tests="117" time="432.758" timestamp="2026-12-03T23:45:59.910578+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.interfaces.test_sdk_default_team_delivery" name="test_default_team_executes_with_initialized_dependency[local]" time="3.682" /><testcase classname="tests.interfaces.test_sdk_default_team_delivery" name="test_default_team_executes_with_initialized_dependency[container]" time="4.365" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[False-normal-local]" time="1.495" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[False-normal-container]" time="4.044" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[False-api-local]" time="1.402" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[False-api-container]" time="4.102" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[False-stopped-local]" time="1.409" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[False-stopped-container]" time="4.368" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[True-normal-local]" time="1.588" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[True-normal-container]" time="4.803" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[True-api-local]" time="2.007" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[True-api-container]" time="4.825" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[True-stopped-local]" time="1.446" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_delivers_partial_changes_and_preserves_failure[True-stopped-container]" time="4.863" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-normal-local]" time="1.886" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-normal-container]" time="5.266" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-api-local]" time="1.693" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-api-container]" time="4.682" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-stopped-local]" time="1.850" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-False-stopped-container]" time="4.995" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-normal-local]" time="1.800" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-normal-container]" time="4.942" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-api-local]" time="1.941" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-api-container]" time="5.189" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-stopped-local]" time="1.958" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[get_diff-True-stopped-container]" time="5.334" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-normal-local]" time="1.250" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-normal-container]" time="2.958" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-api-local]" time="1.387" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-api-container]" time="2.873" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-stopped-local]" time="1.287" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-False-stopped-container]" time="2.953" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-normal-local]" time="1.275" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-normal-container]" time="2.783" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-api-local]" time="1.183" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-api-container]" time="2.723" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-stopped-local]" time="1.234" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_sdk_capture_failure_survives_shutdown_and_git_recovery[revoked_git-True-stopped-container]" time="2.695" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_prebuilt_sender_receives_small_failed_patch[False-api-local]" time="1.583" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_prebuilt_sender_receives_small_failed_patch[False-api-container]" time="4.733" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_prebuilt_sender_receives_small_failed_patch[False-stopped-local]" time="1.448" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_prebuilt_sender_receives_small_failed_patch[False-stopped-container]" time="4.901" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_prebuilt_sender_receives_small_failed_patch[True-api-local]" time="1.450" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_prebuilt_sender_receives_small_failed_patch[True-api-container]" time="5.117" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_prebuilt_sender_receives_small_failed_patch[True-stopped-local]" time="1.562" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_prebuilt_sender_receives_small_failed_patch[True-stopped-container]" time="5.248" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-False-api-local]" time="2.219" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-False-api-container]" time="6.894" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-False-stopped-local]" time="2.041" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-False-stopped-container]" time="6.699" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-True-api-local]" time="1.892" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-True-api-container]" time="7.100" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-True-stopped-local]" time="2.031" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[False-True-stopped-container]" time="6.941" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-False-api-local]" time="2.024" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-False-api-container]" time="6.817" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-False-stopped-local]" time="2.160" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-False-stopped-container]" time="7.269" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-api-local]" time="2.128" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-api-container]" time="7.079" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-stopped-local]" time="2.316" /><testcase classname="tests.interfaces.test_sdk_partial_worktree_delivery" name="test_truncated_failed_patch_retains_complete_files_after_sdk_shutdown[True-True-stopped-container]" time="7.670" /><testcase classname="tests.agents.test_session_snapshot_runtime" name="test_snapshot_authored_workflow_processes_belong_to_each_session[False-source]" time="19.645" /><testcase classname="tests.agents.test_session_snapshot_runtime" name="test_snapshot_authored_workflow_processes_belong_to_each_session[False-branch]" time="20.360"><failure message="TimeoutError">async def wait():
+        while not path.exists():
+&gt;           await asyncio.sleep(0.01)
+
+tests/agents/test_session_snapshot_runtime.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.01, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay &lt;= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+&gt;           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_snapshot_authored_workflo1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x713ea624c990&gt;
+close_first = 'branch', narrowed = False
+
+    @pytest.mark.parametrize("close_first", ["source", "branch"])
+    @pytest.mark.parametrize("narrowed", [False, True])
+    async def test_snapshot_authored_workflow_processes_belong_to_each_session(
+        tmp_path, monkeypatch, close_first, narrowed,
+    ):
+        monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", os.devnull)
+        workspace = tmp_path / "source"
+        workspace.mkdir()
+        (workspace / "authored.py").write_text('''import asyncio
+    import os
+    from pathlib import Path
+    
+    async def main(ctx, args):
+        Path("entered").write_text(str(os.getpid()))
+        try:
+            await asyncio.sleep(300)
+        finally:
+            Path("cleaned").write_text("complete")
+    ''')
+        config = SpawnConfig(model="gpt-4o", provider="openai", api_key=None, base_url=None,
+                             llm_timeout=60, tracer=None, event_bus=EventBus(), permission_policy=None)
+        tool = AuthoredWorkflowTool(lambda: source, config, None, allow_unisolated_shell=True)
+        source = build_session(
+            agent=Agent(name="parent", system_prompt="Run a workflow.", tools=[BashTool(), tool]),
+            env=_ForkableEnvironment(str(workspace)), llm=_FileModel(), max_budget_tokens=1000,
+        )
+        branch = None
+        try:
+            with pytest.raises(ValueError, match="unknown child"):
+                await tool.execute_with_runtime({"action": "status", "id": "unknown"}, ToolRuntime(source.env, None, None))
+            if narrowed:
+                source.agent.tools = []
+            branch = snapshot_session(source)
+            if narrowed:
+                assert branch.agent.tools == []
+                for session in (source, branch):
+                    await session.add_user_message("Run the owned workflow.")
+            branch_manager = branch.agent.find_tool("manage_workflow")
+            assert branch_manager is branch.runner._initial_agent_tools[-1]
+            children, pids = {}, {}
+            for label, session in (("source", source), ("branch", branch)):
+                manager = session.agent.find_tool("manage_workflow")
+                launched = json.loads(await manager.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 400,
+                }, ToolRuntime(session.env, None, None)))
+&gt;               await _wait_file(Path(session.env.workspace) / "entered")
+
+tests/agents/test_session_snapshot_runtime.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/agents/test_session_snapshot_runtime.py:324: in _wait_file
+    await asyncio.wait_for(wait(), 10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = &lt;Task cancelled name='Task-41622' coro=&lt;_wait_file.&lt;locals&gt;.wait() done, defined at /root/.cache/c1-production-20261203/after-final-clean/tests/agents/test_session_snapshot_runtime.py:321&gt;&gt;
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout &lt;= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+&gt;                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError</failure></testcase><testcase classname="tests.agents.test_session_snapshot_runtime" name="test_snapshot_authored_workflow_processes_belong_to_each_session[True-source]" time="10.318"><failure message="TimeoutError">async def wait():
+        while not path.exists():
+&gt;           await asyncio.sleep(0.01)
+
+tests/agents/test_session_snapshot_runtime.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.01, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay &lt;= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+&gt;           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_snapshot_authored_workflo2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x713ea61c7c10&gt;
+close_first = 'source', narrowed = True
+
+    @pytest.mark.parametrize("close_first", ["source", "branch"])
+    @pytest.mark.parametrize("narrowed", [False, True])
+    async def test_snapshot_authored_workflow_processes_belong_to_each_session(
+        tmp_path, monkeypatch, close_first, narrowed,
+    ):
+        monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", os.devnull)
+        workspace = tmp_path / "source"
+        workspace.mkdir()
+        (workspace / "authored.py").write_text('''import asyncio
+    import os
+    from pathlib import Path
+    
+    async def main(ctx, args):
+        Path("entered").write_text(str(os.getpid()))
+        try:
+            await asyncio.sleep(300)
+        finally:
+            Path("cleaned").write_text("complete")
+    ''')
+        config = SpawnConfig(model="gpt-4o", provider="openai", api_key=None, base_url=None,
+                             llm_timeout=60, tracer=None, event_bus=EventBus(), permission_policy=None)
+        tool = AuthoredWorkflowTool(lambda: source, config, None, allow_unisolated_shell=True)
+        source = build_session(
+            agent=Agent(name="parent", system_prompt="Run a workflow.", tools=[BashTool(), tool]),
+            env=_ForkableEnvironment(str(workspace)), llm=_FileModel(), max_budget_tokens=1000,
+        )
+        branch = None
+        try:
+            with pytest.raises(ValueError, match="unknown child"):
+                await tool.execute_with_runtime({"action": "status", "id": "unknown"}, ToolRuntime(source.env, None, None))
+            if narrowed:
+                source.agent.tools = []
+            branch = snapshot_session(source)
+            if narrowed:
+                assert branch.agent.tools == []
+                for session in (source, branch):
+                    await session.add_user_message("Run the owned workflow.")
+            branch_manager = branch.agent.find_tool("manage_workflow")
+            assert branch_manager is branch.runner._initial_agent_tools[-1]
+            children, pids = {}, {}
+            for label, session in (("source", source), ("branch", branch)):
+                manager = session.agent.find_tool("manage_workflow")
+                launched = json.loads(await manager.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 400,
+                }, ToolRuntime(session.env, None, None)))
+&gt;               await _wait_file(Path(session.env.workspace) / "entered")
+
+tests/agents/test_session_snapshot_runtime.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/agents/test_session_snapshot_runtime.py:324: in _wait_file
+    await asyncio.wait_for(wait(), 10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = &lt;Task cancelled name='Task-42089' coro=&lt;_wait_file.&lt;locals&gt;.wait() done, defined at /root/.cache/c1-production-20261203/after-final-clean/tests/agents/test_session_snapshot_runtime.py:321&gt;&gt;
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout &lt;= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+&gt;                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError</failure></testcase><testcase classname="tests.agents.test_session_snapshot_runtime" name="test_snapshot_authored_workflow_processes_belong_to_each_session[True-branch]" time="10.472"><failure message="TimeoutError">async def wait():
+        while not path.exists():
+&gt;           await asyncio.sleep(0.01)
+
+tests/agents/test_session_snapshot_runtime.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.01, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay &lt;= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+&gt;           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_snapshot_authored_workflo3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x713ea620b1d0&gt;
+close_first = 'branch', narrowed = True
+
+    @pytest.mark.parametrize("close_first", ["source", "branch"])
+    @pytest.mark.parametrize("narrowed", [False, True])
+    async def test_snapshot_authored_workflow_processes_belong_to_each_session(
+        tmp_path, monkeypatch, close_first, narrowed,
+    ):
+        monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", os.devnull)
+        workspace = tmp_path / "source"
+        workspace.mkdir()
+        (workspace / "authored.py").write_text('''import asyncio
+    import os
+    from pathlib import Path
+    
+    async def main(ctx, args):
+        Path("entered").write_text(str(os.getpid()))
+        try:
+            await asyncio.sleep(300)
+        finally:
+            Path("cleaned").write_text("complete")
+    ''')
+        config = SpawnConfig(model="gpt-4o", provider="openai", api_key=None, base_url=None,
+                             llm_timeout=60, tracer=None, event_bus=EventBus(), permission_policy=None)
+        tool = AuthoredWorkflowTool(lambda: source, config, None, allow_unisolated_shell=True)
+        source = build_session(
+            agent=Agent(name="parent", system_prompt="Run a workflow.", tools=[BashTool(), tool]),
+            env=_ForkableEnvironment(str(workspace)), llm=_FileModel(), max_budget_tokens=1000,
+        )
+        branch = None
+        try:
+            with pytest.raises(ValueError, match="unknown child"):
+                await tool.execute_with_runtime({"action": "status", "id": "unknown"}, ToolRuntime(source.env, None, None))
+            if narrowed:
+                source.agent.tools = []
+            branch = snapshot_session(source)
+            if narrowed:
+                assert branch.agent.tools == []
+                for session in (source, branch):
+                    await session.add_user_message("Run the owned workflow.")
+            branch_manager = branch.agent.find_tool("manage_workflow")
+            assert branch_manager is branch.runner._initial_agent_tools[-1]
+            children, pids = {}, {}
+            for label, session in (("source", source), ("branch", branch)):
+                manager = session.agent.find_tool("manage_workflow")
+                launched = json.loads(await manager.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 400,
+                }, ToolRuntime(session.env, None, None)))
+&gt;               await _wait_file(Path(session.env.workspace) / "entered")
+
+tests/agents/test_session_snapshot_runtime.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/agents/test_session_snapshot_runtime.py:324: in _wait_file
+    await asyncio.wait_for(wait(), 10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = &lt;Task cancelled name='Task-42324' coro=&lt;_wait_file.&lt;locals&gt;.wait() done, defined at /root/.cache/c1-production-20261203/after-final-clean/tests/agents/test_session_snapshot_runtime.py:321&gt;&gt;
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout &lt;= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+&gt;                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError</failure></testcase><testcase classname="tests.runtime.test_authored_workflow_bridge" name="test_managed_commands_keep_parked_candidate_bytes[authored-process]" time="11.029"><failure message="TimeoutError">async def writer_ready():
+        while not (workspace / "writer.ready").is_file():
+            if writer.done():
+                writer.result()
+                raise AssertionError("writer finished before opening the file")
+&gt;           await asyncio.sleep(0.005)
+
+/root/.cache/c1-production-20261203/after-final-clean/tests/runtime/test_authored_workflow_bridge.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.005, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay &lt;= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+&gt;           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_managed_commands_keep_par0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x713ea9f5ced0&gt;
+writer_kind = 'authored-process'
+
+    @pytest.mark.parametrize("writer_kind", ["bridge", "authored-process", "tool-hook"])
+    async def test_managed_commands_keep_parked_candidate_bytes(tmp_path, monkeypatch, writer_kind):
+        monkeypatch.chdir(tmp_path)
+        workspace = tmp_path / "workspace"
+        workspace.mkdir()
+        _git(workspace, "init", "-q")
+        (workspace / "record.txt").write_text("original\n")
+        _git(workspace, "add", "record.txt")
+        _git(workspace, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+             "-c", "commit.gpgsign=false", "commit", "-qm", "test: prepare bridged writer")
+        (workspace / "settings").mkdir()
+        (workspace / "settings/notes.txt").write_text("Existing settings\n")
+        patch = (
+            "diff --git a/record.txt b/record.txt\n--- a/record.txt\n+++ b/record.txt\n"
+            "@@ -1 +1 @@\n-original\n+candidate\n"
+            "diff --git a/settings b/settings\nnew file mode 100644\n--- /dev/null\n+++ b/settings\n"
+            "@@ -0,0 +1 @@\n+replacement\n"
+        )
+        (workspace / "authored.py").write_text(
+            "import asyncio, os\n"
+            "from pathlib import Path\n"
+            "async def main(ctx, args):\n"
+            "    with open('record.txt', 'a') as stream:\n"
+            "        Path('writer.ready').touch()\n"
+            "        while not Path('writer.release').is_file(): await asyncio.sleep(0.01)\n"
+            "        stream.write('authored append\\n')\n"
+            "        stream.flush()\n"
+            "        os.fsync(stream.fileno())\n"
+            "    Path('writer.flushed').touch()\n"
+            "    return 'saved'\n"
+            "if __name__ == '__main__': asyncio.run(main(None, {}))\n"
+        )
+        index = (workspace / ".git/index").read_bytes()
+        host = LocalEnvironment(str(workspace))
+        mailbox = LocalEnvironment(str(tmp_path))
+        artifacts = tmp_path / "artifacts"
+        artifacts.mkdir()
+        bridge = AuthoredWorkflowBridge(
+            mailbox, str(artifacts), SessionEnvironmentPool(str(tmp_path), isolation="shared", base_environment=mailbox),
+            {}, ToolRuntime(mailbox, None, None), allow_unisolated_shell=True,
+        )
+        bridge._environments[1] = host
+        proxy = BridgeEnvironment(BridgeClient(artifacts, bridge.options()), {
+            "handle": 1, "workspace": str(workspace), "process_isolated": False,
+        })
+        parent, manager, runtime = _manager(host) if writer_kind == "authored-process" else (None, None, None)
+        published, permit_recovery, stop = asyncio.Event(), asyncio.Event(), asyncio.Event()
+        native_exec = host.exec_cmd
+    
+        async def pause_failed_apply(cmd, *args, **kwargs):
+            result = await native_exec(cmd, *args, **kwargs)
+            if " apply --binary " in cmd and ".candidate-adopt-" in cmd:
+                assert result.returncode == 128
+                published.set()
+                await permit_recovery.wait()
+            return result
+    
+        monkeypatch.setattr(host, "exec_cmd", pause_failed_apply)
+    
+        async def serve():
+            while not stop.is_set():
+                await bridge.poll()
+                await asyncio.sleep(0.005)
+    
+        async def writer_ready():
+            while not (workspace / "writer.ready").is_file():
+                if writer.done():
+                    writer.result()
+                    raise AssertionError("writer finished before opening the file")
+                await asyncio.sleep(0.005)
+    
+        async def run_writer():
+            command = shlex.join((sys.executable, "authored.py"))
+            if writer_kind == "bridge":
+                outcome = await BashTool(require_process_isolation=False).execute_with_runtime(
+                    {"command": command}, ToolRuntime(proxy, None, None),
+                )
+                assert "Exit code: 0" in outcome
+            elif writer_kind == "authored-process":
+                started = await _launch(manager, runtime, isolation="shared")
+                outcome = json.loads(await manager.execute_with_runtime({"action": "wait", "id": started["id"]}, runtime))
+                assert outcome["status"] == "completed"
+                assert outcome["result"]["output"] == "saved"
+            else:
+                hook = HookSpec(event="PreToolUse", action_type="command", command=command)
+                runner = ShellHookRunner((hook,), scheduler=SimpleNamespace(agent_environment=lambda _: host))
+                await runner.fire("PreToolUse", {"hook_event_name": "PreToolUse", "aid": 0, "tool": "bash"})
+                assert (workspace / "writer.flushed").is_file()
+    
+        server = asyncio.create_task(serve())
+        publication = asyncio.create_task(EnvCandidateWorkspace(host).adopt(patch))
+        writer = None
+        try:
+            await asyncio.wait_for(published.wait(), 10)
+            writer = asyncio.create_task(run_writer())
+&gt;           await asyncio.wait_for(writer_ready(), 10)
+
+/root/.cache/c1-production-20261203/after-final-clean/tests/runtime/test_authored_workflow_bridge.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = &lt;Task cancelled name='Task-42677' coro=&lt;test_managed_commands_keep_parked_candidate_bytes.&lt;locals&gt;.writer_ready() done, defined at /root/.cache/c1-production-20261203/after-final-clean/tests/runtime/test_authored_workflow_bridge.py:180&gt;&gt;
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout &lt;= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+&gt;                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError</failure></testcase><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[container-ignored]" time="3.900" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[container-stdout]" time="4.091" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[container-stderr]" time="3.705" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[container-command]" time="3.686" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[container-metadata]" time="3.901" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[container-base]" time="3.740" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[container-cancelled]" time="4.041" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[local-ignored]" time="1.248" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[local-stdout]" time="1.299" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[local-stderr]" time="1.434" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[local-command]" time="1.169" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[local-metadata]" time="1.183" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[local-base]" time="1.082" /><testcase classname="tests.runtime.test_container_diff_capture_recovery" name="test_failed_capture_retains_resources_until_successful_export[local-cancelled]" time="1.043" /><testcase classname="tests.runtime.test_review_worktree_sources" name="test_review_snapshot_executes_exact_coder_files_and_keeps_changes_private[local]" time="4.670" /><testcase classname="tests.runtime.test_review_worktree_sources" name="test_review_snapshot_executes_exact_coder_files_and_keeps_changes_private[container]" time="12.990" /><testcase classname="tests.runtime.test_review_worktree_sources" name="test_review_snapshot_executes_exact_coder_files_and_keeps_changes_private[local-adoption]" time="3.583" /><testcase classname="tests.runtime.test_review_worktree_sources" name="test_review_snapshot_executes_exact_coder_files_and_keeps_changes_private[container-adoption]" time="9.537" /><testcase classname="tests.runtime.test_storage_multiprocess" name="test_checkpoint_and_append_are_serialized_across_processes" time="10.062"><failure message="threading.BrokenBarrierError">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_checkpoint_and_append_are0')
+
+    def test_checkpoint_and_append_are_serialized_across_processes(tmp_path: Path) -&gt; None:
+        path = tmp_path / "race.json"
+        store = SessionStore()
+        store.append_snapshot_delta(
+            str(path),
+            sequence=2,
+            replace_from=0,
+            messages=_BASE_MESSAGES,
+            meta=_META,
+        )
+        context = multiprocessing.get_context("spawn")
+        published = context.Barrier(2)
+        append_attempted = context.Barrier(2)
+        release_checkpoint = context.Event()
+        append_completed = context.Event()
+        checkpoint = context.Process(
+            target=_checkpoint_worker,
+            args=(str(path), published, release_checkpoint),
+        )
+        append: multiprocessing.Process | None = None
+        append_completed_before_release = False
+        try:
+            checkpoint.start()
+&gt;           published.wait(timeout=10)
+
+tests/runtime/test_storage_multiprocess.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/threading.py:697: in wait
+    self._wait(timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;multiprocessing.synchronize.Barrier at 0x713ea626ded0: broken&gt;
+timeout = 10
+
+    def _wait(self, timeout):
+        if not self._cond.wait_for(lambda : self._state != 0, timeout):
+            #timed out.  Break the barrier
+            self._break()
+&gt;           raise BrokenBarrierError
+E           threading.BrokenBarrierError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/threading.py:735: BrokenBarrierError</failure></testcase><testcase classname="tests.runtime.test_storage_multiprocess" name="test_readonly_lock_handle_waits_for_checkpoint_across_processes" time="10.017"><failure message="threading.BrokenBarrierError">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_readonly_lock_handle_wait0')
+
+    def test_readonly_lock_handle_waits_for_checkpoint_across_processes(tmp_path: Path) -&gt; None:
+        path = tmp_path / "race.json"
+        store = SessionStore()
+        store.append_snapshot_delta(
+            str(path), sequence=2, replace_from=0, messages=_BASE_MESSAGES, meta=_META,
+        )
+        lock = tmp_path / "race.json.journal.lock"
+        original_inode = lock.stat().st_ino
+        context = multiprocessing.get_context("spawn")
+        published = context.Barrier(2)
+        read_attempted = context.Barrier(2)
+        release_checkpoint = context.Event()
+        read_completed = context.Event()
+        result = context.Queue()
+        checkpoint = context.Process(
+            target=_checkpoint_worker, args=(str(path), published, release_checkpoint),
+        )
+        reader: multiprocessing.Process | None = None
+        completed_before_release = False
+        try:
+            checkpoint.start()
+&gt;           published.wait(timeout=10)
+
+tests/runtime/test_storage_multiprocess.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/threading.py:697: in wait
+    self._wait(timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;multiprocessing.synchronize.Barrier at 0x713ea62f7290: broken&gt;
+timeout = 10
+
+    def _wait(self, timeout):
+        if not self._cond.wait_for(lambda : self._state != 0, timeout):
+            #timed out.  Break the barrier
+            self._break()
+&gt;           raise BrokenBarrierError
+E           threading.BrokenBarrierError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/threading.py:735: BrokenBarrierError</failure></testcase><testcase classname="tests.runtime.test_vm_archive" name="test_archive_preserves_binary_names_symlinks_modes_and_empty_files" time="0.042"><failure message="ValueError: chmod: cannot use dir_fd and follow_symlinks together">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_archive_preserves_binary_0')
+
+    def test_archive_preserves_binary_names_symlinks_modes_and_empty_files(tmp_path):
+        source = tmp_path / "source"
+        source.mkdir(mode=0o775)
+        name = "a space\nand\tunicode-\u4e2d\u6587-" + (os.fsdecode(b"\xff") if sys.platform == "linux" else "legal")
+        data = source / name
+        data.write_bytes(b"\0\xff" * 1000000)
+        data.chmod(0o775)
+        (source / "empty").touch()
+        (source / "link").symlink_to(name)
+        (source / "subdirectory").mkdir()
+        archive = tmp_path / "archive.tar"
+        with archive.open("wb") as output:
+            pack(source, output, directory=True)
+        previous = os.umask(0o077)
+        try:
+            payload = unpack(archive, tmp_path / "staging", directory=True)
+            target = tmp_path / "target"
+            target.mkdir()
+            original_inode = target.stat().st_ino
+&gt;           publish(payload, target, directory=True)
+
+tests/runtime/test_vm_archive.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = PosixPath('/tmp/pytest-of-root/pytest-176/test_archive_preserves_binary_0/staging/payload')
+destination = PosixPath('/tmp/pytest-of-root/pytest-176/test_archive_preserves_binary_0/target')
+
+    def publish(payload: Path, destination: str | Path, *, directory: bool) -&gt; None:
+        source_parent, source_name = _absolute_parent(payload)
+        parent, name = _absolute_parent(destination, create=True)
+        try:
+            if directory:
+                try:
+                    os.mkdir(name, 0o700, dir_fd=parent)
+                except FileExistsError:
+                    pass
+                target = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+                source_mode = stat.S_IMODE(os.stat(source_name, dir_fd=source_parent, follow_symlinks=False).st_mode)
+&gt;               os.chmod(source_name, source_mode | 0o700, dir_fd=source_parent, follow_symlinks=False)
+E               ValueError: chmod: cannot use dir_fd and follow_symlinks together
+
+opencollab/adapters/_vm_archive.py:142: ValueError</failure></testcase><testcase classname="tests.runtime.test_vm_archive" name="test_directory_publication_rejects_existing_content" time="0.004"><failure message="ValueError: chmod: cannot use dir_fd and follow_symlinks together">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_directory_publication_rej0')
+
+    def test_directory_publication_rejects_existing_content(tmp_path):
+        source = tmp_path / "source"
+        source.mkdir()
+        target = tmp_path / "target"
+        target.mkdir()
+        (target / "existing").write_text("keep")
+        with pytest.raises(FileExistsError, match="empty"):
+&gt;           publish(source, target, directory=True)
+
+tests/runtime/test_vm_archive.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = PosixPath('/tmp/pytest-of-root/pytest-176/test_directory_publication_rej0/source')
+destination = PosixPath('/tmp/pytest-of-root/pytest-176/test_directory_publication_rej0/target')
+
+    def publish(payload: Path, destination: str | Path, *, directory: bool) -&gt; None:
+        source_parent, source_name = _absolute_parent(payload)
+        parent, name = _absolute_parent(destination, create=True)
+        try:
+            if directory:
+                try:
+                    os.mkdir(name, 0o700, dir_fd=parent)
+                except FileExistsError:
+                    pass
+                target = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+                source_mode = stat.S_IMODE(os.stat(source_name, dir_fd=source_parent, follow_symlinks=False).st_mode)
+&gt;               os.chmod(source_name, source_mode | 0o700, dir_fd=source_parent, follow_symlinks=False)
+E               ValueError: chmod: cannot use dir_fd and follow_symlinks together
+
+opencollab/adapters/_vm_archive.py:142: ValueError</failure></testcase><testcase classname="tests.runtime.test_vm_archive" name="test_publication_accepts_only_its_owned_staging_inside_empty_destination" time="0.008"><failure message="ValueError: chmod: cannot use dir_fd and follow_symlinks together">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_publication_accepts_only_0')
+
+    def test_publication_accepts_only_its_owned_staging_inside_empty_destination(tmp_path):
+        target = tmp_path / "destination"
+        payload = target / ".oc-vm-import-owned" / "contents" / "payload"
+        payload.mkdir(parents=True)
+        (payload / "file").write_text("copied")
+&gt;       publish(payload, target, directory=True)
+
+tests/runtime/test_vm_archive.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = PosixPath('/tmp/pytest-of-root/pytest-176/test_publication_accepts_only_0/destination/.oc-vm-import-owned/contents/payload')
+destination = PosixPath('/tmp/pytest-of-root/pytest-176/test_publication_accepts_only_0/destination')
+
+    def publish(payload: Path, destination: str | Path, *, directory: bool) -&gt; None:
+        source_parent, source_name = _absolute_parent(payload)
+        parent, name = _absolute_parent(destination, create=True)
+        try:
+            if directory:
+                try:
+                    os.mkdir(name, 0o700, dir_fd=parent)
+                except FileExistsError:
+                    pass
+                target = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+                source_mode = stat.S_IMODE(os.stat(source_name, dir_fd=source_parent, follow_symlinks=False).st_mode)
+&gt;               os.chmod(source_name, source_mode | 0o700, dir_fd=source_parent, follow_symlinks=False)
+E               ValueError: chmod: cannot use dir_fd and follow_symlinks together
+
+opencollab/adapters/_vm_archive.py:142: ValueError</failure></testcase><testcase classname="tests.tools.test_docker_text_encoding" name="test_docker_command_output_still_displays_non_utf8" time="0.044"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x713ea4ce8880&gt;('�')&#10; +    where &lt;built-in method startswith of str object at 0x713ea4ce8880&gt; = 'mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done                    bash &quot;$shellflag&quot; &quot;$command&quot;\n'.startswith&#10; +      where 'mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done                    bash &quot;$shellflag&quot; &quot;$command&quot;\n' = ExecResult(returncode=0, stdout='�', stderr='mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done        ...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).stderr">docker_runtime = (ToolRuntime(environment=&lt;opencollab.adapters._env_docker.DockerEnvironment object at 0x713ea4c8bd50&gt;, safety_policy=N...ions=None), [{'command': "export OC_TEXT_ENCODING_PROBE=wrapped\nprintf '\\351'; printf '\\377' &gt;&amp;2", 'write': False}])
+
+    async def test_docker_command_output_still_displays_non_utf8(docker_runtime):
+        runtime, _calls = docker_runtime
+    
+        result = await runtime.environment.exec_cmd("printf '\\351'; printf '\\377' &gt;&amp;2")
+    
+        assert result.returncode == 0
+        assert result.stdout == "�"
+&gt;       assert result.stderr.startswith("�")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x713ea4ce8880&gt;('�')
+E        +    where &lt;built-in method startswith of str object at 0x713ea4ce8880&gt; = 'mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done                    bash "$shellflag" "$command"\n'.startswith
+E        +      where 'mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done                    bash "$shellflag" "$command"\n' = ExecResult(returncode=0, stdout='�', stderr='mesg: ttyname failed: Inappropriate ioctl for device\n�[1]+  Done        ...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).stderr
+
+tests/tools/test_docker_text_encoding.py:303: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_adoption_recovery" name="test_public_sdk_restores_changed_ancestor_permissions[readonly-True-False]" time="2.360"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang0/chmod.log'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x713ea4ca88d0&gt;
+physical = False, change = 'readonly', sibling = True
+
+    @pytest.mark.parametrize("physical", [False, True])
+    @pytest.mark.parametrize("change,sibling", [
+        ("rename", False), ("rename", True), ("readonly", True), ("readonly-root", True),
+    ])
+    async def test_public_sdk_restores_changed_ancestor_permissions(tmp_path, monkeypatch, physical, change, sibling):
+        repo = _repository(tmp_path, physical=physical, cache=True)
+        (repo / "old/nested").mkdir(parents=True)
+        helper = repo / "old/nested/helper.py"
+        helper.write_text("VALUE = 1\n")
+        _git(repo, "add", "old/nested/helper.py")
+        (repo / "old").chmod(0o750)
+        (repo / "old/nested").chmod(0o500 if change == "readonly" else 0o710)
+        if sibling:
+            (repo / "old/sibling.txt").write_text("shared contents\n")
+        if change == "readonly-root":
+            repo.chmod(0o500)
+        root_mode = stat.S_IMODE(repo.stat().st_mode)
+        before = _contents(repo)
+        index = (repo / ".git/index").read_bytes()
+        environment = LocalEnvironment(str(repo))
+        commands = tmp_path / "commands"
+        commands.mkdir()
+        log = tmp_path / "chmod.log"
+        chmod = shutil.which("chmod")
+        assert chmod is not None
+        (commands / "chmod").write_text(
+            f'#!/bin/sh\nprintf \'%s\\0\' "$@" &gt;&gt; {shlex.quote(str(log))}\n'
+            f'exec {shlex.quote(chmod)} "$@"\n'
+        )
+        (commands / "chmod").chmod(0o755)
+        execute = environment.exec_cmd
+    
+        async def recorded(command, timeout=120.0, **kwargs):
+            if command.startswith("failed=0;"):
+                command = f"PATH={shlex.quote(str(commands) + os.pathsep + os.environ['PATH'])}; " + command
+            return await execute(command, timeout, **kwargs)
+    
+        monkeypatch.setattr(environment, "exec_cmd", recorded)
+    
+        async def edit(child, inputs):
+            folder = Path(child.workspace_root)
+            if change == "rename":
+                (folder / "old/nested/helper.py").rename(folder / "old/nested/renamed.py")
+            else:
+                (folder / "old/nested/helper.py").write_text("VALUE = 42\n")
+            _flatten(folder)
+            assert _run(folder) == "42\n"
+            return "tested"
+    
+        async def flow(ctx, inputs):
+            candidate = await ctx.candidate_workflow(edit, {}, label="ancestor-permissions")
+            if change == "rename":
+                assert "rename from old/nested/helper.py" in candidate.effective_diff
+            with pytest.raises(RuntimeError, match="Directory not empty|Permission denied|Is a directory"):
+                await ctx.adopt_candidate(candidate)
+            assert _contents(repo) == before
+            assert not environment.revoked
+            return "recovered"
+    
+        try:
+            result = await OpenCollab(repo, environment=environment).workflow(flow, trace=False)
+            assert result.ok, result.reason
+            assert (repo / ".git/index").read_bytes() == index
+            originals, _ = _detached_files(repo / ".git")
+            assert originals[repo / "settings/defaults.py"] == before["settings/defaults.py"][2]
+&gt;           chmod_paths = [Path(value.decode()) for value in log.read_bytes().split(b"\0")[2::3] if value]
+                                                             ^^^^^^^^^^^^^^^^
+
+tests/workflows/test_candidate_adoption_recovery.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang0/chmod.log')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang0/chmod.log'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.workflows.test_candidate_adoption_recovery" name="test_public_sdk_restores_changed_ancestor_permissions[readonly-True-True]" time="3.139"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang1/chmod.log'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x713ea624ff90&gt;
+physical = True, change = 'readonly', sibling = True
+
+    @pytest.mark.parametrize("physical", [False, True])
+    @pytest.mark.parametrize("change,sibling", [
+        ("rename", False), ("rename", True), ("readonly", True), ("readonly-root", True),
+    ])
+    async def test_public_sdk_restores_changed_ancestor_permissions(tmp_path, monkeypatch, physical, change, sibling):
+        repo = _repository(tmp_path, physical=physical, cache=True)
+        (repo / "old/nested").mkdir(parents=True)
+        helper = repo / "old/nested/helper.py"
+        helper.write_text("VALUE = 1\n")
+        _git(repo, "add", "old/nested/helper.py")
+        (repo / "old").chmod(0o750)
+        (repo / "old/nested").chmod(0o500 if change == "readonly" else 0o710)
+        if sibling:
+            (repo / "old/sibling.txt").write_text("shared contents\n")
+        if change == "readonly-root":
+            repo.chmod(0o500)
+        root_mode = stat.S_IMODE(repo.stat().st_mode)
+        before = _contents(repo)
+        index = (repo / ".git/index").read_bytes()
+        environment = LocalEnvironment(str(repo))
+        commands = tmp_path / "commands"
+        commands.mkdir()
+        log = tmp_path / "chmod.log"
+        chmod = shutil.which("chmod")
+        assert chmod is not None
+        (commands / "chmod").write_text(
+            f'#!/bin/sh\nprintf \'%s\\0\' "$@" &gt;&gt; {shlex.quote(str(log))}\n'
+            f'exec {shlex.quote(chmod)} "$@"\n'
+        )
+        (commands / "chmod").chmod(0o755)
+        execute = environment.exec_cmd
+    
+        async def recorded(command, timeout=120.0, **kwargs):
+            if command.startswith("failed=0;"):
+                command = f"PATH={shlex.quote(str(commands) + os.pathsep + os.environ['PATH'])}; " + command
+            return await execute(command, timeout, **kwargs)
+    
+        monkeypatch.setattr(environment, "exec_cmd", recorded)
+    
+        async def edit(child, inputs):
+            folder = Path(child.workspace_root)
+            if change == "rename":
+                (folder / "old/nested/helper.py").rename(folder / "old/nested/renamed.py")
+            else:
+                (folder / "old/nested/helper.py").write_text("VALUE = 42\n")
+            _flatten(folder)
+            assert _run(folder) == "42\n"
+            return "tested"
+    
+        async def flow(ctx, inputs):
+            candidate = await ctx.candidate_workflow(edit, {}, label="ancestor-permissions")
+            if change == "rename":
+                assert "rename from old/nested/helper.py" in candidate.effective_diff
+            with pytest.raises(RuntimeError, match="Directory not empty|Permission denied|Is a directory"):
+                await ctx.adopt_candidate(candidate)
+            assert _contents(repo) == before
+            assert not environment.revoked
+            return "recovered"
+    
+        try:
+            result = await OpenCollab(repo, environment=environment).workflow(flow, trace=False)
+            assert result.ok, result.reason
+            assert (repo / ".git/index").read_bytes() == index
+            originals, _ = _detached_files(repo / ".git")
+            assert originals[repo / "settings/defaults.py"] == before["settings/defaults.py"][2]
+&gt;           chmod_paths = [Path(value.decode()) for value in log.read_bytes().split(b"\0")[2::3] if value]
+                                                             ^^^^^^^^^^^^^^^^
+
+tests/workflows/test_candidate_adoption_recovery.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang1/chmod.log')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang1/chmod.log'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.workflows.test_candidate_adoption_recovery" name="test_public_sdk_restores_changed_ancestor_permissions[readonly-root-True-False]" time="2.294"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang2/chmod.log'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x713ea6317390&gt;
+physical = False, change = 'readonly-root', sibling = True
+
+    @pytest.mark.parametrize("physical", [False, True])
+    @pytest.mark.parametrize("change,sibling", [
+        ("rename", False), ("rename", True), ("readonly", True), ("readonly-root", True),
+    ])
+    async def test_public_sdk_restores_changed_ancestor_permissions(tmp_path, monkeypatch, physical, change, sibling):
+        repo = _repository(tmp_path, physical=physical, cache=True)
+        (repo / "old/nested").mkdir(parents=True)
+        helper = repo / "old/nested/helper.py"
+        helper.write_text("VALUE = 1\n")
+        _git(repo, "add", "old/nested/helper.py")
+        (repo / "old").chmod(0o750)
+        (repo / "old/nested").chmod(0o500 if change == "readonly" else 0o710)
+        if sibling:
+            (repo / "old/sibling.txt").write_text("shared contents\n")
+        if change == "readonly-root":
+            repo.chmod(0o500)
+        root_mode = stat.S_IMODE(repo.stat().st_mode)
+        before = _contents(repo)
+        index = (repo / ".git/index").read_bytes()
+        environment = LocalEnvironment(str(repo))
+        commands = tmp_path / "commands"
+        commands.mkdir()
+        log = tmp_path / "chmod.log"
+        chmod = shutil.which("chmod")
+        assert chmod is not None
+        (commands / "chmod").write_text(
+            f'#!/bin/sh\nprintf \'%s\\0\' "$@" &gt;&gt; {shlex.quote(str(log))}\n'
+            f'exec {shlex.quote(chmod)} "$@"\n'
+        )
+        (commands / "chmod").chmod(0o755)
+        execute = environment.exec_cmd
+    
+        async def recorded(command, timeout=120.0, **kwargs):
+            if command.startswith("failed=0;"):
+                command = f"PATH={shlex.quote(str(commands) + os.pathsep + os.environ['PATH'])}; " + command
+            return await execute(command, timeout, **kwargs)
+    
+        monkeypatch.setattr(environment, "exec_cmd", recorded)
+    
+        async def edit(child, inputs):
+            folder = Path(child.workspace_root)
+            if change == "rename":
+                (folder / "old/nested/helper.py").rename(folder / "old/nested/renamed.py")
+            else:
+                (folder / "old/nested/helper.py").write_text("VALUE = 42\n")
+            _flatten(folder)
+            assert _run(folder) == "42\n"
+            return "tested"
+    
+        async def flow(ctx, inputs):
+            candidate = await ctx.candidate_workflow(edit, {}, label="ancestor-permissions")
+            if change == "rename":
+                assert "rename from old/nested/helper.py" in candidate.effective_diff
+            with pytest.raises(RuntimeError, match="Directory not empty|Permission denied|Is a directory"):
+                await ctx.adopt_candidate(candidate)
+            assert _contents(repo) == before
+            assert not environment.revoked
+            return "recovered"
+    
+        try:
+            result = await OpenCollab(repo, environment=environment).workflow(flow, trace=False)
+            assert result.ok, result.reason
+            assert (repo / ".git/index").read_bytes() == index
+            originals, _ = _detached_files(repo / ".git")
+            assert originals[repo / "settings/defaults.py"] == before["settings/defaults.py"][2]
+&gt;           chmod_paths = [Path(value.decode()) for value in log.read_bytes().split(b"\0")[2::3] if value]
+                                                             ^^^^^^^^^^^^^^^^
+
+tests/workflows/test_candidate_adoption_recovery.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang2/chmod.log')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang2/chmod.log'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.workflows.test_candidate_adoption_recovery" name="test_public_sdk_restores_changed_ancestor_permissions[readonly-root-True-True]" time="3.105"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang3/chmod.log'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x713ea6317010&gt;
+physical = True, change = 'readonly-root', sibling = True
+
+    @pytest.mark.parametrize("physical", [False, True])
+    @pytest.mark.parametrize("change,sibling", [
+        ("rename", False), ("rename", True), ("readonly", True), ("readonly-root", True),
+    ])
+    async def test_public_sdk_restores_changed_ancestor_permissions(tmp_path, monkeypatch, physical, change, sibling):
+        repo = _repository(tmp_path, physical=physical, cache=True)
+        (repo / "old/nested").mkdir(parents=True)
+        helper = repo / "old/nested/helper.py"
+        helper.write_text("VALUE = 1\n")
+        _git(repo, "add", "old/nested/helper.py")
+        (repo / "old").chmod(0o750)
+        (repo / "old/nested").chmod(0o500 if change == "readonly" else 0o710)
+        if sibling:
+            (repo / "old/sibling.txt").write_text("shared contents\n")
+        if change == "readonly-root":
+            repo.chmod(0o500)
+        root_mode = stat.S_IMODE(repo.stat().st_mode)
+        before = _contents(repo)
+        index = (repo / ".git/index").read_bytes()
+        environment = LocalEnvironment(str(repo))
+        commands = tmp_path / "commands"
+        commands.mkdir()
+        log = tmp_path / "chmod.log"
+        chmod = shutil.which("chmod")
+        assert chmod is not None
+        (commands / "chmod").write_text(
+            f'#!/bin/sh\nprintf \'%s\\0\' "$@" &gt;&gt; {shlex.quote(str(log))}\n'
+            f'exec {shlex.quote(chmod)} "$@"\n'
+        )
+        (commands / "chmod").chmod(0o755)
+        execute = environment.exec_cmd
+    
+        async def recorded(command, timeout=120.0, **kwargs):
+            if command.startswith("failed=0;"):
+                command = f"PATH={shlex.quote(str(commands) + os.pathsep + os.environ['PATH'])}; " + command
+            return await execute(command, timeout, **kwargs)
+    
+        monkeypatch.setattr(environment, "exec_cmd", recorded)
+    
+        async def edit(child, inputs):
+            folder = Path(child.workspace_root)
+            if change == "rename":
+                (folder / "old/nested/helper.py").rename(folder / "old/nested/renamed.py")
+            else:
+                (folder / "old/nested/helper.py").write_text("VALUE = 42\n")
+            _flatten(folder)
+            assert _run(folder) == "42\n"
+            return "tested"
+    
+        async def flow(ctx, inputs):
+            candidate = await ctx.candidate_workflow(edit, {}, label="ancestor-permissions")
+            if change == "rename":
+                assert "rename from old/nested/helper.py" in candidate.effective_diff
+            with pytest.raises(RuntimeError, match="Directory not empty|Permission denied|Is a directory"):
+                await ctx.adopt_candidate(candidate)
+            assert _contents(repo) == before
+            assert not environment.revoked
+            return "recovered"
+    
+        try:
+            result = await OpenCollab(repo, environment=environment).workflow(flow, trace=False)
+            assert result.ok, result.reason
+            assert (repo / ".git/index").read_bytes() == index
+            originals, _ = _detached_files(repo / ".git")
+            assert originals[repo / "settings/defaults.py"] == before["settings/defaults.py"][2]
+&gt;           chmod_paths = [Path(value.decode()) for value in log.read_bytes().split(b"\0")[2::3] if value]
+                                                             ^^^^^^^^^^^^^^^^
+
+tests/workflows/test_candidate_adoption_recovery.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang3/chmod.log')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-176/test_public_sdk_restores_chang3/chmod.log'
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[plain-local]" time="1.775" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[plain-candidate]" time="1.162" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[plain-container]" time="3.359" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[plain-container-candidate]" time="3.403" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[plain-container-team]" time="3.193" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-local]" time="1.983" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-candidate]" time="1.450" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-container]" time="3.665" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-container-candidate]" time="3.317" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-container-team]" time="3.138" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-local]" time="1.784" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-candidate]" time="1.262" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-container]" time="3.366" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-container-candidate]" time="3.427" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-container-team]" time="3.221" /><testcase classname="tests.packaging.test_secret_history_check" name="test_secret_history_accepts_an_audited_secret_that_only_moved" time="0.437" /><testcase classname="tests.packaging.test_secret_history_check" name="test_secret_history_accepts_clean_commits_and_special_names" time="0.464" /><testcase classname="tests.packaging.test_secret_history_check" name="test_secret_history_rejects_a_secret_absent_from_the_trusted_baseline" time="0.469" /><testcase classname="tests.packaging.test_secret_history_check" name="test_trusted_tree_uses_the_baseline_from_the_same_tree" time="0.410" /><testcase classname="tests.packaging.test_secret_history_check" name="test_secret_history_scans_secret_removed_by_later_commit" time="0.467" /><testcase classname="tests.packaging.test_secret_history_check" name="test_secret_history_rejects_a_baseline_it_cannot_read_after_scanning" time="0.479" /><testcase classname="tests.packaging.test_secret_history_check" name="test_trusted_tree_rejects_scanner_failure" time="0.460" /></testsuite></testsuites>

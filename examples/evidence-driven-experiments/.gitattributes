@@ -26,3 +26,6 @@ verification/deep-source-audit/**/experimental_close_owner-v1.py.txt -text -whit
 verification/c1-review-20261203/raw-results/** -text -whitespace
 verification/c1-review-20261203/upstream/*.patch -text -whitespace
 verification/c1-review-20261203/upstream/source-reference/** -text -whitespace
+# Preserve production-fix diagnostics and reviewable diffs as captured.
+verification/c1-fix-20261203/raw-results/** -text -whitespace
+verification/c1-fix-20261203/*.patch -text -whitespace

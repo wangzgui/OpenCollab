@@ -1,0 +1,16 @@
+{
+  "label": "release2-interfaces-agents",
+  "command": [
+    "/root/.cache/edma-mvp/locked-venv/bin/python",
+    "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/c1-stage4-run-observed.py",
+    "--source",
+    "/root/.cache/c1-production-20261203/after-final-clean",
+    "--label",
+    "release2-interfaces-agents",
+    "--relocated-git",
+    "tests/interfaces",
+    "tests/agents"
+  ],
+  "exit_code": 1,
+  "timed_out": false
+}

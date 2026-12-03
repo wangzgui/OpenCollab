@@ -1,0 +1,644 @@
+{
+  "baseline_commit": "0d041faca476124d27f9e1d8ce9090decbfc166b",
+  "pr281_head": "10a44072a06e3ed476929c2c9b82e4bf4669e31e",
+  "production_code_commit": "c2be613124529c093b9693e1b63e53c387c8a3a9",
+  "focused": {
+    "tests": 122,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 122,
+    "seconds": 10.498
+  },
+  "full_shards": [
+    {
+      "label": "development-full-interfaces",
+      "exit_code": 2,
+      "timed_out": true,
+      "targets": [
+        "tests/interfaces"
+      ],
+      "results": {
+        "tests": 1048,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 6,
+        "passed": 1042,
+        "seconds": 1200.801
+      },
+      "complete": false
+    },
+    {
+      "label": "development-full-agents-runtime",
+      "exit_code": -15,
+      "timed_out": true,
+      "targets": [
+        "tests/agents",
+        "tests/runtime"
+      ],
+      "results": null,
+      "complete": false
+    },
+    {
+      "label": "development-full-workflows",
+      "exit_code": 2,
+      "timed_out": true,
+      "targets": [
+        "tests/workflows"
+      ],
+      "results": {
+        "tests": 552,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 6,
+        "passed": 542,
+        "seconds": 1200.883
+      },
+      "complete": false
+    },
+    {
+      "label": "development-full-tools-packaging-examples",
+      "exit_code": 1,
+      "timed_out": false,
+      "targets": [
+        "tests/tools",
+        "tests/packaging",
+        "examples/mini-edict/tests",
+        "examples/arcbench-evolution-r6/tests",
+        "examples/io2code_oc/tests"
+      ],
+      "results": {
+        "tests": 1666,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 34,
+        "passed": 1631,
+        "seconds": 287.839
+      },
+      "complete": true
+    }
+  ],
+  "full_collection": {
+    "collected_nodes": 11799,
+    "observed_unique_junit_keys": 3266,
+    "missing_node_count": 8533,
+    "missing_nodes_archive": {
+      "parts": [
+        "raw-results/missing-final-junit-nodes.json.part-001.txt",
+        "raw-results/missing-final-junit-nodes.json.part-002.txt",
+        "raw-results/missing-final-junit-nodes.json.part-003.txt",
+        "raw-results/missing-final-junit-nodes.json.part-004.txt",
+        "raw-results/missing-final-junit-nodes.json.part-005.txt",
+        "raw-results/missing-final-junit-nodes.json.part-006.txt",
+        "raw-results/missing-final-junit-nodes.json.part-007.txt",
+        "raw-results/missing-final-junit-nodes.json.part-008.txt",
+        "raw-results/missing-final-junit-nodes.json.part-009.txt",
+        "raw-results/missing-final-junit-nodes.json.part-010.txt",
+        "raw-results/missing-final-junit-nodes.json.part-011.txt",
+        "raw-results/missing-final-junit-nodes.json.part-012.txt",
+        "raw-results/missing-final-junit-nodes.json.part-013.txt",
+        "raw-results/missing-final-junit-nodes.json.part-014.txt",
+        "raw-results/missing-final-junit-nodes.json.part-015.txt",
+        "raw-results/missing-final-junit-nodes.json.part-016.txt",
+        "raw-results/missing-final-junit-nodes.json.part-017.txt",
+        "raw-results/missing-final-junit-nodes.json.part-018.txt"
+      ],
+      "sha256": "bab40a168d87362414f0a7a318b3f61033af36f241f86917e159f65a83691f9f",
+      "reconstruction": "Concatenate listed parts as bytes; parse the resulting JSON list."
+    }
+  },
+  "baseline_failure_controls": [
+    {
+      "group": "development-environment baseline control",
+      "after_failed": 14,
+      "also_failed_on_original": 10,
+      "not_reproduced_on_original": [
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[False-source]",
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[True-branch]",
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[True-source]",
+        "tests/runtime/test_worktree_history_integration.py::test_a_repair_survives_history_integration[rebase-local]"
+      ],
+      "interpretation": "Ten final failing nodes also failed the original-source control. Two unmatched nodes passed that control; two others were not included. No identical-root-cause or no-regression claim.",
+      "tested_and_passed_on_original": [
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[True-branch]",
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[True-source]"
+      ],
+      "not_exercised_on_original": [
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[False-source]",
+        "tests/runtime/test_worktree_history_integration.py::test_a_repair_survives_history_integration[rebase-local]"
+      ]
+    }
+  ],
+  "comparison_matrix": [
+    {
+      "source": "before-clean",
+      "case": "client-caller",
+      "runs": 3,
+      "resource_closed_count": 0,
+      "exit_codes": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": "before-clean",
+      "case": "client-normal",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "before-clean",
+      "case": "session-caller",
+      "runs": 3,
+      "resource_closed_count": 0,
+      "exit_codes": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": "before-clean",
+      "case": "session-cleanup",
+      "runs": 3,
+      "resource_closed_count": 0,
+      "exit_codes": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": "before-clean",
+      "case": "session-normal",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "before-clean",
+      "case": "socket-gated",
+      "runs": 3,
+      "resource_closed_count": 0,
+      "exit_codes": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": "before-clean",
+      "case": "socket-normal",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "pr281",
+      "case": "client-caller",
+      "runs": 3,
+      "resource_closed_count": 0,
+      "exit_codes": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": "pr281",
+      "case": "client-normal",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "pr281",
+      "case": "session-caller",
+      "runs": 3,
+      "resource_closed_count": 0,
+      "exit_codes": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": "pr281",
+      "case": "session-cleanup",
+      "runs": 3,
+      "resource_closed_count": 0,
+      "exit_codes": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": "pr281",
+      "case": "session-normal",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "pr281",
+      "case": "socket-gated",
+      "runs": 3,
+      "resource_closed_count": 0,
+      "exit_codes": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": "pr281",
+      "case": "socket-normal",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "after-release",
+      "case": "client-caller",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "after-release",
+      "case": "client-normal",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "after-release",
+      "case": "session-caller",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "after-release",
+      "case": "session-cleanup",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "after-release",
+      "case": "session-normal",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "after-release",
+      "case": "socket-gated",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "after-release",
+      "case": "socket-normal",
+      "runs": 3,
+      "resource_closed_count": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "historical_wrong_path_shards": [
+    {
+      "label": "release2-interfaces-agents",
+      "command": [
+        "/root/.cache/edma-mvp/locked-venv/bin/python",
+        "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/c1-stage4-run-observed.py",
+        "--source",
+        "/root/.cache/c1-production-20261203/after-final-clean",
+        "--label",
+        "release2-interfaces-agents",
+        "--relocated-git",
+        "tests/interfaces",
+        "tests/agents"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "results": {
+        "tests": 2557,
+        "failures": 66,
+        "errors": 0,
+        "skipped": 12,
+        "passed": 2479,
+        "seconds": 1469.342
+      },
+      "complete": true
+    },
+    {
+      "label": "release2-runtime",
+      "command": [
+        "/root/.cache/edma-mvp/locked-venv/bin/python",
+        "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/c1-stage4-run-observed.py",
+        "--source",
+        "/root/.cache/c1-production-20261203/after-final-clean",
+        "--label",
+        "release2-runtime",
+        "--relocated-git",
+        "tests/runtime"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "results": {
+        "tests": 4936,
+        "failures": 24,
+        "errors": 0,
+        "skipped": 49,
+        "passed": 4863,
+        "seconds": 1275.435
+      },
+      "complete": true
+    },
+    {
+      "label": "release2-remaining",
+      "command": [
+        "/root/.cache/edma-mvp/locked-venv/bin/python",
+        "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/.tools/c1-stage4-run-observed.py",
+        "--source",
+        "/root/.cache/c1-production-20261203/after-final-clean",
+        "--label",
+        "release2-remaining",
+        "--relocated-git",
+        "tests/tools",
+        "tests/workflows",
+        "tests/packaging",
+        "examples/mini-edict/tests",
+        "examples/arcbench-evolution-r6/tests",
+        "examples/io2code_oc/tests"
+      ],
+      "exit_code": 2,
+      "timed_out": true,
+      "results": {
+        "tests": 2395,
+        "failures": 20,
+        "errors": 0,
+        "skipped": 24,
+        "passed": 2351,
+        "seconds": 1799.556
+      },
+      "complete": false
+    },
+    {
+      "label": "tail-0-corrected",
+      "nodes": 637,
+      "exit_code": 1,
+      "incomplete": false,
+      "timed_out": false,
+      "results": {
+        "tests": 637,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 9,
+        "passed": 626,
+        "seconds": 298.177
+      },
+      "complete": true
+    },
+    {
+      "label": "tail-1",
+      "nodes": 637,
+      "exit_code": 1,
+      "incomplete": false,
+      "timed_out": false,
+      "results": {
+        "tests": 637,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 9,
+        "passed": 626,
+        "seconds": 353.141
+      },
+      "complete": true
+    },
+    {
+      "label": "tail-2",
+      "nodes": 637,
+      "exit_code": 1,
+      "incomplete": false,
+      "timed_out": false,
+      "results": {
+        "tests": 637,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 8,
+        "passed": 626,
+        "seconds": 339.597
+      },
+      "complete": true
+    }
+  ],
+  "historical_wrong_path_controls": [
+    {
+      "group": "interfaces-agents",
+      "after_failed": 66,
+      "also_failed_on_original": 62,
+      "not_reproduced_on_original": [
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[False-branch]",
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[False-source]",
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[True-branch]",
+        "tests/agents/test_session_snapshot_runtime.py::test_snapshot_authored_workflow_processes_belong_to_each_session[True-source]"
+      ],
+      "interpretation": "Same test failure is not by itself proof of an identical root cause."
+    },
+    {
+      "group": "runtime",
+      "after_failed": 24,
+      "also_failed_on_original": 24,
+      "not_reproduced_on_original": [],
+      "interpretation": "Same test failure is not by itself proof of an identical root cause."
+    },
+    {
+      "group": "remaining-and-tail",
+      "after_failed": 27,
+      "also_failed_on_original": 27,
+      "not_reproduced_on_original": [],
+      "interpretation": "Same test failure is not by itself proof of an identical root cause."
+    }
+  ],
+  "development_environment_precheck": {
+    "tests": 117,
+    "failures": 14,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 103,
+    "seconds": 432.758
+  },
+  "development_environment_baseline": {
+    "tests": 14,
+    "failures": 10,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 4,
+    "seconds": 103.549
+  },
+  "performance": [
+    {
+      "source": "before",
+      "entry": "client",
+      "clients": 200,
+      "repeats": 3,
+      "tasks": [
+        0,
+        0,
+        0
+      ],
+      "milliseconds_median": 4.001857000048403,
+      "milliseconds_min": 3.634572000009939,
+      "milliseconds_max": 8.154976000014358,
+      "python_allocation_peak_bytes": [
+        1000,
+        1000,
+        1000
+      ]
+    },
+    {
+      "source": "before",
+      "entry": "session",
+      "clients": 200,
+      "repeats": 3,
+      "tasks": [
+        0,
+        0,
+        0
+      ],
+      "milliseconds_median": 14.04790399999456,
+      "milliseconds_min": 12.95076799999606,
+      "milliseconds_max": 15.737164000029225,
+      "python_allocation_peak_bytes": [
+        2128,
+        2128,
+        2128
+      ]
+    },
+    {
+      "source": "after",
+      "entry": "client",
+      "clients": 200,
+      "repeats": 3,
+      "tasks": [
+        200,
+        200,
+        200
+      ],
+      "milliseconds_median": 27.998450999916713,
+      "milliseconds_min": 24.996355000098447,
+      "milliseconds_max": 42.17587000005096,
+      "python_allocation_peak_bytes": [
+        122000,
+        122000,
+        122000
+      ]
+    },
+    {
+      "source": "after",
+      "entry": "session",
+      "clients": 200,
+      "repeats": 3,
+      "tasks": [
+        400,
+        400,
+        400
+      ],
+      "milliseconds_median": 85.66882100001294,
+      "milliseconds_min": 66.92894699995122,
+      "milliseconds_max": 96.29699200002051,
+      "python_allocation_peak_bytes": [
+        259840,
+        259584,
+        259840
+      ]
+    }
+  ],
+  "edma_application": {
+    "tests": 123,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 16,
+    "passed": 107,
+    "seconds": 37.833
+  },
+  "history": {
+    "original_runs": 30,
+    "files_checked": 5096,
+    "all_original_bytes_preserved": true,
+    "file_contents_disclosed": false
+  },
+  "ledger": {
+    "ledger_bytes_unchanged": true,
+    "ledger_sha256": "36078443a914d06290a537bc469ca95d0cd5efea30d929fbf009316c87903221",
+    "live_model_calls": 0,
+    "tokens_added": 0,
+    "historical_cumulative_tokens": 3028005,
+    "historical_unknown_reservation": 33880
+  },
+  "known_limits": [
+    "Python 3.11 / this Linux-WSL host only; no complete multi-version/platform CI.",
+    "PR281 was reproduced, not patched or fully validated with this production change.",
+    "Hanging close owners require a live loop; no generic physical force-close guarantee.",
+    "Non-default task factories and custom close dependency/re-entry graphs are not fully tested.",
+    "Broad non-green checks are retained; a passing focused run does not waive them."
+  ]
+}

@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="31.709" timestamp="2026-12-03T22:09:52.686705+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.agents.test_session_snapshot_runtime" name="test_snapshot_authored_workflow_processes_belong_to_each_session[False-source]" time="11.452"><failure message="TimeoutError">async def wait():
+        while not path.exists():
+&gt;           await asyncio.sleep(0.01)
+
+tests/agents/test_session_snapshot_runtime.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.01, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay &lt;= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+&gt;           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-160/test_snapshot_authored_workflo0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7412c1005790&gt;
+close_first = 'source', narrowed = False
+
+    @pytest.mark.parametrize("close_first", ["source", "branch"])
+    @pytest.mark.parametrize("narrowed", [False, True])
+    async def test_snapshot_authored_workflow_processes_belong_to_each_session(
+        tmp_path, monkeypatch, close_first, narrowed,
+    ):
+        monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", os.devnull)
+        workspace = tmp_path / "source"
+        workspace.mkdir()
+        (workspace / "authored.py").write_text('''import asyncio
+    import os
+    from pathlib import Path
+    
+    async def main(ctx, args):
+        Path("entered").write_text(str(os.getpid()))
+        try:
+            await asyncio.sleep(300)
+        finally:
+            Path("cleaned").write_text("complete")
+    ''')
+        config = SpawnConfig(model="gpt-4o", provider="openai", api_key=None, base_url=None,
+                             llm_timeout=60, tracer=None, event_bus=EventBus(), permission_policy=None)
+        tool = AuthoredWorkflowTool(lambda: source, config, None, allow_unisolated_shell=True)
+        source = build_session(
+            agent=Agent(name="parent", system_prompt="Run a workflow.", tools=[BashTool(), tool]),
+            env=_ForkableEnvironment(str(workspace)), llm=_FileModel(), max_budget_tokens=1000,
+        )
+        branch = None
+        try:
+            with pytest.raises(ValueError, match="unknown child"):
+                await tool.execute_with_runtime({"action": "status", "id": "unknown"}, ToolRuntime(source.env, None, None))
+            if narrowed:
+                source.agent.tools = []
+            branch = snapshot_session(source)
+            if narrowed:
+                assert branch.agent.tools == []
+                for session in (source, branch):
+                    await session.add_user_message("Run the owned workflow.")
+            branch_manager = branch.agent.find_tool("manage_workflow")
+            assert branch_manager is branch.runner._initial_agent_tools[-1]
+            children, pids = {}, {}
+            for label, session in (("source", source), ("branch", branch)):
+                manager = session.agent.find_tool("manage_workflow")
+                launched = json.loads(await manager.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 400,
+                }, ToolRuntime(session.env, None, None)))
+&gt;               await _wait_file(Path(session.env.workspace) / "entered")
+
+tests/agents/test_session_snapshot_runtime.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/agents/test_session_snapshot_runtime.py:324: in _wait_file
+    await asyncio.wait_for(wait(), 10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = &lt;Task cancelled name='Task-4' coro=&lt;_wait_file.&lt;locals&gt;.wait() done, defined at /root/.cache/c1-production-20261203/before-clean/tests/agents/test_session_snapshot_runtime.py:321&gt;&gt;
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout &lt;= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+&gt;                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError</failure></testcase><testcase classname="tests.agents.test_session_snapshot_runtime" name="test_snapshot_authored_workflow_processes_belong_to_each_session[False-branch]" time="10.531"><failure message="TimeoutError">async def wait():
+        while not path.exists():
+&gt;           await asyncio.sleep(0.01)
+
+tests/agents/test_session_snapshot_runtime.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.01, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay &lt;= 0:
+            await __sleep0()
+            return result
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+&gt;           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:649: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-160/test_snapshot_authored_workflo1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7412c48850d0&gt;
+close_first = 'branch', narrowed = False
+
+    @pytest.mark.parametrize("close_first", ["source", "branch"])
+    @pytest.mark.parametrize("narrowed", [False, True])
+    async def test_snapshot_authored_workflow_processes_belong_to_each_session(
+        tmp_path, monkeypatch, close_first, narrowed,
+    ):
+        monkeypatch.setenv("OPENCOLLAB_API_USAGE_LOG", os.devnull)
+        workspace = tmp_path / "source"
+        workspace.mkdir()
+        (workspace / "authored.py").write_text('''import asyncio
+    import os
+    from pathlib import Path
+    
+    async def main(ctx, args):
+        Path("entered").write_text(str(os.getpid()))
+        try:
+            await asyncio.sleep(300)
+        finally:
+            Path("cleaned").write_text("complete")
+    ''')
+        config = SpawnConfig(model="gpt-4o", provider="openai", api_key=None, base_url=None,
+                             llm_timeout=60, tracer=None, event_bus=EventBus(), permission_policy=None)
+        tool = AuthoredWorkflowTool(lambda: source, config, None, allow_unisolated_shell=True)
+        source = build_session(
+            agent=Agent(name="parent", system_prompt="Run a workflow.", tools=[BashTool(), tool]),
+            env=_ForkableEnvironment(str(workspace)), llm=_FileModel(), max_budget_tokens=1000,
+        )
+        branch = None
+        try:
+            with pytest.raises(ValueError, match="unknown child"):
+                await tool.execute_with_runtime({"action": "status", "id": "unknown"}, ToolRuntime(source.env, None, None))
+            if narrowed:
+                source.agent.tools = []
+            branch = snapshot_session(source)
+            if narrowed:
+                assert branch.agent.tools == []
+                for session in (source, branch):
+                    await session.add_user_message("Run the owned workflow.")
+            branch_manager = branch.agent.find_tool("manage_workflow")
+            assert branch_manager is branch.runner._initial_agent_tools[-1]
+            children, pids = {}, {}
+            for label, session in (("source", source), ("branch", branch)):
+                manager = session.agent.find_tool("manage_workflow")
+                launched = json.loads(await manager.execute_with_runtime({
+                    "action": "launch", "source": "authored.py", "python": sys.executable, "budget": 400,
+                }, ToolRuntime(session.env, None, None)))
+&gt;               await _wait_file(Path(session.env.workspace) / "entered")
+
+tests/agents/test_session_snapshot_runtime.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/agents/test_session_snapshot_runtime.py:324: in _wait_file
+    await asyncio.wait_for(wait(), 10)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fut = &lt;Task cancelled name='Task-261' coro=&lt;_wait_file.&lt;locals&gt;.wait() done, defined at /root/.cache/c1-production-20261203/before-clean/tests/agents/test_session_snapshot_runtime.py:321&gt;&gt;
+timeout = 10
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        This function is a coroutine.
+        """
+        loop = events.get_running_loop()
+    
+        if timeout is None:
+            return await fut
+    
+        if timeout &lt;= 0:
+            fut = ensure_future(fut, loop=loop)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut, loop=loop)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise exceptions.TimeoutError() from exc
+    
+        waiter = loop.create_future()
+        timeout_handle = loop.call_later(timeout, _release_waiter, waiter)
+        cb = functools.partial(_release_waiter, waiter)
+    
+        fut = ensure_future(fut, loop=loop)
+        fut.add_done_callback(cb)
+    
+        try:
+            # wait until the future completes or the timeout
+            try:
+                await waiter
+            except exceptions.CancelledError:
+                if fut.done():
+                    return fut.result()
+                else:
+                    fut.remove_done_callback(cb)
+                    # We must ensure that the task is not running
+                    # after wait_for() returns.
+                    # See https://bugs.python.org/issue32751
+                    await _cancel_and_wait(fut, loop=loop)
+                    raise
+    
+            if fut.done():
+                return fut.result()
+            else:
+                fut.remove_done_callback(cb)
+                # We must ensure that the task is not running
+                # after wait_for() returns.
+                # See https://bugs.python.org/issue32751
+                await _cancel_and_wait(fut, loop=loop)
+                # In case task cancellation failed with some
+                # exception, we should re-raise it
+                # See https://bugs.python.org/issue40607
+                try:
+                    return fut.result()
+                except exceptions.CancelledError as exc:
+&gt;                   raise exceptions.TimeoutError() from exc
+E                   TimeoutError
+
+/root/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/asyncio/tasks.py:502: TimeoutError</failure></testcase><testcase classname="tests.interfaces.test_sdk_default_team_delivery" name="test_default_team_executes_with_initialized_dependency[local]" time="2.072"><failure message="AssertionError: ('APIConnectionError: Connection error.', SchedulerTurnError('Agent aid 0 error: APIConnectionError: Connection error.'))&#10;assert False&#10; +  where False = RunResult(output=None, status='failed', reason='APIConnectionError: Connection error.', tokens=15, artifacts=PosixPath...uiesced': None, 'environment_quiesced': None, 'cleanup_quiesced': None, 'execution_quiesced': None}, agent_failures=()).ok">local_environment_factory = &lt;function local_environment_factory.&lt;locals&gt;.create at 0x7412c06e76a0&gt;
+worktree_transport = []
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-160/test_default_team_executes_wit0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7412c100f090&gt;
+backend = 'local'
+
+    @pytest.mark.parametrize("backend", ["local", "container"])
+    async def test_default_team_executes_with_initialized_dependency(local_environment_factory,
+        worktree_transport, tmp_path, monkeypatch, backend,
+    ):
+        from opencollab.environments import attach_container
+    
+        source = make_repo(tmp_path / "source")
+        dependency = make_repo(tmp_path / "dependency")
+        git(source, "-c", "protocol.file.allow=always", "submodule", "add", str(dependency), "vendor/library")
+        git(source, "config", "-f", ".gitmodules", "submodule.vendor/library.url", "https://example.invalid/library.git")
+        git(source, "commit", "-qam", "record dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        steps = {"analyst": 0, "coder": 0}
+        executions = []
+        workspaces = []
+        acquire = WorktreePool.acquire
+    
+        async def observe_acquire(pool, role):
+            child = await acquire(pool, role)
+            workspaces.append(Path(child.workspace))
+            code = "from pathlib import Path; assert Path('vendor/library/initial.txt').read_text() == 'initial\\n'"
+            result = await child.exec_cmd(f"python3 -B -c {shlex.quote(code)} &amp;&amp; echo DEPENDENCY_PASS")
+            assert result.returncode == 0, result.stderr
+            assert result.stdout == "DEPENDENCY_PASS\n"
+            executions.append(result.stdout)
+            return child
+    
+        monkeypatch.setattr(WorktreePool, "acquire", observe_acquire)
+    
+        def handler(request):
+            messages = json.loads(request.content)["messages"]
+            role = "analyst" if "OpenCollab's Analyst" in str(messages[0]["content"]) else "coder"
+            steps[role] += 1
+            if steps[role] == 2:
+                latest = next(str(message["content"]) for message in reversed(messages) if message["role"] == "tool")
+                assert ("initial" if role == "coder" else "DEPENDENCY_PASS") in latest, latest
+                return completion_http_response(request, text="DEPENDENCY_PASS")
+            if role == "analyst":
+                name, arguments = "spawn_agent", {"role": "coder", "task": "Read and execute the initialized dependency."}
+            else:
+                name, arguments = "file_read", {"path": "vendor/library/initial.txt"}
+            return http_response(request, 200, json={
+                "id": f"{role}-1", "object": "chat.completion", "created": 0, "model": "offline",
+                "choices": [{"index": 0, "message": {
+                    "role": "assistant", "content": None, "tool_calls": [{"id": role, "type": "function", "function": {
+                        "name": name, "arguments": json.dumps(arguments),
+                    }}],
+                }, "finish_reason": "tool_calls"}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+            })
+    
+        install_sdk_transport(monkeypatch, "openai", handler)
+        environment = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend == "container" else local_environment_factory(str(source))
+        )
+        result = await OpenCollab(
+            source, environment=environment, model="offline", api_key="controlled-test",  # pragma: allowlist secret
+            base_url="https://controlled.invalid/v1", config={"llm_max_retries": 0},
+        ).team(
+            "Read and execute the initialized dependency.", use_worktrees=True, trace=False,
+            artifacts=tmp_path / "artifacts", timeout=20, budget=20_000,
+        )
+&gt;       assert result.ok, (result.reason, result.error)
+E       AssertionError: ('APIConnectionError: Connection error.', SchedulerTurnError('Agent aid 0 error: APIConnectionError: Connection error.'))
+E       assert False
+E        +  where False = RunResult(output=None, status='failed', reason='APIConnectionError: Connection error.', tokens=15, artifacts=PosixPath...uiesced': None, 'environment_quiesced': None, 'cleanup_quiesced': None, 'execution_quiesced': None}, agent_failures=()).ok
+
+tests/interfaces/test_sdk_default_team_delivery.py:88: AssertionError</failure></testcase><testcase classname="tests.interfaces.test_sdk_default_team_delivery" name="test_default_team_executes_with_initialized_dependency[container]" time="1.401"><failure message="AssertionError: ('APIConnectionError: Connection error.', SchedulerTurnError('Agent aid 0 error: APIConnectionError: Connection error.'))&#10;assert False&#10; +  where False = RunResult(output=None, status='failed', reason='APIConnectionError: Connection error.', tokens=15, artifacts=PosixPath...uiesced': None, 'environment_quiesced': None, 'cleanup_quiesced': None, 'execution_quiesced': None}, agent_failures=()).ok">local_environment_factory = &lt;function local_environment_factory.&lt;locals&gt;.create at 0x7412c353e200&gt;
+worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru...pytest-of-root/pytest-160/test_default_team_executes_wit1/source', '-e', 'GIT_AUTHOR_NAME=OpenCollab Agent', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-160/test_default_team_executes_wit1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7412baeef510&gt;
+backend = 'container'
+
+    @pytest.mark.parametrize("backend", ["local", "container"])
+    async def test_default_team_executes_with_initialized_dependency(local_environment_factory,
+        worktree_transport, tmp_path, monkeypatch, backend,
+    ):
+        from opencollab.environments import attach_container
+    
+        source = make_repo(tmp_path / "source")
+        dependency = make_repo(tmp_path / "dependency")
+        git(source, "-c", "protocol.file.allow=always", "submodule", "add", str(dependency), "vendor/library")
+        git(source, "config", "-f", ".gitmodules", "submodule.vendor/library.url", "https://example.invalid/library.git")
+        git(source, "commit", "-qam", "record dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        steps = {"analyst": 0, "coder": 0}
+        executions = []
+        workspaces = []
+        acquire = WorktreePool.acquire
+    
+        async def observe_acquire(pool, role):
+            child = await acquire(pool, role)
+            workspaces.append(Path(child.workspace))
+            code = "from pathlib import Path; assert Path('vendor/library/initial.txt').read_text() == 'initial\\n'"
+            result = await child.exec_cmd(f"python3 -B -c {shlex.quote(code)} &amp;&amp; echo DEPENDENCY_PASS")
+            assert result.returncode == 0, result.stderr
+            assert result.stdout == "DEPENDENCY_PASS\n"
+            executions.append(result.stdout)
+            return child
+    
+        monkeypatch.setattr(WorktreePool, "acquire", observe_acquire)
+    
+        def handler(request):
+            messages = json.loads(request.content)["messages"]
+            role = "analyst" if "OpenCollab's Analyst" in str(messages[0]["content"]) else "coder"
+            steps[role] += 1
+            if steps[role] == 2:
+                latest = next(str(message["content"]) for message in reversed(messages) if message["role"] == "tool")
+                assert ("initial" if role == "coder" else "DEPENDENCY_PASS") in latest, latest
+                return completion_http_response(request, text="DEPENDENCY_PASS")
+            if role == "analyst":
+                name, arguments = "spawn_agent", {"role": "coder", "task": "Read and execute the initialized dependency."}
+            else:
+                name, arguments = "file_read", {"path": "vendor/library/initial.txt"}
+            return http_response(request, 200, json={
+                "id": f"{role}-1", "object": "chat.completion", "created": 0, "model": "offline",
+                "choices": [{"index": 0, "message": {
+                    "role": "assistant", "content": None, "tool_calls": [{"id": role, "type": "function", "function": {
+                        "name": name, "arguments": json.dumps(arguments),
+                    }}],
+                }, "finish_reason": "tool_calls"}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+            })
+    
+        install_sdk_transport(monkeypatch, "openai", handler)
+        environment = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend == "container" else local_environment_factory(str(source))
+        )
+        result = await OpenCollab(
+            source, environment=environment, model="offline", api_key="controlled-test",  # pragma: allowlist secret
+            base_url="https://controlled.invalid/v1", config={"llm_max_retries": 0},
+        ).team(
+            "Read and execute the initialized dependency.", use_worktrees=True, trace=False,
+            artifacts=tmp_path / "artifacts", timeout=20, budget=20_000,
+        )
+&gt;       assert result.ok, (result.reason, result.error)
+E       AssertionError: ('APIConnectionError: Connection error.', SchedulerTurnError('Agent aid 0 error: APIConnectionError: Connection error.'))
+E       assert False
+E        +  where False = RunResult(output=None, status='failed', reason='APIConnectionError: Connection error.', tokens=15, artifacts=PosixPath...uiesced': None, 'environment_quiesced': None, 'cleanup_quiesced': None, 'execution_quiesced': None}, agent_failures=()).ok
+
+tests/interfaces/test_sdk_default_team_delivery.py:88: AssertionError</failure></testcase></testsuite></testsuites>

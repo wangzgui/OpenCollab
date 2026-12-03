@@ -1,0 +1,624 @@
+.gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: bash: python3: command not found
+E             [1]+  Exit 127                bash "$shellflag" "$command"
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash "$s...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[plain-container-candidate]" time="1.636"><failure message="AssertionError: bash: python3: command not found&#10;  [1]+  Exit 127                bash &quot;$shellflag&quot; &quot;$command&quot;&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash &quot;$s...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru...p/pytest-of-root/pytest-167/test_available_submodule_names3/repo', '-e', 'GIT_AUTHOR_NAME=OpenCollab Agent', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963a15a90&gt;
+backend = 'container-candidate', module_path = 'vendor/dependency'
+module_name = None
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: bash: python3: command not found
+E             [1]+  Exit 127                bash "$shellflag" "$command"
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash "$s...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[plain-container-team]" time="1.552"><failure message="AssertionError: bash: python3: command not found&#10;  [1]+  Exit 127                bash &quot;$shellflag&quot; &quot;$command&quot;&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash &quot;$s...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru...p/pytest-of-root/pytest-167/test_available_submodule_names4/repo', '-e', 'GIT_AUTHOR_NAME=OpenCollab Agent', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names4')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963a12d10&gt;
+backend = 'container-team', module_path = 'vendor/dependency'
+module_name = None
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: bash: python3: command not found
+E             [1]+  Exit 127                bash "$shellflag" "$command"
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash "$s...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-local]" time="1.330"><failure message="AssertionError: /bin/sh: 1: python3: not found&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='/bin/sh: 1: python3: not found\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = []
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names5')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963aba950&gt;
+backend = 'local', module_path = 'vendor/Shared Library', module_name = None
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: /bin/sh: 1: python3: not found
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='/bin/sh: 1: python3: not found\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-candidate]" time="0.913"><failure message="AssertionError: /bin/sh: 1: python3: not found&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='/bin/sh: 1: python3: not found\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = []
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names6')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963a233d0&gt;
+backend = 'candidate', module_path = 'vendor/Shared Library', module_name = None
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: /bin/sh: 1: python3: not found
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='/bin/sh: 1: python3: not found\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-container]" time="1.314"><failure message="AssertionError: bash: python3: command not found&#10;  [1]+  Exit 127                bash &quot;$shellflag&quot; &quot;$command&quot;&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash &quot;$s...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru..._available_submodule_names7/repo', '--', 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names7')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963a8b7d0&gt;
+backend = 'container', module_path = 'vendor/Shared Library', module_name = None
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: bash: python3: command not found
+E             [1]+  Exit 127                bash "$shellflag" "$command"
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash "$s...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-container-candidate]" time="1.608"><failure message="AssertionError: bash: python3: command not found&#10;  [1]+  Exit 127                bash &quot;$shellflag&quot; &quot;$command&quot;&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash &quot;$s...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru...p/pytest-of-root/pytest-167/test_available_submodule_names8/repo', '-e', 'GIT_AUTHOR_NAME=OpenCollab Agent', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names8')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963a8bf90&gt;
+backend = 'container-candidate', module_path = 'vendor/Shared Library'
+module_name = None
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: bash: python3: command not found
+E             [1]+  Exit 127                bash "$shellflag" "$command"
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash "$s...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[default-name-with-spaces-container-team]" time="1.719"><failure message="AssertionError: bash: python3: command not found&#10;  [1]+  Exit 127                bash &quot;$shellflag&quot; &quot;$command&quot;&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash &quot;$s...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru...p/pytest-of-root/pytest-167/test_available_submodule_names9/repo', '-e', 'GIT_AUTHOR_NAME=OpenCollab Agent', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names9')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963aa9190&gt;
+backend = 'container-team', module_path = 'vendor/Shared Library'
+module_name = None
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: bash: python3: command not found
+E             [1]+  Exit 127                bash "$shellflag" "$command"
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash "$s...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-local]" time="1.236"><failure message="AssertionError: /bin/sh: 1: python3: not found&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='/bin/sh: 1: python3: not found\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = []
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names10')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963a9ded0&gt;
+backend = 'local', module_path = 'vendor/dependency'
+module_name = 'Shared Library'
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: /bin/sh: 1: python3: not found
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='/bin/sh: 1: python3: not found\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-candidate]" time="0.972"><failure message="AssertionError: /bin/sh: 1: python3: not found&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='/bin/sh: 1: python3: not found\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = []
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names11')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963a21f50&gt;
+backend = 'candidate', module_path = 'vendor/dependency'
+module_name = 'Shared Library'
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: /bin/sh: 1: python3: not found
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='/bin/sh: 1: python3: not found\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-container]" time="1.249"><failure message="AssertionError: bash: python3: command not found&#10;  [1]+  Exit 127                bash &quot;$shellflag&quot; &quot;$command&quot;&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash &quot;$s...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru...available_submodule_names12/repo', '--', 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names12')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963a1d150&gt;
+backend = 'container', module_path = 'vendor/dependency'
+module_name = 'Shared Library'
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: bash: python3: command not found
+E             [1]+  Exit 127                bash "$shellflag" "$command"
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash "$s...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-container-candidate]" time="1.677"><failure message="AssertionError: bash: python3: command not found&#10;  [1]+  Exit 127                bash &quot;$shellflag&quot; &quot;$command&quot;&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash &quot;$s...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru.../pytest-of-root/pytest-167/test_available_submodule_names13/repo', '-e', 'GIT_AUTHOR_NAME=OpenCollab Agent', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names13')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963aa9690&gt;
+backend = 'container-candidate', module_path = 'vendor/dependency'
+module_name = 'Shared Library'
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: bash: python3: command not found
+E             [1]+  Exit 127                bash "$shellflag" "$command"
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash "$s...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_available_submodule_names_preserve_spaces[explicit-name-with-spaces-container-team]" time="1.683"><failure message="AssertionError: bash: python3: command not found&#10;  [1]+  Exit 127                bash &quot;$shellflag&quot; &quot;$command&quot;&#10;  &#10;assert 127 == 0&#10; +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash &quot;$s...d&quot;\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode">worktree_transport = [['docker', 'inspect', '--type', 'container', '--format', '{{.Id}}{{printf "\\t"}}{{.Name}}{{printf "\\t"}}{{.State.Ru.../pytest-of-root/pytest-167/test_available_submodule_names14/repo', '-e', 'GIT_AUTHOR_NAME=OpenCollab Agent', ...], ...]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-167/test_available_submodule_names14')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x702963a887d0&gt;
+backend = 'container-team', module_path = 'vendor/dependency'
+module_name = 'Shared Library'
+
+    @pytest.mark.parametrize("backend", ["local", "candidate", "container", "container-candidate", "container-team"])
+    @pytest.mark.parametrize(
+        ("module_path", "module_name"),
+        [("vendor/dependency", None), ("vendor/Shared Library", None), ("vendor/dependency", "Shared Library")],
+        ids=["plain", "default-name-with-spaces", "explicit-name-with-spaces"],
+    )
+    async def test_available_submodule_names_preserve_spaces(
+        worktree_transport, tmp_path, monkeypatch, backend, module_path, module_name,
+    ):
+        dependency = _dependency(tmp_path, "dependency")
+        source = _repository(tmp_path)
+        name_arguments = ("--name", module_name) if module_name is not None else ()
+        _git(source, "-c", "protocol.file.allow=always", "submodule", "add",
+             *name_arguments, str(dependency), module_path)
+        _git(source, "config", "-f", ".gitmodules", f"submodule.{module_name or module_path}.url",
+             "https://example.invalid/dependency.git")
+        _git(source, "commit", "-am", "committed dependency")
+        monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+        monkeypatch.setattr(worktree_pool, "CONTAINER_WORKTREE_ROOT", str(tmp_path / "worktrees"))
+        base = (
+            attach_container(container_id=CONTAINER_ID, workspace=str(source))
+            if backend.startswith("container") else LocalEnvironment(str(source))
+        )
+        pool = WorktreePool(
+            str(source), use_worktrees=True, base_environment=base, enable_adoption=backend == "container-team",
+        )
+        lease = None
+        environment = None
+        try:
+            if backend in {"candidate", "container-candidate"}:
+                lease = await EnvCandidateWorkspace(base).acquire("submodule-spaces")
+                environment = lease.environment
+            else:
+                environment = await pool.acquire("submodule-spaces")
+            assert await environment.read_file(f"{module_path}/source.py") == "value = 1\n"
+            code = f"print(__import__('runpy').run_path({f'{module_path}/source.py'!r})['value'])"
+            executed = await environment.exec_cmd(shlex.join(("python3", "-c", code)))
+&gt;           assert executed.returncode == 0, executed.stderr
+E           AssertionError: bash: python3: command not found
+E             [1]+  Exit 127                bash "$shellflag" "$command"
+E             
+E           assert 127 == 0
+E            +  where 127 = ExecResult(returncode=127, stdout='', stderr='bash: python3: command not found\n[1]+  Exit 127                bash "$s...d"\n', stdout_truncated=False, stderr_truncated=False, stdout_dropped_bytes=0, stderr_dropped_bytes=0, timed_out=False).returncode
+
+tests/workflows/test_candidate_workspace_submodules.py:65: AssertionError</failure></testcase><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_reads_committed_source_available_submodules[False]" time="1.288" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_reads_committed_source_available_submodules[True]" time="2.198" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[plain-checkout-workflow]" time="2.885" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[plain-checkout-team]" time="1.824" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[plain-none-workflow]" time="2.351" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[plain-none-team]" time="1.469" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[quoted-path-checkout-workflow]" time="2.101" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[quoted-path-checkout-team]" time="1.558" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[quoted-path-none-workflow]" time="2.068" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[quoted-path-none-team]" time="1.462" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[nested-checkout-workflow]" time="3.022" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[nested-checkout-team]" time="2.193" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[nested-none-workflow]" time="3.264" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_replays_initialized_submodules_with_disabled_updates[nested-none-team]" time="2.388" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_copies_initialized_dependency_and_leaves_optional_empty" time="1.625" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_candidate_from_repository_subdirectory_initializes_only_scoped_submodules" time="1.208" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_worktree_environment_keeps_requiring_initialized_source_submodules" time="0.613" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_source_submodule_errors_are_reported[invalid_path]" time="0.511" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_source_submodule_errors_are_reported[external_module]" time="0.421" /><testcase classname="tests.workflows.test_candidate_workspace_submodules" name="test_source_submodule_errors_are_reported[broken_metadata]" time="0.443" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_parallel_candidates_ignore_internal_capture_files" time="1.988" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-source--success-False]" time="0.802" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-source--success-True]" time="0.840" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-source--cancel-False]" time="0.934" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-source--cancel-True]" time="0.982" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-source--write_error-False]" time="0.943" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-source--write_error-True]" time="0.975" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-index--success-False]" time="1.151" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-index--success-True]" time="1.120" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-index--cancel-False]" time="1.117" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-index--cancel-True]" time="1.149" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-index--write_error-False]" time="1.276" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-index--write_error-True]" time="1.221" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-paths--success-False]" time="1.216" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-paths--success-True]" time="1.265" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-paths--cancel-False]" time="1.409" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-paths--cancel-True]" time="1.301" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-paths--write_error-False]" time="1.234" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-capture-paths--write_error-True]" time="1.310" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-adopt--success-False]" time="1.098" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-adopt--success-True]" time="1.113" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-adopt--cancel-False]" time="1.139" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-adopt--cancel-True]" time="1.193" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-adopt--write_error-False]" time="1.159" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-adopt--write_error-True]" time="1.218" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-current--success-False]" time="1.196" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-current--success-True]" time="1.256" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-current--cancel-False]" time="1.370" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-current--cancel-True]" time="1.442" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-current--write_error-False]" time="1.345" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-current--write_error-True]" time="1.405" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-target--success-False]" time="1.333" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-target--success-True]" time="1.265" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-target--cancel-False]" time="1.432" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-target--cancel-True]" time="1.652" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-target--write_error-False]" time="1.506" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_internal_candidate_materials_do_not_enter_source_snapshot[.candidate-target--write_error-True]" time="1.541" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_patch_cleanup_error_preserves_original_outcome[False-adopt]" time="0.755" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_patch_cleanup_error_preserves_original_outcome[False-restore]" time="0.903" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_patch_cleanup_error_preserves_original_outcome[True-adopt]" time="0.537" /><testcase classname="tests.workflows.test_candidate_workspace_temporaries" name="test_patch_cleanup_error_preserves_original_outcome[True-restore]" time="0.782" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_file_loads_as_a_three_role_team_entered_at_the_analyst" time="0.016" /><testcase classname="tests.workflows.test_collab_team_config" name="test_every_ordered_pair_is_an_edge" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_no_role_can_spawn[analyst]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_no_role_can_spawn[coder]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_no_role_can_spawn[tester]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_every_role_can_be_reached_and_can_reach_back[analyst]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_every_role_can_be_reached_and_can_reach_back[coder]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_every_role_can_be_reached_and_can_reach_back[tester]" time="0.002" /><testcase classname="tests.workflows.test_collab_team_config" name="test_a_card_claims_no_tool_its_role_does_not_hold[analyst]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_a_card_claims_no_tool_its_role_does_not_hold[coder]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_a_card_claims_no_tool_its_role_does_not_hold[tester]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_a_card_names_no_tool_that_exists_nowhere_on_this_team[analyst]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_a_card_names_no_tool_that_exists_nowhere_on_this_team[coder]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_a_card_names_no_tool_that_exists_nowhere_on_this_team[tester]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_analyst_could_do_the_whole_task_alone" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_analysts_claims_about_its_teammates_bundles_are_true" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_analyst_is_commanded_and_the_alternative_is_blocked" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_analyst_is_told_to_check_the_roster_before_working" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_analyst_is_told_that_a_commit_reaches_the_answer_only_via_checkout" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_runner_seats_the_roster_before_the_first_model_call" time="0.025" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_runner_reads_a_task_from_a_file" time="0.020" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_runner_leaves_the_shell_sandboxed_unless_asked" time="0.041" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_roles_that_run_tests_are_told_to_leave_no_ignored_files[coder]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_roles_that_run_tests_are_told_to_leave_no_ignored_files[tester]" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_runner_keeps_test_caches_out_of_the_worktrees" time="0.026" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_runner_does_not_override_a_caller_who_set_them" time="0.022" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_runner_reports_recorded_message_attempts" time="0.006" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_runner_says_so_when_it_cannot_count_message_attempts" time="0.010" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_file_is_self_contained" time="0.029" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_analyst_is_told_a_teammates_commit_is_not_in_its_own_log" time="0.001" /><testcase classname="tests.workflows.test_collab_team_config" name="test_refused_message_is_reported_as_an_attempt_not_a_delivery" time="0.010" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_runner_lets_a_file_with_allowances_set_the_budget" time="0.038" /><testcase classname="tests.workflows.test_collab_team_config" name="test_the_runner_still_passes_its_pool_for_a_file_without_allowances" time="0.027" /><testcase classname="tests.workflows.test_declared_node_model" name="test_each_declared_node_names_its_model" time="0.142" /><testcase classname="tests.workflows.test_deferred_spawn_integration" name="test_lead_reasons_over_child_result_in_same_turn" time="0.007" /><testcase classname="tests.workflows.test_duo_candidate_applicability" name="test_duo_compares_execution_applicable_to_final_candidate[stale-B-False]" time="5.580" /><testcase classname="tests.workflows.test_duo_candidate_applicability" name="test_duo_compares_execution_applicable_to_final_candidate[patch-stale-B-False]" time="5.141" /><testcase classname="tests.workflows.test_duo_candidate_applicability" name="test_duo_compares_execution_applicable_to_final_candidate[a-retested-B-False]" time="6.299" /><testcase classname="tests.workflows.test_duo_candidate_applicability" name="test_duo_compares_execution_applicable_to_final_candidate[b-retested-B-False]" time="5.800" /><testcase classname="tests.workflows.test_duo_candidate_applicability" name="test_duo_compares_execution_applicable_to_final_candidate[both-retested-B-True]" time="6.632" /><testcase classname="tests.workflows.test_duo_candidate_applicability" name="test_duo_compares_execution_applicable_to_final_candidate[b-equivalent-retested-B-False]" time="5.676" /><testcase classname="tests.workflows.test_duo_candidate_applicability" name="test_duo_compares_execution_applicable_to_final_candidate[fresh-A-True]" time="5.113" /><testcase classname="tests.workflows.test_duo_candidate_applicability" name="test_duo_compares_execution_applicable_to_final_candidate[notes-A-False]" time="5.348" /><testcase classname="tests.workflows.test_duo_candidate_applicability" name="test_duo_compares_execution_applicable_to_final_candidate[failed-edit-A-True]" time="5.368" /><testcase time="0.005" /></testsuite></testsuites>
