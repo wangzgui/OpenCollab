@@ -1,0 +1,62 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/278",
+    "number": 278,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "Record a terminal outcome each time a session accepts new work and finishes again. Read-only requests for a completed answer or a provider-filtered reply reuse the earlier terminal record.\n\nThe regression tests cover a new turn that finishes or exhausts its token budget, deferred child work, and rereading filtered replies across multiple turns. The local session and scheduler sweep passed 717 tests on the updated main base. Ruff, import contracts, and dependency checks passed.\n\nFixes #276.\n",
+    "title": "fix(session): trace terminal outcomes after a new turn",
+    "base": "main",
+    "base_sha": "c02ce66ef7802f45f31df47322fc09c50794cee3",
+    "head": "fix/session-terminal-after-wake",
+    "head_sha": "eb57955753917f586a070cce161d24425c98270b",
+    "head_repo_id": 1240562711,
+    "head_repo_full_name": "RISE-X-Lab/OpenCollab",
+    "merge_commit_sha": "9a2bf3b1cdcea8527c8164a4aa6a293d22e4de51",
+    "user": {
+      "login": "KaiEureka",
+      "name": "KaiEureka",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/163539531?v=4",
+      "id": 163539531
+    },
+    "requested_reviewers": [
+      {
+        "login": "YihongDong",
+        "name": "YihongDong",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/37007374?v=4",
+        "id": 37007374
+      },
+      {
+        "login": "huazhx",
+        "name": "huazhx",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/88447898?v=4",
+        "id": 88447898
+      }
+    ],
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-24T14:55:36Z",
+    "updated_at": "2026-11-25T13:54:28Z",
+    "closed_at": "2026-11-25T13:54:26Z",
+    "merged_at": "2026-11-25T13:54:26Z",
+    "commits": 3,
+    "changed_files": 3,
+    "additions": 66,
+    "deletions": 4,
+    "display_url": "https://github.com/RISE-X-Lab/OpenCollab/pull/278",
+    "display_title": "fix(session): trace terminal outcomes after a new turn"
+  },
+  "isError": false
+}

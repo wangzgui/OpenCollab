@@ -1,0 +1,16 @@
+--- a/opencollab/adapters/worktree_pool.py
++++ b/opencollab/adapters/worktree_pool.py
+@@ -92,8 +92,12 @@
+             # it belongs to whoever handed it in.
+             if base is not None:
+                 return base
+-            env = LocalEnvironment(self._workspace)
+             generation = await self._begin_acquire()
++            try:
++                env = LocalEnvironment(self._workspace)
++            except BaseException:
++                await _finish_cleanup(self._end_acquire())
++                raise
+             return await self._finish_acquire(env, generation)
+ 
+         branch = f"opencollab-{role_storage_slug(role)}-{uuid.uuid4().hex[:8]}"

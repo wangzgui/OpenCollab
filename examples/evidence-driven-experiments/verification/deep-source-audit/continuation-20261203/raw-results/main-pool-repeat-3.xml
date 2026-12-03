@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="2.256" timestamp="2026-12-03T17:07:04.646734+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="verification.deep-source-audit.continuation-20261203.test_pool_admission" name="test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd" time="0.011"><failure message="AssertionError: Cancelled admission left an unregistered native workspace fd open&#10;assert (&lt;opencollab.adapters._env_local.LocalEnvironment object at 0x76c2f9532890&gt; is None or 19 is None)&#10; +  where 19 = &lt;opencollab.adapters._env_local.LocalEnvironment object at 0x76c2f9532890&gt;._workspace_fd">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-122/test_cancelled_acquire_while_r0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x76c2f9525c90&gt;
+
+    @pytest.mark.asyncio
+    async def test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd(tmp_path, monkeypatch):
+        created = []
+        native = worktree_pool.LocalEnvironment
+    
+        def construct(*args, **kwargs):
+            environment = native(*args, **kwargs)
+            created.append(environment)
+            return environment
+    
+        monkeypatch.setattr(worktree_pool, 'LocalEnvironment', construct)
+        pool = worktree_pool.WorktreePool(str(tmp_path), use_worktrees=False)
+        current = await pool.acquire('first')
+        entered, release = asyncio.Event(), asyncio.Event()
+        native_cleanup = current.cleanup
+    
+        async def blocked_cleanup():
+            entered.set()
+            await release.wait()
+            await native_cleanup()
+    
+        monkeypatch.setattr(current, 'cleanup', blocked_cleanup)
+        shutdown = asyncio.create_task(pool.release())
+        acquiring = None
+        try:
+            await asyncio.wait_for(entered.wait(), 2)
+            acquiring = asyncio.create_task(pool.acquire('second'))
+            for _ in range(100):
+                if len(created) == 2:
+                    break
+                await asyncio.sleep(0)
+            assert not acquiring.done(), 'Acquire must be waiting behind an active pool release'
+            late = created[1] if len(created) &gt; 1 else None
+            if late is not None:
+                assert late._workspace_fd is not None
+                os.fstat(late._workspace_fd)
+            acquiring.cancel()
+            outcome = await asyncio.gather(acquiring, return_exceptions=True)
+            assert isinstance(outcome[0], asyncio.CancelledError)
+            release.set()
+            await shutdown
+&gt;           assert late is None or late._workspace_fd is None, (
+                'Cancelled admission left an unregistered native workspace fd open'
+            )
+E           AssertionError: Cancelled admission left an unregistered native workspace fd open
+E           assert (&lt;opencollab.adapters._env_local.LocalEnvironment object at 0x76c2f9532890&gt; is None or 19 is None)
+E            +  where 19 = &lt;opencollab.adapters._env_local.LocalEnvironment object at 0x76c2f9532890&gt;._workspace_fd
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_pool_admission.py:51: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.continuation-20261203.test_workspace_controls" name="test_pool_closes_its_own_environment_but_not_a_borrowed_one" time="0.002" /><testcase classname="verification.deep-source-audit.continuation-20261203.test_workspace_controls" name="test_vm_lease_identity_survives_wrong_owner_and_releases_for_peer" time="0.030" /><testcase classname="verification.deep-source-audit.continuation-20261203.test_workspace_controls" name="test_closing_vm_pool_does_not_claim_capacity" time="0.016" /><testcase classname="verification.deep-source-audit.continuation-20261203.test_workspace_controls" name="test_pool_constructor_failure_does_not_leave_inflight_admission" time="0.001" /></testsuite></testsuites>

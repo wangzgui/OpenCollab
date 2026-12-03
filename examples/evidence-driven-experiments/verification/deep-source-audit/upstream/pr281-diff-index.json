@@ -1,0 +1,1422 @@
+[
+  {
+    "file": ".github/workflows/ci.yml",
+    "patch_characters": 956,
+    "has_patch": true
+  },
+  {
+    "file": "configs/README.md",
+    "patch_characters": 560,
+    "has_patch": true
+  },
+  {
+    "file": "docs/duo.md",
+    "patch_characters": 2297,
+    "has_patch": true
+  },
+  {
+    "file": "docs/duo/README.zh-CN.md",
+    "patch_characters": 1141,
+    "has_patch": true
+  },
+  {
+    "file": "docs/evaluation-runtime.md",
+    "patch_characters": 1360,
+    "has_patch": true
+  },
+  {
+    "file": "docs/model-routing.md",
+    "patch_characters": 892,
+    "has_patch": true
+  },
+  {
+    "file": "docs/model-routing.zh-CN.md",
+    "patch_characters": 506,
+    "has_patch": true
+  },
+  {
+    "file": "docs/reconstruct.md",
+    "patch_characters": 6991,
+    "has_patch": true
+  },
+  {
+    "file": "docs/session-isolation.md",
+    "patch_characters": 478,
+    "has_patch": true
+  },
+  {
+    "file": "docs/session-isolation.zh-CN.md",
+    "patch_characters": 309,
+    "has_patch": true
+  },
+  {
+    "file": "docs/weave.md",
+    "patch_characters": 1748,
+    "has_patch": true
+  },
+  {
+    "file": "examples/io2code_oc/README.md",
+    "patch_characters": 2398,
+    "has_patch": true
+  },
+  {
+    "file": "examples/io2code_oc/README.zh-CN.md",
+    "patch_characters": 1117,
+    "has_patch": true
+  },
+  {
+    "file": "examples/io2code_oc/main.py",
+    "patch_characters": 7983,
+    "has_patch": true
+  },
+  {
+    "file": "examples/io2code_oc/tests/test_io2code_oc.py",
+    "patch_characters": 54439,
+    "has_patch": true
+  },
+  {
+    "file": "examples/io2code_oc/tools.py",
+    "patch_characters": 13565,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/_git_config.py",
+    "patch_characters": 7147,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/_path_spelling.py",
+    "patch_characters": 1067,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_candidate_adoption.py",
+    "patch_characters": 1612,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_candidate_case_publish.py",
+    "patch_characters": 11598,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_candidate_casepaths.py",
+    "patch_characters": 13489,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_candidate_increment.py",
+    "patch_characters": 10203,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_candidate_physical.py",
+    "patch_characters": 5030,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_candidate_source.py",
+    "patch_characters": 5259,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_docker_snapshot.py",
+    "patch_characters": 31166,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_env_container_worktree.py",
+    "patch_characters": 384,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_env_docker.py",
+    "patch_characters": 2977,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_env_process.py",
+    "patch_characters": 2640,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_env_worktree.py",
+    "patch_characters": 600,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_evaluation_workspace_paths.py",
+    "patch_characters": 7161,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_safe_file_common.py",
+    "patch_characters": 638,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_safe_file_range.py",
+    "patch_characters": 276,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/_team_candidate_environment.py",
+    "patch_characters": 2235,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/candidate_workspace.py",
+    "patch_characters": 14351,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/cli/main.py",
+    "patch_characters": 5036,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/cli/workflow.py",
+    "patch_characters": 5267,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/git_patch.py",
+    "patch_characters": 1966,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/_attempt_usage.py",
+    "patch_characters": 2801,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/_chat_response.py",
+    "patch_characters": 7383,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/_chat_stream.py",
+    "patch_characters": 8611,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/_transport_wait.py",
+    "patch_characters": 2057,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/anthropic_provider.py",
+    "patch_characters": 9728,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/client.py",
+    "patch_characters": 2093,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/openai_provider.py",
+    "patch_characters": 1083,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/responses_errors.py",
+    "patch_characters": 845,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/responses_provider.py",
+    "patch_characters": 15189,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/responses_usage.py",
+    "patch_characters": 4287,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/retry.py",
+    "patch_characters": 7548,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/types.py",
+    "patch_characters": 1885,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/llm/usage_ledger.py",
+    "patch_characters": 1390,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/safe_files.py",
+    "patch_characters": 1281,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/session_environments.py",
+    "patch_characters": 7722,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/storage.py",
+    "patch_characters": 21548,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/tools/evidence/_test_results.py",
+    "patch_characters": 1783,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/tools/evidence/bash_evidence.py",
+    "patch_characters": 2299,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/tools/fs.py",
+    "patch_characters": 1234,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/adapters/vm_isolation.py",
+    "patch_characters": 2783,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_anthropic_history.py",
+    "patch_characters": 3851,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_scheduler_cleanup.py",
+    "patch_characters": 21789,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_scheduler_persistence.py",
+    "patch_characters": 1423,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_scheduler_review.py",
+    "patch_characters": 556,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_scheduler_run.py",
+    "patch_characters": 10886,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_scheduler_team.py",
+    "patch_characters": 5157,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_session_run_completion.py",
+    "patch_characters": 31038,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_session_run_shared.py",
+    "patch_characters": 2317,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_session_run_trace.py",
+    "patch_characters": 2792,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/_session_run_usage.py",
+    "patch_characters": 2495,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/async_timeout.py",
+    "patch_characters": 3572,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/autosave.py",
+    "patch_characters": 7605,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/compaction_summary.py",
+    "patch_characters": 1924,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/context_pressure.py",
+    "patch_characters": 1136,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/ports.py",
+    "patch_characters": 1804,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/provider_failure.py",
+    "patch_characters": 2104,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/run_control.py",
+    "patch_characters": 2170,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/scheduler.py",
+    "patch_characters": 2260,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/scheduler_lifecycle.py",
+    "patch_characters": 9949,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/scheduler_messaging.py",
+    "patch_characters": 5981,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/session.py",
+    "patch_characters": 54362,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/session_lifecycle.py",
+    "patch_characters": 2673,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/session_run.py",
+    "patch_characters": 23035,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/session_snapshot.py",
+    "patch_characters": 1621,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/shaping/reactive.py",
+    "patch_characters": 1141,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/structured_output.py",
+    "patch_characters": 822,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/submit_findings.py",
+    "patch_characters": 1273,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/tool_execution.py",
+    "patch_characters": 3815,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/tool_execution_runtime.py",
+    "patch_characters": 4298,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/workflow.py",
+    "patch_characters": 15803,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/workflow_agent_run.py",
+    "patch_characters": 10005,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/workflow_agents.py",
+    "patch_characters": 7849,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/workflow_budget.py",
+    "patch_characters": 14271,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/workflow_candidates.py",
+    "patch_characters": 20733,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/workflow_collections.py",
+    "patch_characters": 9003,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/workflow_runtime.py",
+    "patch_characters": 5235,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/application/workflow_structured.py",
+    "patch_characters": 7468,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/_workflow_runtime_cleanup.py",
+    "patch_characters": 11082,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/_workflow_runtime_discovery.py",
+    "patch_characters": 2489,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/_workflow_runtime_execution.py",
+    "patch_characters": 12346,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/_workflow_runtime_manifest.py",
+    "patch_characters": 5895,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/_workflow_runtime_session.py",
+    "patch_characters": 3298,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/_workflow_runtime_state.py",
+    "patch_characters": 730,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/agent_runtime.py",
+    "patch_characters": 15996,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/authored_workflow.py",
+    "patch_characters": 9892,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/authored_workflow_bridge.py",
+    "patch_characters": 2541,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/authored_workflow_runner.py",
+    "patch_characters": 8397,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/config.py",
+    "patch_characters": 1015,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/container.py",
+    "patch_characters": 4238,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/isolation.py",
+    "patch_characters": 2248,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/programmatic.py",
+    "patch_characters": 10119,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/programmatic_team.py",
+    "patch_characters": 11094,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/reconstruct.py",
+    "patch_characters": 3088,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/session_factory.py",
+    "patch_characters": 6368,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/team_workflow.py",
+    "patch_characters": 2226,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/bootstrap/workflow_runtime.py",
+    "patch_characters": 11952,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/builtin_workflows/duo/_candidate_records.py",
+    "patch_characters": 2354,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/builtin_workflows/duo/_dual_coder.py",
+    "patch_characters": 5464,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/builtin_workflows/duo/_selection.py",
+    "patch_characters": 4722,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/builtin_workflows/reconstruct/__init__.py",
+    "patch_characters": 44102,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/builtin_workflows/reconstruct/_verification.py",
+    "patch_characters": 1829,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/builtin_workflows/weave/__init__.py",
+    "patch_characters": 20018,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/builtin_workflows/weave/_execution.py",
+    "patch_characters": 2693,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/domain/json_data.py",
+    "patch_characters": 401,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/domain/session.py",
+    "patch_characters": 6547,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/environments.py",
+    "patch_characters": 486,
+    "has_patch": true
+  },
+  {
+    "file": "opencollab/sdk/client.py",
+    "patch_characters": 2611,
+    "has_patch": true
+  },
+  {
+    "file": "tests/agents/test_agent_runtime.py",
+    "patch_characters": 2655,
+    "has_patch": true
+  },
+  {
+    "file": "tests/agents/test_loop_progress_resume.py",
+    "patch_characters": 2474,
+    "has_patch": true
+  },
+  {
+    "file": "tests/agents/test_session_completed_answer.py",
+    "patch_characters": 2080,
+    "has_patch": true
+  },
+  {
+    "file": "tests/agents/test_session_snapshot_model_lifetime.py",
+    "patch_characters": 2653,
+    "has_patch": true
+  },
+  {
+    "file": "tests/agents/test_session_wind_down.py",
+    "patch_characters": 2590,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_authored_workflow_artifact_publication.py",
+    "patch_characters": 9100,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_authored_workflow_execution.py",
+    "patch_characters": 3156,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_cli_main_lifecycle.py",
+    "patch_characters": 3107,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_cli_queued_focus.py",
+    "patch_characters": 3107,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_cli_resume_interrupted_turn.py",
+    "patch_characters": 6506,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_cli_resume_legacy_jsonl.py",
+    "patch_characters": 5907,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_cli_resume_truncated_response.py",
+    "patch_characters": 5579,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_cli_resume_visible_answer.py",
+    "patch_characters": 6498,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_cli_submit_answer.py",
+    "patch_characters": 2981,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_cli_turn_failure.py",
+    "patch_characters": 1185,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_cli_vm_shutdown.py",
+    "patch_characters": 3033,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_member_authored_workflow_queued_budget.py",
+    "patch_characters": 7075,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_agent_deadline_output.py",
+    "patch_characters": 5656,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_agent_owned_cleanup.py",
+    "patch_characters": 11397,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_agent_startup_autosave.py",
+    "patch_characters": 4997,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_api.py",
+    "patch_characters": 367,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_authored_workflow_deferred_cleanup.py",
+    "patch_characters": 6083,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_authored_workflow_imports.py",
+    "patch_characters": 8702,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_candidate_adoption_ownership.py",
+    "patch_characters": 10703,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_candidate_cancellation_during_cleanup.py",
+    "patch_characters": 4575,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_candidate_late_usage.py",
+    "patch_characters": 5463,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_candidate_session_close.py",
+    "patch_characters": 8845,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_native_retry_scope.py",
+    "patch_characters": 8168,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_run_control_cleanup.py",
+    "patch_characters": 5452,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_run_id.py",
+    "patch_characters": 3922,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_runtime.py",
+    "patch_characters": 1359,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_child_report_checkpoint.py",
+    "patch_characters": 7942,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_deadline_cancellation.py",
+    "patch_characters": 2873,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_deadline_child_delivery.py",
+    "patch_characters": 10063,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_deadline_result.py",
+    "patch_characters": 9270,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_entry_patch_delivery.py",
+    "patch_characters": 9952,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_environment_lifetime.py",
+    "patch_characters": 3314,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_filtered_reply.py",
+    "patch_characters": 27300,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_initial_checkout_deadline.py",
+    "patch_characters": 6853,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_late_close.py",
+    "patch_characters": 5888,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_message_admission.py",
+    "patch_characters": 9935,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_parent_handoff.py",
+    "patch_characters": 626,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_partial_patch_cleanup.py",
+    "patch_characters": 4413,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_prebuild_deadline.py",
+    "patch_characters": 8594,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_recovery_interruption.py",
+    "patch_characters": 19214,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_registered_workflow_budget.py",
+    "patch_characters": 13124,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_start_hook.py",
+    "patch_characters": 2369,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_team_timeout_restore.py",
+    "patch_characters": 7093,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_tool_choice_fallback.py",
+    "patch_characters": 4018,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_weave_wall_limit.py",
+    "patch_characters": 5525,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_admission_deadline.py",
+    "patch_characters": 4732,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_agent_run.py",
+    "patch_characters": 6766,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_budget_admission.py",
+    "patch_characters": 25133,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_budget_reclamation.py",
+    "patch_characters": 33017,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_budget_replay.py",
+    "patch_characters": 21466,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_budget_replay_timeout.py",
+    "patch_characters": 7399,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_cleanup_failure.py",
+    "patch_characters": 21760,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_deadline_result.py",
+    "patch_characters": 4770,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_deferred_collection_budget.py",
+    "patch_characters": 15017,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_finite_json.py",
+    "patch_characters": 6123,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_nested_collections.py",
+    "patch_characters": 17586,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_queued_budget.py",
+    "patch_characters": 5518,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_report_deadline.py",
+    "patch_characters": 9787,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_scout_recovery.py",
+    "patch_characters": 7964,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_startup_ownership.py",
+    "patch_characters": 7552,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_structured_capture_timeout.py",
+    "patch_characters": 8504,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_submission_deadlines.py",
+    "patch_characters": 6486,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_text_replay_settlement.py",
+    "patch_characters": 8115,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_tool_presets.py",
+    "patch_characters": 5510,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_sdk_workflow_verification_ownership.py",
+    "patch_characters": 5053,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_session_isolation.py",
+    "patch_characters": 20091,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_shared_model_routing.py",
+    "patch_characters": 3476,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_team_workflow.py",
+    "patch_characters": 4748,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_vm_profiles.py",
+    "patch_characters": 346,
+    "has_patch": true
+  },
+  {
+    "file": "tests/interfaces/test_workflow_budget_result.py",
+    "patch_characters": 4298,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_anthropic_attempt_usage_http.py",
+    "patch_characters": 16614,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_anthropic_preserved_history.py",
+    "patch_characters": 10084,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_anthropic_thinking_top_p_http.py",
+    "patch_characters": 706,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_authored_request_budget_http.py",
+    "patch_characters": 3356,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_autosave_journal_capacity.py",
+    "patch_characters": 8865,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_autosave_ownership_store.py",
+    "patch_characters": 8811,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_autosave_subscriber.py",
+    "patch_characters": 6447,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_cancelled_provider_usage.py",
+    "patch_characters": 4161,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_chat_stream_cancellation.py",
+    "patch_characters": 8684,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_compaction_accounting.py",
+    "patch_characters": 5110,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_config.py",
+    "patch_characters": 597,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_config_inline_comments.py",
+    "patch_characters": 959,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_context_pressure.py",
+    "patch_characters": 1276,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_deferred_provider_checkpoint_restore.py",
+    "patch_characters": 8770,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_deferred_submission_queue.py",
+    "patch_characters": 10084,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_docker_env.py",
+    "patch_characters": 1642,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_docker_isolation.py",
+    "patch_characters": 1275,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_env_process_groups.py",
+    "patch_characters": 2780,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_exported_session_resume.py",
+    "patch_characters": 40257,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_history_summary_resume_http.py",
+    "patch_characters": 8569,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_late_provider_session_export.py",
+    "patch_characters": 7427,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_llm_chat_error_usage_http.py",
+    "patch_characters": 3153,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_llm_retry.py",
+    "patch_characters": 1561,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_llm_usage_cost_http.py",
+    "patch_characters": 2208,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_local_env_processes.py",
+    "patch_characters": 1146,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_native_chat_terminal_close.py",
+    "patch_characters": 6738,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_pooled_request_budget_http.py",
+    "patch_characters": 3318,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_provider_retry_after_http.py",
+    "patch_characters": 5368,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_responses_error_usage_http.py",
+    "patch_characters": 40496,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_responses_http_contract.py",
+    "patch_characters": 7777,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_responses_non_streaming.py",
+    "patch_characters": 984,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_responses_output_limits.py",
+    "patch_characters": 9413,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_responses_schema_output_limit.py",
+    "patch_characters": 977,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_run_control_turn_handoff.py",
+    "patch_characters": 12293,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_session_autosave_handoff.py",
+    "patch_characters": 9365,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_session_cancelled_dispatch_http.py",
+    "patch_characters": 10235,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_stale_writable_session.py",
+    "patch_characters": 14512,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_submitted_session_resume.py",
+    "patch_characters": 8355,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_summary_client_close_accounting.py",
+    "patch_characters": 1004,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_tool_autosave_before_followup.py",
+    "patch_characters": 8082,
+    "has_patch": true
+  },
+  {
+    "file": "tests/runtime/test_vm_isolation.py",
+    "patch_characters": 16282,
+    "has_patch": true
+  },
+  {
+    "file": "tests/support/workflow_context_test_support.py",
+    "patch_characters": 922,
+    "has_patch": true
+  },
+  {
+    "file": "tests/tools/test_commit_first.py",
+    "patch_characters": 371,
+    "has_patch": true
+  },
+  {
+    "file": "tests/tools/test_docker_text_encoding.py",
+    "patch_characters": 1213,
+    "has_patch": true
+  },
+  {
+    "file": "tests/tools/test_evidence_ledger.py",
+    "patch_characters": 373,
+    "has_patch": true
+  },
+  {
+    "file": "tests/tools/test_file_read_continuation.py",
+    "patch_characters": 3267,
+    "has_patch": true
+  },
+  {
+    "file": "tests/tools/test_native_bash_evidence.py",
+    "patch_characters": 2687,
+    "has_patch": true
+  },
+  {
+    "file": "tests/tools/test_tool_execution_use_case.py",
+    "patch_characters": 879,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_builtin_workflow_discovery.py",
+    "patch_characters": 474,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_candidate_adoption_revision.py",
+    "patch_characters": 6160,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_candidate_agent_cleanup.py",
+    "patch_characters": 1129,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_candidate_case_spelling.py",
+    "patch_characters": 23068,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_candidate_preserved_directories.py",
+    "patch_characters": 4074,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_candidate_source_casepaths.py",
+    "patch_characters": 15941,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_candidate_workflow_budget_inheritance.py",
+    "patch_characters": 5614,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_candidate_workspace_raw_diff.py",
+    "patch_characters": 2073,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_duo_anchored_fallback.py",
+    "patch_characters": 6791,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_duo_runtime.py",
+    "patch_characters": 28658,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_duo_selector.py",
+    "patch_characters": 2590,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_reconstruct_candidate_handoff.py",
+    "patch_characters": 5845,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_reconstruct_observation_delivery.py",
+    "patch_characters": 83668,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_reconstruct_output_ownership.py",
+    "patch_characters": 10847,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_reconstruct_workflow.py",
+    "patch_characters": 22363,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_scheduler_answer_ownership.py",
+    "patch_characters": 1721,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_scheduler_awaiting_cleanup_races.py",
+    "patch_characters": 2800,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_scheduler_cross_agent_budget_cleanup.py",
+    "patch_characters": 347,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_scheduler_late_provider_budget.py",
+    "patch_characters": 1641,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_scheduler_message_admission.py",
+    "patch_characters": 3698,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_scheduler_parent_cancel_resume.py",
+    "patch_characters": 356,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_scheduler_queued_restore.py",
+    "patch_characters": 7566,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_stop_notice.py",
+    "patch_characters": 487,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_stop_notice_lifecycle.py",
+    "patch_characters": 1811,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_team_event_emission.py",
+    "patch_characters": 662,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_weave_continuation.py",
+    "patch_characters": 6172,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_weave_execution.py",
+    "patch_characters": 35458,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_weave_provider_resume.py",
+    "patch_characters": 9175,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_workflow_candidate_workspace.py",
+    "patch_characters": 1595,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_workflow_cli.py",
+    "patch_characters": 7537,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_workflow_cli_budget_exit.py",
+    "patch_characters": 3652,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_workflow_context_budget.py",
+    "patch_characters": 1855,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_workflow_context_nested_parallel.py",
+    "patch_characters": 1051,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_workflow_discovery_module_names.py",
+    "patch_characters": 1696,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_workflow_runtime_cleanup.py",
+    "patch_characters": 3399,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_workflow_runtime_deadline.py",
+    "patch_characters": 1253,
+    "has_patch": true
+  },
+  {
+    "file": "tests/workflows/test_workflow_task_input.py",
+    "patch_characters": 474,
+    "has_patch": true
+  }
+]

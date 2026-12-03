@@ -1,0 +1,262 @@
+[
+  {
+    "name": "main-red-repeat-1",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/main",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-red-repeat-1.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py"
+    ],
+    "exit_code": 1,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "main-red-repeat-2",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/main",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-red-repeat-2.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py"
+    ],
+    "exit_code": 1,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "main-red-repeat-3",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/main",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-red-repeat-3.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py"
+    ],
+    "exit_code": 1,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "main-close-owner-prototype",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/main",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-close-owner-prototype.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py",
+      "-k",
+      "close",
+      "-p",
+      "experimental_close_owner"
+    ],
+    "exit_code": 0,
+    "experimental_close_owner": true
+  },
+  {
+    "name": "main-close-lifetime-prototype",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/main",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-close-lifetime-prototype.xml",
+      "tests/agents/test_session_snapshot_model_lifetime.py",
+      "-p",
+      "experimental_close_owner"
+    ],
+    "exit_code": 1,
+    "experimental_close_owner": true
+  },
+  {
+    "name": "main-scheduler-timeout-rerun-1",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/main",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-scheduler-timeout-rerun-1.xml",
+      "tests/workflows/test_scheduler_cross_agent_budget_cleanup.py::test_accepted_inbox_waits_for_another_agents_budget_owner[success-0]"
+    ],
+    "exit_code": 0,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "main-scheduler-timeout-rerun-2",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/main",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-scheduler-timeout-rerun-2.xml",
+      "tests/workflows/test_scheduler_cross_agent_budget_cleanup.py::test_accepted_inbox_waits_for_another_agents_budget_owner[success-0]"
+    ],
+    "exit_code": 0,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "main-scheduler-timeout-rerun-3",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/main",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-scheduler-timeout-rerun-3.xml",
+      "tests/workflows/test_scheduler_cross_agent_budget_cleanup.py::test_accepted_inbox_waits_for_another_agents_budget_owner[success-0]"
+    ],
+    "exit_code": 0,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "pr281-fb19-red-repeat-1",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-red-repeat-1.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py"
+    ],
+    "exit_code": 1,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "pr281-fb19-red-repeat-2",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-red-repeat-2.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py"
+    ],
+    "exit_code": 1,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "pr281-fb19-red-repeat-3",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-red-repeat-3.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py"
+    ],
+    "exit_code": 1,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "pr281-fb19-close-owner-prototype",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-close-owner-prototype.xml",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py",
+      "-k",
+      "close",
+      "-p",
+      "experimental_close_owner"
+    ],
+    "exit_code": 0,
+    "experimental_close_owner": true
+  },
+  {
+    "name": "pr281-fb19-close-lifetime-prototype",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-close-lifetime-prototype.xml",
+      "tests/agents/test_session_snapshot_model_lifetime.py",
+      "-p",
+      "experimental_close_owner"
+    ],
+    "exit_code": 1,
+    "experimental_close_owner": true
+  },
+  {
+    "name": "pr281-fb19-scheduler-timeout-rerun-1",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-scheduler-timeout-rerun-1.xml",
+      "tests/workflows/test_scheduler_cross_agent_budget_cleanup.py::test_accepted_inbox_waits_for_another_agents_budget_owner[success-0]"
+    ],
+    "exit_code": 0,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "pr281-fb19-scheduler-timeout-rerun-2",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-scheduler-timeout-rerun-2.xml",
+      "tests/workflows/test_scheduler_cross_agent_budget_cleanup.py::test_accepted_inbox_waits_for_another_agents_budget_owner[success-0]"
+    ],
+    "exit_code": 0,
+    "experimental_close_owner": false
+  },
+  {
+    "name": "pr281-fb19-scheduler-timeout-rerun-3",
+    "source": "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-scheduler-timeout-rerun-3.xml",
+      "tests/workflows/test_scheduler_cross_agent_budget_cleanup.py::test_accepted_inbox_waits_for_another_agents_budget_owner[success-0]"
+    ],
+    "exit_code": 0,
+    "experimental_close_owner": false
+  }
+]

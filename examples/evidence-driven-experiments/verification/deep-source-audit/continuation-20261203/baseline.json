@@ -1,0 +1,1153 @@
+{
+  "main": "0d041faca476124d27f9e1d8ce9090decbfc166b",
+  "pr281_head": "fb19c2d3af8bf202366bec20787c6a6a073b9900",
+  "local_head": "5e43e7ed7d6a05e0a79897d930232f9b9dc8041e",
+  "changed_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "patch_bytes": 1116
+    },
+    {
+      "path": "configs/README.md",
+      "patch_bytes": 692
+    },
+    {
+      "path": "docs/duo.md",
+      "patch_bytes": 2405
+    },
+    {
+      "path": "docs/duo/README.zh-CN.md",
+      "patch_bytes": 2769
+    },
+    {
+      "path": "docs/evaluation-runtime.md",
+      "patch_bytes": 1528
+    },
+    {
+      "path": "docs/model-routing.md",
+      "patch_bytes": 1040
+    },
+    {
+      "path": "docs/model-routing.zh-CN.md",
+      "patch_bytes": 1268
+    },
+    {
+      "path": "docs/reconstruct.md",
+      "patch_bytes": 7284
+    },
+    {
+      "path": "docs/session-isolation.md",
+      "patch_bytes": 642
+    },
+    {
+      "path": "docs/session-isolation.zh-CN.md",
+      "patch_bytes": 731
+    },
+    {
+      "path": "docs/weave.md",
+      "patch_bytes": 1864
+    },
+    {
+      "path": "examples/io2code_oc/README.md",
+      "patch_bytes": 2578
+    },
+    {
+      "path": "examples/io2code_oc/README.zh-CN.md",
+      "patch_bytes": 2435
+    },
+    {
+      "path": "examples/io2code_oc/main.py",
+      "patch_bytes": 8190
+    },
+    {
+      "path": "examples/io2code_oc/tests/test_io2code_oc.py",
+      "patch_bytes": 54630
+    },
+    {
+      "path": "examples/io2code_oc/tools.py",
+      "patch_bytes": 13710
+    },
+    {
+      "path": "opencollab/_git_config.py",
+      "patch_bytes": 7307
+    },
+    {
+      "path": "opencollab/_path_spelling.py",
+      "patch_bytes": 1236
+    },
+    {
+      "path": "opencollab/adapters/_candidate_adoption.py",
+      "patch_bytes": 1770
+    },
+    {
+      "path": "opencollab/adapters/_candidate_case_publish.py",
+      "patch_bytes": 11821
+    },
+    {
+      "path": "opencollab/adapters/_candidate_casepaths.py",
+      "patch_bytes": 13703
+    },
+    {
+      "path": "opencollab/adapters/_candidate_increment.py",
+      "patch_bytes": 10395
+    },
+    {
+      "path": "opencollab/adapters/_candidate_physical.py",
+      "patch_bytes": 5305
+    },
+    {
+      "path": "opencollab/adapters/_candidate_source.py",
+      "patch_bytes": 5537
+    },
+    {
+      "path": "opencollab/adapters/_docker_snapshot.py",
+      "patch_bytes": 31403
+    },
+    {
+      "path": "opencollab/adapters/_env_container_worktree.py",
+      "patch_bytes": 621
+    },
+    {
+      "path": "opencollab/adapters/_env_docker.py",
+      "patch_bytes": 3251
+    },
+    {
+      "path": "opencollab/adapters/_env_process.py",
+      "patch_bytes": 2848
+    },
+    {
+      "path": "opencollab/adapters/_env_worktree.py",
+      "patch_bytes": 817
+    },
+    {
+      "path": "opencollab/adapters/_evaluation_workspace_paths.py",
+      "patch_bytes": 7396
+    },
+    {
+      "path": "opencollab/adapters/_safe_file_common.py",
+      "patch_bytes": 862
+    },
+    {
+      "path": "opencollab/adapters/_safe_file_range.py",
+      "patch_bytes": 496
+    },
+    {
+      "path": "opencollab/adapters/_team_candidate_environment.py",
+      "patch_bytes": 2449
+    },
+    {
+      "path": "opencollab/adapters/candidate_workspace.py",
+      "patch_bytes": 14589
+    },
+    {
+      "path": "opencollab/adapters/cli/main.py",
+      "patch_bytes": 6996
+    },
+    {
+      "path": "opencollab/adapters/cli/workflow.py",
+      "patch_bytes": 5529
+    },
+    {
+      "path": "opencollab/adapters/git_patch.py",
+      "patch_bytes": 2193
+    },
+    {
+      "path": "opencollab/adapters/llm/_attempt_usage.py",
+      "patch_bytes": 3135
+    },
+    {
+      "path": "opencollab/adapters/llm/_chat_response.py",
+      "patch_bytes": 7647
+    },
+    {
+      "path": "opencollab/adapters/llm/_chat_stream.py",
+      "patch_bytes": 8909
+    },
+    {
+      "path": "opencollab/adapters/llm/_transport_wait.py",
+      "patch_bytes": 2268
+    },
+    {
+      "path": "opencollab/adapters/llm/anthropic_provider.py",
+      "patch_bytes": 10009
+    },
+    {
+      "path": "opencollab/adapters/llm/client.py",
+      "patch_bytes": 2226
+    },
+    {
+      "path": "opencollab/adapters/llm/openai_provider.py",
+      "patch_bytes": 1352
+    },
+    {
+      "path": "opencollab/adapters/llm/responses_errors.py",
+      "patch_bytes": 1187
+    },
+    {
+      "path": "opencollab/adapters/llm/responses_provider.py",
+      "patch_bytes": 15454
+    },
+    {
+      "path": "opencollab/adapters/llm/responses_usage.py",
+      "patch_bytes": 4586
+    },
+    {
+      "path": "opencollab/adapters/llm/retry.py",
+      "patch_bytes": 7790
+    },
+    {
+      "path": "opencollab/adapters/llm/types.py",
+      "patch_bytes": 2077
+    },
+    {
+      "path": "opencollab/adapters/llm/usage_ledger.py",
+      "patch_bytes": 1610
+    },
+    {
+      "path": "opencollab/adapters/safe_files.py",
+      "patch_bytes": 1477
+    },
+    {
+      "path": "opencollab/adapters/session_environments.py",
+      "patch_bytes": 7952
+    },
+    {
+      "path": "opencollab/adapters/storage.py",
+      "patch_bytes": 21793
+    },
+    {
+      "path": "opencollab/adapters/tools/evidence/_test_results.py",
+      "patch_bytes": 2087
+    },
+    {
+      "path": "opencollab/adapters/tools/evidence/bash_evidence.py",
+      "patch_bytes": 2604
+    },
+    {
+      "path": "opencollab/adapters/tools/fs.py",
+      "patch_bytes": 1412
+    },
+    {
+      "path": "opencollab/adapters/vm_isolation.py",
+      "patch_bytes": 2840
+    },
+    {
+      "path": "opencollab/application/_anthropic_history.py",
+      "patch_bytes": 4176
+    },
+    {
+      "path": "opencollab/application/_scheduler_cleanup.py",
+      "patch_bytes": 21681
+    },
+    {
+      "path": "opencollab/application/_scheduler_persistence.py",
+      "patch_bytes": 1639
+    },
+    {
+      "path": "opencollab/application/_scheduler_review.py",
+      "patch_bytes": 765
+    },
+    {
+      "path": "opencollab/application/_scheduler_run.py",
+      "patch_bytes": 10894
+    },
+    {
+      "path": "opencollab/application/_scheduler_team.py",
+      "patch_bytes": 5417
+    },
+    {
+      "path": "opencollab/application/_session_run_completion.py",
+      "patch_bytes": 31726
+    },
+    {
+      "path": "opencollab/application/_session_run_shared.py",
+      "patch_bytes": 2580
+    },
+    {
+      "path": "opencollab/application/_session_run_trace.py",
+      "patch_bytes": 3057
+    },
+    {
+      "path": "opencollab/application/_session_run_usage.py",
+      "patch_bytes": 2780
+    },
+    {
+      "path": "opencollab/application/async_timeout.py",
+      "patch_bytes": 3814
+    },
+    {
+      "path": "opencollab/application/autosave.py",
+      "patch_bytes": 7894
+    },
+    {
+      "path": "opencollab/application/compaction_summary.py",
+      "patch_bytes": 2148
+    },
+    {
+      "path": "opencollab/application/context_pressure.py",
+      "patch_bytes": 1320
+    },
+    {
+      "path": "opencollab/application/ports.py",
+      "patch_bytes": 2029
+    },
+    {
+      "path": "opencollab/application/provider_failure.py",
+      "patch_bytes": 2315
+    },
+    {
+      "path": "opencollab/application/run_control.py",
+      "patch_bytes": 2273
+    },
+    {
+      "path": "opencollab/application/scheduler.py",
+      "patch_bytes": 2473
+    },
+    {
+      "path": "opencollab/application/scheduler_lifecycle.py",
+      "patch_bytes": 9649
+    },
+    {
+      "path": "opencollab/application/scheduler_messaging.py",
+      "patch_bytes": 6096
+    },
+    {
+      "path": "opencollab/application/session.py",
+      "patch_bytes": 54948
+    },
+    {
+      "path": "opencollab/application/session_lifecycle.py",
+      "patch_bytes": 2960
+    },
+    {
+      "path": "opencollab/application/session_run.py",
+      "patch_bytes": 24553
+    },
+    {
+      "path": "opencollab/application/session_snapshot.py",
+      "patch_bytes": 1853
+    },
+    {
+      "path": "opencollab/application/shaping/reactive.py",
+      "patch_bytes": 1355
+    },
+    {
+      "path": "opencollab/application/structured_output.py",
+      "patch_bytes": 1127
+    },
+    {
+      "path": "opencollab/application/submit_findings.py",
+      "patch_bytes": 1437
+    },
+    {
+      "path": "opencollab/application/tool_execution.py",
+      "patch_bytes": 4127
+    },
+    {
+      "path": "opencollab/application/tool_execution_runtime.py",
+      "patch_bytes": 4449
+    },
+    {
+      "path": "opencollab/application/workflow.py",
+      "patch_bytes": 16063
+    },
+    {
+      "path": "opencollab/application/workflow_agent_run.py",
+      "patch_bytes": 10173
+    },
+    {
+      "path": "opencollab/application/workflow_agents.py",
+      "patch_bytes": 8014
+    },
+    {
+      "path": "opencollab/application/workflow_budget.py",
+      "patch_bytes": 14359
+    },
+    {
+      "path": "opencollab/application/workflow_candidates.py",
+      "patch_bytes": 21992
+    },
+    {
+      "path": "opencollab/application/workflow_collections.py",
+      "patch_bytes": 9218
+    },
+    {
+      "path": "opencollab/application/workflow_runtime.py",
+      "patch_bytes": 5529
+    },
+    {
+      "path": "opencollab/application/workflow_structured.py",
+      "patch_bytes": 7680
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_cleanup.py",
+      "patch_bytes": 13232
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_discovery.py",
+      "patch_bytes": 2709
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_execution.py",
+      "patch_bytes": 12688
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_manifest.py",
+      "patch_bytes": 6159
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_session.py",
+      "patch_bytes": 3458
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_state.py",
+      "patch_bytes": 982
+    },
+    {
+      "path": "opencollab/bootstrap/agent_runtime.py",
+      "patch_bytes": 16000
+    },
+    {
+      "path": "opencollab/bootstrap/authored_workflow.py",
+      "patch_bytes": 10204
+    },
+    {
+      "path": "opencollab/bootstrap/authored_workflow_bridge.py",
+      "patch_bytes": 2719
+    },
+    {
+      "path": "opencollab/bootstrap/authored_workflow_runner.py",
+      "patch_bytes": 8706
+    },
+    {
+      "path": "opencollab/bootstrap/config.py",
+      "patch_bytes": 1204
+    },
+    {
+      "path": "opencollab/bootstrap/container.py",
+      "patch_bytes": 4375
+    },
+    {
+      "path": "opencollab/bootstrap/isolation.py",
+      "patch_bytes": 2444
+    },
+    {
+      "path": "opencollab/bootstrap/programmatic.py",
+      "patch_bytes": 10280
+    },
+    {
+      "path": "opencollab/bootstrap/programmatic_team.py",
+      "patch_bytes": 11389
+    },
+    {
+      "path": "opencollab/bootstrap/reconstruct.py",
+      "patch_bytes": 3278
+    },
+    {
+      "path": "opencollab/bootstrap/session_factory.py",
+      "patch_bytes": 7004
+    },
+    {
+      "path": "opencollab/bootstrap/team_workflow.py",
+      "patch_bytes": 2431
+    },
+    {
+      "path": "opencollab/bootstrap/workflow_runtime.py",
+      "patch_bytes": 12258
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_candidate_records.py",
+      "patch_bytes": 3178
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_dual_coder.py",
+      "patch_bytes": 5784
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_selection.py",
+      "patch_bytes": 4970
+    },
+    {
+      "path": "opencollab/builtin_workflows/reconstruct/__init__.py",
+      "patch_bytes": 45663
+    },
+    {
+      "path": "opencollab/builtin_workflows/reconstruct/_verification.py",
+      "patch_bytes": 2188
+    },
+    {
+      "path": "opencollab/builtin_workflows/weave/__init__.py",
+      "patch_bytes": 21861
+    },
+    {
+      "path": "opencollab/builtin_workflows/weave/_execution.py",
+      "patch_bytes": 2949
+    },
+    {
+      "path": "opencollab/domain/json_data.py",
+      "patch_bytes": 576
+    },
+    {
+      "path": "opencollab/domain/session.py",
+      "patch_bytes": 6378
+    },
+    {
+      "path": "opencollab/environments.py",
+      "patch_bytes": 714
+    },
+    {
+      "path": "opencollab/sdk/client.py",
+      "patch_bytes": 2772
+    },
+    {
+      "path": "tests/agents/test_agent_runtime.py",
+      "patch_bytes": 2855
+    },
+    {
+      "path": "tests/agents/test_loop_progress_resume.py",
+      "patch_bytes": 2748
+    },
+    {
+      "path": "tests/agents/test_session_completed_answer.py",
+      "patch_bytes": 2392
+    },
+    {
+      "path": "tests/agents/test_session_snapshot_model_lifetime.py",
+      "patch_bytes": 2929
+    },
+    {
+      "path": "tests/agents/test_session_wind_down.py",
+      "patch_bytes": 2774
+    },
+    {
+      "path": "tests/interfaces/test_authored_workflow_artifact_publication.py",
+      "patch_bytes": 9374
+    },
+    {
+      "path": "tests/interfaces/test_authored_workflow_execution.py",
+      "patch_bytes": 3430
+    },
+    {
+      "path": "tests/interfaces/test_cli_main_lifecycle.py",
+      "patch_bytes": 4914
+    },
+    {
+      "path": "tests/interfaces/test_cli_piped_hold.py",
+      "patch_bytes": 3864
+    },
+    {
+      "path": "tests/interfaces/test_cli_queued_focus.py",
+      "patch_bytes": 3388
+    },
+    {
+      "path": "tests/interfaces/test_cli_resume_interrupted_turn.py",
+      "patch_bytes": 6753
+    },
+    {
+      "path": "tests/interfaces/test_cli_resume_legacy_jsonl.py",
+      "patch_bytes": 6136
+    },
+    {
+      "path": "tests/interfaces/test_cli_resume_truncated_response.py",
+      "patch_bytes": 5826
+    },
+    {
+      "path": "tests/interfaces/test_cli_resume_visible_answer.py",
+      "patch_bytes": 6733
+    },
+    {
+      "path": "tests/interfaces/test_cli_submit_answer.py",
+      "patch_bytes": 3375
+    },
+    {
+      "path": "tests/interfaces/test_cli_turn_failure.py",
+      "patch_bytes": 1590
+    },
+    {
+      "path": "tests/interfaces/test_cli_vm_shutdown.py",
+      "patch_bytes": 3257
+    },
+    {
+      "path": "tests/interfaces/test_member_authored_workflow_queued_budget.py",
+      "patch_bytes": 7498
+    },
+    {
+      "path": "tests/interfaces/test_sdk_agent_deadline_output.py",
+      "patch_bytes": 5891
+    },
+    {
+      "path": "tests/interfaces/test_sdk_agent_owned_cleanup.py",
+      "patch_bytes": 11626
+    },
+    {
+      "path": "tests/interfaces/test_sdk_agent_startup_autosave.py",
+      "patch_bytes": 5235
+    },
+    {
+      "path": "tests/interfaces/test_sdk_api.py",
+      "patch_bytes": 559
+    },
+    {
+      "path": "tests/interfaces/test_sdk_authored_workflow_deferred_cleanup.py",
+      "patch_bytes": 6357
+    },
+    {
+      "path": "tests/interfaces/test_sdk_authored_workflow_imports.py",
+      "patch_bytes": 8949
+    },
+    {
+      "path": "tests/interfaces/test_sdk_candidate_adoption_ownership.py",
+      "patch_bytes": 10959
+    },
+    {
+      "path": "tests/interfaces/test_sdk_candidate_cancellation_during_cleanup.py",
+      "patch_bytes": 15602
+    },
+    {
+      "path": "tests/interfaces/test_sdk_candidate_late_usage.py",
+      "patch_bytes": 5695
+    },
+    {
+      "path": "tests/interfaces/test_sdk_candidate_session_close.py",
+      "patch_bytes": 9086
+    },
+    {
+      "path": "tests/interfaces/test_sdk_native_retry_scope.py",
+      "patch_bytes": 8612
+    },
+    {
+      "path": "tests/interfaces/test_sdk_run_control_cleanup.py",
+      "patch_bytes": 5935
+    },
+    {
+      "path": "tests/interfaces/test_sdk_run_id.py",
+      "patch_bytes": 4126
+    },
+    {
+      "path": "tests/interfaces/test_sdk_runtime.py",
+      "patch_bytes": 1702
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_child_report_checkpoint.py",
+      "patch_bytes": 8198
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_deadline_cancellation.py",
+      "patch_bytes": 3123
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_deadline_child_delivery.py",
+      "patch_bytes": 10319
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_deadline_result.py",
+      "patch_bytes": 9502
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_entry_patch_delivery.py",
+      "patch_bytes": 10199
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_environment_lifetime.py",
+      "patch_bytes": 3628
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_filtered_reply.py",
+      "patch_bytes": 28192
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_initial_checkout_deadline.py",
+      "patch_bytes": 7115
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_late_close.py",
+      "patch_bytes": 6105
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_message_admission.py",
+      "patch_bytes": 10173
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_parent_handoff.py",
+      "patch_bytes": 897
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_partial_patch_cleanup.py",
+      "patch_bytes": 4663
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_prebuild_deadline.py",
+      "patch_bytes": 8832
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_recovery_interruption.py",
+      "patch_bytes": 19464
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_registered_workflow_budget.py",
+      "patch_bytes": 13389
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_start_hook.py",
+      "patch_bytes": 2723
+    },
+    {
+      "path": "tests/interfaces/test_sdk_team_timeout_restore.py",
+      "patch_bytes": 7325
+    },
+    {
+      "path": "tests/interfaces/test_sdk_tool_choice_fallback.py",
+      "patch_bytes": 4250
+    },
+    {
+      "path": "tests/interfaces/test_sdk_weave_wall_limit.py",
+      "patch_bytes": 5745
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_admission_deadline.py",
+      "patch_bytes": 4985
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_agent_run.py",
+      "patch_bytes": 7140
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_budget_admission.py",
+      "patch_bytes": 25380
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_budget_reclamation.py",
+      "patch_bytes": 33270
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_budget_replay.py",
+      "patch_bytes": 21704
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_budget_replay_timeout.py",
+      "patch_bytes": 7661
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_cleanup_failure.py",
+      "patch_bytes": 22004
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_deadline_result.py",
+      "patch_bytes": 5014
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_deferred_collection_budget.py",
+      "patch_bytes": 15294
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_finite_json.py",
+      "patch_bytes": 6355
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_nested_collections.py",
+      "patch_bytes": 17919
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_queued_budget.py",
+      "patch_bytes": 5835
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_report_deadline.py",
+      "patch_bytes": 10031
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_scout_recovery.py",
+      "patch_bytes": 8205
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_startup_ownership.py",
+      "patch_bytes": 13781
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_structured_capture_timeout.py",
+      "patch_bytes": 8781
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_submission_deadlines.py",
+      "patch_bytes": 6745
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_text_replay_settlement.py",
+      "patch_bytes": 8380
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_tool_presets.py",
+      "patch_bytes": 5745
+    },
+    {
+      "path": "tests/interfaces/test_sdk_workflow_verification_ownership.py",
+      "patch_bytes": 5318
+    },
+    {
+      "path": "tests/interfaces/test_session_isolation.py",
+      "patch_bytes": 20377
+    },
+    {
+      "path": "tests/interfaces/test_shared_model_routing.py",
+      "patch_bytes": 3830
+    },
+    {
+      "path": "tests/interfaces/test_team_workflow.py",
+      "patch_bytes": 4995
+    },
+    {
+      "path": "tests/interfaces/test_vm_profiles.py",
+      "patch_bytes": 554
+    },
+    {
+      "path": "tests/interfaces/test_workflow_budget_result.py",
+      "patch_bytes": 4524
+    },
+    {
+      "path": "tests/runtime/test_anthropic_attempt_usage_http.py",
+      "patch_bytes": 16849
+    },
+    {
+      "path": "tests/runtime/test_anthropic_preserved_history.py",
+      "patch_bytes": 10620
+    },
+    {
+      "path": "tests/runtime/test_anthropic_thinking_top_p_http.py",
+      "patch_bytes": 1057
+    },
+    {
+      "path": "tests/runtime/test_authored_request_budget_http.py",
+      "patch_bytes": 3781
+    },
+    {
+      "path": "tests/runtime/test_autosave_journal_capacity.py",
+      "patch_bytes": 9091
+    },
+    {
+      "path": "tests/runtime/test_autosave_ownership_store.py",
+      "patch_bytes": 9034
+    },
+    {
+      "path": "tests/runtime/test_autosave_subscriber.py",
+      "patch_bytes": 6832
+    },
+    {
+      "path": "tests/runtime/test_cancelled_provider_usage.py",
+      "patch_bytes": 4440
+    },
+    {
+      "path": "tests/runtime/test_chat_stream_cancellation.py",
+      "patch_bytes": 8907
+    },
+    {
+      "path": "tests/runtime/test_compaction_accounting.py",
+      "patch_bytes": 5440
+    },
+    {
+      "path": "tests/runtime/test_config.py",
+      "patch_bytes": 773
+    },
+    {
+      "path": "tests/runtime/test_config_inline_comments.py",
+      "patch_bytes": 1251
+    },
+    {
+      "path": "tests/runtime/test_context_pressure.py",
+      "patch_bytes": 1492
+    },
+    {
+      "path": "tests/runtime/test_deferred_provider_checkpoint_restore.py",
+      "patch_bytes": 9029
+    },
+    {
+      "path": "tests/runtime/test_deferred_submission_queue.py",
+      "patch_bytes": 10310
+    },
+    {
+      "path": "tests/runtime/test_docker_env.py",
+      "patch_bytes": 1921
+    },
+    {
+      "path": "tests/runtime/test_docker_isolation.py",
+      "patch_bytes": 1603
+    },
+    {
+      "path": "tests/runtime/test_env_process_groups.py",
+      "patch_bytes": 3004
+    },
+    {
+      "path": "tests/runtime/test_exported_session_resume.py",
+      "patch_bytes": 40501
+    },
+    {
+      "path": "tests/runtime/test_history_summary_resume_http.py",
+      "patch_bytes": 8801
+    },
+    {
+      "path": "tests/runtime/test_late_provider_session_export.py",
+      "patch_bytes": 7662
+    },
+    {
+      "path": "tests/runtime/test_llm_chat_error_usage_http.py",
+      "patch_bytes": 3464
+    },
+    {
+      "path": "tests/runtime/test_llm_retry.py",
+      "patch_bytes": 1786
+    },
+    {
+      "path": "tests/runtime/test_llm_usage_cost_http.py",
+      "patch_bytes": 2508
+    },
+    {
+      "path": "tests/runtime/test_local_env_processes.py",
+      "patch_bytes": 1384
+    },
+    {
+      "path": "tests/runtime/test_manual_autosave_ordering.py",
+      "patch_bytes": 4060
+    },
+    {
+      "path": "tests/runtime/test_native_chat_terminal_close.py",
+      "patch_bytes": 6967
+    },
+    {
+      "path": "tests/runtime/test_pooled_request_budget_http.py",
+      "patch_bytes": 3759
+    },
+    {
+      "path": "tests/runtime/test_provider_retry_after_http.py",
+      "patch_bytes": 5594
+    },
+    {
+      "path": "tests/runtime/test_responses_error_usage_http.py",
+      "patch_bytes": 40887
+    },
+    {
+      "path": "tests/runtime/test_responses_http_contract.py",
+      "patch_bytes": 8045
+    },
+    {
+      "path": "tests/runtime/test_responses_non_streaming.py",
+      "patch_bytes": 1228
+    },
+    {
+      "path": "tests/runtime/test_responses_output_limits.py",
+      "patch_bytes": 9657
+    },
+    {
+      "path": "tests/runtime/test_responses_schema_output_limit.py",
+      "patch_bytes": 1326
+    },
+    {
+      "path": "tests/runtime/test_run_control_turn_handoff.py",
+      "patch_bytes": 12516
+    },
+    {
+      "path": "tests/runtime/test_session_autosave_handoff.py",
+      "patch_bytes": 9588
+    },
+    {
+      "path": "tests/runtime/test_session_cancelled_dispatch_http.py",
+      "patch_bytes": 10591
+    },
+    {
+      "path": "tests/runtime/test_stale_writable_session.py",
+      "patch_bytes": 14729
+    },
+    {
+      "path": "tests/runtime/test_submitted_session_resume.py",
+      "patch_bytes": 8578
+    },
+    {
+      "path": "tests/runtime/test_summary_client_close_accounting.py",
+      "patch_bytes": 1426
+    },
+    {
+      "path": "tests/runtime/test_tool_autosave_before_followup.py",
+      "patch_bytes": 8320
+    },
+    {
+      "path": "tests/runtime/test_vm_isolation.py",
+      "patch_bytes": 16542
+    },
+    {
+      "path": "tests/support/workflow_context_test_support.py",
+      "patch_bytes": 1185
+    },
+    {
+      "path": "tests/tools/test_commit_first.py",
+      "patch_bytes": 540
+    },
+    {
+      "path": "tests/tools/test_docker_text_encoding.py",
+      "patch_bytes": 1441
+    },
+    {
+      "path": "tests/tools/test_evidence_ledger.py",
+      "patch_bytes": 554
+    },
+    {
+      "path": "tests/tools/test_file_read_continuation.py",
+      "patch_bytes": 3501
+    },
+    {
+      "path": "tests/tools/test_native_bash_evidence.py",
+      "patch_bytes": 2922
+    },
+    {
+      "path": "tests/tools/test_tool_execution_use_case.py",
+      "patch_bytes": 1115
+    },
+    {
+      "path": "tests/workflows/test_builtin_workflow_discovery.py",
+      "patch_bytes": 738
+    },
+    {
+      "path": "tests/workflows/test_candidate_adoption_revision.py",
+      "patch_bytes": 6398
+    },
+    {
+      "path": "tests/workflows/test_candidate_agent_cleanup.py",
+      "patch_bytes": 1529
+    },
+    {
+      "path": "tests/workflows/test_candidate_case_spelling.py",
+      "patch_bytes": 23296
+    },
+    {
+      "path": "tests/workflows/test_candidate_preserved_directories.py",
+      "patch_bytes": 4383
+    },
+    {
+      "path": "tests/workflows/test_candidate_source_casepaths.py",
+      "patch_bytes": 16179
+    },
+    {
+      "path": "tests/workflows/test_candidate_workflow_budget_inheritance.py",
+      "patch_bytes": 5983
+    },
+    {
+      "path": "tests/workflows/test_candidate_workspace_raw_diff.py",
+      "patch_bytes": 2403
+    },
+    {
+      "path": "tests/workflows/test_duo_anchored_fallback.py",
+      "patch_bytes": 7011
+    },
+    {
+      "path": "tests/workflows/test_duo_runtime.py",
+      "patch_bytes": 33005
+    },
+    {
+      "path": "tests/workflows/test_duo_selector.py",
+      "patch_bytes": 2819
+    },
+    {
+      "path": "tests/workflows/test_reconstruct_candidate_handoff.py",
+      "patch_bytes": 6089
+    },
+    {
+      "path": "tests/workflows/test_reconstruct_observation_delivery.py",
+      "patch_bytes": 86964
+    },
+    {
+      "path": "tests/workflows/test_reconstruct_output_ownership.py",
+      "patch_bytes": 11088
+    },
+    {
+      "path": "tests/workflows/test_reconstruct_workflow.py",
+      "patch_bytes": 22501
+    },
+    {
+      "path": "tests/workflows/test_scheduler_answer_ownership.py",
+      "patch_bytes": 2019
+    },
+    {
+      "path": "tests/workflows/test_scheduler_awaiting_cleanup_races.py",
+      "patch_bytes": 3226
+    },
+    {
+      "path": "tests/workflows/test_scheduler_cross_agent_budget_cleanup.py",
+      "patch_bytes": 692
+    },
+    {
+      "path": "tests/workflows/test_scheduler_late_provider_budget.py",
+      "patch_bytes": 1906
+    },
+    {
+      "path": "tests/workflows/test_scheduler_message_admission.py",
+      "patch_bytes": 3966
+    },
+    {
+      "path": "tests/workflows/test_scheduler_parent_cancel_resume.py",
+      "patch_bytes": 636
+    },
+    {
+      "path": "tests/workflows/test_scheduler_queued_restore.py",
+      "patch_bytes": 7910
+    },
+    {
+      "path": "tests/workflows/test_stop_notice.py",
+      "patch_bytes": 691
+    },
+    {
+      "path": "tests/workflows/test_stop_notice_lifecycle.py",
+      "patch_bytes": 2055
+    },
+    {
+      "path": "tests/workflows/test_team_event_emission.py",
+      "patch_bytes": 954
+    },
+    {
+      "path": "tests/workflows/test_weave_continuation.py",
+      "patch_bytes": 6383
+    },
+    {
+      "path": "tests/workflows/test_weave_execution.py",
+      "patch_bytes": 35883
+    },
+    {
+      "path": "tests/workflows/test_weave_provider_resume.py",
+      "patch_bytes": 16045
+    },
+    {
+      "path": "tests/workflows/test_workflow_candidate_workspace.py",
+      "patch_bytes": 2000
+    },
+    {
+      "path": "tests/workflows/test_workflow_cli.py",
+      "patch_bytes": 7888
+    },
+    {
+      "path": "tests/workflows/test_workflow_cli_budget_exit.py",
+      "patch_bytes": 3914
+    },
+    {
+      "path": "tests/workflows/test_workflow_context_budget.py",
+      "patch_bytes": 2147
+    },
+    {
+      "path": "tests/workflows/test_workflow_context_nested_parallel.py",
+      "patch_bytes": 1339
+    },
+    {
+      "path": "tests/workflows/test_workflow_discovery_module_names.py",
+      "patch_bytes": 1991
+    },
+    {
+      "path": "tests/workflows/test_workflow_runtime_cleanup.py",
+      "patch_bytes": 3868
+    },
+    {
+      "path": "tests/workflows/test_workflow_runtime_deadline.py",
+      "patch_bytes": 1586
+    },
+    {
+      "path": "tests/workflows/test_workflow_task_input.py",
+      "patch_bytes": 710
+    }
+  ],
+  "remote_mutations": false,
+  "model_requests": 0
+}

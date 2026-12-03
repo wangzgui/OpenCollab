@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="7.235" timestamp="2026-12-03T13:32:29.037227+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="verification.deep-source-audit.tests.test_native_close" name="test_native_transport_close_is_not_permanently_abandoned[caller_cancel]" time="0.048"><failure message="AssertionError: {'native_close_events': ['close_enter'], 'retry': &quot;[CancelledError('')]&quot;}&#10;assert False&#10; +  where False = &lt;_io.BufferedWriter name='/tmp/pytest-of-root/pytest-93/test_native_transport_close_is0/owned-transport-resource'&gt;.closed">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-93/test_native_transport_close_is0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7b958352ac90&gt;
+trigger = 'caller_cancel'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('trigger', ['caller_cancel', 'cleanup_deadline'])
+    async def test_native_transport_close_is_not_permanently_abandoned(tmp_path, monkeypatch, trigger):
+        entered, release = asyncio.Event(), asyncio.Event()
+        resource = (tmp_path / 'owned-transport-resource').open('wb')
+        calls = []
+        original = openai.AsyncOpenAI
+    
+        class Transport(httpx.MockTransport):
+            async def aclose(self):
+                calls.append('close_enter')
+                entered.set()
+                await release.wait()
+                resource.close()
+                calls.append('close_finished')
+                await super().aclose()
+    
+        def client(**kwargs):
+            def forbidden_request(_request):
+                raise AssertionError('This probe must not make model requests')
+    
+            return original(**kwargs, http_client=httpx.AsyncClient(transport=Transport(forbidden_request)))
+    
+        monkeypatch.setattr(openai, 'AsyncOpenAI', client)
+        environment = LocalEnvironment(str(tmp_path))
+        session = build_session(
+            agent=Agent(name='offline', system_prompt='No model request.', model='gpt-4o',
+                        provider='openai', api_key='offline-unused', base_url='http://127.0.0.1:9/v1'),
+            env=environment,
+        )
+        operation = asyncio.create_task(
+            session.aclose() if trigger == 'caller_cancel' else close_session_resources([session], timeout=0.02)
+        )
+        try:
+            await asyncio.wait_for(entered.wait(), 2)
+            if trigger == 'caller_cancel':
+                operation.cancel()
+                await asyncio.sleep(0)
+                release.set()
+            else:
+                assert not await asyncio.wait_for(operation, 2)
+                release.set()
+            await asyncio.gather(operation, return_exceptions=True)
+            retried = await asyncio.gather(session.aclose(), return_exceptions=True)
+&gt;           assert resource.closed, {'native_close_events': calls, 'retry': repr(retried)}
+E           AssertionError: {'native_close_events': ['close_enter'], 'retry': "[CancelledError('')]"}
+E           assert False
+E            +  where False = &lt;_io.BufferedWriter name='/tmp/pytest-of-root/pytest-93/test_native_transport_close_is0/owned-transport-resource'&gt;.closed
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_native_close.py:60: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_native_close" name="test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]" time="0.028"><failure message="AssertionError: {'native_close_events': ['close_enter'], 'retry': &quot;[CancelledError('')]&quot;}&#10;assert False&#10; +  where False = &lt;_io.BufferedWriter name='/tmp/pytest-of-root/pytest-93/test_native_transport_close_is1/owned-transport-resource'&gt;.closed">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-93/test_native_transport_close_is1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7b9583529450&gt;
+trigger = 'cleanup_deadline'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('trigger', ['caller_cancel', 'cleanup_deadline'])
+    async def test_native_transport_close_is_not_permanently_abandoned(tmp_path, monkeypatch, trigger):
+        entered, release = asyncio.Event(), asyncio.Event()
+        resource = (tmp_path / 'owned-transport-resource').open('wb')
+        calls = []
+        original = openai.AsyncOpenAI
+    
+        class Transport(httpx.MockTransport):
+            async def aclose(self):
+                calls.append('close_enter')
+                entered.set()
+                await release.wait()
+                resource.close()
+                calls.append('close_finished')
+                await super().aclose()
+    
+        def client(**kwargs):
+            def forbidden_request(_request):
+                raise AssertionError('This probe must not make model requests')
+    
+            return original(**kwargs, http_client=httpx.AsyncClient(transport=Transport(forbidden_request)))
+    
+        monkeypatch.setattr(openai, 'AsyncOpenAI', client)
+        environment = LocalEnvironment(str(tmp_path))
+        session = build_session(
+            agent=Agent(name='offline', system_prompt='No model request.', model='gpt-4o',
+                        provider='openai', api_key='offline-unused', base_url='http://127.0.0.1:9/v1'),
+            env=environment,
+        )
+        operation = asyncio.create_task(
+            session.aclose() if trigger == 'caller_cancel' else close_session_resources([session], timeout=0.02)
+        )
+        try:
+            await asyncio.wait_for(entered.wait(), 2)
+            if trigger == 'caller_cancel':
+                operation.cancel()
+                await asyncio.sleep(0)
+                release.set()
+            else:
+                assert not await asyncio.wait_for(operation, 2)
+                release.set()
+            await asyncio.gather(operation, return_exceptions=True)
+            retried = await asyncio.gather(session.aclose(), return_exceptions=True)
+&gt;           assert resource.closed, {'native_close_events': calls, 'retry': repr(retried)}
+E           AssertionError: {'native_close_events': ['close_enter'], 'retry': "[CancelledError('')]"}
+E           assert False
+E            +  where False = &lt;_io.BufferedWriter name='/tmp/pytest-of-root/pytest-93/test_native_transport_close_is1/owned-transport-resource'&gt;.closed
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_native_close.py:60: AssertionError</failure></testcase></testsuite></testsuites>

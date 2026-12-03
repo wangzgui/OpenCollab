@@ -1,0 +1,60 @@
+AUDITED_SOURCE /root/.cache/opencollab-deep-audit-20261203/main/opencollab/__init__.py
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+__ test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd __
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-122/test_cancelled_acquire_while_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76c2f9525c90>
+
+    @pytest.mark.asyncio
+    async def test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd(tmp_path, monkeypatch):
+        created = []
+        native = worktree_pool.LocalEnvironment
+    
+        def construct(*args, **kwargs):
+            environment = native(*args, **kwargs)
+            created.append(environment)
+            return environment
+    
+        monkeypatch.setattr(worktree_pool, 'LocalEnvironment', construct)
+        pool = worktree_pool.WorktreePool(str(tmp_path), use_worktrees=False)
+        current = await pool.acquire('first')
+        entered, release = asyncio.Event(), asyncio.Event()
+        native_cleanup = current.cleanup
+    
+        async def blocked_cleanup():
+            entered.set()
+            await release.wait()
+            await native_cleanup()
+    
+        monkeypatch.setattr(current, 'cleanup', blocked_cleanup)
+        shutdown = asyncio.create_task(pool.release())
+        acquiring = None
+        try:
+            await asyncio.wait_for(entered.wait(), 2)
+            acquiring = asyncio.create_task(pool.acquire('second'))
+            for _ in range(100):
+                if len(created) == 2:
+                    break
+                await asyncio.sleep(0)
+            assert not acquiring.done(), 'Acquire must be waiting behind an active pool release'
+            late = created[1] if len(created) > 1 else None
+            if late is not None:
+                assert late._workspace_fd is not None
+                os.fstat(late._workspace_fd)
+            acquiring.cancel()
+            outcome = await asyncio.gather(acquiring, return_exceptions=True)
+            assert isinstance(outcome[0], asyncio.CancelledError)
+            release.set()
+            await shutdown
+>           assert late is None or late._workspace_fd is None, (
+                'Cancelled admission left an unregistered native workspace fd open'
+            )
+E           AssertionError: Cancelled admission left an unregistered native workspace fd open
+E           assert (<opencollab.adapters._env_local.LocalEnvironment object at 0x76c2f9532890> is None or 19 is None)
+E            +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x76c2f9532890>._workspace_fd
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_pool_admission.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_pool_admission.py::test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd
+1 failed, 4 passed in 2.25s

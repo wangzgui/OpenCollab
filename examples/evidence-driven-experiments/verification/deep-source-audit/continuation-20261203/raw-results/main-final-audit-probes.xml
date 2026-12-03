@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="17" time="28.696" timestamp="2026-12-03T17:09:26.965315+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="verification.deep-source-audit.tests.test_candidate_regressions" name="test_a_valid_record_can_be_reopened_without_losing_the_step[128]" time="0.047" /><testcase classname="verification.deep-source-audit.tests.test_candidate_regressions" name="test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]" time="0.034"><failure message="OSError: cannot safely recover trace step from the bounded file tail">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_a_valid_record_can_be_reo1')
+payload_bytes = 1100000
+
+    @pytest.mark.parametrize('payload_bytes', [128, 1_100_000])
+    def test_a_valid_record_can_be_reopened_without_losing_the_step(tmp_path, payload_bytes):
+        recorder = Tracer('offline', str(tmp_path))
+        recorder.log_step('tool_exec', {'content': 'x' * payload_bytes})
+        recorder.close()
+        original = (tmp_path / 'offline.jsonl').read_bytes()
+        assert json.loads(original)['step'] == 1
+        assert json.loads(original)['payload']['content'] == 'x' * payload_bytes
+        # The writer accepted the complete valid record; reopening must preserve it.
+&gt;       reopened = Tracer('offline', str(tmp_path))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_candidate_regressions.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opencollab/adapters/trace.py:216: in __init__
+    ) = _recover_trace_tail(self._path)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/tmp/pytest-of-root/pytest-129/test_a_valid_record_can_be_reo1/offline.jsonl'
+
+    def _recover_trace_tail(path: str) -&gt; tuple[int, bool, bool]:
+        """Return the latest step, boundary need, and damaged-record status."""
+        fd = os.open(
+            path,
+            os.O_RDONLY
+            | getattr(os, "O_CLOEXEC", 0)
+            | getattr(os, "O_NOFOLLOW", 0),
+        )
+        try:
+            size = os.fstat(fd).st_size
+            if size == 0:
+                return 0, False, False
+            start = max(0, size - _TRACE_RECOVERY_TAIL_BYTES)
+            starts_at_boundary = True
+            if start:
+                os.lseek(fd, start - 1, os.SEEK_SET)
+                starts_at_boundary = os.read(fd, 1) == b"\n"
+            os.lseek(fd, start, os.SEEK_SET)
+            tail = os.read(fd, size - start)
+        finally:
+            os.close(fd)
+    
+        lines = tail.splitlines()
+        if start and not starts_at_boundary and lines:
+            lines = lines[1:]
+        latest_step = 0
+        found_step = False
+        damaged = False
+        for line in lines:
+            try:
+                record = json.loads(line)
+            except (TypeError, ValueError):
+                damaged = True
+                continue
+            step = record.get("step") if isinstance(record, dict) else None
+            if isinstance(step, int) and not isinstance(step, bool) and step &gt; latest_step:
+                latest_step = step
+                found_step = True
+            else:
+                damaged = True
+        if not found_step:
+&gt;           raise OSError(
+                "cannot safely recover trace step from the bounded file tail"
+            )
+E           OSError: cannot safely recover trace step from the bounded file tail
+
+opencollab/adapters/trace.py:93: OSError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_candidate_regressions" name="test_cancelled_close_keeps_a_transport_owner_or_allows_retry" time="0.006"><failure message="AssertionError: {'close_calls': 1, 'retry': &quot;[CancelledError('')]&quot;}&#10;assert False&#10; +  where False = &lt;test_candidate_regressions.ClosingProvider object at 0x785d6bf04450&gt;.closed">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_cancelled_close_keeps_a_t0')
+
+    @pytest.mark.asyncio
+    async def test_cancelled_close_keeps_a_transport_owner_or_allows_retry(tmp_path):
+        session, provider, environment = owned_session(tmp_path)
+        closer = asyncio.create_task(session.aclose())
+        try:
+            await asyncio.wait_for(provider.entered.wait(), 2)
+            closer.cancel()
+            await asyncio.sleep(0)
+            provider.release.set()
+            await asyncio.gather(closer, return_exceptions=True)
+            retried = await asyncio.gather(session.aclose(), return_exceptions=True)
+&gt;           assert provider.closed, {'close_calls': provider.close_calls, 'retry': repr(retried)}
+E           AssertionError: {'close_calls': 1, 'retry': "[CancelledError('')]"}
+E           assert False
+E            +  where False = &lt;test_candidate_regressions.ClosingProvider object at 0x785d6bf04450&gt;.closed
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_candidate_regressions.py:72: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_candidate_regressions" name="test_bounded_resource_cleanup_can_eventually_close_the_owned_transport" time="0.026"><failure message="AssertionError: {'closed': False, 'retried': False}&#10;assert (False)">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_bounded_resource_cleanup_0')
+
+    @pytest.mark.asyncio
+    async def test_bounded_resource_cleanup_can_eventually_close_the_owned_transport(tmp_path):
+        session, provider, environment = owned_session(tmp_path)
+        bounded = asyncio.create_task(close_session_resources([session], timeout=0.02))
+        try:
+            await asyncio.wait_for(provider.entered.wait(), 2)
+            assert not await asyncio.wait_for(bounded, 2)
+            provider.release.set()
+            await asyncio.sleep(0)
+            retried = await close_session_resources([session], timeout=0.1)
+&gt;           assert retried and provider.closed, {'retried': retried, 'closed': provider.closed}
+E           AssertionError: {'closed': False, 'retried': False}
+E           assert (False)
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_candidate_regressions.py:89: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_candidate_regressions" name="test_equal_grants_keep_distinct_lease_identity" time="0.001" /><testcase classname="verification.deep-source-audit.tests.test_native_close" name="test_native_transport_close_is_not_permanently_abandoned[caller_cancel]" time="0.006"><failure message="AssertionError: {'native_close_events': ['close_enter'], 'retry': &quot;[CancelledError('')]&quot;}&#10;assert False&#10; +  where False = &lt;_io.BufferedWriter name='/tmp/pytest-of-root/pytest-129/test_native_transport_close_is0/owned-transport-resource'&gt;.closed">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_native_transport_close_is0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x785d712f9f90&gt;
+trigger = 'caller_cancel'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('trigger', ['caller_cancel', 'cleanup_deadline'])
+    async def test_native_transport_close_is_not_permanently_abandoned(tmp_path, monkeypatch, trigger):
+        entered, release = asyncio.Event(), asyncio.Event()
+        resource = (tmp_path / 'owned-transport-resource').open('wb')
+        calls = []
+        original = openai.AsyncOpenAI
+    
+        class Transport(httpx.MockTransport):
+            async def aclose(self):
+                calls.append('close_enter')
+                entered.set()
+                await release.wait()
+                resource.close()
+                calls.append('close_finished')
+                await super().aclose()
+    
+        def client(**kwargs):
+            def forbidden_request(_request):
+                raise AssertionError('This probe must not make model requests')
+    
+            return original(**kwargs, http_client=httpx.AsyncClient(transport=Transport(forbidden_request)))
+    
+        monkeypatch.setattr(openai, 'AsyncOpenAI', client)
+        environment = LocalEnvironment(str(tmp_path))
+        session = build_session(
+            agent=Agent(name='offline', system_prompt='No model request.', model='gpt-4o',
+                        provider='openai', api_key='offline-unused', base_url='http://127.0.0.1:9/v1'),
+            env=environment,
+        )
+        operation = asyncio.create_task(
+            session.aclose() if trigger == 'caller_cancel' else close_session_resources([session], timeout=0.02)
+        )
+        try:
+            await asyncio.wait_for(entered.wait(), 2)
+            if trigger == 'caller_cancel':
+                operation.cancel()
+                await asyncio.sleep(0)
+                release.set()
+            else:
+                assert not await asyncio.wait_for(operation, 2)
+                release.set()
+            await asyncio.gather(operation, return_exceptions=True)
+            retried = await asyncio.gather(session.aclose(), return_exceptions=True)
+&gt;           assert resource.closed, {'native_close_events': calls, 'retry': repr(retried)}
+E           AssertionError: {'native_close_events': ['close_enter'], 'retry': "[CancelledError('')]"}
+E           assert False
+E            +  where False = &lt;_io.BufferedWriter name='/tmp/pytest-of-root/pytest-129/test_native_transport_close_is0/owned-transport-resource'&gt;.closed
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_native_close.py:60: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_native_close" name="test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]" time="0.029"><failure message="AssertionError: {'native_close_events': ['close_enter'], 'retry': &quot;[CancelledError('')]&quot;}&#10;assert False&#10; +  where False = &lt;_io.BufferedWriter name='/tmp/pytest-of-root/pytest-129/test_native_transport_close_is1/owned-transport-resource'&gt;.closed">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_native_transport_close_is1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x785d712f8d10&gt;
+trigger = 'cleanup_deadline'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('trigger', ['caller_cancel', 'cleanup_deadline'])
+    async def test_native_transport_close_is_not_permanently_abandoned(tmp_path, monkeypatch, trigger):
+        entered, release = asyncio.Event(), asyncio.Event()
+        resource = (tmp_path / 'owned-transport-resource').open('wb')
+        calls = []
+        original = openai.AsyncOpenAI
+    
+        class Transport(httpx.MockTransport):
+            async def aclose(self):
+                calls.append('close_enter')
+                entered.set()
+                await release.wait()
+                resource.close()
+                calls.append('close_finished')
+                await super().aclose()
+    
+        def client(**kwargs):
+            def forbidden_request(_request):
+                raise AssertionError('This probe must not make model requests')
+    
+            return original(**kwargs, http_client=httpx.AsyncClient(transport=Transport(forbidden_request)))
+    
+        monkeypatch.setattr(openai, 'AsyncOpenAI', client)
+        environment = LocalEnvironment(str(tmp_path))
+        session = build_session(
+            agent=Agent(name='offline', system_prompt='No model request.', model='gpt-4o',
+                        provider='openai', api_key='offline-unused', base_url='http://127.0.0.1:9/v1'),
+            env=environment,
+        )
+        operation = asyncio.create_task(
+            session.aclose() if trigger == 'caller_cancel' else close_session_resources([session], timeout=0.02)
+        )
+        try:
+            await asyncio.wait_for(entered.wait(), 2)
+            if trigger == 'caller_cancel':
+                operation.cancel()
+                await asyncio.sleep(0)
+                release.set()
+            else:
+                assert not await asyncio.wait_for(operation, 2)
+                release.set()
+            await asyncio.gather(operation, return_exceptions=True)
+            retried = await asyncio.gather(session.aclose(), return_exceptions=True)
+&gt;           assert resource.closed, {'native_close_events': calls, 'retry': repr(retried)}
+E           AssertionError: {'native_close_events': ['close_enter'], 'retry': "[CancelledError('')]"}
+E           assert False
+E            +  where False = &lt;_io.BufferedWriter name='/tmp/pytest-of-root/pytest-129/test_native_transport_close_is1/owned-transport-resource'&gt;.closed
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_native_close.py:60: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_temporary_ownership" name="test_failed_exclusive_temporary_create_does_not_claim_an_existing_file" time="0.019"><failure message="AssertionError: assert (False)&#10; +  where False = exists()&#10; +    where exists = PosixPath('/tmp/pytest-of-root/pytest-129/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_failed_exclusive_temporar0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x785d712066d0&gt;
+
+    @pytest.mark.asyncio
+    async def test_failed_exclusive_temporary_create_does_not_claim_an_existing_file(tmp_path, monkeypatch):
+        name = 'reserved-' + '1' * 32 + '.txt'
+        sentinel = tmp_path / name
+        sentinel.write_text('UNOWNED ORIGINAL')
+        # Deterministic O_EXCL collision: the existing file is never framework-owned.
+        monkeypatch.setattr(_env_local.uuid, 'uuid4', lambda: SimpleNamespace(hex='1' * 32))
+        env = LocalEnvironment(str(tmp_path))
+        with pytest.raises(FileExistsError):
+            await env.write_temp_file('candidate', prefix='reserved-', suffix='.txt')
+        assert sentinel.read_text() == 'UNOWNED ORIGINAL'
+        await env.cleanup()
+&gt;       assert sentinel.exists() and sentinel.read_text() == 'UNOWNED ORIGINAL'
+E       AssertionError: assert (False)
+E        +  where False = exists()
+E        +    where exists = PosixPath('/tmp/pytest-of-root/pytest-129/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_temporary_ownership.py:26: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_temporary_ownership" name="test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]" time="0.026"><failure message="AssertionError: assert (False)&#10; +  where False = exists()&#10; +    where exists = PosixPath('/tmp/pytest-of-root/pytest-129/test_temporary_name_reuse_does0/candidate-535392c93c4b4a119fe61acaa45edab0.txt').exists">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_temporary_name_reuse_does0')
+cleanup = 'remove_file'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('cleanup', ['remove_file', 'cleanup'])
+    async def test_temporary_name_reuse_does_not_delete_an_unowned_successor(tmp_path, cleanup):
+        env = LocalEnvironment(str(tmp_path))
+        temporary = Path(await env.write_temp_file('OWNED', prefix='candidate-', suffix='.txt'))
+        moved = tmp_path / 'original-moved-aside.txt'
+        temporary.rename(moved)
+        successor = tmp_path / 'successor.txt'
+        successor.write_text('UNOWNED SUCCESSOR')
+        os.replace(successor, temporary)
+        try:
+            if cleanup == 'remove_file':
+                try:
+                    await env.remove_file(str(temporary))
+                except OSError:
+                    pass  # Explicit refusal is acceptable; removing the successor is not.
+            else:
+                try:
+                    await env.cleanup()
+                except OSError:
+                    pass
+&gt;           assert temporary.exists() and temporary.read_text() == 'UNOWNED SUCCESSOR'
+E           AssertionError: assert (False)
+E            +  where False = exists()
+E            +    where exists = PosixPath('/tmp/pytest-of-root/pytest-129/test_temporary_name_reuse_does0/candidate-535392c93c4b4a119fe61acaa45edab0.txt').exists
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_temporary_ownership.py:50: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_temporary_ownership" name="test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]" time="0.023"><failure message="AssertionError: assert (False)&#10; +  where False = exists()&#10; +    where exists = PosixPath('/tmp/pytest-of-root/pytest-129/test_temporary_name_reuse_does1/candidate-b560ead608f84f1bb555866ba04a3a08.txt').exists">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_temporary_name_reuse_does1')
+cleanup = 'cleanup'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('cleanup', ['remove_file', 'cleanup'])
+    async def test_temporary_name_reuse_does_not_delete_an_unowned_successor(tmp_path, cleanup):
+        env = LocalEnvironment(str(tmp_path))
+        temporary = Path(await env.write_temp_file('OWNED', prefix='candidate-', suffix='.txt'))
+        moved = tmp_path / 'original-moved-aside.txt'
+        temporary.rename(moved)
+        successor = tmp_path / 'successor.txt'
+        successor.write_text('UNOWNED SUCCESSOR')
+        os.replace(successor, temporary)
+        try:
+            if cleanup == 'remove_file':
+                try:
+                    await env.remove_file(str(temporary))
+                except OSError:
+                    pass  # Explicit refusal is acceptable; removing the successor is not.
+            else:
+                try:
+                    await env.cleanup()
+                except OSError:
+                    pass
+&gt;           assert temporary.exists() and temporary.read_text() == 'UNOWNED SUCCESSOR'
+E           AssertionError: assert (False)
+E            +  where False = exists()
+E            +    where exists = PosixPath('/tmp/pytest-of-root/pytest-129/test_temporary_name_reuse_does1/candidate-b560ead608f84f1bb555866ba04a3a08.txt').exists
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_temporary_ownership.py:50: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.continuation-20261203.test_additional_boundaries" name="test_concurrent_close_cannot_report_completion_before_transport_settles" time="0.005"><failure message="AssertionError: Second close returned while the first transport close is blocked&#10;assert (not True or False)&#10; +  where True = &lt;built-in method done of _asyncio.Task object at 0x785d7117eec0&gt;()&#10; +    where &lt;built-in method done of _asyncio.Task object at 0x785d7117eec0&gt; = &lt;Task finished name='Task-69' coro=&lt;Session.aclose() done, defined at /root/.cache/opencollab-deep-audit-20261203/main/opencollab/application/session.py:271&gt; result=None&gt;.done&#10; +  and   False = &lt;test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles.&lt;locals&gt;.Provider object at 0x785d71139ad0&gt;.closed">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_concurrent_close_cannot_r0')
+
+    @pytest.mark.asyncio
+    async def test_concurrent_close_cannot_report_completion_before_transport_settles(tmp_path):
+        entered, release = asyncio.Event(), asyncio.Event()
+    
+        class Provider:
+            closed = False
+    
+            async def close(self):
+                entered.set()
+                await release.wait()
+                self.closed = True
+    
+        env = LocalEnvironment(str(tmp_path))
+        provider = Provider()
+        agent = Agent(name='offline', system_prompt='No model request.', tools=[])
+        runtime = dataclasses.replace(build_session_runtime(agent=agent, env=env, llm=provider), owns_llm=True)
+        session = Session(agent=agent, runtime=runtime, env=env)
+        first = asyncio.create_task(session.aclose())
+        second = None
+        try:
+            await asyncio.wait_for(entered.wait(), 2)
+            second = asyncio.create_task(session.aclose())
+            await asyncio.sleep(0)
+&gt;           assert not second.done() or provider.closed, 'Second close returned while the first transport close is blocked'
+E           AssertionError: Second close returned while the first transport close is blocked
+E           assert (not True or False)
+E            +  where True = &lt;built-in method done of _asyncio.Task object at 0x785d7117eec0&gt;()
+E            +    where &lt;built-in method done of _asyncio.Task object at 0x785d7117eec0&gt; = &lt;Task finished name='Task-69' coro=&lt;Session.aclose() done, defined at /root/.cache/opencollab-deep-audit-20261203/main/opencollab/application/session.py:271&gt; result=None&gt;.done
+E            +  and   False = &lt;test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles.&lt;locals&gt;.Provider object at 0x785d71139ad0&gt;.closed
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py:39: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.continuation-20261203.test_additional_boundaries" name="test_direct_native_client_close_keeps_an_owner_after_cancellation" time="0.003"><failure message="AssertionError: Client claims closed, but native transport close never completed&#10;assert []">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x785d713fb110&gt;
+
+    @pytest.mark.asyncio
+    async def test_direct_native_client_close_keeps_an_owner_after_cancellation(monkeypatch):
+        entered, release = asyncio.Event(), asyncio.Event()
+        finished = []
+        original = openai.AsyncOpenAI
+    
+        class Transport(httpx.MockTransport):
+            async def aclose(self):
+                entered.set()
+                await release.wait()
+                finished.append(True)
+                await super().aclose()
+    
+        def factory(**kwargs):
+            def forbidden(_request):
+                raise AssertionError('No model request is permitted')
+            return original(**kwargs, http_client=httpx.AsyncClient(transport=Transport(forbidden)))
+    
+        monkeypatch.setattr(openai, 'AsyncOpenAI', factory)
+        client = LLMClient(api_key='offline-unused', base_url='http://127.0.0.1:9/v1')
+        closer = asyncio.create_task(client.close())
+        try:
+            await asyncio.wait_for(entered.wait(), 2)
+            closer.cancel()
+            await asyncio.sleep(0)
+            release.set()
+            await asyncio.gather(closer, return_exceptions=True)
+            await client.close()
+&gt;           assert finished, 'Client claims closed, but native transport close never completed'
+E           AssertionError: Client claims closed, but native transport close never completed
+E           assert []
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py:74: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.continuation-20261203.test_pool_admission" name="test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd" time="0.006"><failure message="AssertionError: Cancelled admission left an unregistered native workspace fd open&#10;assert (&lt;opencollab.adapters._env_local.LocalEnvironment object at 0x785d711e8b50&gt; is None or 19 is None)&#10; +  where 19 = &lt;opencollab.adapters._env_local.LocalEnvironment object at 0x785d711e8b50&gt;._workspace_fd">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-129/test_cancelled_acquire_while_r0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x785d711e8850&gt;
+
+    @pytest.mark.asyncio
+    async def test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd(tmp_path, monkeypatch):
+        created = []
+        native = worktree_pool.LocalEnvironment
+    
+        def construct(*args, **kwargs):
+            environment = native(*args, **kwargs)
+            created.append(environment)
+            return environment
+    
+        monkeypatch.setattr(worktree_pool, 'LocalEnvironment', construct)
+        pool = worktree_pool.WorktreePool(str(tmp_path), use_worktrees=False)
+        current = await pool.acquire('first')
+        entered, release = asyncio.Event(), asyncio.Event()
+        native_cleanup = current.cleanup
+    
+        async def blocked_cleanup():
+            entered.set()
+            await release.wait()
+            await native_cleanup()
+    
+        monkeypatch.setattr(current, 'cleanup', blocked_cleanup)
+        shutdown = asyncio.create_task(pool.release())
+        acquiring = None
+        try:
+            await asyncio.wait_for(entered.wait(), 2)
+            acquiring = asyncio.create_task(pool.acquire('second'))
+            for _ in range(100):
+                if len(created) == 2:
+                    break
+                await asyncio.sleep(0)
+            assert not acquiring.done(), 'Acquire must be waiting behind an active pool release'
+            late = created[1] if len(created) &gt; 1 else None
+            if late is not None:
+                assert late._workspace_fd is not None
+                os.fstat(late._workspace_fd)
+            acquiring.cancel()
+            outcome = await asyncio.gather(acquiring, return_exceptions=True)
+            assert isinstance(outcome[0], asyncio.CancelledError)
+            release.set()
+            await shutdown
+&gt;           assert late is None or late._workspace_fd is None, (
+                'Cancelled admission left an unregistered native workspace fd open'
+            )
+E           AssertionError: Cancelled admission left an unregistered native workspace fd open
+E           assert (&lt;opencollab.adapters._env_local.LocalEnvironment object at 0x785d711e8b50&gt; is None or 19 is None)
+E            +  where 19 = &lt;opencollab.adapters._env_local.LocalEnvironment object at 0x785d711e8b50&gt;._workspace_fd
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_pool_admission.py:51: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.continuation-20261203.test_workspace_controls" name="test_pool_closes_its_own_environment_but_not_a_borrowed_one" time="0.007" /><testcase classname="verification.deep-source-audit.continuation-20261203.test_workspace_controls" name="test_vm_lease_identity_survives_wrong_owner_and_releases_for_peer" time="0.102" /><testcase classname="verification.deep-source-audit.continuation-20261203.test_workspace_controls" name="test_closing_vm_pool_does_not_claim_capacity" time="0.046" /><testcase classname="verification.deep-source-audit.continuation-20261203.test_workspace_controls" name="test_pool_constructor_failure_does_not_leave_inflight_admission" time="0.004" /></testsuite></testsuites>

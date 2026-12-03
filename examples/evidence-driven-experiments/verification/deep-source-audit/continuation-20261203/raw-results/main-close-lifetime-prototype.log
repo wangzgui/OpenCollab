@@ -1,0 +1,28 @@
+AUDITED_SOURCE /root/.cache/opencollab-deep-audit-20261203/main/opencollab/__init__.py
+....................................F..                                  [100%]
+=================================== FAILURES ===================================
+_________ test_last_snapshot_close_retains_model_close_failure[error1] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-103/test_last_snapshot_close_retai1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70f461afc150>
+error = CancelledError('close cancelled')
+
+    @pytest.mark.parametrize("error", [OSError("close failed"), asyncio.CancelledError("close cancelled")])
+    async def test_last_snapshot_close_retains_model_close_failure(tmp_path, monkeypatch, error):
+        model = _Model(error=error)
+        source = _owned_source(tmp_path, monkeypatch, model)
+        branch = snapshot_session(source)
+        try:
+            await source.aclose()
+            assert model.close_calls == 0
+            for _ in range(2):
+                with pytest.raises(type(error)) as caught:
+                    await branch.aclose()
+>               assert caught.value is error
+E               AssertionError: assert CancelledError() is CancelledError('close cancelled')
+E                +  where CancelledError() = <ExceptionInfo CancelledError() tblen=2>.value
+
+tests/agents/test_session_snapshot_model_lifetime.py:295: AssertionError
+=========================== short test summary info ============================
+FAILED tests/agents/test_session_snapshot_model_lifetime.py::test_last_snapshot_close_retains_model_close_failure[error1]
+1 failed, 38 passed in 2.75s

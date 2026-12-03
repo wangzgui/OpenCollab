@@ -1,0 +1,1781 @@
+{
+  "main-candidates-001.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "3",
+        "skipped": "0",
+        "tests": "5",
+        "time": "7.952",
+        "timestamp": "2026-12-03T13:30:18.423847+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x79cf132e9710>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      }
+    ],
+    "skips": []
+  },
+  "main-close-lifetime-prototype.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "39",
+        "time": "2.753",
+        "timestamp": "2026-12-03T16:59:54.276610+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "tests.agents.test_session_snapshot_model_lifetime.test_last_snapshot_close_retains_model_close_failure[error1]",
+        "type": "failure",
+        "message": "AssertionError: assert CancelledError() is CancelledError('close cancelled')\n +  where CancelledError() = <ExceptionInfo CancelledError() tblen=2>.value"
+      }
+    ],
+    "skips": []
+  },
+  "main-close-owner-prototype.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "6",
+        "time": "2.586",
+        "timestamp": "2026-12-03T16:59:45.711707+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "main-close-v2-lifetime.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "39",
+        "time": "2.450",
+        "timestamp": "2026-12-03T17:02:29.184783+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "main-close-v2-regressions.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "6",
+        "time": "3.300",
+        "timestamp": "2026-12-03T17:02:20.375602+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "main-continuation-regressions.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "9",
+        "skipped": "0",
+        "tests": "11",
+        "time": "12.744",
+        "timestamp": "2026-12-03T16:53:53.077277+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x71471b3e5890>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-95/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-95/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-95/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-95/test_temporary_name_reuse_does0/candidate-650e3070392c4ef292372cae8d33055c.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-95/test_temporary_name_reuse_does1/candidate-e833dbbc4d6b41e688c377553c10f67b.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles",
+        "type": "failure",
+        "message": "AssertionError: Second close returned while the first transport close is blocked\nassert (not True or False)\n +  where True = <built-in method done of _asyncio.Task object at 0x71471a29cac0>()\n +    where <built-in method done of _asyncio.Task object at 0x71471a29cac0> = <Task finished name='Task-69' coro=<Session.aclose() done, defined at /root/.cache/opencollab-deep-audit-20261203/main/opencollab/application/session.py:271> result=None>.done\n +  and   False = <test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles.<locals>.Provider object at 0x71471cd20290>.closed"
+      }
+    ],
+    "skips": []
+  },
+  "main-expanded-sweep.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "15",
+        "skipped": "15",
+        "tests": "365",
+        "time": "36.627",
+        "timestamp": "2026-12-03T16:56:04.598652+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "tests.workflows.test_scheduler_cross_agent_budget_cleanup.test_accepted_inbox_waits_for_another_agents_budget_owner[success-0]",
+        "type": "failure",
+        "message": "AssertionError: GenerationTimeoutError: LLM generation exceeded the 1.0s per-call timeout\nassert <SessionPhase.ERROR: 'error'> is <SessionPhase.DONE: 'done'>\n +  where <SessionPhase.ERROR: 'error'> = <opencollab.application.session.Session object at 0x7faa084b9d10>.phase\n +  and   <SessionPhase.DONE: 'done'> = SessionPhase.DONE"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_rebuilds_linked_git_metadata_and_keeps_physical_contents[sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_rebuilds_linked_git_metadata_and_keeps_physical_contents[sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[repository-sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[repository-sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[linked-sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[linked-sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[submodule-sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[submodule-sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_initialized_submodule_without_source_git_directory[sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_initialized_submodule_without_source_git_directory[sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_cancelled_import_waits_for_host_io_before_removing_its_source[workspace-copy]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_cancelled_import_waits_for_host_io_before_removing_its_source[bundle-copy]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_cancelled_import_waits_for_host_io_before_removing_its_source[metadata-removal]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_tracks_changes_in_directory_without_git",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      }
+    ],
+    "skips": [
+      {
+        "node": "tests.runtime.test_local_env_path_identity.test_local_absolute_system_alias_preserves_parent_checks[/tmp]",
+        "reason": "macOS system-directory aliases"
+      },
+      {
+        "node": "tests.runtime.test_local_env_path_identity.test_local_absolute_system_alias_preserves_parent_checks[/var/tmp]",
+        "reason": "macOS system-directory aliases"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_tagged_build_versions[group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_tagged_build_versions[session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_shallow_source_history[sha1-group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_shallow_source_history[sha1-session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_shallow_source_history[sha256-group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_shallow_source_history[sha256-session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_execute_and_deliver_before_owned_cleanup[sha1-group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_execute_and_deliver_before_owned_cleanup[sha1-session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_execute_and_deliver_before_owned_cleanup[sha256-group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_execute_and_deliver_before_owned_cleanup[sha256-session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_imports_external_review_source_and_cancels_owned_command[group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_imports_external_review_source_and_cancels_owned_command[session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_unproven_docker_cancellation_retains_unexported_candidate",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      }
+    ]
+  },
+  "main-final-audit-probes.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "11",
+        "skipped": "0",
+        "tests": "17",
+        "time": "28.696",
+        "timestamp": "2026-12-03T17:09:26.965315+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x785d6bf04450>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-129/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-129/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-129/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-129/test_temporary_name_reuse_does0/candidate-535392c93c4b4a119fe61acaa45edab0.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-129/test_temporary_name_reuse_does1/candidate-b560ead608f84f1bb555866ba04a3a08.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles",
+        "type": "failure",
+        "message": "AssertionError: Second close returned while the first transport close is blocked\nassert (not True or False)\n +  where True = <built-in method done of _asyncio.Task object at 0x785d7117eec0>()\n +    where <built-in method done of _asyncio.Task object at 0x785d7117eec0> = <Task finished name='Task-69' coro=<Session.aclose() done, defined at /root/.cache/opencollab-deep-audit-20261203/main/opencollab/application/session.py:271> result=None>.done\n +  and   False = <test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles.<locals>.Provider object at 0x785d71139ad0>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_direct_native_client_close_keeps_an_owner_after_cancellation",
+        "type": "failure",
+        "message": "AssertionError: Client claims closed, but native transport close never completed\nassert []"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_pool_admission.test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd",
+        "type": "failure",
+        "message": "AssertionError: Cancelled admission left an unregistered native workspace fd open\nassert (<opencollab.adapters._env_local.LocalEnvironment object at 0x785d711e8b50> is None or 19 is None)\n +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x785d711e8b50>._workspace_fd"
+      }
+    ],
+    "skips": []
+  },
+  "main-fsm.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "126",
+        "time": "11.827",
+        "timestamp": "2026-12-03T13:24:04.090796+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "main-pool-repeat-1.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "5",
+        "time": "3.494",
+        "timestamp": "2026-12-03T17:06:51.949249+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_pool_admission.test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd",
+        "type": "failure",
+        "message": "AssertionError: Cancelled admission left an unregistered native workspace fd open\nassert (<opencollab.adapters._env_local.LocalEnvironment object at 0x75fa99b31f50> is None or 19 is None)\n +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x75fa99b31f50>._workspace_fd"
+      }
+    ],
+    "skips": []
+  },
+  "main-pool-repeat-2.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "5",
+        "time": "3.589",
+        "timestamp": "2026-12-03T17:06:58.393713+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_pool_admission.test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd",
+        "type": "failure",
+        "message": "AssertionError: Cancelled admission left an unregistered native workspace fd open\nassert (<opencollab.adapters._env_local.LocalEnvironment object at 0x7e1efe6e67d0> is None or 19 is None)\n +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x7e1efe6e67d0>._workspace_fd"
+      }
+    ],
+    "skips": []
+  },
+  "main-pool-repeat-3.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "5",
+        "time": "2.256",
+        "timestamp": "2026-12-03T17:07:04.646734+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_pool_admission.test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd",
+        "type": "failure",
+        "message": "AssertionError: Cancelled admission left an unregistered native workspace fd open\nassert (<opencollab.adapters._env_local.LocalEnvironment object at 0x76c2f9532890> is None or 19 is None)\n +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x76c2f9532890>._workspace_fd"
+      }
+    ],
+    "skips": []
+  },
+  "main-red-repeat-1.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "10",
+        "skipped": "0",
+        "tests": "12",
+        "time": "8.533",
+        "timestamp": "2026-12-03T16:59:05.793018+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x7fe5de3e0250>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-99/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-99/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-99/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-99/test_temporary_name_reuse_does0/candidate-abc0ccc2cbc94b6a8c447b2ca0949903.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-99/test_temporary_name_reuse_does1/candidate-f1496ca4a34345a495e5de65a0505b82.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles",
+        "type": "failure",
+        "message": "AssertionError: Second close returned while the first transport close is blocked\nassert (not True or False)\n +  where True = <built-in method done of _asyncio.Task object at 0x7fe5de2b4dc0>()\n +    where <built-in method done of _asyncio.Task object at 0x7fe5de2b4dc0> = <Task finished name='Task-69' coro=<Session.aclose() done, defined at /root/.cache/opencollab-deep-audit-20261203/main/opencollab/application/session.py:271> result=None>.done\n +  and   False = <test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles.<locals>.Provider object at 0x7fe5de282110>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_direct_native_client_close_keeps_an_owner_after_cancellation",
+        "type": "failure",
+        "message": "AssertionError: Client claims closed, but native transport close never completed\nassert []"
+      }
+    ],
+    "skips": []
+  },
+  "main-red-repeat-2.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "10",
+        "skipped": "0",
+        "tests": "12",
+        "time": "7.680",
+        "timestamp": "2026-12-03T16:59:18.593898+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x7e15c45cac90>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-100/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-100/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-100/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-100/test_temporary_name_reuse_does0/candidate-2492437a45cb4bb9af9b5abff27754a3.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-100/test_temporary_name_reuse_does1/candidate-bd3bdb3a9c8b4ee18fa571e7fe108110.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles",
+        "type": "failure",
+        "message": "AssertionError: Second close returned while the first transport close is blocked\nassert (not True or False)\n +  where True = <built-in method done of _asyncio.Task object at 0x7e15c3c80dc0>()\n +    where <built-in method done of _asyncio.Task object at 0x7e15c3c80dc0> = <Task finished name='Task-69' coro=<Session.aclose() done, defined at /root/.cache/opencollab-deep-audit-20261203/main/opencollab/application/session.py:271> result=None>.done\n +  and   False = <test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles.<locals>.Provider object at 0x7e15c3c38450>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_direct_native_client_close_keeps_an_owner_after_cancellation",
+        "type": "failure",
+        "message": "AssertionError: Client claims closed, but native transport close never completed\nassert []"
+      }
+    ],
+    "skips": []
+  },
+  "main-red-repeat-3.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "10",
+        "skipped": "0",
+        "tests": "12",
+        "time": "7.523",
+        "timestamp": "2026-12-03T16:59:30.963506+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x7242dd5cb310>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-101/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-101/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-101/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-101/test_temporary_name_reuse_does0/candidate-d9509d55e4f94cae8d2e0ac2b6cb9bd0.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-101/test_temporary_name_reuse_does1/candidate-0e3b4425ae554450bbd929b707386ec0.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles",
+        "type": "failure",
+        "message": "AssertionError: Second close returned while the first transport close is blocked\nassert (not True or False)\n +  where True = <built-in method done of _asyncio.Task object at 0x7242dcc80dc0>()\n +    where <built-in method done of _asyncio.Task object at 0x7242dcc80dc0> = <Task finished name='Task-69' coro=<Session.aclose() done, defined at /root/.cache/opencollab-deep-audit-20261203/main/opencollab/application/session.py:271> result=None>.done\n +  and   False = <test_additional_boundaries.test_concurrent_close_cannot_report_completion_before_transport_settles.<locals>.Provider object at 0x7242dcc403d0>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_direct_native_client_close_keeps_an_owner_after_cancellation",
+        "type": "failure",
+        "message": "AssertionError: Client claims closed, but native transport close never completed\nassert []"
+      }
+    ],
+    "skips": []
+  },
+  "main-scheduler-timeout-rerun-1.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "7.879",
+        "timestamp": "2026-12-03T17:00:01.004977+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "main-scheduler-timeout-rerun-2.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "5.674",
+        "timestamp": "2026-12-03T17:00:13.218220+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "main-scheduler-timeout-rerun-3.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "5.819",
+        "timestamp": "2026-12-03T17:00:23.079027+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pool-prototype-pool-repeat-1.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "5",
+        "time": "3.783",
+        "timestamp": "2026-12-03T17:07:24.361401+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pool-prototype-pool-repeat-2.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "5",
+        "time": "3.373",
+        "timestamp": "2026-12-03T17:07:30.830803+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pool-prototype-pool-repeat-3.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "5",
+        "time": "2.241",
+        "timestamp": "2026-12-03T17:07:34.888982+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pr281-candidates-001.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "3",
+        "skipped": "0",
+        "tests": "5",
+        "time": "10.288",
+        "timestamp": "2026-12-03T13:29:57.718341+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x78de30fc7c50>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-existing-sweep.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "204",
+        "time": "46.919",
+        "timestamp": "2026-12-03T13:32:28.386651+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pr281-fb19-close-lifetime-prototype.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "41",
+        "time": "2.488",
+        "timestamp": "2026-12-03T17:01:19.045583+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "tests.agents.test_session_snapshot_model_lifetime.test_last_snapshot_close_retains_model_close_failure[error1]",
+        "type": "failure",
+        "message": "AssertionError: assert CancelledError() is CancelledError('close cancelled')\n +  where CancelledError() = <ExceptionInfo CancelledError() tblen=2>.value"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-close-owner-prototype.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "6",
+        "time": "3.137",
+        "timestamp": "2026-12-03T17:01:09.967687+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pr281-fb19-close-v2-lifetime.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "41",
+        "time": "2.067",
+        "timestamp": "2026-12-03T17:02:47.028597+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pr281-fb19-close-v2-regressions.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "6",
+        "time": "3.447",
+        "timestamp": "2026-12-03T17:02:38.068550+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pr281-fb19-expanded-sweep.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "40",
+        "failures": "22",
+        "skipped": "15",
+        "tests": "467",
+        "time": "57.068",
+        "timestamp": "2026-12-03T16:56:44.346088+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_rebuilds_linked_git_metadata_and_keeps_physical_contents[sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_rebuilds_linked_git_metadata_and_keeps_physical_contents[sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[repository-sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[repository-sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[linked-sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[linked-sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[submodule-sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_shallow_history[submodule-sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_initialized_submodule_without_source_git_directory[sha1]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_preserves_initialized_submodule_without_source_git_directory[sha256]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_cancelled_import_waits_for_host_io_before_removing_its_source[workspace-copy]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_cancelled_import_waits_for_host_io_before_removing_its_source[bundle-copy]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_cancelled_import_waits_for_host_io_before_removing_its_source[metadata-removal]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_import_tracks_changes_in_directory_without_git",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-128-4000-agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-128-4000-agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-128-4000-agent_run-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-128-4000-agent_run-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-128-4000-candidate_agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-128-4000-candidate_agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[3900-128-4000-agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[3900-128-4000-agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[3900-128-4000-agent_run-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[3900-128-4000-agent_run-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[3900-128-4000-candidate_agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[3900-128-4000-candidate_agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[4300-128-4428-agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[4300-128-4428-agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[4300-128-4428-agent_run-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[4300-128-4428-agent_run-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[4300-128-4428-candidate_agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[4300-128-4428-candidate_agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-8192-4000-agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-8192-4000-agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-8192-4000-agent_run-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-8192-4000-agent_run-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-8192-4000-candidate_agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-8192-4000-candidate_agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-65536-4000-agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-65536-4000-agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-65536-4000-agent_run-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-65536-4000-agent_run-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-65536-4000-candidate_agent-parallel]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_mixed_collection_claims_only_necessary_budget[2800-65536-4000-candidate_agent-pipeline]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_summary_sizing_does_not_claim_sibling_budget[discarded-size-probe]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_summary_sizing_does_not_claim_sibling_budget[executed-summary]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_candidate_run_reclaims_for_concurrent_child_requests[False]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_candidate_run_reclaims_for_concurrent_child_requests[True]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_queued_candidate_child_rechecks_parent_allocation[direct-after-completed]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_queued_candidate_child_rechecks_parent_allocation[inner-collection-completed]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_queued_candidate_child_rechecks_parent_allocation[explicit-child-completed]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_queued_candidate_child_rechecks_parent_allocation[capped-child-stopped]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_queued_candidate_child_rechecks_parent_allocation[capped-outer-stopped]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_workflow_budget_reclamation.test_queued_candidate_child_rechecks_parent_allocation[direct-queued-completed]",
+        "type": "error",
+        "message": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'git'\""
+      },
+      {
+        "node": "tests.interfaces.test_sdk_team_late_close.test_team_returns_worktree_after_provider_close_settles[immediate-sdk]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.interfaces.test_sdk_team_late_close.test_team_returns_worktree_after_provider_close_settles[immediate-caller]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.interfaces.test_sdk_team_late_close.test_team_returns_worktree_after_provider_close_settles[late-sdk]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.interfaces.test_sdk_team_late_close.test_team_returns_worktree_after_provider_close_settles[late-caller]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.interfaces.test_sdk_team_late_close.test_team_returns_worktree_after_provider_close_settles[retry-sdk]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.interfaces.test_sdk_team_late_close.test_team_returns_worktree_after_provider_close_settles[retry-caller]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.interfaces.test_sdk_team_late_close.test_team_returns_worktree_after_provider_close_settles[attached-runtime-sdk]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      },
+      {
+        "node": "tests.interfaces.test_sdk_team_late_close.test_team_returns_worktree_after_provider_close_settles[attached-runtime-caller]",
+        "type": "failure",
+        "message": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+      }
+    ],
+    "skips": [
+      {
+        "node": "tests.runtime.test_local_env_path_identity.test_local_absolute_system_alias_preserves_parent_checks[/tmp]",
+        "reason": "macOS system-directory aliases"
+      },
+      {
+        "node": "tests.runtime.test_local_env_path_identity.test_local_absolute_system_alias_preserves_parent_checks[/var/tmp]",
+        "reason": "macOS system-directory aliases"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_tagged_build_versions[group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_tagged_build_versions[session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_shallow_source_history[sha1-group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_shallow_source_history[sha1-session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_shallow_source_history[sha256-group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_preserve_shallow_source_history[sha256-session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_execute_and_deliver_before_owned_cleanup[sha1-group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_execute_and_deliver_before_owned_cleanup[sha1-session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_execute_and_deliver_before_owned_cleanup[sha256-group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_sessions_execute_and_deliver_before_owned_cleanup[sha256-session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_imports_external_review_source_and_cancels_owned_command[group]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_docker_imports_external_review_source_and_cancels_owned_command[session]",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      },
+      {
+        "node": "tests.runtime.test_docker_isolation.test_unproven_docker_cancellation_retains_unexported_candidate",
+        "reason": "OPENCOLLAB_DOCKER_TEST_IMAGE selects a local image with bash and git"
+      }
+    ]
+  },
+  "pr281-fb19-final-audit-probes.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "10",
+        "skipped": "0",
+        "tests": "17",
+        "time": "27.969",
+        "timestamp": "2026-12-03T17:09:59.085232+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x703d740fcfd0>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-130/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-130/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-130/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-130/test_temporary_name_reuse_does0/candidate-81704f915bcd41c886b75e4b8902ea4a.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-130/test_temporary_name_reuse_does1/candidate-4edd542ede6c4c86ab448825cbc9593d.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_direct_native_client_close_keeps_an_owner_after_cancellation",
+        "type": "failure",
+        "message": "AssertionError: Client claims closed, but native transport close never completed\nassert []"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_pool_admission.test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd",
+        "type": "failure",
+        "message": "AssertionError: Cancelled admission left an unregistered native workspace fd open\nassert (<opencollab.adapters._env_local.LocalEnvironment object at 0x703d7376af50> is None or 19 is None)\n +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x703d7376af50>._workspace_fd"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-pool-admission.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "1",
+        "time": "5.460",
+        "timestamp": "2026-12-03T17:04:50.992244+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_pool_admission.test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd",
+        "type": "failure",
+        "message": "AssertionError: Cancelled admission left an unregistered native workspace fd open\nassert 19 is None\n +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x7be8965d5010>._workspace_fd"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-pool-repeat-1.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "5",
+        "time": "1.717",
+        "timestamp": "2026-12-03T17:07:07.641026+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_pool_admission.test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd",
+        "type": "failure",
+        "message": "AssertionError: Cancelled admission left an unregistered native workspace fd open\nassert (<opencollab.adapters._env_local.LocalEnvironment object at 0x7833b80ad150> is None or 19 is None)\n +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x7833b80ad150>._workspace_fd"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-pool-repeat-2.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "5",
+        "time": "3.532",
+        "timestamp": "2026-12-03T17:07:11.697689+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_pool_admission.test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd",
+        "type": "failure",
+        "message": "AssertionError: Cancelled admission left an unregistered native workspace fd open\nassert (<opencollab.adapters._env_local.LocalEnvironment object at 0x7c8105c75910> is None or 19 is None)\n +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x7c8105c75910>._workspace_fd"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-pool-repeat-3.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "5",
+        "time": "3.577",
+        "timestamp": "2026-12-03T17:07:17.933875+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_pool_admission.test_cancelled_acquire_while_release_waits_does_not_abandon_a_workspace_fd",
+        "type": "failure",
+        "message": "AssertionError: Cancelled admission left an unregistered native workspace fd open\nassert (<opencollab.adapters._env_local.LocalEnvironment object at 0x72545c0e5c50> is None or 19 is None)\n +  where 19 = <opencollab.adapters._env_local.LocalEnvironment object at 0x72545c0e5c50>._workspace_fd"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-red-repeat-1.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "9",
+        "skipped": "0",
+        "tests": "12",
+        "time": "7.311",
+        "timestamp": "2026-12-03T17:00:33.397758+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x7fae41527850>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-107/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-107/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-107/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-107/test_temporary_name_reuse_does0/candidate-43e6d3419e5c49169451bd83418fa03f.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-107/test_temporary_name_reuse_does1/candidate-3dd8fe240ec3489b800ef9d2455190f8.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_direct_native_client_close_keeps_an_owner_after_cancellation",
+        "type": "failure",
+        "message": "AssertionError: Client claims closed, but native transport close never completed\nassert []"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-red-repeat-2.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "9",
+        "skipped": "0",
+        "tests": "12",
+        "time": "7.104",
+        "timestamp": "2026-12-03T17:00:44.701889+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x793255a4d0d0>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-108/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-108/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-108/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-108/test_temporary_name_reuse_does0/candidate-f4f7725fe7104d27a8cf06a77a502b03.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-108/test_temporary_name_reuse_does1/candidate-fbaeac0421f34ed8a7aca7d05d996c8e.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_direct_native_client_close_keeps_an_owner_after_cancellation",
+        "type": "failure",
+        "message": "AssertionError: Client claims closed, but native transport close never completed\nassert []"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-red-repeat-3.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "9",
+        "skipped": "0",
+        "tests": "12",
+        "time": "7.504",
+        "timestamp": "2026-12-03T17:00:55.864303+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x79a29c444dd0>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-109/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-109/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-109/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-109/test_temporary_name_reuse_does0/candidate-ec14f48bb83542be808e9cd65ecef14c.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-109/test_temporary_name_reuse_does1/candidate-6a778729516f426c8e0fbdbb34d2e5b8.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.continuation-20261203.test_additional_boundaries.test_direct_native_client_close_keeps_an_owner_after_cancellation",
+        "type": "failure",
+        "message": "AssertionError: Client claims closed, but native transport close never completed\nassert []"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-regressions.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "8",
+        "skipped": "0",
+        "tests": "11",
+        "time": "8.722",
+        "timestamp": "2026-12-03T16:55:53.482843+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_a_valid_record_can_be_reopened_without_losing_the_step[1100000]",
+        "type": "failure",
+        "message": "OSError: cannot safely recover trace step from the bounded file tail"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_cancelled_close_keeps_a_transport_owner_or_allows_retry",
+        "type": "failure",
+        "message": "AssertionError: {'close_calls': 1, 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <test_candidate_regressions.ClosingProvider object at 0x70a32b78b590>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_candidate_regressions.test_bounded_resource_cleanup_can_eventually_close_the_owned_transport",
+        "type": "failure",
+        "message": "AssertionError: {'closed': False, 'retried': False}\nassert (False)"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-96/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-96/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-96/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-96/test_temporary_name_reuse_does0/candidate-10ac0a5e8cdf422d8df1f25793c32a17.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-96/test_temporary_name_reuse_does1/candidate-a493b3f8744e4d7185dd7410fb3b1328.txt').exists"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-fb19-scheduler-timeout-rerun-1.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "5.698",
+        "timestamp": "2026-12-03T17:01:24.875393+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pr281-fb19-scheduler-timeout-rerun-2.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "5.921",
+        "timestamp": "2026-12-03T17:01:34.865475+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pr281-fb19-scheduler-timeout-rerun-3.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "5.921",
+        "timestamp": "2026-12-03T17:01:45.093413+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [],
+    "skips": []
+  },
+  "pr281-native-close.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "2",
+        "skipped": "0",
+        "tests": "2",
+        "time": "7.235",
+        "timestamp": "2026-12-03T13:32:29.037227+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[caller_cancel]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-93/test_native_transport_close_is0/owned-transport-resource'>.closed"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_native_close.test_native_transport_close_is_not_permanently_abandoned[cleanup_deadline]",
+        "type": "failure",
+        "message": "AssertionError: {'native_close_events': ['close_enter'], 'retry': \"[CancelledError('')]\"}\nassert False\n +  where False = <_io.BufferedWriter name='/tmp/pytest-of-root/pytest-93/test_native_transport_close_is1/owned-transport-resource'>.closed"
+      }
+    ],
+    "skips": []
+  },
+  "pr281-temp-ownership.xml": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "3",
+        "skipped": "0",
+        "tests": "3",
+        "time": "5.625",
+        "timestamp": "2026-12-03T13:36:09.745602+08:00",
+        "hostname": "LAPTOP-N7C2B5ST"
+      }
+    ],
+    "failures": [
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_failed_exclusive_temporary_create_does_not_claim_an_existing_file",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-94/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-94/test_temporary_name_reuse_does0/candidate-6de4bd61410343f5919f6eab8a998ec2.txt').exists"
+      },
+      {
+        "node": "verification.deep-source-audit.tests.test_temporary_ownership.test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]",
+        "type": "failure",
+        "message": "AssertionError: assert (False)\n +  where False = exists()\n +    where exists = PosixPath('/tmp/pytest-of-root/pytest-94/test_temporary_name_reuse_does1/candidate-ec24d8b5972f46b4af527c43c3ad509c.txt').exists"
+      }
+    ],
+    "skips": []
+  }
+}

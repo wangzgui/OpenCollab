@@ -1,0 +1,14 @@
+diff --git a/opencollab/adapters/_env_container_worktree.py b/opencollab/adapters/_env_container_worktree.py
+index f4146648..0995ba2a 100644
+--- a/opencollab/adapters/_env_container_worktree.py
++++ b/opencollab/adapters/_env_container_worktree.py
+@@ -355,6 +355,9 @@ class ContainerWorktreeEnvironment(DockerEnvironment):
+             return
+         self._own_commits, self._own_commit_count = parse_own_commits(listed.stdout)
+ 
++    async def abort_execution(self) -> None:
++        await self.abort()
++
+     async def cleanup(self) -> None:
+         """Remove the worktree and release its branch lease, then detach.
+ 

@@ -1,0 +1,78 @@
+@@ -299,6 +299,7 @@ async def test_cli_run_passes_team_config_path_to_scheduler(monkeypatch, tmp_pat
+     tracer = FakeTracer()
+     install_cli_fakes(monkeypatch, object(), tracer)
+     team_config = tmp_path / "custom-team.yaml"
++    team_config.write_text("roles:\n  custom:\n    prompt: Do work.\n", encoding="utf-8")
+ 
+     def capture_build_scheduler(*args, **kwargs):
+         captured.update(kwargs)
+@@ -320,6 +321,7 @@ def capture_build_scheduler(*args, **kwargs):
+         )
+ 
+     assert captured["team_config_path"] == str(team_config)
++    assert captured["resolved_team_config"].entry == "custom"
+     assert captured["allow_unisolated_child_shell"] is allow_child_shell
+     assert captured["run_id"] == tracer.run_id
+     assert tracer.closed is True
+@@ -338,7 +340,7 @@ class Scheduler:
+         def team_roster(self):
+             return []
+ 
+-        async def run_turn(self, aid, line, *, cancel_event=None):
++        async def run_turn(self, aid, line, *, cancel_event=None, on_accepted=None):
+             assert aid == 0
+             raise RuntimeError("scheduler failed")
+ 
+@@ -379,9 +381,10 @@ class Scheduler:
+         def team_roster(self):
+             return []
+ 
+-        async def run_turn(self, aid, line, *, cancel_event=None):
++        async def run_turn(self, aid, line, *, cancel_event=None, on_accepted=None):
+             assert (aid, line) == (0, "do work")
+             assert isinstance(cancel_event, asyncio.Event)
++            on_accepted()
+             events.append("run")
+ 
+         def agent_step_count(self, aid):
+@@ -445,7 +448,8 @@ class Scheduler:
+         def team_roster(self):
+             return []
+ 
+-        async def run_turn(self, aid, line, *, cancel_event=None):
++        async def run_turn(self, aid, line, *, cancel_event=None, on_accepted=None):
++            on_accepted()
+             tui = holder["tui"]
+             tui.event_handler(
+                 SessionRuntimeEvent("text_delta", {"content": "an early lead line", "aid": 0})
+@@ -508,8 +512,9 @@ class Scheduler:
+         def team_roster(self):
+             return []
+ 
+-        async def run_turn(self, aid, line, *, cancel_event=None):
++        async def run_turn(self, aid, line, *, cancel_event=None, on_accepted=None):
+             assert (aid, line) == (0, "do work")
++            on_accepted()
+ 
+         def agent_step_count(self, aid):
+             return 0
+@@ -551,8 +556,9 @@ class Scheduler:
+         def team_roster(self):
+             return []
+ 
+-        async def run_turn(self, aid, line, *, cancel_event=None):
++        async def run_turn(self, aid, line, *, cancel_event=None, on_accepted=None):
+             assert aid == 0
++            on_accepted()
+             run_started.set()
+             await asyncio.Event().wait()
+ 
+@@ -658,7 +664,7 @@ class Scheduler:
+         def team_roster(self):
+             return []
+ 
+-        async def run_turn(self, aid, line, *, cancel_event=None):
++        async def run_turn(self, aid, line, *, cancel_event=None, on_accepted=None):
+             assert aid == 0
+             raise RuntimeError("primary scheduler failure")
+ 

@@ -1,0 +1,13 @@
+diff --git a/tests/tools/test_commit_first.py b/tests/tools/test_commit_first.py
+index 63ada87f..5de107d4 100644
+--- a/tests/tools/test_commit_first.py
++++ b/tests/tools/test_commit_first.py
+@@ -52,7 +52,7 @@ class _FakeSession:
+ 
+     async def run_loop(self, cancel_event=None):
+         if self._capture is not None and self.submit_tool is not None:
+-            self.submit_tool.captured = self._capture
++            await self.submit_tool.execute_with_runtime(self._capture, None)
+         return self.reply
+ 
+ class _ScriptedFactory:

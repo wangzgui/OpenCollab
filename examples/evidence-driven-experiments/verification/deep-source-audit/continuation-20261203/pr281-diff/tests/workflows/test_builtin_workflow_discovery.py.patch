@@ -1,0 +1,13 @@
+diff --git a/tests/workflows/test_builtin_workflow_discovery.py b/tests/workflows/test_builtin_workflow_discovery.py
+index 70678b97..c3ae1182 100644
+--- a/tests/workflows/test_builtin_workflow_discovery.py
++++ b/tests/workflows/test_builtin_workflow_discovery.py
+@@ -78,7 +78,7 @@ def test_cli_runs_installed_workflow_and_forwards_agent_profile(tmp_path, monkey
+ 
+     async def run(spec, args, **kwargs):
+         captured.update(spec=spec, args=args, **kwargs)
+-        return SimpleNamespace(output={"status": "done"}, stop_reason=None)
++        return SimpleNamespace(output=kwargs["format_output"]({"status": "done"}), stop_reason=None)
+ 
+     monkeypatch.setattr(workflow_cli, "run_workflow", run)
+     result = CliRunner().invoke(

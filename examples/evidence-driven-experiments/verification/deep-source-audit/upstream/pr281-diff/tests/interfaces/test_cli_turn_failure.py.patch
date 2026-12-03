@@ -1,0 +1,30 @@
+@@ -105,7 +105,8 @@ class Scheduler:
+         def team_roster(self):
+             return []
+ 
+-        async def run_turn(self, aid, line, *, cancel_event=None):
++        async def run_turn(self, aid, line, *, cancel_event=None, on_accepted=None):
++            on_accepted()
+             raise SchedulerTurnError(aid, phase, reason, "partial answer")
+ 
+         def agent_step_count(self, aid):
+@@ -149,7 +150,8 @@ class Scheduler:
+         def team_roster(self):
+             return []
+ 
+-        async def run_turn(self, aid, line, *, cancel_event=None):
++        async def run_turn(self, aid, line, *, cancel_event=None, on_accepted=None):
++            on_accepted()
+             calls.append(line)
+             if len(calls) == 1:
+                 raise SchedulerTurnError(aid, phase, reason, None)
+@@ -190,7 +192,8 @@ class Scheduler:
+         def team_roster(self):
+             return []
+ 
+-        async def run_turn(self, aid, line, *, cancel_event=None):
++        async def run_turn(self, aid, line, *, cancel_event=None, on_accepted=None):
++            on_accepted()
+             raise SchedulerTurnError(aid, phase, reason, None)
+ 
+         def agent_step_count(self, aid):

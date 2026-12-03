@@ -1,0 +1,16 @@
+diff --git a/opencollab/application/_scheduler_review.py b/opencollab/application/_scheduler_review.py
+index 3a61c1a8..98cad293 100644
+--- a/opencollab/application/_scheduler_review.py
++++ b/opencollab/application/_scheduler_review.py
+@@ -39,6 +39,11 @@ class SchedulerReviewMixin:
+             if scb is None:
+                 raise LookupError(f"Unknown agent id: {aid}")
+ 
++            delivery = self._message_delivery_tasks.get(aid)
++            if delivery is not None and delivery is not asyncio.current_task() and not delivery.done():
++                await asyncio.shield(delivery)
++                continue
++
+             task = self._tasks.get(aid)
+             if scb.state.phase.is_terminal():
+                 if task is not None and not task.done():

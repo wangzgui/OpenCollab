@@ -1,0 +1,62 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/279",
+    "number": 279,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "Give each Duo candidate its own container when using the standard `docker-session` provider. Bash requires a dedicated candidate sandbox. On the default Git backend, both candidates retain their workspace-scoped file tools. The selected patch is applied to the source after candidate evidence has been captured.\n\nA candidate pool whose release fails stays owned by the workflow and is retried at shutdown. Custom session providers keep their existing interface, and custom candidate backends can still be supplied explicitly. The standard Docker Git import checks now run before each candidate starts. The English and Chinese guides document the repository-local `core.excludesFile` case.\n\nThe Docker, Duo, and candidate SDK regression sweep passed 90 tests with a real Docker daemon. It covered separate candidate containers, Bash execution, adoption, and release retries. The read-only mount test now reads the mount through the container shell and retains its write rejection, cancellation, and cleanup assertions. Ruff, import contracts, dependency checks, and bilingual documentation checks passed.\n\nFixes #277.\n",
+    "title": "fix(duo): require a dedicated sandbox for candidate Bash",
+    "base": "main",
+    "base_sha": "c02ce66ef7802f45f31df47322fc09c50794cee3",
+    "head": "fix/duo-candidate-shell-boundary",
+    "head_sha": "bc099b0d4af340695a9bc9297d55ec832075bfbe",
+    "head_repo_id": 1240562711,
+    "head_repo_full_name": "RISE-X-Lab/OpenCollab",
+    "merge_commit_sha": "140f970ae14dc665ef82bebdadc7d96d8550f65c",
+    "user": {
+      "login": "KaiEureka",
+      "name": "KaiEureka",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/163539531?v=4",
+      "id": 163539531
+    },
+    "requested_reviewers": [
+      {
+        "login": "YihongDong",
+        "name": "YihongDong",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/37007374?v=4",
+        "id": 37007374
+      },
+      {
+        "login": "huazhx",
+        "name": "huazhx",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/88447898?v=4",
+        "id": 88447898
+      }
+    ],
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-24T14:56:56Z",
+    "updated_at": "2026-11-26T13:40:40Z",
+    "closed_at": "2026-11-26T13:40:38Z",
+    "merged_at": "2026-11-26T13:40:38Z",
+    "commits": 7,
+    "changed_files": 19,
+    "additions": 417,
+    "deletions": 40,
+    "display_url": "https://github.com/RISE-X-Lab/OpenCollab/pull/279",
+    "display_title": "fix(duo): require a dedicated sandbox for candidate Bash"
+  },
+  "isError": false
+}

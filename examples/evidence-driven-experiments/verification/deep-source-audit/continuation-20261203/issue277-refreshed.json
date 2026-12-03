@@ -1,0 +1,46 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "issue": {
+      "id": 6583659850,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/277",
+      "title": "打开 allow_unisolated_shell 时，Duo 的候选可以通过 bash 读写自己 worktree 以外的地方",
+      "issue_number": 277,
+      "body": "### What happened?\n\nDuo 的示例打开了 `allow_unisolated_shell`，让候选能运行命令；`docs/duo.md` 也说明了这是在可信的本地工作区里允许执行 shell。但文档没有说明一个后果：打开后，候选的文件工具仍然会拒绝 worktree 以外的路径，`bash` 却不会，候选可以读另一个候选的 worktree，也可以往源工作区里写。\n\n| 操作 | `file_read` / `file_write` | `bash` |\n|---|---|---|\n| 读另一个候选的 worktree | 被拒绝 | 成功 |\n| 写源工作区 | 被拒绝 | 成功 |\n\n这和 `docs/duo.md` 说的 \"Duo V8 produces two isolated solutions\" 不一致，可能导致两个后果：一是候选改动了源工作区，运行被框架以 `source worktree changed during candidate` 中止；二是候选直接写进源工作区的代码会出现在最终交付的结果里，绕过了 Duo 的候选选择流程。\n\n**原因**\n\n`candidate_agent` 创建会话时写死了 `isolation=False`（[workflow_candidates.py#L324-L363](https://github.com/RISE-X-Lab/OpenCollab/blob/78ca8e37/opencollab/application/workflow_candidates.py#L324-L363)），候选只是同一环境里的 worktree，没有进程级隔离。即使整个运行放在容器里，所有候选也在同一个容器里（`docs/session-isolation.md`：\"A container-backed parent keeps its children inside that container.\"）。而普通会话可以用 `docker-session` 做到一个会话一个容器。\n\n**建议的修复**\n\n让 `candidate_agent` 遵守隔离设置，比如在 `docker-session` 下给每个候选单独一个容器，只挂载它自己的 worktree。\n在此之前可以先做一个缓解：给候选的 `bash` 加拦截，命令里出现指向源工作区或另一个候选 worktree 的绝对路径时拒绝执行。智能体越界大多不是有意的，而是执行命令时顺手用了绝对路径（比如 `cd /tmp/ws/repo && ...`），这类无意的越界都能被拦下。它拦不住相对路径或先写脚本再执行这类间接方式，所以只是缓解，不能代替进程级隔离。\n\n\n### Steps to reproduce\n\n离线复现，不需要模型 API。用一个按预设脚本回复的假模型，通过 `ctx.candidate_agent` 并行运行两个候选，`bash` 工具按 `allow_unisolated_shell=True` 时的方式提供（`builtin_tools(..., headless=False)`）：\n\n1. 候选 A 在自己的 worktree 里写 `answer.py`。\n2. 候选 B 用 `file_read` 按绝对路径读 A 的 `answer.py`：被拒绝（`path escapes local workspace`）。\n3. 候选 B 用 `file_write` 按绝对路径往源工作区写文件：被拒绝。\n4. 候选 B 用 `bash` 执行 `cat <A 的 answer.py 的绝对路径>`：成功，读到了 A 写的内容。\n5. 候选 B 用 `bash` 执行 `echo x > <源工作区的绝对路径>/planted.txt`：成功，源工作区里出现了这个文件。\n\n预期：第 4、5 步和第 2、3 步一样被拒绝。\n实际：第 4、5 步都成功。\n\n### Orchestration mode\n\nWorkflow\n\n### Interface\n\nPython SDK\n\n### Model & provider\n\n_No response_\n\n### Relevant logs\n\n```shell\nfile_read (sibling):  Error: path escapes local workspace: /tmp/opencollab-candidate-xn43nuax/answer.py\nfile_write (source):  Error: path escapes local workspace: /tmp/repro-f6menzzr/source/planted.txt\nbash cat (sibling):   Exit code: 0  stdout: SECRET_FROM_A = 42\nbash write (source):  Exit code: 0  (planted.txt exists in the source worktree)\n```\n\n### OpenCollab version / commit\n\n78ca8e37（当前 main 上同样存在）",
+      "state": "closed",
+      "user": {
+        "login": "ac299",
+        "name": "ac299",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/254061123?v=4",
+        "id": 254061123
+      },
+      "assignees": null,
+      "labels": [
+        {
+          "name": "bug",
+          "color": "d73a4a",
+          "description": "Something isn't working"
+        }
+      ],
+      "milestone": null,
+      "state_reason": "completed",
+      "comments": 0,
+      "created_at": "2026-11-24T14:08:49Z",
+      "updated_at": "2026-11-26T13:40:40Z",
+      "closed_at": "2026-11-26T13:40:40Z",
+      "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/277",
+      "display_title": "打开 allow_unisolated_shell 时，Duo 的候选可以通过 bash 读写自己 worktree 以外的地方"
+    },
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/277",
+    "title": "打开 allow_unisolated_shell 时，Duo 的候选可以通过 bash 读写自己 worktree 以外的地方",
+    "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/277",
+    "display_title": "打开 allow_unisolated_shell 时，Duo 的候选可以通过 bash 读写自己 worktree 以外的地方"
+  },
+  "isError": false
+}

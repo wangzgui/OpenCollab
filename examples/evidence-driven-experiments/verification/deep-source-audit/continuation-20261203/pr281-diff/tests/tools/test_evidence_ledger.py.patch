@@ -1,0 +1,13 @@
+diff --git a/tests/tools/test_evidence_ledger.py b/tests/tools/test_evidence_ledger.py
+index 9efb7e60..04ed3bb2 100644
+--- a/tests/tools/test_evidence_ledger.py
++++ b/tests/tools/test_evidence_ledger.py
+@@ -142,7 +142,7 @@ class _FakeSession:
+ 
+     async def run_loop(self, cancel_event=None):
+         if self._capture is not None and self.submit_tool is not None:
+-            self.submit_tool.captured = self._capture
++            await self.submit_tool.execute_with_runtime(self._capture, None)
+         return self.reply
+ 
+ class _ScriptedFactory:

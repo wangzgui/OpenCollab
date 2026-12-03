@@ -1,0 +1,164 @@
+[
+  {
+    "id": "C1",
+    "name": "Cancellation permanently abandons an owned native model close",
+    "classification": "confirmed correctness defect",
+    "severity": "P1 (conditional cleanup/resource correctness)",
+    "main": "reproduced",
+    "pr281": "reproduced at fb19c2d3",
+    "trigger": "Cancel Session.aclose/LLMClient.close during a pending native close, or let close_session_resources cancel it at its deadline.",
+    "actual": "Closed flags are set before the awaited transport close; Session caches CancelledError. Later closes cannot finish the abandoned transport.",
+    "expected": "Caller cancellation remains observable, but a retained close owner eventually settles or can be awaited safely again.",
+    "root": [
+      "opencollab/application/session.py:271",
+      "opencollab/adapters/llm/client.py:268",
+      "opencollab/application/session_lifecycle.py:18"
+    ],
+    "test": [
+      "tests/test_candidate_regressions.py",
+      "tests/test_native_close.py",
+      "continuation-20261203/test_additional_boundaries.py"
+    ],
+    "evidence": "Five cancellation regressions fail on both versions in three independent repetitions. Native OpenAI/httpx path is exercised without model requests.",
+    "scope": "Factory-owned model transports and caller-owned native LLMClient; conditional on interrupted transport close. No claim that EDMA's provider connection failures were caused by this.",
+    "duplicates": "PR257 addresses reference ownership; PR281 adds a per-Session close lock and diagnostics, but latest code still reproduces cancellation loss. No exact visible issue found.",
+    "fix": "Retain one shielded close task; separate requested/settled/error states, preserve transport-originated cancellation identity, expose pending cleanup until settlement.",
+    "layer": "application lifecycle + adapters native client; bootstrap must retain deferred cleanup ownership",
+    "risks": [
+      "hang-resistant teardown must remain bounded",
+      "shared snapshot ownership counted once",
+      "cancellation origin and object identity",
+      "cleanup event timing",
+      "late usage settlement"
+    ],
+    "prototype": "V1 fixed six probes but broke one existing cancellation-identity case. V2 passes six probes plus 39 main / 41 PR281 lifetime tests."
+  },
+  {
+    "id": "C2",
+    "name": "Cancelled nonisolated pool admission leaks a native workspace descriptor",
+    "classification": "confirmed correctness defect",
+    "severity": "P2; repeated admissions can exhaust process descriptors",
+    "main": "reproduced",
+    "pr281": "reproduced; worktree_pool.py unchanged",
+    "trigger": "WorktreePool(use_worktrees=False, base_environment=None) has release active; a new acquire constructs LocalEnvironment then waits; cancel the waiting acquire.",
+    "actual": "The newly opened directory descriptor is never registered in pool._envs and is not closed by release.",
+    "expected": "Acquire must not allocate an unowned resource before cancellable admission, or must clean it on cancellation.",
+    "root": [
+      "opencollab/adapters/worktree_pool.py:83",
+      "opencollab/adapters/worktree_pool.py:238",
+      "opencollab/adapters/_env_local.py:54"
+    ],
+    "test": [
+      "continuation-20261203/test_pool_admission.py",
+      "continuation-20261203/test_workspace_controls.py"
+    ],
+    "evidence": "Actual native LocalEnvironment descriptor inspected with fstat. Three repetitions fail on each unmodified tree; a one-file isolated prototype passes five tests in each of three repetitions.",
+    "scope": "The specific local nonisolated, no-borrowed-environment branch. Do not generalize to every isolated Git/Docker acquisition.",
+    "duplicates": "Latest PR281 has no diff in WorktreePool. Existing progress/cleanup fixes do not cover the pre-admission allocation path. Related old ownership PRs are documented.",
+    "fix": "Admit before construction, roll back inflight count if construction fails, retain ownership through finish/acquire cancellation.",
+    "layer": "adapters/worktree_pool.py",
+    "risks": [
+      "constructor failure must not strand _inflight_acquires",
+      "release generation invalidation",
+      "borrowed environments must not be closed",
+      "all isolated variants need additional regression coverage"
+    ]
+  },
+  {
+    "id": "C3",
+    "name": "Local temporary cleanup deletes files that are no longer owned",
+    "classification": "confirmed correctness defect; historical category already reported",
+    "severity": "P2 baseline; data-loss consequence depends on the affected file",
+    "main": "three trigger tests reproduce",
+    "pr281": "three trigger tests reproduce; _env_local.py unchanged",
+    "trigger": "Exclusive creation fails because its selected filename exists, or an originally owned temporary filename is replaced before remove/cleanup.",
+    "actual": "write_temp_file records the path before creation; remove/cleanup track only its spelling and unlink an existing unowned file or successor.",
+    "expected": "Never claim a failed creation; refuse deletion if the live file is not the owned identity.",
+    "root": [
+      "opencollab/adapters/_env_local.py:201",
+      "opencollab/adapters/_env_local.py:226",
+      "opencollab/adapters/_env_local.py:240",
+      "opencollab/adapters/safe_anchored_files.py:unlink_regular_file_durable_at"
+    ],
+    "test": [
+      "tests/test_temporary_ownership.py"
+    ],
+    "evidence": "Native synthetic filesystem operations; three desired-behavior cases fail on both versions and in each repeated probe run.",
+    "scope": "UUID collision is injected deterministically and is not claimed common. Successor replacement is independent of UUID probability. No attack or real user files used.",
+    "duplicates": "Closed unmerged PR19 H-40 describes the same identity category. Treat as additional reproduction evidence, not a new first discovery.",
+    "fix": "Tie registration to the owned publication operation and its identity receipt, including cancellation. Use existing expected_identity rejection at minimum; assess stronger unlink race semantics separately.",
+    "layer": "adapters local filesystem and anchored-file helpers",
+    "risks": [
+      "registering only after an await can lose a file published during caller cancellation",
+      "inode reuse and replacement races",
+      "preserve retryable cleanup and root descriptor ownership"
+    ]
+  },
+  {
+    "id": "C4",
+    "name": "A valid large Trace record written by Tracer cannot be reopened",
+    "classification": "confirmed correctness defect",
+    "severity": "P2 (evidence recovery/continuation)",
+    "main": "reproduced",
+    "pr281": "reproduced; trace.py unchanged",
+    "trigger": "Write and close one complete valid ~1.1 MB JSONL record, then construct Tracer again for the same trace.",
+    "actual": "The 1 MiB tail starts inside that valid record, discards it as a partial prefix, finds no step and raises OSError.",
+    "expected": "Writer-accepted complete records should permit sequence recovery, or a consistent explicit record capacity must be enforced without silent evidence loss.",
+    "root": [
+      "opencollab/adapters/trace.py:24",
+      "opencollab/adapters/trace.py:52",
+      "opencollab/adapters/trace.py:244"
+    ],
+    "test": [
+      "tests/test_candidate_regressions.py::test_a_valid_record_can_be_reopened_without_losing_the_step"
+    ],
+    "evidence": "128-byte control passes; 1,100,000-byte valid payload fails on both versions in each of three independent repetitions. Original JSON parses and contains step 1.",
+    "scope": "Trace backend reopening for the same file; not a demonstrated loss in every Session restore path and not trace corruption.",
+    "duplicates": "Closed unmerged PR43 OC-113 concerns trace step recovery, not this writer/reader capacity mismatch. Latest PR281 does not modify trace.py.",
+    "fix": "Recover across record boundaries with incremental backward reads, or define matching safe writer/reader capacity and retain complete evidence elsewhere.",
+    "layer": "adapters/trace.py",
+    "risks": [
+      "bound memory and recovery time",
+      "preserve corruption/quarantine behavior",
+      "no duplicate steps or silent truncation",
+      "UTF-8 and long final records"
+    ]
+  },
+  {
+    "id": "R1",
+    "name": "Concurrent Session.aclose returns before transport closure",
+    "classification": "confirmed on main, covered by PR281",
+    "main": "one red probe",
+    "pr281": "same probe passes",
+    "root": [
+      "opencollab/application/session.py:271"
+    ],
+    "duplicates": "PR281 _llm_close_lock addresses this path. Not counted as an additional uncovered defect."
+  },
+  {
+    "id": "F1",
+    "name": "Native Schema plus WorkflowAgentResult/RunControl composition",
+    "classification": "feature request / API composition limitation",
+    "main": "retained",
+    "pr281": "signatures still split",
+    "duplicates": "Preserve previous investigation and draft unchanged; not included in correctness bug count."
+  },
+  {
+    "id": "N1",
+    "name": "Equal-grant budget leases alias on release",
+    "classification": "refuted",
+    "evidence": "_BudgetLease already has dataclass(eq=False); distinct equal grants remain distinct in actual tests."
+  },
+  {
+    "id": "N2",
+    "name": "Scheduler cross-agent budget cleanup timeout",
+    "classification": "not a confirmed defect",
+    "evidence": "One expanded main sweep hit a 1-second GenerationTimeoutError; the exact node passed three independent reruns on each source. Preserve the failure; do not infer a new budget bug."
+  },
+  {
+    "id": "L1",
+    "name": "Native Git/Docker/VM integration coverage",
+    "classification": "environment-limited / unverified",
+    "evidence": "Linux git absent, Docker daemon socket unavailable, no VM/SSH resource used. Local filesystem/SQLite and adapter doubles were tested instead; those are not native platform verification."
+  }
+]

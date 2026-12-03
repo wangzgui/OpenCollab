@@ -1,0 +1,6 @@
+{
+  "openai_version": "2.36.0",
+  "httpx_version": "0.28.1",
+  "openai_close": "    async def close(self) -> None:\n        \"\"\"Close the underlying HTTPX client.\n\n        The client will *not* be usable after this.\n        \"\"\"\n        await self._client.aclose()\n",
+  "httpx_aclose": "    async def aclose(self) -> None:\n        \"\"\"\n        Close transport and proxies.\n        \"\"\"\n        if self._state != ClientState.CLOSED:\n            self._state = ClientState.CLOSED\n\n            await self._transport.aclose()\n            for proxy in self._mounts.values():\n                if proxy is not None:\n                    await proxy.aclose()\n"
+}

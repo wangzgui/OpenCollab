@@ -1,0 +1,62 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/31",
+    "number": 31,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "## 问题\n\nK3 会拒绝强制命名的 structured_output 工具选择，并回退为自动工具选择。原实现让纠正会话继续使用角色剩余的完整时限，评测中的每个结构化角色因此可能额外等待五分钟。OpenCollab-Eval 同时可能同步到缺少 K3 能力声明的旧版 0.4.0，进一步放大该问题。\n\n## 修改\n\n结构化纠正会话现在拥有独立的六十秒上限，同时仍受调用方剩余时限约束。SDK 版本提升为 0.4.1，供评测仓库建立准确的最低兼容门禁。新增确定性异步测试，验证调用方时限很长时，纠正会话仍会在短时限内退出。\n\n## 验证\n\nRuff 全仓检查通过。完整 pytest 通过。结构化输出、模型能力、SDK 与发布元数据相关的 159 项聚焦测试通过。已构建 opencollab-0.4.1 wheel，并验证安装后的 K3 能力为 1048576 上下文且不强制 named tool choice。\n\n该 PR 等待人工审查，未执行批准或合并。",
+    "title": "fix(llm): bound structured correction retry time",
+    "base": "main",
+    "base_sha": "7c2c4a345dcd8d511957e63f8846a64aa08ee9ce",
+    "head": "codex/k3-structured-output-timeout",
+    "head_sha": "9722931dc57b92153d83affa7150d5b30ffda7df",
+    "head_repo_id": 1240562711,
+    "head_repo_full_name": "RISE-X-Lab/OpenCollab",
+    "merge_commit_sha": "b28a13f82234eea87759ea75db1210fa20826dbe",
+    "user": {
+      "login": "KaiEureka",
+      "name": "KaiEureka",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/163539531?v=4",
+      "id": 163539531
+    },
+    "requested_reviewers": [
+      {
+        "login": "YihongDong",
+        "name": "YihongDong",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/37007374?v=4",
+        "id": 37007374
+      },
+      {
+        "login": "huazhx",
+        "name": "huazhx",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/88447898?v=4",
+        "id": 88447898
+      }
+    ],
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-07-27T13:29:07Z",
+    "updated_at": "2026-08-03T13:10:37Z",
+    "closed_at": "2026-08-01T15:18:42Z",
+    "merged_at": "2026-08-01T15:18:42Z",
+    "commits": 1,
+    "changed_files": 2,
+    "additions": 45,
+    "deletions": 1,
+    "display_url": "https://github.com/RISE-X-Lab/OpenCollab/pull/31",
+    "display_title": "fix(llm): bound structured correction retry time"
+  },
+  "isError": false
+}

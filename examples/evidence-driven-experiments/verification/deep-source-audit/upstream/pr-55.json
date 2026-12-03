@@ -1,0 +1,62 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/55",
+    "number": 55,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "## Logical layer\n\nThis branch now targets `main` directly. It remains a cumulative review prefix until PR #54 is merged. After that merge, PR #55 will be rebased onto the latest `main` so its three-dot diff contains only this logical layer. The bug map below records the original audited source commits; the current branch replays the same patches on the new base.\n\nThis PR adds durable autosave/checkpoint behavior, observability payload\nlimits, review-artifact retention, and terminal hook reporting. It is a\npersistence/diagnostics layer on top of bootstrap and configuration.\n\n- GitHub base: `main`\n- head: `codex/layer-persistence-observability`\n- current direct range: `150995ffde07..25343a615f8f`\n- commits in this slice: 16\n\n## Bug-ID to commit map\n\n| Bug-ID | Commit(s) |\n|---|---|\n| OC-051 | `0711127e6354` |\n| OC-082 | `f507adeb48af` |\n| OC-090 | `0711127e6354` |\n| OC-091 | `b469a84f5cf1`, `3c5477b79af4`, `ce46f689bf2f`, `e3460b0e3c09` |\n| OC-111 | `597ca8be9d6f`, `d563b93e7bf3` |\n| OC-146 | `044f4285b1ac`, `8c6f58864d38` |\n| OC-159 | `67e3d29c2085` |\n| OC-160 | `78c36645a582` |\n| OC-218 | `a10803956759` |\n\n## Per-bug description\n\n### OC-051 — JSON Schema union types skipped object/array deep validation\n\n- **Problem and trigger:** When a schema used type=[object, null] or type=[array, null], an object with missing required fields or an array with invalid elements passed the top-level type check. Because the validator compared the raw type list with the single strings object/array, required, properties, and items checks were skipped.\n- **Impact:** Invalid structured output was reported as successful, causing later business errors or incomplete data to enter subsequent workflow stages.\n- **Actual fix and evidence:** The validator now separates union-type acceptance from recursive validation by dispatching on the runtime dict/list value and validates schema keyword shapes. The retained structured-output regression (commit 99af2974450ec628c4c39d6b5ab64946ddaeb4e4) and the complete suite pass.\n\n### OC-082 — Accepted prompt/agent hooks failed at runtime and EventBus swallowed the error\n\n- **Problem and trigger:** A team could configure a prompt or agent hook and trigger its lifecycle event. Configuration accepted these reserved types, but ShellHookRunner registered only command execution, raised NotImplementedError, and EventBus isolation let the main task continue.\n- **Impact:** Required review, notification, or agent side effects silently did not occur and the run exposed no reliable failure signal.\n- **Actual fix and evidence:** Configuration now rejects hook action types that the runner cannot execute (until a shared action registry can drive both schema and runner). The retained test_hooks regression (commit 7fa66cd02c9c4ce621e3b6a548ab83a77a3905eb) and complete suite pass.\n\n### OC-090 — JSON Schema used Python numeric/boolean equality instead of JSON semantics\n\n- **Problem and trigger:** A schema requiring integer rejected a finite 1.0, while enum=[true] accepted integer 1 (and the false/0 converse), because Python equality was used directly.\n- **Impact:** Valid structured results were retried unnecessarily while invalid values could be accepted with a type different from the schema contract.\n- **Actual fix and evidence:** Integer and enum validation now use JSON-type-aware rules (including recursive JSON equality and rejection of non-finite numbers). The retained schema matrix in commit 99af2974450ec628c4c39d6b5ab64946ddaeb4e4 and the complete suite pass.\n\n### OC-091 — Each autosave blocked the event loop and rewrote the full history\n\n- **Problem and trigger:** In a long session with growing SAVE_TRIGGERS transcripts and slow storage, every save deep-copied and serialized the complete messages/meta snapshot while EventBus waited for the save owner; cumulative work approached O(n²).\n- **Impact:** Per-turn latency and disk write amplification grew with transcript length, reducing multi-agent throughput and risking upper-layer timeouts.\n- **Actual fix and evidence:** Terminal run_loop now waits for the queued autosave and compacts a journal-backed base snapshot after DONE, STOPPED, or ERROR. Terminal-phase and autosave/session/persistence regressions pass, and the base file contains the terminal phase.\n\n### OC-111 — Tool arguments in trace and event logs had no size bound\n\n- **Problem and trigger:** A normal file_write or patch with a large string, with runtime events and tracing enabled, copied the full argument dictionary into tool_start and trace payloads and serialized it repeatedly; only result fields were capped.\n- **Impact:** Large edits caused memory spikes, event-loop delay, and bloated JSONL traces, amplified by concurrent tools.\n- **Actual fix and evidence:** Event and trace argument payloads now use bounded structured truncation with numeric metadata while execution still receives all original integers. The repaired 64×4000-digit regression shrank serialization from 256,140 to 7,677 bytes; the tool/dispatch/event-log gate passed 86 tests.\n\n### OC-146 — Self-collaboration failure exits lost the final review feedback or coder artifact\n\n- **Problem and trigger:** If every review iteration failed, the final string contained only last_result; if a coder had produced a usable patch but reviewer spawn/wait failed, the exception escaped without returning the artifact or a review outcome event.\n- **Impact:** A paid, potentially usable patch and the most important failure explanation could be lost, leaving monitoring with an orphaned review_started iteration.\n- **Actual fix and evidence:** Failure exits now return a unified outcome retaining the first implementation and reviewer feedback and emit the corresponding terminal event. Independent second-iteration regressions and the team-event/scheduler-awaiting gate (49 tests) pass.\n\n### OC-159 — Failed or cancelled agents never fired Stop/SubagentStop hooks\n\n- **Problem and trigger:** Hook subscription mapped only agent_completed; agent_failed and agent_cancelled terminal events therefore triggered no stop hook.\n- **Impact:** Cleanup, notification, and evidence-copy hooks were skipped on the failure paths where they were most needed.\n- **Actual fix and evidence:** All terminal dispositions are mapped to one stop-hook payload with exactly-once delivery. test_subscriber_maps_all_terminal_dispositions covers lead/child failure and cancellation; focused and full gates pass.\n\n### OC-160 — Hook-process cleanup failure stayed in an unreachable runner flag\n\n- **Problem and trigger:** When a hook timed out or was cancelled and process-group quiescence could not be proven, ShellHookRunner set cleanup_quiesced=False and raised, but EventBus isolated the exception and scheduler cleanup never read the private runner state.\n- **Impact:** OpenCollab could report a clean completion while a hook process might still be alive.\n- **Actual fix and evidence:** Cleanup failures now propagate to scheduler/programmatic cleanup as ProcessCleanupError and preserve the cleanup cause. The integration regression passes; the hook/scheduler-cleanup gate passed 75 tests.\n\n### OC-218 — Boolean numeric configuration was silently coerced to 1 or 1.0\n\n- **Problem and trigger:** Programmatic or team configuration could pass True/False for budget, max_output_tokens, temperature, top_p, or hook timeout. Pydantic coerced these booleans before validation, so True became 1 and False became 0.0.\n- **Impact:** A type mistake could reduce a run to a one-token budget/output or a one-second hook timeout while configuration appeared valid; top_p=False also changed sampling silently.\n- **Actual fix and evidence:** Shared pre-coercion validators now reject booleans across configuration, hook, and team numeric fields while still parsing explicit environment strings. Commit fb07017b78c226ce05bd61a33e887f544f6263ab retains the regressions and the complete suite passes.\n\n### PR55-R1 — Restoring into a different autosave path could leave only an incremental journal\n\n- **Problem and trigger:** A session restored from an existing checkpoint with auto_save_path redirected to a new path inherited the source cursor and appended a suffix journal without creating a complete base snapshot at the target.\n- **Impact:** Opening the target alone lacked its base and could fail with replace_from exceeding restored messages, making autosave recovery impossible.\n- **Actual fix and evidence:** Commit b2036742a60f creates a complete target checkpoint on launch for a different target and treats relative/absolute aliases as the same path. Focused regressions and the PR55 head suite passed 2014 tests with one skip.\n\n## Validation\n\n- Current head: `25343a615f8f22ad39417784a6b0c1e7c86074b5`\n- Current base: `150995ffde071e931bbd8234ef211d54c24837f0`\n- Slice commits: `16`\n- Complete local suite recorded for this head: `2014 passed, 1 skipped`.\n- `ruff check .` and the pairwise layer file-hygiene checks passed.\n- Required GitHub checks are rerunning for the rewritten direct-to-main head.\n\n## Stack boundary\n\nEvery open layer PR targets `main`. Merge them in numerical order. After each merge, the next branch will be rebased onto the latest `main` and verified before it is merged. Review and merge decisions remain human-owned.\n\n",
+    "title": "fix(runtime): make persistence and observability bounded",
+    "base": "main",
+    "base_sha": "7d1e6201f4ef095cff7cfb2e67fbbbe2b661ac67",
+    "head": "codex/layer-persistence-observability",
+    "head_sha": "37f627d43c1772f5a25f4366db5d39b336851e2d",
+    "head_repo_id": 1240562711,
+    "head_repo_full_name": "RISE-X-Lab/OpenCollab",
+    "merge_commit_sha": "3d11de4dc2340e5479e9d76687248eee1fd3fa82",
+    "user": {
+      "login": "KaiEureka",
+      "name": "KaiEureka",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/163539531?v=4",
+      "id": 163539531
+    },
+    "requested_reviewers": [
+      {
+        "login": "YihongDong",
+        "name": "YihongDong",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/37007374?v=4",
+        "id": 37007374
+      },
+      {
+        "login": "huazhx",
+        "name": "huazhx",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/88447898?v=4",
+        "id": 88447898
+      }
+    ],
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-08-08T09:00:14Z",
+    "updated_at": "2026-08-12T05:07:17Z",
+    "closed_at": "2026-08-12T04:16:59Z",
+    "merged_at": "2026-08-12T04:16:59Z",
+    "commits": 16,
+    "changed_files": 28,
+    "additions": 1577,
+    "deletions": 107,
+    "display_url": "https://github.com/RISE-X-Lab/OpenCollab/pull/55",
+    "display_title": "fix(runtime): make persistence and observability bounded"
+  },
+  "isError": false
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "source": "main",
+    "file": "application/workflow.py",
+    "function": "agent",
+    "parameters": [
+      "self",
+      "prompt",
+      "schema",
+      "label",
+      "tools",
+      "isolation",
+      "tool_choice",
+      "thinking",
+      "timeout",
+      "over_budget_ok",
+      "budget",
+      "enforcement_strength",
+      "commit_reserve",
+      "harvest_fallback"
+    ],
+    "schema_supported": true,
+    "run_control_supported": false
+  },
+  {
+    "source": "main",
+    "file": "application/workflow_agent_run.py",
+    "function": "agent_run",
+    "parameters": [
+      "self",
+      "prompt",
+      "label",
+      "tools",
+      "isolation",
+      "budget",
+      "timeout",
+      "max_steps",
+      "system_prompt",
+      "run_control",
+      "cleanup_timeout"
+    ],
+    "schema_supported": false,
+    "run_control_supported": true
+  },
+  {
+    "source": "pr281-fb19",
+    "file": "application/workflow.py",
+    "function": "agent",
+    "parameters": [
+      "self",
+      "prompt",
+      "schema",
+      "label",
+      "tools",
+      "isolation",
+      "tool_choice",
+      "thinking",
+      "timeout",
+      "over_budget_ok",
+      "budget",
+      "enforcement_strength",
+      "commit_reserve",
+      "harvest_fallback"
+    ],
+    "schema_supported": true,
+    "run_control_supported": false
+  },
+  {
+    "source": "pr281-fb19",
+    "file": "application/workflow_agent_run.py",
+    "function": "agent_run",
+    "parameters": [
+      "self",
+      "prompt",
+      "label",
+      "tools",
+      "isolation",
+      "budget",
+      "timeout",
+      "max_steps",
+      "system_prompt",
+      "run_control",
+      "cleanup_timeout"
+    ],
+    "schema_supported": false,
+    "run_control_supported": true
+  }
+]

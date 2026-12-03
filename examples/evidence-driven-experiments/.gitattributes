@@ -17,3 +17,8 @@ verification/edma5-infrastructure-replacement/*.xml -whitespace
 verification/edma5-infrastructure-replacement/*.ps1.txt -whitespace
 # Keep offline SDK traces and historical diagnostics byte-for-byte.
 verification/framework-investigation/raw-results/** -text -whitespace
+# Preserve audit diagnostics and upstream patches exactly as recorded.
+verification/deep-source-audit/**/raw-results/** -text -whitespace
+verification/deep-source-audit/**/pr281-diff/** -text -whitespace
+verification/deep-source-audit/**/recorded-test-sources/** -text -whitespace
+verification/deep-source-audit/**/experimental_close_owner-v1.py.txt -text -whitespace

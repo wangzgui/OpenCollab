@@ -1,0 +1,69 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/284",
+    "number": 284,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": false,
+    "body": "Fixes #283\n\n## Summary\n\n- Add a route-scoped `fold_startup_system_messages` option for OpenAI-compatible Chat Completions endpoints.\n- Keep the option disabled by default and propagate it through model routes, Team/workflow bootstrap paths, direct clients, and token estimation.\n- Fold only contiguous leading plain-text OpenCollab startup system messages with valid provenance; preserve caller-authored, structured, named, later, and unsupported-route messages.\n- Add English and Chinese model-routing documentation and regression coverage for provider projection and route propagation.\n\n## Validation\n\n- `ruff check .`\n- `lint-imports`\n- `deptry .`\n- `pytest -q tests/runtime/test_llm_provider_requests.py` (74 passed)\n- `git diff --check`\n",
+    "title": "fix: fold startup system messages per route",
+    "base": "main",
+    "base_sha": "0d041faca476124d27f9e1d8ce9090decbfc166b",
+    "head": "fix/issue-283-qwen-system-fold",
+    "head_sha": "027354b8b24863f32d067c36f65bfcdc5438dfcb",
+    "head_repo_id": 1479848973,
+    "head_repo_full_name": "mikemikimike/OpenCollab",
+    "merge_commit_sha": "aaa28a3ff167616abd9cc6696b0ae01cb0bc7eba",
+    "user": {
+      "login": "mikemikimike",
+      "name": "mikemikimike",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/186855910?v=4",
+      "id": 186855910
+    },
+    "requested_reviewers": [
+      {
+        "login": "YihongDong",
+        "name": "YihongDong",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/37007374?v=4",
+        "id": 37007374
+      },
+      {
+        "login": "huazhx",
+        "name": "huazhx",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/88447898?v=4",
+        "id": 88447898
+      },
+      {
+        "login": "KaiEureka",
+        "name": "KaiEureka",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/163539531?v=4",
+        "id": 163539531
+      }
+    ],
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-01T20:43:13Z",
+    "updated_at": "2026-12-01T20:43:14Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 17,
+    "additions": 304,
+    "deletions": 7,
+    "display_url": "https://github.com/RISE-X-Lab/OpenCollab/pull/284",
+    "display_title": "fix: fold startup system messages per route"
+  },
+  "isError": false
+}

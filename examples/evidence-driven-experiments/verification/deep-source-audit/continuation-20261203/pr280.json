@@ -1,0 +1,53 @@
+{
+  "url": "https://github.com/RISE-X-Lab/OpenCollab/pull/280",
+  "number": 280,
+  "state": "closed",
+  "merged": true,
+  "mergeable": false,
+  "draft": false,
+  "body": "## Summary\n\nPreserve current test evidence when a native write is rejected before changing the workspace. The native writers preserve passing evidence across Local, Git Worktree, Docker, and VM when execution confirms that publication was never attempted and any staging file was cleared. A publication error or interruption still leaves applicability uncertain. SDK workflow failures, native tools, and bridge and guest receipts retain their established built-in error types.\n\nExpire request-admission cancellation signals when the completion that installed them ends. A host event observer starts independent requests without inheriting the observed completion's cancellation, even while that completion closes its transport.\n\nKeep the latest genuinely completed Team answer from the current invocation when a separate follow-up returns an empty filtered response. The result retains its filtered stop status and gives precedence to visible text from the latest response. Preserve typed provider error codes and status codes on delegated Responses failures.\n\nKeep pytest reporting tied to the verification command. Ordinary checks use concise reports with per-target evidence. Explicit report flags and `expected_output` checks retain captured output. Pytest reads its selected configuration inside the timed check, and mixed result summaries remain unverified.\n\n## Verification\n\nUse the same public SDK and CLI scenarios on the pre-merge revision `eef31d6c`, merged `main` `c02ce66e`, and the follow-up. Reproduce Duo selection with real Git worktrees and pytest, and verify Team, native request pools, and Docker and VM adapter behavior using local transport fixtures.\n\nThe independent review compared `c02ce66e` and `5486a3f4` on the same inputs. The follow-up preserves successful workflow results through slow selected configurations and retains the original SDK failure type and receipt for a rejected write.\n\nThe ten-round follow-up compared `eef31d6c`, `c02ce66e`, and `cec6812d`. On `5d50e200`, 64 focused tests passed. The 44 native write scenarios verified both sides of evidence retention, and 22 Team scenarios preserved outputs and usage while distinguishing typed provider failures. A Weave check with an ambiguous combined Pytest report still requires distinguishable output. Prefixing the supplementary report lines preserved the primary test result in the actual workflow.\n\n",
+  "title": "fix: address regressions introduced by PR #274",
+  "base": "main",
+  "base_sha": "c02ce66ef7802f45f31df47322fc09c50794cee3",
+  "head": "fix/pr274-postmerge-20261124",
+  "head_sha": "5d50e20062ac8ff873349d938a6632019153a636",
+  "head_repo_id": 1240562711,
+  "head_repo_full_name": "RISE-X-Lab/OpenCollab",
+  "merge_commit_sha": "0d041faca476124d27f9e1d8ce9090decbfc166b",
+  "user": {
+    "login": "KaiEureka",
+    "name": "KaiEureka",
+    "email": null,
+    "avatar_url": "https://avatars.githubusercontent.com/u/163539531?v=4",
+    "id": 163539531
+  },
+  "requested_reviewers": [
+    {
+      "login": "YihongDong",
+      "name": "YihongDong",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/37007374?v=4",
+      "id": 37007374
+    },
+    {
+      "login": "huazhx",
+      "name": "huazhx",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/88447898?v=4",
+      "id": 88447898
+    }
+  ],
+  "requested_team_reviewers": null,
+  "diff": null,
+  "comments": null,
+  "created_at": "2026-11-24T15:51:09Z",
+  "updated_at": "2026-11-26T13:41:12Z",
+  "closed_at": "2026-11-26T13:41:10Z",
+  "merged_at": "2026-11-26T13:41:10Z",
+  "commits": 15,
+  "changed_files": 29,
+  "additions": 1253,
+  "deletions": 96,
+  "display_url": "https://github.com/RISE-X-Lab/OpenCollab/pull/280",
+  "display_title": "fix: address regressions introduced by PR #274"
+}

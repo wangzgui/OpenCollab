@@ -1,0 +1,93 @@
+@@ -59,14 +59,13 @@ def __init__(self, environment, cleanup_task) -> None:
+     ctx._cleanup_environment = False
+     ctx._track_session(Session(environment, cleanup_task))
+ 
+-    quiesced, succeeded, lingering = await workflow_cleanup._quiesce_workflow_context(
++    quiesced, succeeded = await workflow_cleanup._quiesce_workflow_context(
+         ctx,
+         timeout=0.01,
+     )
+ 
+     assert quiesced
+     assert succeeded
+-    assert not lingering
+     assert not environment.revoked
+     assert environment.abort_calls == 0
+ 
+@@ -89,16 +88,14 @@ async def aclose(self):
+     ctx = WorkflowContext(factory=object())
+     ctx._track_session(session)
+ 
+-    quiesced, succeeded, lingering = (
+-        await workflow_cleanup._quiesce_and_finalize_workflow_context(
+-            ctx,
+-            timeout=MUST_SETTLE_SECONDS,
+-        )
++    result = await workflow_cleanup._quiesce_and_finalize_workflow_context(
++        ctx,
++        timeout=MUST_SETTLE_SECONDS,
+     )
+ 
+-    assert quiesced
+-    assert succeeded
+-    assert not lingering
++    assert result.succeeded
++    assert not result.lingering
++    assert result.failure is None
+     assert session.close_calls == 1
+ 
+ @pytest.mark.asyncio
+@@ -302,7 +299,7 @@ def build_workflow_session(self, **kwargs):
+     try:
+         release_first.set()
+         assert await asyncio.to_thread(second_started.wait, MUST_SETTLE_SECONDS)
+-        quiesced, succeeded, _lingering = await cleanup
++        quiesced, succeeded = await cleanup
+         assert quiesced is False
+         assert succeeded is False
+         assert calls == ["start-1", "end-1", "start-2"]
+@@ -341,7 +338,7 @@ def build_workflow_session(self, **kwargs):
+     ctx._track_session(SessionWithFailedAutosave())
+     await event_bus.emit(SessionRuntimeEvent(type="step_end"))
+ 
+-    quiesced, succeeded, _lingering = await workflow_cleanup._quiesce_workflow_context(
++    quiesced, succeeded = await workflow_cleanup._quiesce_workflow_context(
+         ctx,
+         timeout=MUST_SETTLE_SECONDS,
+     )
+@@ -390,7 +387,7 @@ def build_workflow_session(self, **kwargs):
+     assert llm.cancel_seen.is_set()
+     assert session.pending_cleanup_tasks
+ 
+-    quiesced, succeeded, _lingering = await workflow_cleanup._quiesce_workflow_context(
++    quiesced, succeeded = await workflow_cleanup._quiesce_workflow_context(
+         ctx,
+         timeout=0.01,
+     )
+@@ -419,7 +416,7 @@ def close(self) -> None:
+             closed.append(True)
+ 
+     async def failed_abort(ctx, *, timeout):
+-        return True, False, ()
++        return True, False
+ 
+     monkeypatch.setattr(workflow_execution, "Tracer", RecordingTracer)
+     monkeypatch.setattr(workflow_cleanup, "_quiesce_workflow_context", failed_abort)
+@@ -449,7 +446,7 @@ async def test_run_workflow_cleanup_failure_keeps_workflow_failure_as_cause(
+     _patch_build_session(monkeypatch)
+ 
+     async def failed_cleanup(ctx, *, timeout):
+-        return True, False, ()
++        return workflow_cleanup._WorkflowCleanupResult(False)
+ 
+     monkeypatch.setattr(
+         workflow_execution,
+@@ -472,7 +469,7 @@ async def test_run_workflow_cleanup_failure_is_note_on_primary_cancel(monkeypatc
+     started = asyncio.Event()
+ 
+     async def failed_cleanup(ctx, *, timeout):
+-        return True, False, ()
++        return workflow_cleanup._WorkflowCleanupResult(False)
+ 
+     monkeypatch.setattr(
+         workflow_execution,

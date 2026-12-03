@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="5.625" timestamp="2026-12-03T13:36:09.745602+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="verification.deep-source-audit.tests.test_temporary_ownership" name="test_failed_exclusive_temporary_create_does_not_claim_an_existing_file" time="0.077"><failure message="AssertionError: assert (False)&#10; +  where False = exists()&#10; +    where exists = PosixPath('/tmp/pytest-of-root/pytest-94/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-94/test_failed_exclusive_temporar0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x71e93cc83c50&gt;
+
+    @pytest.mark.asyncio
+    async def test_failed_exclusive_temporary_create_does_not_claim_an_existing_file(tmp_path, monkeypatch):
+        name = 'reserved-' + '1' * 32 + '.txt'
+        sentinel = tmp_path / name
+        sentinel.write_text('UNOWNED ORIGINAL')
+        # Deterministic O_EXCL collision: the existing file is never framework-owned.
+        monkeypatch.setattr(_env_local.uuid, 'uuid4', lambda: SimpleNamespace(hex='1' * 32))
+        env = LocalEnvironment(str(tmp_path))
+        with pytest.raises(FileExistsError):
+            await env.write_temp_file('candidate', prefix='reserved-', suffix='.txt')
+        assert sentinel.read_text() == 'UNOWNED ORIGINAL'
+        await env.cleanup()
+&gt;       assert sentinel.exists() and sentinel.read_text() == 'UNOWNED ORIGINAL'
+E       AssertionError: assert (False)
+E        +  where False = exists()
+E        +    where exists = PosixPath('/tmp/pytest-of-root/pytest-94/test_failed_exclusive_temporar0/reserved-11111111111111111111111111111111.txt').exists
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_temporary_ownership.py:26: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_temporary_ownership" name="test_temporary_name_reuse_does_not_delete_an_unowned_successor[remove_file]" time="0.022"><failure message="AssertionError: assert (False)&#10; +  where False = exists()&#10; +    where exists = PosixPath('/tmp/pytest-of-root/pytest-94/test_temporary_name_reuse_does0/candidate-6de4bd61410343f5919f6eab8a998ec2.txt').exists">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-94/test_temporary_name_reuse_does0')
+cleanup = 'remove_file'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('cleanup', ['remove_file', 'cleanup'])
+    async def test_temporary_name_reuse_does_not_delete_an_unowned_successor(tmp_path, cleanup):
+        env = LocalEnvironment(str(tmp_path))
+        temporary = Path(await env.write_temp_file('OWNED', prefix='candidate-', suffix='.txt'))
+        moved = tmp_path / 'original-moved-aside.txt'
+        temporary.rename(moved)
+        successor = tmp_path / 'successor.txt'
+        successor.write_text('UNOWNED SUCCESSOR')
+        os.replace(successor, temporary)
+        try:
+            if cleanup == 'remove_file':
+                try:
+                    await env.remove_file(str(temporary))
+                except OSError:
+                    pass  # Explicit refusal is acceptable; removing the successor is not.
+            else:
+                try:
+                    await env.cleanup()
+                except OSError:
+                    pass
+&gt;           assert temporary.exists() and temporary.read_text() == 'UNOWNED SUCCESSOR'
+E           AssertionError: assert (False)
+E            +  where False = exists()
+E            +    where exists = PosixPath('/tmp/pytest-of-root/pytest-94/test_temporary_name_reuse_does0/candidate-6de4bd61410343f5919f6eab8a998ec2.txt').exists
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_temporary_ownership.py:50: AssertionError</failure></testcase><testcase classname="verification.deep-source-audit.tests.test_temporary_ownership" name="test_temporary_name_reuse_does_not_delete_an_unowned_successor[cleanup]" time="0.025"><failure message="AssertionError: assert (False)&#10; +  where False = exists()&#10; +    where exists = PosixPath('/tmp/pytest-of-root/pytest-94/test_temporary_name_reuse_does1/candidate-ec24d8b5972f46b4af527c43c3ad509c.txt').exists">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-94/test_temporary_name_reuse_does1')
+cleanup = 'cleanup'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('cleanup', ['remove_file', 'cleanup'])
+    async def test_temporary_name_reuse_does_not_delete_an_unowned_successor(tmp_path, cleanup):
+        env = LocalEnvironment(str(tmp_path))
+        temporary = Path(await env.write_temp_file('OWNED', prefix='candidate-', suffix='.txt'))
+        moved = tmp_path / 'original-moved-aside.txt'
+        temporary.rename(moved)
+        successor = tmp_path / 'successor.txt'
+        successor.write_text('UNOWNED SUCCESSOR')
+        os.replace(successor, temporary)
+        try:
+            if cleanup == 'remove_file':
+                try:
+                    await env.remove_file(str(temporary))
+                except OSError:
+                    pass  # Explicit refusal is acceptable; removing the successor is not.
+            else:
+                try:
+                    await env.cleanup()
+                except OSError:
+                    pass
+&gt;           assert temporary.exists() and temporary.read_text() == 'UNOWNED SUCCESSOR'
+E           AssertionError: assert (False)
+E            +  where False = exists()
+E            +    where exists = PosixPath('/tmp/pytest-of-root/pytest-94/test_temporary_name_reuse_does1/candidate-ec24d8b5972f46b4af527c43c3ad509c.txt').exists
+
+/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests/test_temporary_ownership.py:50: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,13 @@
+diff --git a/opencollab/adapters/_safe_file_range.py b/opencollab/adapters/_safe_file_range.py
+index c0d31869..fc842c93 100644
+--- a/opencollab/adapters/_safe_file_range.py
++++ b/opencollab/adapters/_safe_file_range.py
+@@ -59,7 +59,7 @@ def _read_text_range(
+             return TextFileRange(
+                 selected,
+                 offset,
+-                None,
++                line_number if at_eof else None,
+                 True,
+                 chars_truncated=True,
+             )

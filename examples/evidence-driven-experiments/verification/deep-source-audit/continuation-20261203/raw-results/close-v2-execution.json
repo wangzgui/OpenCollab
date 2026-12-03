@@ -1,0 +1,72 @@
+[
+  {
+    "name": "main-close-v2-regressions",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-close-v2-regressions.xml",
+      "-p",
+      "experimental_close_owner",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py",
+      "-k",
+      "close"
+    ],
+    "exit_code": 0,
+    "prototype": "v2, exception identity retained"
+  },
+  {
+    "name": "main-close-v2-lifetime",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/main",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/main-close-v2-lifetime.xml",
+      "-p",
+      "experimental_close_owner",
+      "tests/agents/test_session_snapshot_model_lifetime.py"
+    ],
+    "exit_code": 0,
+    "prototype": "v2, exception identity retained"
+  },
+  {
+    "name": "pr281-fb19-close-v2-regressions",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-close-v2-regressions.xml",
+      "-p",
+      "experimental_close_owner",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/tests",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/continuation-20261203/test_additional_boundaries.py",
+      "-k",
+      "close"
+    ],
+    "exit_code": 0,
+    "prototype": "v2, exception identity retained"
+  },
+  {
+    "name": "pr281-fb19-close-v2-lifetime",
+    "command": [
+      "/root/.cache/edma-mvp/locked-venv/bin/python",
+      "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+      "--source",
+      "/root/.cache/opencollab-deep-audit-20261203/pr281-fb19c2d3",
+      "--result",
+      "/root/.cache/opencollab-deep-audit-20261203/results/pr281-fb19-close-v2-lifetime.xml",
+      "-p",
+      "experimental_close_owner",
+      "tests/agents/test_session_snapshot_model_lifetime.py"
+    ],
+    "exit_code": 0,
+    "prototype": "v2, exception identity retained"
+  }
+]

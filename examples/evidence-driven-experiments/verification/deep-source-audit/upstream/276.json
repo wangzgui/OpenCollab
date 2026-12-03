@@ -1,0 +1,46 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "issue": {
+      "id": 6583372334,
+      "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/276",
+      "title": "会话完成（DONE）后被重新唤醒、随后停下时，session_terminal 没有被记录",
+      "issue_number": 276,
+      "body": "### What happened?\n\nTeam 成员完成工作（DONE）后，可能被队友的消息重新唤醒、继续做一轮，最后因为 token 额度用完而停下（STOPPED）。第二次的结束状态不会写进 `trajectory.jsonl`，事件流里仍然只有第一次的 `done`。\n\n**原因**\n\n`SessionRun` 用标志 `_session_terminal_traced` 保证每个会话只写一条 `session_terminal`（[session_run.py#L160](https://github.com/RISE-X-Lab/OpenCollab/blob/78ca8e37/opencollab/application/session_run.py#L160)、[#L356-L358](https://github.com/RISE-X-Lab/OpenCollab/blob/78ca8e37/opencollab/application/session_run.py#L356-L358)）。本意是只读地重新进入已完成的会话时不重复记录，但这个标志置位后从不重置，所以真正新一轮工作的结束状态也被丢掉了。\n\n**建议的修复**\n\n在 `run_loop` 开始一轮新的真实工作时重置这个标志，只读重进时保持不变：\n\n```diff\n--- a/opencollab/application/session_run.py\n+++ b/opencollab/application/session_run.py\n@@ -327,6 +327,10 @@ class SessionRunUseCase(_SessionRunControlMixin, _SessionRunCompletionMixin):\n         else:\n             self._turn_start_message_index = len(self.state.messages)\n             self.state.start_active_turn(self._turn_start_message_index)\n+            # A new active turn can reach a new end state, e.g. a teammate that\n+            # a message wakes after DONE and that then exhausts its allowance.\n+            # Only the read-only DONE re-entry above keeps the earlier record.\n+            self._session_terminal_traced = False\n \n         if entry_phase is SessionPhase.AWAITING_EVENTS:\n             self._resume_from_awaiting()\n```\n\n加上这个修复后，下面“Steps to reproduce”里的新测试通过；原有的测试 `test_a_finished_session_re_entered_for_its_answer_does_not_sign_off_twice`（只读重进不重复记录）仍然通过；`tests/agents/test_session_run_loop.py` 全部 47 条测试通过。\n\n### Steps to reproduce\n\n离线复现，不需要模型 API。把下面的测试加到 `tests/agents/test_session_run_loop.py` 末尾（用的都是这个文件里已有的测试工具），在 `78ca8e37` 上运行会失败。\n\n```python\ndef test_a_finished_session_woken_by_new_work_records_its_later_stop():\n    tracer = FakeTracer()\n    state = SessionState(messages=[{\"role\": \"system\", \"content\": \"sys\"}, {\"role\": \"user\", \"content\": \"task\"}])\n    runner = build_runner(\n        state=state,\n        llm=FakeLLM([\n            llm_response(content=\"first answer\", total_tokens=5),\n            llm_response(content=\"second answer\", total_tokens=500),\n        ]),\n        tracer=tracer,\n        max_budget_tokens=200,\n    )\n\n    run(runner.run_loop())                                             # 第 1 轮：DONE\n    state.append_queued_external_user_turn(\"message from a teammate\")  # 被队友消息唤醒\n    run(runner.run_loop())                                             # 第 2 轮：超出额度，STOPPED\n\n    terminal = [s[\"payload\"] for s in tracer.steps if s[\"step_type\"] == \"session_terminal\"]\n    assert [p[\"phase\"] for p in terminal] == [\"done\", \"stopped\"]\n    assert state.phase is SessionPhase.STOPPED\n```\n\n```bash\npython -m pytest tests/agents/test_session_run_loop.py::test_a_finished_session_woken_by_new_work_records_its_later_stop\n```\n\n预期：两条结束记录，`[\"done\", \"stopped\"]`。\n实际：只有一条，测试失败：`AssertionError: assert ['done'] == ['done', 'stopped']`。\n\n### Orchestration mode\n\nTeam\n\n### Interface\n\nPython SDK\n\n### Model & provider\n\n_No response_\n\n### Relevant logs\n\n```shell\nAssertionError: assert ['done'] == ['done', 'stopped']\n```\n\n### OpenCollab version / commit\n\n78ca8e37（当前 main 上同样存在）",
+      "state": "closed",
+      "user": {
+        "login": "ac299",
+        "name": "ac299",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/254061123?v=4",
+        "id": 254061123
+      },
+      "assignees": null,
+      "labels": [
+        {
+          "name": "bug",
+          "color": "d73a4a",
+          "description": "Something isn't working"
+        }
+      ],
+      "milestone": null,
+      "state_reason": "completed",
+      "comments": 0,
+      "created_at": "2026-11-24T13:54:39Z",
+      "updated_at": "2026-11-25T13:54:28Z",
+      "closed_at": "2026-11-25T13:54:28Z",
+      "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/276",
+      "display_title": "会话完成（DONE）后被重新唤醒、随后停下时，session_terminal 没有被记录"
+    },
+    "url": "https://github.com/RISE-X-Lab/OpenCollab/issues/276",
+    "title": "会话完成（DONE）后被重新唤醒、随后停下时，session_terminal 没有被记录",
+    "display_url": "https://github.com/RISE-X-Lab/OpenCollab/issues/276",
+    "display_title": "会话完成（DONE）后被重新唤醒、随后停下时，session_terminal 没有被记录"
+  },
+  "isError": false
+}

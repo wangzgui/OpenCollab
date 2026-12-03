@@ -1,0 +1,65 @@
+diff --git a/opencollab/application/_session_run_usage.py b/opencollab/application/_session_run_usage.py
+index 55119af4..1bab802c 100644
+--- a/opencollab/application/_session_run_usage.py
++++ b/opencollab/application/_session_run_usage.py
+@@ -10,7 +10,7 @@ from contextvars import ContextVar
+ from dataclasses import dataclass
+ from typing import Any, Awaitable, Callable
+ 
+-_native_usage_owner: ContextVar[object | None] = ContextVar("native_usage_owner", default=None)
++_native_usage_owner: ContextVar[_UsageOrigin | None] = ContextVar("native_usage_owner", default=None)
+ _native_usage_observer: ContextVar[Callable[[Any, BaseException | None, object | None], None] | None] = ContextVar(
+     "native_usage_observer", default=None,
+ )
+@@ -23,9 +23,19 @@ def _own_native_usage() -> Iterator[_UsageOrigin | None]:
+     try:
+         yield origin if _native_usage_observer.get() is not None else None
+     finally:
++        origin.retry_usage_save = None
+         _native_usage_owner.reset(token)
+ 
+ 
++async def _save_native_retry_usage() -> bool:
++    owner = _native_usage_owner.get()
++    if owner is None or owner.retry_usage_save is None:
++        return False
++    save = owner.retry_usage_save
++    owner.retry_usage_save = None
++    return await save()
++
++
+ def _observe_native_usage(usage: Any, error: BaseException | None, response: Any) -> None:
+     observer = _native_usage_observer.get()
+     if observer is not None:
+@@ -67,7 +77,10 @@ def _same_token_counts(first: Any, second: Any) -> bool:
+ 
+ 
+ class _UsageOrigin:
+-    __slots__ = ()
++    __slots__ = ("retry_usage_save",)
++
++    def __init__(self) -> None:
++        self.retry_usage_save: Callable[[], Awaitable[bool]] | None = None
+ 
+     def __deepcopy__(self, _memo: dict[int, Any]) -> _UsageOrigin:
+         return self
+@@ -163,6 +176,8 @@ class _CompletionUsageAccounting:
+         tokens = _normalize_completion_usage(usage)[1]
+         self._charge(tokens)
+         self._attempt_tokens[owner] = self._attempt_tokens.get(owner, 0) + tokens
++        if owner is not None and tokens:
++            owner.retry_usage_save = self.runner.provider_retry_usage_checkpoint
+ 
+     def mark_request_revalidated(self) -> None:
+         owner = _native_usage_owner.get()
+@@ -369,8 +384,8 @@ class _CompletionUsageAccounting:
+     def record_late(self) -> None:
+         if self._settlements:
+             self.runner._late_provider_usage += (self.tokens,)
+-            if self.runner.late_provider_usage_checkpoint is not None:
+-                self.runner.late_provider_usage_checkpoint()
++            if self.runner.provider_usage_checkpoint is not None:
++                self.runner.provider_usage_checkpoint()
+ 
+     def _charge(self, tokens: int) -> None:
+         self.runner._charge_completion_tokens(tokens)
