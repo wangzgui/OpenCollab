@@ -5,6 +5,11 @@ Chapter 3 Delivery: [DELIVERY.md](DELIVERY.md)
 Independent Auditor ablation study: [protocol, evidence and results](verification/auditor-ablation-20261204/README.md).
 This new Full/No-Audit study is separate from the historical Single/Multi EDMA-5 evaluation.
 
+Information lifecycle: [investigation](verification/information-lifecycle-20261204/report.zh-CN.md),
+[flow source](verification/information-lifecycle-20261204/information-flow.mmd),
+[source index](verification/information-lifecycle-20261204/source-index.json) and
+[trace facts](verification/information-lifecycle-20261204/trace-facts.json).
+
 A controlled, evidence-preserving tabular experiment application built on **real
 OpenCollab Workflow and Session primitives**. The application lives in this fork's
 `examples/evidence-driven-experiments/`. Historical EDMA studies used unchanged
@@ -24,6 +29,10 @@ after approval and a fresh duplicate check. Maintainer feedback is pending;
 there were zero comments at publication readback. No PR has been created.
 The production candidate passes focused checks; earlier full-suite failures and
 timeouts remain unresolved, so this is not a claim of merge readiness.
+The final reports and DELIVERY.md now also integrate the information-lifecycle
+investigation and the separate Auditor-ablation advanced challenge, including its
+failed runs and limited semantic-review coverage. No A/B/C information-strategy
+experiment is claimed.
 
 [中文说明](README.zh-CN.md) · [Design and contracts](docs/design.md) ·
 [Validation record](verification/README.md) · [V0.1 real-provider pilot protocol](docs/pilot-v01.md)

@@ -5,6 +5,11 @@
 独立 Auditor 角色消融实验：[协议、证据与结果入口](verification/auditor-ablation-20261204/README.md)。
 这组新的 Full/No-Audit 实验与历史 Single/Multi EDMA-5 评测分开归档。
 
+信息生命周期：[调查报告](verification/information-lifecycle-20261204/report.zh-CN.md)、
+[信息流图源](verification/information-lifecycle-20261204/information-flow.mmd)、
+[源码索引](verification/information-lifecycle-20261204/source-index.json)及
+[轨迹证据](verification/information-lifecycle-20261204/trace-facts.json)。
+
 项目位于 OpenCollab fork 的 `examples/evidence-driven-experiments/`。
 历史 EDMA 科学实验的框架核心固定于 `0d041faca476124d27f9e1d8ce9090decbfc166b`，没有修改。
 当前项目分支另包含之后独立验证的 C1 生命周期补丁；它没有用于此前冻结的科学实验。
@@ -19,6 +24,8 @@
 经审批与最后去重，已提交 [C1 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)，课程所需链接已补齐。
 提交后回读评论数为 0，等待维护者反馈；没有创建 PR。
 生产候选通过定点验证，过去完整回归的失败与超时仍未全部排清，不能据此声称已满足合并标准。
+最终报告和 DELIVERY.md 现已整合信息生命周期调查及独立 Auditor 消融进阶挑战，
+保留失败运行和语义复核覆盖不足的限制；没有开展 A/B/C 信息策略对照实验。
 
 ## V0.2 开发
 

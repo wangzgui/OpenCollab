@@ -1,4 +1,37 @@
-# First MVP verification — 2026-12-01
+# Verification navigation — updated 2026-12-04
+
+The final documentation integrates completed studies without changing their
+original records. Start with [DELIVERY.md](../DELIVERY.md) and the final project
+reports ([English](../FINAL-PROJECT-REPORT.md) / [Chinese](../FINAL-PROJECT-REPORT.zh-CN.md)).
+
+- Original EDMA-5 Single/Multi: [English report](edma5-evaluation.md),
+  [Chinese report](edma5-evaluation.zh-CN.md), [original 30 rows](edma5/final-results/results.csv).
+- [Infrastructure replacements and sensitivity analysis](edma5-infrastructure-replacement.zh-CN.md):
+  kept separate from original reliability and costs.
+- [C1 final verification and Issue evidence](final-closure-20261204/README.md):
+  focused evidence does not establish complete upstream merge readiness.
+- Information lifecycle: [investigation](information-lifecycle-20261204/report.zh-CN.md),
+  [flow source](information-lifecycle-20261204/information-flow.mmd),
+  [source index](information-lifecycle-20261204/source-index.json),
+  [trace facts](information-lifecycle-20261204/trace-facts.json).
+- Independent Auditor ablation: [English](auditor-ablation-20261204/report.md) /
+  [Chinese](auditor-ablation-20261204/report.zh-CN.md),
+  [new 30 rows](auditor-ablation-20261204/analysis/results.csv),
+  [protocol](../docs/auditor-ablation-protocol.md),
+  [evidence/code](auditor-ablation-20261204/README.md),
+  [commands](auditor-ablation-20261204/commands.md),
+  [test scope](auditor-ablation-20261204/test-report.md).
+
+The ablation has a different budget protocol from the historical main comparison;
+do not pool their statistics. Its incomplete semantic-review coverage is not a
+scientific correctness guarantee. A/B/C information-management strategies remain
+unimplemented proposals, not executed comparisons.
+
+## Historical first MVP verification — 2026-12-01
+
+The checkpoint below describes the original MVP environment, fixtures and limits,
+not the current branch's full status. Its numerical results and original files
+remain intact; later real-provider studies are indexed above.
 
 ## Application checks
 
@@ -80,5 +113,7 @@ Docker engine reports no swap-limit support; CPU, memory and PID limits were
 checked from actual container cgroups. This delivery does not claim a swap cap.
 
 No paid model API, remote model endpoint, API credential setup, GitHub issue or
-upstream pull request was used for these checks. Real-model planning quality,
-auditor quality, five-task repeated baselines and ablations remain future work.
+upstream pull request was used for these historical MVP checks. Real-model
+planning, five-task repeated baselines and role ablation had not yet been studied
+at that checkpoint; the later completed studies and their remaining audit-quality
+limitations are linked in the navigation above.

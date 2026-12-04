@@ -1,7 +1,8 @@
 # 第三章最终交付导航
 
 项目：**Evidence-Driven Multi-Agent Experiment System（EDMA）**。
-本页按董老师的四项要求导航；详细结果以链接中的原始报告和记录为准。
+本页按董老师的四项必做要求及角色消融进阶挑战导航；详细结果以链接中的原始报告和记录为准。
+最终报告：[中文](FINAL-PROJECT-REPORT.zh-CN.md) / [英文](FINAL-PROJECT-REPORT.md)。本次仅整合文档，不新增研究运行。
 
 ## 1. 自主设计并完成项目
 
@@ -18,8 +19,12 @@ Docker Runner 负责只读输入、隔离输出、无网络与资源限制。多
 - [英文 README 与运行方式](README.md) / [中文 README](README.zh-CN.md)
 - [V0.2 架构、协作和契约](docs/v02-architecture.md) / [模块与数据契约](docs/design.md)
 - [第三章最终中文报告](FINAL-PROJECT-REPORT.zh-CN.md)
+- [信息生命周期调查](verification/information-lifecycle-20261204/report.zh-CN.md) / [信息流图源](verification/information-lifecycle-20261204/information-flow.mmd)
+- [信息机制源码证据索引](verification/information-lifecycle-20261204/source-index.json) / [历史轨迹摘录与计数](verification/information-lifecycle-20261204/trace-facts.json)
 - [正式真实运行轨迹与证据索引](verification/live-edma5-formal/index.json)
 - [失败分析](verification/edma5-failure-analysis.md)，包含真实失败而非仅成功 Demo。
+
+信息经 Controller 组装为 Experiment Card、结构化状态及产物引用，再进入各独立 Session；Repository/Registry 校验产物身份，Memory Snapshot 保存确定性提取的实验记忆。Auditor 按精确 ID 读取证据，已有按需读取并非语义检索。应用层筛选/结构化记忆与框架单会话 Context Shaping 是不同机制；跨角色生成式摘要、语义检索等尚未实现，也未开展 A/B/C 信息策略对照。
 
 ## 2. 用对照实验验证设计
 
@@ -74,8 +79,35 @@ PR281 关闭锁没有覆盖所复现的中断点；相关 PR 的共享引用、�
 独立关闭增加 Task、内存分配和等待开销；永久挂起关闭仍需运行中的事件循环及上层策略，不提供通用强制释放保证。
 四节点补充只解释指定疑点，不能替代全量回归。**完整仓库回归仍未全绿；没有创建 PR、没有 PR 合并，也没有获得上游认可。**
 
+## 5. 进阶挑战：独立 Auditor 角色消融实验
+
+主实验同时改变角色、Session、权限和上下文机制，不能单独解释 Auditor 的增量作用。因此另做 Full / No-Audit：五个原任务，每任务每组独立三次，**30 次新运行**。两组固定 GLM-4.6V、数据/划分、Runner、环境和共同 Validator；100K/run，研究 60K、审计 40K，额度不可转移。No-Audit 只移除独立 LLM Auditor，保留确定性验证，不增加替代自审。
+
+| 指标 | Full | No-Audit |
+|---|---:|---:|
+| 成功交付 | 12/15 | 13/15 |
+| 原生有效实验 / 预定机会 | 26/45 | 41/45 |
+| 共享 Validator 通过机会 | 33/45 | 41/45 |
+| 记账 Token（含预留） | 844,523 | 339,058 |
+| 模型请求 | 189 | 86 |
+| 成功方案独立训练复现 | 12/12 | 13/13 |
+
+No-Audit 记账 Token 少 59.85%。原生验收条件不同，不是共同科研真值；历史 EDMA-5 的 200K 共享预算与本次 100K 隔离额度不同，两套结果不合并统计。全部 5 次未交付及成本保留，没有重跑。
+
+- [中文完整实验报告](verification/auditor-ablation-20261204/report.zh-CN.md) / [英文报告](verification/auditor-ablation-20261204/report.md)
+- [30 次新运行原始结果 CSV](verification/auditor-ablation-20261204/analysis/results.csv) / [任务级统计](verification/auditor-ablation-20261204/analysis/summary_by_task.json)
+- [完整实验协议](docs/auditor-ablation-protocol.md) / [冻结 Manifest](verification/auditor-ablation-20261204/manifests/protocol-frozen.json)
+- [证据与代码索引](verification/auditor-ablation-20261204/README.md) / [逐运行证据索引](verification/auditor-ablation-20261204/evidence-index.json)
+- [失败与审计案例 S1–S4](verification/auditor-ablation-20261204/analysis/case-forensics.json) / [9 次相同输入重训](verification/auditor-ablation-20261204/analysis/retraining-forensics.json)
+- [事后语义复核覆盖及失败](verification/auditor-ablation-20261204/analysis/posthoc-review-summary.json) / [资源与未知预留](verification/auditor-ablation-20261204/analysis/resource-ledger-summary.json)
+- [复现命令](verification/auditor-ablation-20261204/commands.md) / [已有测试结果与执行范围](verification/auditor-ablation-20261204/test-report.md)
+
+没有观察到 Auditor 提出、确认并修复的实质科研问题；其直接成本为 470,099 Tokens、98 次请求。41 条审计包含 26 条 PASS 和 15 条缺失 assessment 的程序化降级，后者不是真实检出。S1–S4 保留了变换语义错误、MAE 方向错述、分区错称及 No-Audit 的无信息量特征尝试，不能将其案例数当成完整缺陷率。
+
+结论限于当前实现、模型、任务和可信验证边界：资源及恢复成本明确，科研纠错收益尚未获确认，不能说 Auditor 普遍无效。预测没有统一赢家，T5 有效 n 不足，最终 25 个模型均为 Linear；语义复核仅 9/30 有效，无法可靠估算科研检出率。消融比较完整审计策略的处理效应，不是完全隔离的推理能力。
+
 ## 交付边界
 
-课程第三章四项要求均已有对应交付证据，可以提交导师审阅。
+课程第三章四项必做与角色消融进阶挑战均有对应交付证据，可以提交导师审阅；信息生命周期调查补充了系统架构和证据流说明。
 课程交付完成不等于 OpenCollab 上游接受补丁；Issue 等待维护者反馈，生产补丁尚未达到完整上游合并标准。
-本轮完成即停止，不新增 EDMA 功能、模型实验或下一轮研究。
+本次只更新文档和入口，不修改生产代码、冻结配置、原始证据或账本，不读取凭据、不重跑实验、不调用模型、不开展 A/B/C 对照，也不创建 Issue/PR。完成即停止。
