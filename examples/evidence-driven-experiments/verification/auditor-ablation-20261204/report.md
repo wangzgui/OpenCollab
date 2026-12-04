@@ -137,6 +137,10 @@ planned cards and all 25 selected final programs were Linear; the other four
 cards used HistGradientBoosting. Strong deterministic constraints, small samples,
 fixed splits, provider failures, alias drift, possible pretraining contamination,
 unblinded participants and incomplete semantic review limit generalization.
+Investigator code checks had full trusted Worker source and original statistics,
+unlike the compact semantic packets; equivalent evidence access for the runtime
+Auditor is not established. These case findings are not a same-evidence model
+capability contest.
 This is not a claim that independent auditing is universally unnecessary.
 
 [Raw results](analysis/results.csv) · [Task statistics](analysis/summary_by_task.json) ·
