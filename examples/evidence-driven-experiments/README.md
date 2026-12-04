@@ -2,8 +2,9 @@
 
 Chapter 3 Delivery: [DELIVERY.md](DELIVERY.md)
 
-Teacher-facing submission: [link sheet, three Chinese PDF reports and two unchanged result CSVs](submission/).
-The original evidence archives remain in `verification/`; this package adds no experimental runs.
+Research evidence: [DELIVERY.md](DELIVERY.md) links the system, original EDMA-5 evaluation,
+C1 issue and candidate patch, and Auditor ablation to their existing `verification/` records.
+The course link sheet and integrated PDF report are delivered separately from this repository.
 
 Independent Auditor ablation study: [protocol, evidence and results](verification/auditor-ablation-20261204/README.md).
 This new Full/No-Audit study is separate from the historical Single/Multi EDMA-5 evaluation.

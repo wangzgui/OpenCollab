@@ -1,11 +1,26 @@
 # 第三章最终交付导航
 
-精简提交材料：[submission/](submission/)（项目与 Issue 链接、三份中文 PDF、两份原样 30 行结果 CSV）。
-完整证据仍由下方原始报告与归档提供；原始主实验和事后补偿分开保留。
+本页是实验记录与改进说明的统一 **GitHub 证据入口**。项目代码、报告、CSV、原始轨迹和账本沿用既有目录，
+课程用链接清单与综合 PDF 在仓库外单独交付，不在此建立课程文件包装层或复制原始数据。
 
 项目：**Evidence-Driven Multi-Agent Experiment System（EDMA）**。
 本页按董老师的四项必做要求及角色消融进阶挑战导航；详细结果以链接中的原始报告和记录为准。
 最终报告：[中文](FINAL-PROJECT-REPORT.zh-CN.md) / [英文](FINAL-PROJECT-REPORT.md)。本次仅整合文档，不新增研究运行。
+
+## 建议阅读顺序与证据边界
+
+先读 [中文 README](README.zh-CN.md) 和[最终报告](FINAL-PROJECT-REPORT.zh-CN.md)了解系统，再按下表核对研究结果及原始证据。
+
+| 工作 | 报告、协议与结果 | 原始证据和复现 |
+|---|---|---|
+| EDMA-5 原始主实验 | [正式报告](verification/edma5-evaluation.zh-CN.md)、[200K/run 冻结协议](docs/edma5-experimental-protocol.md)、[30 行原始 CSV](verification/edma5/final-results/results.csv) | [真实运行索引](verification/live-edma5-formal/index.json)、[失败分析](verification/edma5-failure-analysis.md)、[执行与复现入口](docs/edma5-usage.md) |
+| C1 问题与框架改进 | [Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)、[最终复核](verification/final-closure-20261204/c1-final-review.zh-CN.md)、[候选生产补丁](https://github.com/wangzgui/OpenCollab/commit/c2be613124529c093b9693e1b63e53c387c8a3a9) | [复现与原始日志](verification/final-closure-20261204/README.md)、[63 次对照](verification/final-closure-20261204/raw-results/comparison/comparison.json)、[122 项专项 JUnit](verification/final-closure-20261204/raw-results/focused.xml)、[四节点补充](verification/final-closure-20261204/four-node-followup/report.zh-CN.md) |
+| 独立 Auditor 消融 | [完整报告](verification/auditor-ablation-20261204/report.zh-CN.md)、[100K/run 隔离预算协议](docs/auditor-ablation-protocol.md)、[30 行新运行 CSV](verification/auditor-ablation-20261204/analysis/results.csv) | [证据、代码与复现入口](verification/auditor-ablation-20261204/README.md)、[逐运行索引](verification/auditor-ablation-20261204/evidence-index.json)、[S1-S4 案例](verification/auditor-ablation-20261204/analysis/case-forensics.json) |
+
+[基础设施补偿](verification/edma5-infrastructure-replacement.zh-CN.md)为事后补充，不替代原始主实验可靠性统计；
+[信息生命周期调查](verification/information-lifecycle-20261204/report.zh-CN.md)补充架构与证据流，不是新的信息策略对照实验。
+主实验与消融预算协议不同，不合并统计；C1 为离线生命周期验证，不是预测性能实验，也未用于此前冻结的科学运行。
+补丁专项通过不等于完整回归全绿或上游合并，具体限制见第 4 节。
 
 ## 1. 自主设计并完成项目
 
