@@ -131,9 +131,13 @@ def summarize(root, analysis):
                 if prefix and validation.get("passed") and prefix + ".execution.json" in repo.registry:
                     fingerprint = file_hash(repo.resolve(attempt["code"]))
                     if fingerprint in fingerprints:
+                        executions = [repo.read_json(i) for i in repo.registry
+                                      if i.startswith(prefix + ".") and i.endswith(".execution.json")]
                         repeats.append({**cell, "experiment": exp["id"],
                             "prior_attempt": fingerprints[fingerprint], "repeated_attempt": attempt["attempt"],
                             "source_sha256": fingerprint, "card_fixed_within_experiment": True,
+                            "repeated_fit_seconds": sum(e.get("resources", {}).get("pipeline_fit_seconds", 0)
+                                                        for e in executions),
                             "definition": "same code/card re-executed after passed Validator; unnecessary-work proxy"})
                     fingerprints[fingerprint] = attempt["attempt"]
     write(analysis / "audit-interventions.json", interventions)

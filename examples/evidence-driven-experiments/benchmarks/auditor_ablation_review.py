@@ -10,8 +10,7 @@ from pathlib import Path
 from auditor_ablation_continue import acknowledge, connection_check
 from edma.ablation_ledger import AblationLedger
 from edma.agents import SCIENTIFIC_REVIEW
-from edma.contracts import canonical
-from edma.contracts import file_hash
+from edma.contracts import canonical, file_hash
 from edma.provider import ProviderSettings, create_transport, verify_funding
 
 SCHEMA = {
@@ -71,6 +70,7 @@ def compact(packet):
     return {"task_constraints": packet.get("task_constraints"), "checks": packet["checks"],
             "hypotheses": history, "holdout": packet.get("holdout"),
             "selected_experiment": packet.get("selected_experiment"), "interpretation": packet.get("interpretation"),
+            "validation_warnings": packet.get("validation_warnings", []),
             "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. "
                      "This is a semantic assessment of summaries, not arbitrary full-code verification. "
                      "Truncated or absent evidence cannot justify confident extra claims."}

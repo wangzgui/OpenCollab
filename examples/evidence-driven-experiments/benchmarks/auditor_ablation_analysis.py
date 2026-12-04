@@ -91,6 +91,8 @@ def collect(root, output, *, reproduce_models=False):
                     {k: h.get(k) for k in ("id", "status", "value", "observed_validation_value", "card")}
                     for h in json.loads((folder / "summary.json").read_text())["experiments"]]
                 experiments = json.loads((folder / "summary.json").read_text())["experiments"]
+                record["validation_warnings"] = sorted({warning for h in experiments for a in h["attempts"]
+                    if a.get("validation") for warning in repo.read_json(a["validation"]).get("warnings", [])})
                 row["deterministically_passed_experiments"] = sum(any(
                     repo.read_json(a["validation"])["passed"] for a in h["attempts"] if a.get("validation"))
                     for h in experiments)

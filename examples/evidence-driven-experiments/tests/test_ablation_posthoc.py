@@ -81,12 +81,16 @@ def test_blinded_review_omits_group_and_original_audit():
     record = module.compact({
         "group": "full", "audit": {"verdict": "REJECT"},
         "checks": {"metric_recomputed": True}, "task_constraints": {"metric": "mae"},
+        "selected_experiment": "e001", "validation_warnings": ["review repeated entities"],
         "hypotheses": [{"id": "e001", "card": {
-            "hypothesis": "h" * 900, "rationale": "r" * 500, "audit_policy": "required"}}]})
+            "hypothesis": "h" * 900, "rationale": "r" * 500, "audit_policy": "required",
+            "preprocessing": {"numeric_imputation": "median"}}}]})
     assert "group" not in record and "audit" not in record
     assert "audit_policy" not in record["hypotheses"][0]["specification"]
     assert record["hypotheses"][0]["text_truncated"]
     assert len(record["hypotheses"][0]["hypothesis"]) == 800
+    assert record["hypotheses"][0]["specification"]["preprocessing"] == {"numeric_imputation": "median"}
+    assert record["selected_experiment"] == "e001" and record["validation_warnings"] == ["review repeated entities"]
 
 
 @pytest.mark.asyncio
