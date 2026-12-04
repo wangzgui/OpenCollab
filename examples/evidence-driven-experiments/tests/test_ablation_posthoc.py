@@ -74,6 +74,9 @@ def test_unknown_connection_keeps_reservation_and_does_not_invent_usage(tmp_path
 
 
 def test_blinded_review_omits_group_and_original_audit():
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).parents[1] / "benchmarks"))
     module = load("auditor_ablation_review")
     record = module.compact({
         "group": "full", "audit": {"verdict": "REJECT"},
@@ -96,3 +99,14 @@ async def test_posthoc_submission_stops_without_changing_original_run():
     assert await tool.execute_with_runtime(payload, runtime) == "Review recorded."
     assert tool.payload == payload and tool.terminal_capture_accepted
     assert len(seen) == 1
+
+
+@pytest.mark.asyncio
+async def test_posthoc_capture_rejects_unsupported_evidence():
+    module = load("auditor_ablation_review")
+    tool = module.Submission()
+    result = await tool.execute_with_runtime({"verdict": "FLAG", "findings": [
+        {"claim": "unsupported", "evidence": ["invented_file"], "remedy": "check"}],
+        "limitations": "none"}, SimpleNamespace())
+    assert result.startswith("Validation failed")
+    assert tool.payload is None and not tool.terminal_capture_accepted

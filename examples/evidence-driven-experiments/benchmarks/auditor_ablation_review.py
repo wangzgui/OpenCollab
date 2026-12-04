@@ -7,6 +7,7 @@ import os
 import tempfile
 from pathlib import Path
 
+from auditor_ablation_continue import acknowledge, connection_check
 from edma.ablation_ledger import AblationLedger
 from edma.agents import SCIENTIFIC_REVIEW
 from edma.contracts import canonical
@@ -42,6 +43,11 @@ class Submission:
             "name": self.name, "description": self.description, "parameters": self.parameters}}
 
     async def execute_with_runtime(self, params, runtime):
+        from opencollab.application.schema_validate import validate
+
+        errors = validate(params, SCHEMA)
+        if errors:
+            return "Validation failed: " + "; ".join(errors)
         self.payload = params
         self.terminal_capture_accepted = True
         if getattr(runtime, "observations", None):
@@ -67,7 +73,7 @@ def compact(packet):
                      "Truncated or absent evidence cannot justify confident extra claims."}
 
 
-async def review(root, analysis, historical, funding):
+async def review(root, analysis, historical, funding, approval=None):
     from opencollab import OpenCollab, workflow
 
     ledger = AblationLedger(root / "ledger.json", historical)
@@ -80,6 +86,9 @@ async def review(root, analysis, historical, funding):
         raise ValueError("post-hoc review requires all scheduled runs to have ended")
     destination = analysis / "semantic-review"
     destination.mkdir(exist_ok=False)
+    policy = json.loads(approval.read_text()) if approval else None
+    if policy and (not policy.get("user_approved") or policy.get("study") != "auditor-ablation"):
+        raise ValueError("invalid study continuation approval")
     settings = ProviderSettings(model="glm-4.6v", max_output_tokens=768)
     # The private correspondence map is deliberately not read by the reviewer.
     for path in sorted((analysis / "blinded-packets").glob("C*.json")):
@@ -120,7 +129,9 @@ async def review(root, analysis, historical, funding):
             model.boundary.scan(case_output)
             print(path.stem, status, flush=True)
             if any(c["status"] in {"pending", "unreconciled"} for c in ledger.snapshot()["calls"]):
-                raise ValueError("unknown post-hoc usage retained; review paused")
+                if not policy:
+                    raise ValueError("unknown post-hoc usage retained; review paused")
+                acknowledge(ledger, policy, connection_check())
 
 
 if __name__ == "__main__":
@@ -129,5 +140,6 @@ if __name__ == "__main__":
     parser.add_argument("--analysis", type=Path, required=True)
     parser.add_argument("--historical-ledger", type=Path, required=True)
     parser.add_argument("--funding", type=Path, required=True)
+    parser.add_argument("--approval", type=Path)
     args = parser.parse_args()
-    asyncio.run(review(args.root, args.analysis, args.historical_ledger, args.funding))
+    asyncio.run(review(args.root, args.analysis, args.historical_ledger, args.funding, args.approval))
