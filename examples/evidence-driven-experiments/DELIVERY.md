@@ -1,15 +1,14 @@
-# 第三章最终交付导航
+# EDMA 项目与研究记录
 
-本页是实验记录与改进说明的统一 **GitHub 证据入口**。项目代码、报告、CSV、原始轨迹和账本沿用既有目录，
-课程用链接清单与综合 PDF 在仓库外单独交付，不在此建立课程文件包装层或复制原始数据。
+我在这里汇总 EDMA 的系统实现、实验结果和框架改进记录。代码、报告、CSV、原始轨迹和账本分别保存在原有目录中。
 
 项目：**Evidence-Driven Multi-Agent Experiment System（EDMA）**。
-本页按董老师的四项必做要求及角色消融进阶挑战导航；详细结果以链接中的原始报告和记录为准。
-最终报告：[中文](FINAL-PROJECT-REPORT.zh-CN.md) / [英文](FINAL-PROJECT-REPORT.md)。本次仅整合文档，不新增研究运行。
+我的研究包括系统构建、Single/Multi 对照、C1 问题调查与修复，以及独立 Auditor 角色消融。详细结果和复现材料见下方链接。
+最终报告：[中文](FINAL-PROJECT-REPORT.zh-CN.md) / [英文](FINAL-PROJECT-REPORT.md)。
 
 ## 建议阅读顺序与证据边界
 
-先读 [中文 README](README.zh-CN.md) 和[最终报告](FINAL-PROJECT-REPORT.zh-CN.md)了解系统，再按下表核对研究结果及原始证据。
+[中文 README](README.zh-CN.md) 介绍系统的运行方式，[最终报告](FINAL-PROJECT-REPORT.zh-CN.md) 汇总研究过程。下表列出了各项工作的结果与原始证据。
 
 | 工作 | 报告、协议与结果 | 原始证据和复现 |
 |---|---|---|
@@ -91,7 +90,7 @@ PR281 关闭锁没有覆盖所复现的中断点；相关 PR 的共享引用、�
 - [生产差异](verification/final-closure-20261204/production.patch) / [修复设计和风险](verification/c1-fix-20261203/design.md)
 - [最终定点验证入口](verification/final-closure-20261204/README.md)：63 次观察是七场景×三次×三版本；补丁 21/21 通过。
 - [122 项专项与相关测试 JUnit](verification/final-closure-20261204/raw-results/focused.xml)
-- **[本轮四节点 Before/After 补充报告](verification/final-closure-20261204/four-node-followup/report.zh-CN.md)**，单独保留每次 stdout、stderr、退出码与 JUnit；不覆盖前述测试。
+- **[四节点 Before/After 补充报告](verification/final-closure-20261204/four-node-followup/report.zh-CN.md)**，单独保留每次 stdout、stderr、退出码与 JUnit；不覆盖前述测试。
 - [已有性能微基准与历史回归结果](verification/c1-fix-20261203/results.json)
 
 独立关闭增加 Task、内存分配和等待开销；永久挂起关闭仍需运行中的事件循环及上层策略，不提供通用强制释放保证。
@@ -124,8 +123,7 @@ No-Audit 记账 Token 少 59.85%。原生验收条件不同，不是共同科研
 
 结论限于当前实现、模型、任务和可信验证边界：资源及恢复成本明确，科研纠错收益尚未获确认，不能说 Auditor 普遍无效。预测没有统一赢家，T5 有效 n 不足，最终 25 个模型均为 Linear；语义复核仅 9/30 有效，无法可靠估算科研检出率。消融比较完整审计策略的处理效应，不是完全隔离的推理能力。
 
-## 交付边界
+## 当前限制与后续工作
 
-课程第三章四项必做与角色消融进阶挑战均有对应交付证据，可以提交导师审阅；信息生命周期调查补充了系统架构和证据流说明。
-课程交付完成不等于 OpenCollab 上游接受补丁；Issue 等待维护者反馈，生产补丁尚未达到完整上游合并标准。
-本次只更新文档和入口，不修改生产代码、冻结配置、原始证据或账本，不读取凭据、不重跑实验、不调用模型、不开展 A/B/C 对照，也不创建 Issue/PR。完成即停止。
+我已完成系统构建、五任务对照、C1 定位与候选修复，以及 Auditor 消融。信息生命周期调查补充了系统中信息交接和证据保存的机制。
+C1 Issue 仍在等待维护者反馈，候选补丁尚未通过完整仓库回归。我还需要排查历史失败与超时，才能进一步讨论上游合并；目前没有创建 PR。

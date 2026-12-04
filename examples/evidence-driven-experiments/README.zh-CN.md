@@ -1,10 +1,9 @@
 # 证据驱动的多智能体实验系统
 
-第三章最终交付：[DELIVERY.md](DELIVERY.md)
+项目与研究记录：[DELIVERY.md](DELIVERY.md)
 
 研究证据入口：[DELIVERY.md](DELIVERY.md)，串联系统实现、原始 EDMA-5 评测、
 C1 Issue 与候选补丁、Auditor 消融及其既有 `verification/` 档案。
-课程链接清单与综合 PDF 单独交付，不放入项目仓库。
 
 独立 Auditor 角色消融实验：[协议、证据与结果入口](verification/auditor-ablation-20261204/README.md)。
 这组新的 Full/No-Audit 实验与历史 Single/Multi EDMA-5 评测分开归档。
@@ -18,17 +17,17 @@ C1 Issue 与候选补丁、Auditor 消融及其既有 `verification/` 档案。
 历史 EDMA 科学实验的框架核心固定于 `0d041faca476124d27f9e1d8ce9090decbfc166b`，没有修改。
 当前项目分支另包含之后独立验证的 C1 生命周期补丁；它没有用于此前冻结的科学实验。
 
-## 第三章最终交付
+## 研究进展
 
 见[最终中文报告](FINAL-PROJECT-REPORT.zh-CN.md)、[英文摘要](FINAL-PROJECT-REPORT.md)、
 [C1 最终复核](verification/final-closure-20261204/README.md)及
 [Issue 最终稿](verification/final-closure-20261204/issue-final.md)。
 原始评测与[事后基础设施补偿](verification/edma5-infrastructure-replacement.zh-CN.md)分开保留，
 不覆盖原始 30 次和全部 36 条运维记录。
-经审批与最后去重，已提交 [C1 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)，课程所需链接已补齐。
+检索已有问题后，我提交了 [C1 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)。
 提交后回读评论数为 0，等待维护者反馈；没有创建 PR。
 生产候选通过定点验证，过去完整回归的失败与超时仍未全部排清，不能据此声称已满足合并标准。
-最终报告和 DELIVERY.md 现已整合信息生命周期调查及独立 Auditor 消融进阶挑战，
+我还开展了信息生命周期调查和独立 Auditor 角色消融，相关报告见最终报告和 DELIVERY.md；
 保留失败运行和语义复核覆盖不足的限制；没有开展 A/B/C 信息策略对照实验。
 
 ## V0.2 开发

@@ -1,10 +1,9 @@
 # Evidence-Driven Multi-Agent Experiment System
 
-Chapter 3 Delivery: [DELIVERY.md](DELIVERY.md)
+Project and research records: [DELIVERY.md](DELIVERY.md)
 
 Research evidence: [DELIVERY.md](DELIVERY.md) links the system, original EDMA-5 evaluation,
 C1 issue and candidate patch, and Auditor ablation to their existing `verification/` records.
-The course link sheet and integrated PDF report are delivered separately from this repository.
 
 Independent Auditor ablation study: [protocol, evidence and results](verification/auditor-ablation-20261204/README.md).
 This new Full/No-Audit study is separate from the historical Single/Multi EDMA-5 evaluation.
@@ -21,20 +20,20 @@ framework commit `0d041faca476124d27f9e1d8ce9090decbfc166b` (OpenCollab 0.9.6).
 This project branch now also contains the separately validated C1 lifecycle patch;
 that later patch was not used for the frozen scientific experiments.
 
-## Chapter 3 final delivery
+## Research progress
 
 See the [final report](FINAL-PROJECT-REPORT.md), [detailed Chinese report](FINAL-PROJECT-REPORT.zh-CN.md),
 [final C1 recheck](verification/final-closure-20261204/README.md) and
 [Issue final draft](verification/final-closure-20261204/issue-final.md).
 Original evaluation and [post-hoc infrastructure replacements](verification/edma5-infrastructure-replacement.zh-CN.md)
 remain separate. The original 30 runs and all 36 operational records are preserved.
-[C1 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285) has been submitted
-after approval and a fresh duplicate check. Maintainer feedback is pending;
+[C1 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285) was submitted
+after I checked existing reports for duplicates. Maintainer feedback is pending;
 there were zero comments at publication readback. No PR has been created.
 The production candidate passes focused checks; earlier full-suite failures and
 timeouts remain unresolved, so this is not a claim of merge readiness.
-The final reports and DELIVERY.md now also integrate the information-lifecycle
-investigation and the separate Auditor-ablation advanced challenge, including its
+I also investigated the information lifecycle and ran a separate Auditor ablation.
+The final reports and DELIVERY.md link these studies, including their
 failed runs and limited semantic-review coverage. No A/B/C information-strategy
 experiment is claimed.
 

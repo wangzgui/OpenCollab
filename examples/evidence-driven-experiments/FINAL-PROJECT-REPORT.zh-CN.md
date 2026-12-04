@@ -1,17 +1,15 @@
 # 第三章最终项目报告：Evidence-Driven Multi-Agent Experiment System
 
-归档日期：2026-12-04（北京时间）。这是第三章交付索引与验收说明，不是新一轮实验。
+日期：2026-12-04（北京时间）。本报告记录我在 EDMA 项目中的系统设计、对照实验、框架问题调查与改进。
 
-## 1. 总体验收与尚缺事项
+## 1. 研究进展与当前限制
 
-项目已实现、完成五任务真实模型对照，并形成真实框架问题、生产补丁与定点验证证据。
-后续信息生命周期调查与独立 Auditor 角色消融现一并纳入交付；本次仅整合文档，不新增实验或模型用量。
-**第三章四项要求的交付证据现已齐备，可交导师审阅和演示。C1 已正式提交为 [上游 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)。**
-提交时间为 2026-12-04 09:29:25（北京时间）。提交后回读评论数为 0，尚无维护者回复，等待反馈；不将提交视为上游认可。
-反馈状态以该发布回读归档为准，本次文档整合未重新查询上游。
-生产补丁已验证指定缺陷场景；上游完整回归/合并门槛仍未达到，课程不要求 PR 必须合并。
+我基于 OpenCollab 实现了 EDMA，完成五任务 Single/Multi 对照，随后调查信息生命周期并开展独立 Auditor 角色消融。
+在框架可靠性调查中，我定位了 C1，完成生产候选补丁与定点验证，并于 2026-12-04 09:29:25（北京时间）提交 [Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)。
+发布时回读评论数为 0，尚在等待维护者反馈。
+候选补丁通过指定场景验证，但历史完整回归仍有失败和超时，尚未达到上游合并标准。
 
-| 老师要求 | 本项目证据 | 状态 |
+| 研究内容 | 代码与记录 | 结果与限制 |
 |---|---|---|
 | 自主设计并完成项目 | [代码与运行说明](README.md)、[中文 README](README.zh-CN.md)、[架构与契约](docs/v02-architecture.md)、真实 Workflow 与运行轨迹 | 已完成；适用范围限受控表格任务 |
 | 用对照实验验证设计 | [五任务报告](verification/edma5-evaluation.zh-CN.md)、[30 次原始记录](verification/edma5/final-results/results.csv)、[冻结协议](docs/edma5-experimental-protocol.md) | 已完成；五任务×两组×三次，保留失败 |
@@ -19,7 +17,7 @@
 | 实现改进并验证效果 | [生产代码 c2be6131](https://github.com/wangzgui/OpenCollab/commit/c2be613124529c093b9693e1b63e53c387c8a3a9)、[差异](verification/final-closure-20261204/production.patch)、Before/After、专项测试 | 改进及定点验证已完成；完整绿色回归与 PR 合并验收未完成 |
 | 进阶挑战：角色消融 | [Full / No-Audit 报告](verification/auditor-ablation-20261204/report.zh-CN.md)、[另 30 次新运行](verification/auditor-ablation-20261204/analysis/results.csv) | 已完成独立对照与归档；科研正确性真值及语义复核覆盖仍不充分 |
 
-不能用 PR 草稿替代课程要求的 Issue，也不能把未发布草稿当作维护者反馈。
+我保留了 Issue 发布记录和候选 PR 材料，目前没有创建 PR。
 
 ## 2. 自主设计：问题、输入输出与协作
 
@@ -50,7 +48,7 @@ Single-Compressed 是充分优化的持续单角色、持续 Session 基线，�
 
 应用支持有限分类/回归指标、CPU 模型库和受控特征操作，不是任意数据、任意代码或无限 AutoML 平台。
 完整安装、命令和接口以 [README](README.md)、[V0.2 架构](docs/v02-architecture.md)、[基准运行说明](docs/edma5-usage.md) 为准。
-真实 API 运行需要独立授权和有效资源，本次文档收尾不需要也没有调用它。
+真实 API 运行需要有效凭据和足够资源；安装与运行条件见上述说明。
 
 ### 信息生命周期与信息管理机制
 
@@ -189,8 +187,8 @@ Session 的引用释放/错误缓存、LLMClient 的 close-start 标志与 SDK �
 框架 helper 返回 False 是正确报告未清理，不能描述成虚报成功；原失败状态与最终手动释放过程均留档。
 
 问题与项目生命周期需求相关，但不把 EDMA 的三次连接故障、未知用量或模型质量归因于 C1，也不声称安全漏洞或普遍泄漏。
-经用户明确授权，最后一次上游去重未发现新同类 Issue，已按官方 Bug Report 字段提交 [Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)。
-回读正文与批准稿逐字一致，原复现、版本、证据与适用边界均保留。提交回执和查询见 [发布记录](verification/final-closure-20261204/issue-publication.md)。
+检索已有 Issue 与相关 PR 后，我按官方 Bug Report 字段提交了 [Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)。
+发布记录保留了提交正文，原复现、版本、证据与适用边界均保留。提交回执和查询见 [发布记录](verification/final-closure-20261204/issue-publication.md)。
 尚无维护者回复，等待反馈；没有把待反馈状态写成认可或修复完成。
 
 ## 5. 改进实现与验证
@@ -210,17 +208,13 @@ SDK 与 Workflow 能观察 pending，而不把仍持有资源的关闭任务当�
 
 代价：原生 client 多一个 close owner Task，Session 路径共多两个；已有微基准记录了延迟和分配峰值，不宣称零开销。
 永久挂起的 transport 仍需活着的事件循环及上层策略；无通用强制关闭保证。尚未完成平台/Python 矩阵和 PR281 补丁移植。
-**过去完整回归未绿，仍有未排清差异与超时；专项通过不满足上游要求的完整绿色合并门槛。** PR 草稿与 Issue 草稿分别保留，不自动发布。
+**过去完整回归未绿，仍有未排清差异与超时；专项通过不满足上游要求的完整绿色合并门槛。** 我保留了 PR 与 Issue 草稿，目前没有创建 PR。
 
-## 6. 交付与讲解路径
+## 6. 研究资料与后续工作
 
-1. 从 [中文 README](README.zh-CN.md) 解释输入输出、角色、可信边界与端到端命令，再看一条已留档 Workflow；不需要现场消耗 API。
-2. 展示 [原始 30 行结果](verification/edma5/final-results/results.csv) 与失败，再看任务级均值、SD 和有效 n；随后单独解释补偿视图。
-3. 用 [独立最小复现](verification/c1-review-20261203/README.md) 说明 C1，展示正常与取消对照、源代码和 Socket 观察。
-4. 对照 [生产补丁](verification/final-closure-20261204/production.patch)、专项测试和开销，展示 [正式 Issue](https://github.com/RISE-X-Lab/OpenCollab/issues/285)，明确等待反馈与完整回归的合并门槛。
-5. 用[信息生命周期调查](verification/information-lifecycle-20261204/report.zh-CN.md)及图源解释信息怎样流动、保存和按需读取，再展示独立的 [Auditor 消融](verification/auditor-ablation-20261204/report.zh-CN.md)，说明已确认事实与尚不能回答的问题。
+我将系统说明、原始对照结果、C1 复现与补丁、信息生命周期调查和 Auditor 消融汇总在 [DELIVERY.md](DELIVERY.md)。
+原始实验与基础设施补偿分开统计，所有失败记录和历史账本均保留。
+公开档案不包含原始比赛数据、私人凭据、Holdout 标签或序列化模型；证据索引和数据哈希用于关联复现。
 
-不提交原始比赛数据、私人凭据、Holdout 标签或序列化模型；公开证据索引与私有数据哈希用于关联复现。
-保留此前所有提交和实验原始文件。早期 C1 收尾归档位于 `verification/final-closure-20261204/`；信息调查与角色消融分别位于 `verification/information-lifecycle-20261204/` 和 `verification/auditor-ablation-20261204/`，本次仅将其整合进最终报告和导航。
-课程四项必做及角色消融进阶挑战均有对应证据，可按 [DELIVERY.md](DELIVERY.md) 提交导师审阅。后续维护者反馈按实际发生记录；若另行寻求合并 PR，还须单独完成标准环境回归。
-本次没有修改生产代码、冻结配置、原始证据或账本，没有重跑实验、执行全量测试、调用模型、读取凭据，也没有创建 Issue/PR 或开展 A/B/C 信息策略对照。课程交付完成不等于上游认可或生产补丁已可合并。
+C1 Issue 尚在等待维护者反馈。我接下来需要排查完整回归中的失败与超时、补充平台验证，再评估是否提交 PR。
+Auditor 消融和信息机制调查仍有小样本、复核覆盖和因果归因限制，相关结论只适用于报告中记录的条件。

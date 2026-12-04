@@ -1,23 +1,17 @@
 # Chapter 3 final project report — EDMA
 
-Updated 4 December 2026. This is documentation integration, not a new study.
-The detailed [Chinese final report](FINAL-PROJECT-REPORT.zh-CN.md) and
-[delivery navigation](DELIVERY.md) map the four mandatory requirements and the
-Auditor-ablation advanced challenge to their existing evidence.
+Updated 4 December 2026. This report describes my system design, experiments,
+framework investigation and candidate improvement. The detailed [Chinese report](FINAL-PROJECT-REPORT.zh-CN.md)
+and [research index](DELIVERY.md) link the code and original records.
 
-## 1. Delivery status and boundaries
+## 1. Research progress and limitations
 
-The application, five-task Single/Multi evaluation, framework investigation,
-C1 production candidate and focused verification are available. Following
-approval, [Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285) was
-published with the official fields and approved body. Its archived publication
-readback recorded an exact body match and zero comments; feedback was pending.
-This documentation task did not refresh that upstream status. No maintainer
-endorsement or PR merge is claimed.
-
-All four mandatory course deliverables have evidence, and the separate role
-ablation is now indexed as the advanced challenge. Historical full-regression
-failures/timeouts remain; focused C1 success is not upstream merge readiness.
+I built EDMA, ran the five-task Single/Multi comparison, investigated its information
+lifecycle and conducted a separate Auditor ablation. I also identified C1, implemented
+a production candidate and submitted [Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285).
+The publication readback recorded zero comments; maintainer feedback is pending.
+The candidate passes focused checks, but historical full-regression failures and
+timeouts remain unresolved. It is not ready for upstream merge, and no PR has been created.
 
 ## 2. System design and information lifecycle
 
@@ -155,8 +149,7 @@ This does not establish that Auditor is universally ineffective:
 New accounting was **1,267,738 Tokens**, including 42,944 unknown reservations:
 Smoke 42,421, formal 1,183,581 and post-hoc review 41,736. The historical ledger
 anchor plus this scope totals 4,295,743; reservations are not measured usage and
-list-price estimates are not cash invoices. This documentation update adds zero
-model usage.
+list-price estimates are not cash invoices. 
 
 [Chinese ablation report](verification/auditor-ablation-20261204/report.zh-CN.md) ·
 [English report](verification/auditor-ablation-20261204/report.md) ·
@@ -192,15 +185,13 @@ loop and an upper-layer policy; no universal force-close guarantee is claimed.
 Historical full-suite failures/timeouts remain unresolved. No PR was created,
 merged or endorsed, and the candidate has not met complete upstream merge checks.
 
-## 6. Review route
+## 6. Research records and next steps
 
-Use [DELIVERY.md](DELIVERY.md) for the four mandatory items and the advanced
-ablation, then the README, original study, lifecycle evidence, C1 reproduction
-and patch, and separate ablation. Public extracts omit raw competition data,
-private labels/models and credentials; they are not complete executable private
-repositories. Original evidence and history remain intact.
+I collected the system documentation, original evaluation, C1 reproduction and patch,
+information-lifecycle investigation and Auditor ablation in [DELIVERY.md](DELIVERY.md).
+Original runs, failures, replacements and ledgers remain separate and preserved.
+Public extracts omit raw competition data, private labels/models and credentials.
 
-This update changes documentation/navigation only: no production code, frozen
-configuration, evidence or ledger changes; no experiment/API/full-suite rerun,
-credential access, A/B/C information-strategy experiment, new Issue or PR.
-Course delivery readiness does not mean upstream patch acceptance.
+I still need to investigate the full-regression failures/timeouts and extend platform
+validation before considering a PR. The Auditor and information-management findings
+remain limited by sample size, review coverage and causal attribution.
