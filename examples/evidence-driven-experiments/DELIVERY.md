@@ -1,5 +1,8 @@
 # 第三章最终交付导航
 
+精简提交材料：[submission/](submission/)（项目与 Issue 链接、三份中文 PDF、两份原样 30 行结果 CSV）。
+完整证据仍由下方原始报告与归档提供；原始主实验和事后补偿分开保留。
+
 项目：**Evidence-Driven Multi-Agent Experiment System（EDMA）**。
 本页按董老师的四项必做要求及角色消融进阶挑战导航；详细结果以链接中的原始报告和记录为准。
 最终报告：[中文](FINAL-PROJECT-REPORT.zh-CN.md) / [英文](FINAL-PROJECT-REPORT.md)。本次仅整合文档，不新增研究运行。

@@ -2,6 +2,9 @@
 
 第三章最终交付：[DELIVERY.md](DELIVERY.md)
 
+导师阅读用提交材料：[链接清单、三份中文 PDF 与两份原样结果 CSV](submission/)。
+完整原始证据仍保留在 `verification/`；本次整理未新增实验运行。
+
 独立 Auditor 角色消融实验：[协议、证据与结果入口](verification/auditor-ablation-20261204/README.md)。
 这组新的 Full/No-Audit 实验与历史 Single/Multi EDMA-5 评测分开归档。
 
