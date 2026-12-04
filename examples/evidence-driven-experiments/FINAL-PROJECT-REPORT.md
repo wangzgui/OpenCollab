@@ -149,7 +149,7 @@ This does not establish that Auditor is universally ineffective:
 New accounting was **1,267,738 Tokens**, including 42,944 unknown reservations:
 Smoke 42,421, formal 1,183,581 and post-hoc review 41,736. The historical ledger
 anchor plus this scope totals 4,295,743; reservations are not measured usage and
-list-price estimates are not cash invoices. 
+list-price estimates are not cash invoices.
 
 [Chinese ablation report](verification/auditor-ablation-20261204/report.zh-CN.md) ·
 [English report](verification/auditor-ablation-20261204/report.md) ·
