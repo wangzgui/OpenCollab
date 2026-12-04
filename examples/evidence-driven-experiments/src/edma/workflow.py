@@ -10,17 +10,29 @@ from .budget import BudgetStop
 from .contracts import audit_schema, canonical, experiment_card_schema
 
 
-def make_workflow(controller: Controller, *, transport=None):
+def make_workflow(controller: Controller, *, transport=None, audit_token_pool=0):
     from opencollab import BudgetDecision, RunControl, workflow
 
     @workflow(name="evidence-driven-experiments")
     async def experiment_workflow(ctx, inputs):
         c = controller
         reason = "max_experiments"
+        from .role_budget import RoleBudget
+
+        envelopes = RoleBudget(c.budget.token_ceiling, audit_token_pool)
+        if audit_token_pool and c.task.mode != "multi":
+            raise ValueError("role envelopes are only defined for multi-agent studies")
 
         def role(name):
+            envelopes.select(name, ctx.tokens_spent())
             if transport is not None and hasattr(transport, "set_stage"):
                 transport.set_stage(name)
+
+        def allowance(reserve=0):
+            grant = envelopes.allowance(c.budget.allowance(ctx.tokens_spent(), reserve), ctx.tokens_spent())
+            if envelopes.enabled:
+                c.repo.event("role_budget_grant", role=envelopes.role, grant=grant, **envelopes.snapshot())
+            return grant
 
         def check_transport():
             if getattr(c, "infrastructure_stop", None):
@@ -107,7 +119,7 @@ def make_workflow(controller: Controller, *, transport=None):
                         schema=experiment_card_schema(c.task.kind, c.prepared["features"]),
                         label="planner",
                         tools=[ControllerTool(c, "read_evidence")],
-                        budget=c.budget.allowance(ctx.tokens_spent(), reserve=1024),
+                        budget=allowance(reserve=1024),
                         timeout=max(0.1, min(90, c.budget.remaining_seconds())),
                     )
                     check_transport()
@@ -143,7 +155,7 @@ def make_workflow(controller: Controller, *, transport=None):
                             label="executor",
                             system_prompt=EXECUTOR,
                             tools=[tool],
-                            budget=c.budget.allowance(ctx.tokens_spent(), reserve=512),
+                            budget=allowance(reserve=512),
                             max_steps=c.task.limits.max_steps,
                             timeout=max(0.1, min(180, c.budget.remaining_seconds())),
                             cleanup_timeout=30,
@@ -168,6 +180,7 @@ def make_workflow(controller: Controller, *, transport=None):
                                 continue
                             break
                         if c.task.audit_policy == "deterministic_ablation":
+                            c.repo.event("auditor_ablation", reviewer_calls=0, **envelopes.snapshot())
                             c.audit_without_reviewer()
                             break
                         await ctx.phase("independent-audit")
@@ -182,7 +195,7 @@ def make_workflow(controller: Controller, *, transport=None):
                                 ),
                                 label="auditor",
                                 tools=[ControllerTool(c, "read_evidence")],
-                                budget=c.budget.allowance(ctx.tokens_spent()),
+                                budget=allowance(),
                                 timeout=max(0.1, min(90, c.budget.remaining_seconds())),
                             )
                             check_transport()
@@ -222,12 +235,17 @@ def make_workflow(controller: Controller, *, transport=None):
             reason = f"workflow_error:{type(exc).__name__}"
             c.repo.event("workflow_error", exception=type(exc).__name__, detail=str(exc)[:1000])
         c.budget.tokens = ctx.tokens_spent()
+        envelopes.settle(ctx.tokens_spent())
+        if envelopes.enabled:
+            c.repo.publish("role-budget.json", envelopes.snapshot())
         return c.finish(reason)
 
     return experiment_workflow
 
 
-async def run_with_opencollab(task, root: Path, *, llm, pricing, runner=None, model_settings=None, run_metadata=None):
+async def run_with_opencollab(
+    task, root: Path, *, llm, pricing, runner=None, model_settings=None, run_metadata=None, audit_token_pool=0
+):
     """A real OpenCollab run with an explicitly supplied transport; never creates a provider client."""
     if llm is None:
         raise ValueError("No API configured: supply an explicit transport only after model/budget approval")
@@ -262,7 +280,7 @@ async def run_with_opencollab(task, root: Path, *, llm, pricing, runner=None, mo
     )
     try:
         result = await client.workflow(
-            make_workflow(c, transport=llm),
+            make_workflow(c, transport=llm, audit_token_pool=audit_token_pool),
             {},
             llm=llm,
             budget=c.budget.token_ceiling,
