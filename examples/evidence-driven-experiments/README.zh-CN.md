@@ -1,5 +1,7 @@
 # 证据驱动的多智能体实验系统
 
+第三章最终交付：[DELIVERY.md](DELIVERY.md)
+
 项目位于 OpenCollab fork 的 `examples/evidence-driven-experiments/`。
 历史 EDMA 科学实验的框架核心固定于 `0d041faca476124d27f9e1d8ce9090decbfc166b`，没有修改。
 当前项目分支另包含之后独立验证的 C1 生命周期补丁；它没有用于此前冻结的科学实验。
@@ -103,12 +105,16 @@ Executor 不获得宿主 Shell。容器输入只读、输出隔离，网络关�
 Auditor 不读取 Executor 自我评价；PASS 必须有当前证据引用，并实际读取执行及 Runner 记录。
 LLM 无权覆盖失败的确定性检查。静态检查仍不能证明任意 Python 不存在所有泄漏路径。
 
-## 结果与后续工作
+## 结果与交付限制
 
 每次运行保留实验卡、来源、依赖关系、代码、模型、预测、原始日志、审计、修复、选择依据、
 框架 Trace、资源统计及 Markdown/JSON 报告。`private-data/` 保存复现所需私有数据，不能公开上传。
 宿主不加载候选模型 pickle/joblib；复现应在容器中重新运行冻结代码。
 
-真实模型 Smoke 已成功；尚未完成五任务重复对照或消融，也没有为了凑数创建 Issue。
+真实模型 Smoke 和五任务 Single/Multi 重复对照均已完成。
+C1 已提交为[上游 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)，等待维护者反馈。
+生产候选通过了 122 项专项及相关测试和原生关闭定点对照；[交付导航](DELIVERY.md)提供
+63 次观察及单独的四节点补充复核。历史全量回归仍有失败和超时，不能声称全量绿色或达到 PR 合并标准。
+没有创建 PR，也不声称获得上游认可。单机制消融尚未完成，主对照不能隔离各机制的因果贡献。
 自动崩溃恢复暂未实现；已有归档可核验和分析。
 本轮实际验证记录见 [verification/README.md](verification/README.md)。

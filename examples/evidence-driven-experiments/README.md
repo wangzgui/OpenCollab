@@ -1,5 +1,7 @@
 # Evidence-Driven Multi-Agent Experiment System
 
+Chapter 3 Delivery: [DELIVERY.md](DELIVERY.md)
+
 A controlled, evidence-preserving tabular experiment application built on **real
 OpenCollab Workflow and Session primitives**. The application lives in this fork's
 `examples/evidence-driven-experiments/`. Historical EDMA studies used unchanged
@@ -229,7 +231,7 @@ the public evidence extracts in `verification/raw/` intentionally omit private i
 SHA-256 identifies the exact code/data crossing the execution and publication
 boundaries. It detects post-verification changes, not scientific truth.
 
-## Limitations and next research phase
+## Limitations and delivery status
 
 V0.1 real-model pilot findings are linked above. Historical scripted token
 counters in acceptance runs are fixture counters, not measured provider billing.
@@ -246,5 +248,11 @@ Single mode is a self-review baseline and makes no claim of independent auditing
 Selection uses adaptive validation; final holdout results are never sent back for
 another planning round. A failed final evaluation remains a failed final evaluation.
 Runs are immutable and inspectable; automatic crash-resume is not implemented.
-Five-task repeated comparisons, ablations, an evidence-backed upstream issue and
-its validated framework improvement belong to the next research phase.
+The five-task repeated Single/Multi comparison is complete. C1 was submitted as
+[upstream Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285) and is
+awaiting maintainer feedback. The production candidate passed 122 focused and
+related tests and the recorded native-close comparisons; see [delivery evidence](DELIVERY.md)
+for the 63 observations and the separate four-node follow-up. Historical full-suite
+failures and timeouts remain: this is not full green CI or PR merge readiness.
+No PR was created and no upstream endorsement is claimed. Mechanism-specific
+ablations have not been completed; the main comparison does not isolate their effects.
