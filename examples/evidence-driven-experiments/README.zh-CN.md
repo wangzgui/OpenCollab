@@ -21,7 +21,7 @@ C1 Issue 与候选补丁、Auditor 消融及其既有 `verification/` 档案。
 
 见[最终中文报告](FINAL-PROJECT-REPORT.zh-CN.md)、[英文摘要](FINAL-PROJECT-REPORT.md)、
 [C1 最终复核](verification/final-closure-20261204/README.md)及
-[Issue 最终稿](verification/final-closure-20261204/issue-final.md)。
+[Issue 提交正文的历史归档](verification/final-closure-20261204/issue-final.md)。
 原始评测与[事后基础设施补偿](verification/edma5-infrastructure-replacement.zh-CN.md)分开保留，
 不覆盖原始 30 次和全部 36 条运维记录。
 检索已有问题后，我提交了 [C1 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)。

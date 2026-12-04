@@ -11,7 +11,8 @@ lifecycle and conducted a separate Auditor ablation. I also identified C1, imple
 a production candidate and submitted [Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285).
 The publication readback recorded zero comments; maintainer feedback is pending.
 The candidate passes focused checks, but historical full-regression failures and
-timeouts remain unresolved. It is not ready for upstream merge, and no PR has been created.
+timeouts remain unresolved. It is not ready for upstream merge. I have retained PR-related materials, but no PR
+has been created; Issue #285 has been submitted and is awaiting maintainer feedback.
 
 ## 2. System design and information lifecycle
 

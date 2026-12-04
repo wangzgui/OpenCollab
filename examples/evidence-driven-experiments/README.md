@@ -24,7 +24,7 @@ that later patch was not used for the frozen scientific experiments.
 
 See the [final report](FINAL-PROJECT-REPORT.md), [detailed Chinese report](FINAL-PROJECT-REPORT.zh-CN.md),
 [final C1 recheck](verification/final-closure-20261204/README.md) and
-[Issue final draft](verification/final-closure-20261204/issue-final.md).
+[archived Issue submission text](verification/final-closure-20261204/issue-final.md).
 Original evaluation and [post-hoc infrastructure replacements](verification/edma5-infrastructure-replacement.zh-CN.md)
 remain separate. The original 30 runs and all 36 operational records are preserved.
 [C1 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285) was submitted
