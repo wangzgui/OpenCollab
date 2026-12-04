@@ -67,8 +67,9 @@ def collect(root, output, *, reproduce_models=False):
                     for h in json.loads((folder / "summary.json").read_text())["experiments"]]
                 record["holdout"] = row["final_holdout"]
                 record["metric"] = protocol["tasks"][cell["task"]]["configuration"]["metric"]
-                record["checks"]["candidate_code_policy"] = all(
-                    not inspect_code(repo.resolve(i).read_text()) for i in repo.registry if i.endswith(".code.py"))
+                selection = repo.read_json("selection.json") if "selection.json" in repo.registry else None
+                record["checks"]["selected_code_policy"] = (
+                    not inspect_code(repo.resolve(selection["code"]).read_text()) if selection else None)
                 split = json.loads((folder / "private-data/protocol.json").read_text())
                 partitions = [set(split[k]) for k in ("train", "validation", "holdout")]
                 record["checks"]["partition_disjoint"] = not any(
@@ -83,6 +84,14 @@ def collect(root, output, *, reproduce_models=False):
                     record["recomputed_holdout"] = recomputed
                 if cell["group"] == "no-audit":
                     assert row["role_usage"].get("auditor", {}).get("calls", 0) == 0
+                row["llm_audit_calls"] = row["role_usage"].get("auditor", {}).get("calls", 0)
+                row["llm_audit_evidence_coverage"] = row["evidence_coverage"] if cell["group"] == "full" else None
+                required = ["task.json", "data-profile.json", "data-manifest.json", "selection.json",
+                            "final-holdout.validation.json", "final-holdout.predictions.csv",
+                            "final-holdout.execution.json", "framework-result.json", "provider-usage-final.json"]
+                row["final_evidence_required"] = required
+                row["final_evidence_present"] = [i for i in required if i in repo.registry]
+                row["final_evidence_completeness"] = len(row["final_evidence_present"]) / len(required)
                 row["budget_related_failure"] |= "_pool_exhausted" in row["stop_reason"]
                 if row["task_success"] and reproduce_models:
                     try:
