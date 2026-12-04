@@ -21,6 +21,58 @@ def test_posthoc_statistics_preserve_missing_and_sample_size():
         "n": 2, "mean": 2, "sample_sd": 2 ** 0.5, "median": 2, "min": 1, "max": 3}
 
 
+def test_independent_review_detects_subject_and_time_overlap():
+    import pandas as pd
+
+    module = load("auditor_ablation_analysis")
+    raw = pd.DataFrame({"subject": [1, 1, 2, 3], "time": ["2020-01-01", "2020-01-02",
+                                                          "2020-01-02", "2020-01-03"]})
+    split = {"train": [0], "validation": [1, 2], "holdout": [3],
+             "folds": [{"train": [0], "validation": [1, 3]}]}
+    checks = module.independent_partition_checks(raw, split, {"split": "group", "split_column": "subject"})
+    assert not checks["group_overlap_zero"]
+    assert not checks["cv_group_overlap_zero"] and not checks["cv_holdout_isolated"]
+    split = {"train": [0, 1], "validation": [2], "holdout": [3]}
+    assert not module.independent_partition_checks(raw, split, {"split": "time", "split_column": "time"})[
+        "chronological_order"]
+
+
+def test_continuation_never_replays_completed_or_unfinished_attempt(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "benchmarks"))
+    module = load("auditor_ablation_continue")
+    protocol = {"runs": [{"run_id": "one"}, {"run_id": "two"}]}
+    folder = tmp_path / "runs/one"
+    folder.mkdir(parents=True)
+    (folder / "study-outcome.json").write_text("{}")
+    assert module.remaining_cells(protocol, tmp_path) == [{"run_id": "two"}]
+    (tmp_path / "runs/two").mkdir()
+    with pytest.raises(ValueError, match="attempted cell"):
+        module.remaining_cells(protocol, tmp_path)
+
+
+def test_unknown_connection_keeps_reservation_and_does_not_invent_usage(tmp_path, monkeypatch):
+    import json
+
+    from edma.ablation_ledger import AblationLedger
+    from edma.budget import BudgetStop
+
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "benchmarks"))
+    module = load("auditor_ablation_continue")
+    history = tmp_path / "old.json"
+    history.write_text(json.dumps({"calls": [{"charged_tokens": 3028005}]}))
+    ledger = AblationLedger(tmp_path / "new.json", history)
+    call = ledger.reserve("pilot", "new-run", 100000, 9000)
+    ledger.settle(call, None, error_type="APIConnectionError")
+    module.acknowledge(ledger, {"user_approved": True}, 401)
+    recorded = ledger.snapshot()["calls"][0]
+    assert recorded["charged_tokens"] == recorded["reserved_tokens"] == 9000
+    assert recorded["status"] == "user_authorized_unknown" and "usage" not in recorded
+    other = ledger.reserve("pilot", "other-run", 100000, 1000)
+    ledger.settle(other, None, error_type="OtherFailure")
+    with pytest.raises(BudgetStop, match="outside_approved"):
+        module.acknowledge(ledger, {"user_approved": True}, 401)
+
+
 def test_blinded_review_omits_group_and_original_audit():
     module = load("auditor_ablation_review")
     record = module.compact({

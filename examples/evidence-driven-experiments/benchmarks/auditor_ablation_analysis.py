@@ -18,6 +18,31 @@ from edma.reproduction import reproduce
 from edma.validation import score
 
 
+def independent_partition_checks(raw, split, configuration):
+    """Recheck subject/time isolation using original inputs, independently of LLM verdicts."""
+    parts = [raw.iloc[split[k]] for k in ("train", "validation", "holdout")]
+    column = configuration.get("split_column")
+    checks = {}
+    if "group" in configuration["split"]:
+        groups = [set(part[column]) for part in parts]
+        checks["group_overlap_zero"] = not any(
+            groups[a] & groups[b] for a, b in ((0, 1), (0, 2), (1, 2)))
+    if configuration["split"] == "time":
+        times = [pd.to_datetime(part[column]) for part in parts]
+        checks["chronological_order"] = bool(times[0].max() < times[1].min() < times[2].min()
+                                             and times[1].max() < times[2].min())
+    folds = split.get("folds", [])
+    if folds:
+        checks["cv_train_validation_disjoint"] = all(
+            not set(f["train"]) & set(f["validation"]) for f in folds)
+        checks["cv_holdout_isolated"] = all(
+            not (set(f["train"]) | set(f["validation"])) & set(split["holdout"]) for f in folds)
+        if column and "group" in configuration["split"]:
+            checks["cv_group_overlap_zero"] = all(
+                not set(raw.iloc[f["train"]][column]) & set(raw.iloc[f["validation"]][column]) for f in folds)
+    return checks
+
+
 def stats(values):
     valid = [v for v in values if isinstance(v, (int, float)) and math.isfinite(v)]
     return {"n": len(valid), "mean": statistics.mean(valid) if valid else None,
@@ -74,6 +99,8 @@ def collect(root, output, *, reproduce_models=False):
                 partitions = [set(split[k]) for k in ("train", "validation", "holdout")]
                 record["checks"]["partition_disjoint"] = not any(
                     partitions[a] & partitions[b] for a, b in ((0, 1), (0, 2), (1, 2)))
+                raw = pd.read_csv(frozen["configuration"]["csv"])
+                record["checks"].update(independent_partition_checks(raw, split, frozen["configuration"]))
                 if row["final_holdout"] is not None:
                     predictions = pd.read_csv(repo.resolve("final-holdout.predictions.csv"))
                     labels = pd.read_csv(folder / "private-data/labels.csv").set_index(ROW)[TARGET]
