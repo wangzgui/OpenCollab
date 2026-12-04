@@ -1,0 +1,30 @@
+[
+  [
+    "/root/.cache/edma-mvp/locked-venv/bin/python",
+    "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/c1-fix-20261203/run_comparison.py",
+    "--source",
+    "main=/root/.cache/c1-production-20261203/before-clean",
+    "--source",
+    "pr281-latest=/root/.cache/c1-final-closure-20261204/pr281-94097338",
+    "--source",
+    "patched=/root/.cache/c1-production-20261203/after-final-clean",
+    "--output",
+    "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/final-closure-20261204/raw-results/comparison"
+  ],
+  [
+    "/root/.cache/edma-mvp/locked-venv/bin/python",
+    "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/deep-source-audit/run_offline_tests.py",
+    "--source",
+    "/root/.cache/c1-production-20261203/after-final-clean",
+    "--result",
+    "/mnt/c/Users/ASUS/Documents/Codex/2026-08-14/evidence-driven-experiments/vendor/OpenCollab/examples/evidence-driven-experiments/verification/final-closure-20261204/raw-results/focused.xml",
+    "tests/runtime/test_owned_model_close.py",
+    "tests/interfaces/test_sdk_model_close_ownership.py",
+    "tests/agents/test_session_snapshot_model_lifetime.py",
+    "tests/runtime/test_cancelled_provider_usage.py",
+    "tests/interfaces/test_sdk_run_control_cleanup.py",
+    "tests/runtime/test_summary_client_close_accounting.py",
+    "tests/runtime/test_session_lifecycle.py",
+    "tests/agents/test_agent_runtime.py"
+  ]
+]

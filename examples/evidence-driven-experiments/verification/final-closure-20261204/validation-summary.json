@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-04 Asia/Shanghai",
+  "main": "0d041faca476124d27f9e1d8ce9090decbfc166b",
+  "pr281": "940973386f1dc875f153b312028c4a0ce9743d9e",
+  "patch": "c2be613124529c093b9693e1b63e53c387c8a3a9",
+  "comparison_runs": 63,
+  "matrix": [
+    {
+      "case": "client-caller",
+      "successful_resource_assertions": {
+        "main": 0,
+        "pr281-latest": 0,
+        "patched": 3
+      },
+      "runs_per_source": 3
+    },
+    {
+      "case": "client-normal",
+      "successful_resource_assertions": {
+        "main": 3,
+        "pr281-latest": 3,
+        "patched": 3
+      },
+      "runs_per_source": 3
+    },
+    {
+      "case": "session-caller",
+      "successful_resource_assertions": {
+        "main": 0,
+        "pr281-latest": 0,
+        "patched": 3
+      },
+      "runs_per_source": 3
+    },
+    {
+      "case": "session-cleanup",
+      "successful_resource_assertions": {
+        "main": 0,
+        "pr281-latest": 0,
+        "patched": 3
+      },
+      "runs_per_source": 3
+    },
+    {
+      "case": "session-normal",
+      "successful_resource_assertions": {
+        "main": 3,
+        "pr281-latest": 3,
+        "patched": 3
+      },
+      "runs_per_source": 3
+    },
+    {
+      "case": "socket-gated",
+      "successful_resource_assertions": {
+        "main": 0,
+        "pr281-latest": 0,
+        "patched": 3
+      },
+      "runs_per_source": 3
+    },
+    {
+      "case": "socket-normal",
+      "successful_resource_assertions": {
+        "main": 3,
+        "pr281-latest": 3,
+        "patched": 3
+      },
+      "runs_per_source": 3
+    }
+  ],
+  "focused": {
+    "tests": 122,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 122
+  },
+  "core_corrections_this_round": 0,
+  "paid_api_calls": 0,
+  "new_model_tokens": 0,
+  "full_suite_executed_this_round": false,
+  "public_issue_created": false,
+  "public_pr_created": false,
+  "historical_full_regression_gate": "not green; prior timeouts and unresolved differences are retained"
+}

@@ -2,8 +2,21 @@
 
 A controlled, evidence-preserving tabular experiment application built on **real
 OpenCollab Workflow and Session primitives**. The application lives in this fork's
-`examples/evidence-driven-experiments/`; the framework core remains unchanged from
-`0d041faca476124d27f9e1d8ce9090decbfc166b` (OpenCollab 0.9.6).
+`examples/evidence-driven-experiments/`. Historical EDMA studies used unchanged
+framework commit `0d041faca476124d27f9e1d8ce9090decbfc166b` (OpenCollab 0.9.6).
+This project branch now also contains the separately validated C1 lifecycle patch;
+that later patch was not used for the frozen scientific experiments.
+
+## Chapter 3 final delivery
+
+See the [final report](FINAL-PROJECT-REPORT.md), [detailed Chinese report](FINAL-PROJECT-REPORT.zh-CN.md),
+[final C1 recheck](verification/final-closure-20261204/README.md) and
+[Issue final draft](verification/final-closure-20261204/issue-final.md).
+Original evaluation and [post-hoc infrastructure replacements](verification/edma5-infrastructure-replacement.zh-CN.md)
+remain separate. The original 30 runs and all 36 operational records are preserved.
+No upstream Issue or PR has been published: the required Issue URL is pending approval.
+The production candidate passes focused checks; earlier full-suite failures and
+timeouts remain unresolved, so this is not a claim of merge readiness.
 
 [中文说明](README.zh-CN.md) · [Design and contracts](docs/design.md) ·
 [Validation record](verification/README.md) · [V0.1 real-provider pilot protocol](docs/pilot-v01.md)

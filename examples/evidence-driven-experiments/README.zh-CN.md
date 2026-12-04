@@ -1,7 +1,18 @@
 # 证据驱动的多智能体实验系统
 
 项目位于 OpenCollab fork 的 `examples/evidence-driven-experiments/`。
-框架核心固定于 `0d041faca476124d27f9e1d8ce9090decbfc166b`，没有修改。
+历史 EDMA 科学实验的框架核心固定于 `0d041faca476124d27f9e1d8ce9090decbfc166b`，没有修改。
+当前项目分支另包含之后独立验证的 C1 生命周期补丁；它没有用于此前冻结的科学实验。
+
+## 第三章最终交付
+
+见[最终中文报告](FINAL-PROJECT-REPORT.zh-CN.md)、[英文摘要](FINAL-PROJECT-REPORT.md)、
+[C1 最终复核](verification/final-closure-20261204/README.md)及
+[Issue 最终稿](verification/final-closure-20261204/issue-final.md)。
+原始评测与[事后基础设施补偿](verification/edma5-infrastructure-replacement.zh-CN.md)分开保留，
+不覆盖原始 30 次和全部 36 条运维记录。
+未发布上游 Issue 或 PR，课程所需 Issue URL 尚待审批后补齐。
+生产候选通过定点验证，过去完整回归的失败与超时仍未全部排清，不能据此声称已满足合并标准。
 
 ## V0.2 开发
 

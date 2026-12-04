@@ -1,0 +1,651 @@
+diff --git a/docs/session-isolation.md b/docs/session-isolation.md
+index 524c5b29d22e7fd4415afb1fb2edd7e6ceb95f84..aa3ed835774c44876c3d16c17db743ea6484e606 100644
+--- a/docs/session-isolation.md
++++ b/docs/session-isolation.md
+@@ -73,6 +73,23 @@ transport once. A snapshot can continue model requests after its source or
+ sibling closes. A model injected through `build_session(llm=...)` remains owned
+ by its caller, who closes it after all sessions finish.
+ 
++Cancelling a caller waiting on a native model's `Session.aclose()` or `LLMClient.close()`
++stops that wait without cancelling the retained transport close. A later call
++waits for the same operation; it does not restart the transport or release a
++shared reference twice. Transport-originated close failures remain sticky and
++are raised on subsequent calls. Session `pending_close_tasks` and native client
++`pending_cleanup_tasks` expose unfinished closure for observation. Session
++`pending_cleanup_tasks` also includes it. These owners must be awaited rather
++than cancelled by higher-level cleanup. Bounded cleanup can still report failure
++while closure is pending. Keep the event loop alive to let it settle; an
++indefinitely blocked provider or event-loop shutdown cannot guarantee release.
++
++Custom model ports retain their existing cancellation behavior by default. A port
++that wants Session to retain its close across waiter cancellation can declare
++`supports_close_continuation = True`. This opt-in is appropriate when cancellation
++must not be used to signal the port to finish closing. It does not change who owns
++an injected model, or guarantee that a provider can physically release a resource.
++
+ The snapshot acquires its model reference after its state and runtime
+ collaborators have copied successfully. Failed construction cleans up its
+ forked environment. Shared model ownership retains a reference count, allowing
+diff --git a/docs/session-isolation.zh-CN.md b/docs/session-isolation.zh-CN.md
+index e55b72d13b38ace50d19c140f88e4e08a6a41786..8089d5bd7c959dcbf667bd4e4fdbc7ff4362b862 100644
+--- a/docs/session-isolation.zh-CN.md
++++ b/docs/session-isolation.zh-CN.md
+@@ -55,6 +55,18 @@ OC 创建的传输由每个会话分别持有一份所有权引用，
+ 源会话或兄弟快照关闭后，存活快照仍可继续请求模型。
+ 通过 `build_session(llm=...)` 注入的模型由调用者拥有，调用者在所有会话结束后关闭它。
+ 
++取消等待原生模型的 `Session.aclose()` 或 `LLMClient.close()` 的调用方，只结束此次等待，
++不会取消保留的传输关闭操作。后续调用等待同一操作，不会重启传输关闭或重复释放共享引用。
++传输关闭自身产生的异常会被保留，并在后续调用中继续抛出。
++Session 的 `pending_close_tasks` 和原生客户端的 `pending_cleanup_tasks` 可用于观察未完成关闭，
++Session 的 `pending_cleanup_tasks` 也包含该操作。上层清理应等待这些所有者，而不是取消它们。
++有界清理仍可能在关闭未完成时报告失败。需要保持事件循环运行以继续关闭；
++如果提供器永久阻塞或事件循环退出，则无法保证资源释放。
++
++自定义模型端口默认保留原有取消行为。希望 Session 在等待者取消后继续保留关闭操作的端口，
++可以声明 `supports_close_continuation = True`。仅当端口不依赖取消信号来完成关闭时才应选择该策略。
++这一选择不改变注入模型的所有权，也不保证任意提供器都能实际完成资源释放。
++
+ 快照在状态和运行时协作者全部复制成功后取得模型引用，构建失败会清理已分叉的环境。
+ 共享模型的所有权通过引用计数保存，源会话关闭后可以回收，存活快照继续运行。
+ 从已释放模型所有权的会话创建新快照会抛出 `SnapshotSessionError`。
+diff --git a/opencollab/adapters/llm/client.py b/opencollab/adapters/llm/client.py
+index 2809a681dc84ee82f57f2f2ebe06bbcf0b9fd61b..63299dcdb3de25c474a90049777aebe98626c972 100644
+--- a/opencollab/adapters/llm/client.py
++++ b/opencollab/adapters/llm/client.py
+@@ -47,6 +47,7 @@ from opencollab.application.ports import (
+     _LegacyCompletionMessage,
+     _native_completion_controls,
+ )
++from opencollab.application.resource_close import ResourceClose
+ from opencollab.domain.token_estimation import estimate_request_tokens
+ 
+ # Native data-residency endpoints share the OpenAI model parameter rules.
+@@ -89,6 +90,7 @@ class LLMClient:
+     supports_request_admission = _NATIVE_REQUEST_ADMISSION
+     supports_attempt_usage = _NATIVE_COMPLETION_CAPABILITY
+     supports_usage_settlement = _NATIVE_COMPLETION_CAPABILITY
++    supports_close_continuation = True
+ 
+     def __init__(
+         self,
+@@ -161,6 +163,7 @@ class LLMClient:
+             )
+         self._context_window = context_window
+         self._closed = False
++        self._transport_close = ResourceClose()
+ 
+         warn_provider_near_miss(provider)
+         if is_anthropic(provider):
+@@ -265,8 +268,16 @@ class LLMClient:
+         return sum(max(0, self.estimate_request_tokens([message], **kwargs) - framing)
+                    for message in messages)
+ 
++    @property
++    def pending_cleanup_tasks(self) -> tuple[asyncio.Task[BaseException | None], ...]:
++        """Owned transport closure still settling after a caller stops waiting."""
++        return self._transport_close.pending
++
+     async def close(self) -> None:
+         """Close the owned provider transport exactly once."""
++        await self._transport_close.wait(self._close_transport)
++
++    async def _close_transport(self) -> None:
+         if self._closed:
+             return
+         self._closed = True
+diff --git a/opencollab/application/resource_close.py b/opencollab/application/resource_close.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d1ddbe82f32ebac15e4cec979e8938a229e16b2e
+--- /dev/null
++++ b/opencollab/application/resource_close.py
+@@ -0,0 +1,46 @@
++"""Retained asynchronous resource closure, separate from cancellable waiters."""
++
++from __future__ import annotations
++
++import asyncio
++from collections.abc import Awaitable, Callable
++
++# asyncio keeps weak references to Tasks. Retain unfinished cleanup even when
++# the caller drops its Session/client after a bounded teardown returns.
++_pending_closes: set[asyncio.Task[BaseException | None]] = set()
++
++
++class ResourceClose:
++    """Run one close operation; let independent callers stop waiting for it.
++
++    The owner settles to an exception *value* so a transport-originated
++    CancelledError retains its identity across repeated waits. Caller cancellation
++    is propagated by shield and is never stored as the resource's close outcome.
++    Pending closure still requires a running event loop and a cooperative resource;
++    this cannot guarantee release after loop shutdown or an indefinite provider hang.
++    """
++
++    def __init__(self) -> None:
++        self._task: asyncio.Task[BaseException | None] | None = None
++
++    @property
++    def pending(self) -> tuple[asyncio.Task[BaseException | None], ...]:
++        task = self._task
++        return (task,) if task is not None and not task.done() else ()
++
++    async def wait(self, close: Callable[[], Awaitable[None]]) -> None:
++        if self._task is None:
++            self._task = asyncio.create_task(self._settle(close), name="resource-close")
++            _pending_closes.add(self._task)
++            self._task.add_done_callback(_pending_closes.discard)
++        error = await asyncio.shield(self._task)
++        if error is not None:
++            raise error
++
++    @staticmethod
++    async def _settle(close: Callable[[], Awaitable[None]]) -> BaseException | None:
++        try:
++            await close()
++        except BaseException as error:
++            return error
++        return None
+diff --git a/opencollab/application/session.py b/opencollab/application/session.py
+index 7ccdabc1a3f8fca8c5646ffc1c5988d77ad959a4..131bfe406d203564fe42059941d8e37f0df6f32d 100644
+--- a/opencollab/application/session.py
++++ b/opencollab/application/session.py
+@@ -27,6 +27,7 @@ from opencollab.application.ports import (
+     SnapshotStorePort,
+     TracePort,
+ )
++from opencollab.application.resource_close import ResourceClose
+ from opencollab.application.session_run import SessionRunUseCase
+ from opencollab.application.session_snapshot import (
+     _restore_active_turn_start,
+@@ -149,6 +150,7 @@ class Session:
+         self._shared_llm_ownership: _SharedLLMOwnership | None = None
+         self._llm_closed = False
+         self._llm_close_error: BaseException | None = None
++        self._model_close = ResourceClose()
+         self._terminal_checkpoint_error: Exception | None = None
+         self._auto_save_sequence = 0
+         self._auto_save_reserved_sequence = 0
+@@ -247,11 +249,21 @@ class Session:
+         }
+         return tuple(task for task in owned if not task.done())
+ 
++    @property
++    def pending_close_tasks(self) -> tuple[asyncio.Task[BaseException | None], ...]:
++        """Irreversible model closure to wait for, rather than cancel on timeout."""
++        return self._model_close.pending
++
+     @property
+     def pending_cleanup_tasks(self) -> tuple[asyncio.Task[Any], ...]:
+         """Execution and subscriber work that must finish before teardown."""
+-        owned = {*self.pending_execution_tasks, *self.event_bus.pending_tasks}
+-        return tuple(task for task in owned if not task.done())
++        closing = set(self._model_close.pending)
++        owned = {*self.pending_execution_tasks, *self.event_bus.pending_tasks, *closing}
++        try:
++            current = asyncio.current_task()
++        except RuntimeError:
++            current = None
++        return tuple(task for task in owned if not task.done() and not (task in closing and task is current))
+ 
+     @property
+     def persistence_errors(self) -> tuple[Exception, ...]:
+@@ -271,6 +283,13 @@ class Session:
+     async def aclose(self) -> None:
+         """Release the owned model transport after its last session snapshot closes."""
+         await self._close_owned_runtimes()
++        if getattr(self._llm, "supports_close_continuation", False) is True:
++            await self._model_close.wait(self._close_model)
++        else:
++            # Existing custom ports may use cancellation as their close signal.
++            await self._close_model()
++
++    async def _close_model(self) -> None:
+         if self._llm_close_error is not None:
+             raise self._llm_close_error
+         if not self._owns_llm or self._llm_closed:
+diff --git a/opencollab/application/workflow.py b/opencollab/application/workflow.py
+index 92ec681b933d39cc5691e5df4e3a57ae2a352375..1da348885ab9265737fefa9fb48562dc4bcba1ed 100644
+--- a/opencollab/application/workflow.py
++++ b/opencollab/application/workflow.py
+@@ -469,7 +469,7 @@ class WorkflowContext(
+                 await asyncio.sleep(0)
+                 continue
+             saw_empty = False
+-            await asyncio.gather(*pending, return_exceptions=True)
++            await asyncio.gather(*(asyncio.shield(task) for task in pending), return_exceptions=True)
+             await asyncio.sleep(0)
+ 
+     @property
+diff --git a/opencollab/bootstrap/_workflow_runtime_cleanup.py b/opencollab/bootstrap/_workflow_runtime_cleanup.py
+index aa4b4513008e299d93f6d40946b524f5b8573063..b542338a53bb2ec8095d0cbcc10935f977cc2d6f 100644
+--- a/opencollab/bootstrap/_workflow_runtime_cleanup.py
++++ b/opencollab/bootstrap/_workflow_runtime_cleanup.py
+@@ -115,8 +115,10 @@ def _session_persistence_succeeded(ctx: WorkflowContext) -> bool:
+     return all(not getattr(session, "persistence_errors", ()) for session in ctx.sessions)
+ 
+ async def _abort_session_environments(ctx: WorkflowContext, *, timeout: float) -> bool:
++    closing = {task for session in ctx.sessions for task in getattr(session, "pending_close_tasks", ())}
+     for task in ctx.pending_cleanup_tasks:
+-        task.cancel()
++        if task not in closing:
++            task.cancel()
+     if not getattr(ctx, "_cleanup_environment", True):
+         return True
+     environments = _session_environments(ctx)
+diff --git a/opencollab/bootstrap/agent_runtime.py b/opencollab/bootstrap/agent_runtime.py
+index 35205d498b336b2375c5e5d2dc07b15767b9201d..cd95b6367387eea1c5632565b63f4dc00511b43b 100644
+--- a/opencollab/bootstrap/agent_runtime.py
++++ b/opencollab/bootstrap/agent_runtime.py
+@@ -93,10 +93,11 @@ async def _wait_session_tasks(session: Any, timeout: float) -> bool:
+ 
+ async def _terminate_session_tasks(session: Any, timeout: float) -> bool:
+     """Cancel overdue session owners and wait one bounded phase for quiescence."""
++    closing = set(getattr(session, "pending_close_tasks", ()))
+     pending = {
+         task
+         for task in session.pending_cleanup_tasks
+-        if not task.done() and task is not asyncio.current_task()
++        if not task.done() and task is not asyncio.current_task() and task not in closing
+     }
+     if pending:
+         pending = await await_owned_operation(
+diff --git a/tests/interfaces/test_sdk_model_close_ownership.py b/tests/interfaces/test_sdk_model_close_ownership.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..20035cf6e14164b3a4dddff110e635428d90841b
+--- /dev/null
++++ b/tests/interfaces/test_sdk_model_close_ownership.py
+@@ -0,0 +1,87 @@
++"""SDK cleanup must retain model closure after its bounded wait expires."""
++
++from __future__ import annotations
++
++import asyncio
++from types import SimpleNamespace
++
++import pytest
++
++from opencollab import OpenCollab, RunControl, RunError
++from opencollab.application.workflow import WorkflowContext
++from opencollab.bootstrap import agent_runtime, container
++from opencollab.bootstrap._workflow_runtime_cleanup import _abort_session_environments
++from tests.support.session_characterization_test_support import FakeLLMClient, llm_response
++
++
++@pytest.mark.parametrize("boundary", ["agent", "workflow", "workflow_waiter"])
++async def test_bounded_sdk_cleanup_preserves_transport_owner(tmp_path, monkeypatch, boundary):
++    started, release, finished = asyncio.Event(), asyncio.Event(), asyncio.Event()
++    events, sessions, models = [], [], []
++    build = agent_runtime.build_session
++
++    def observe(**kwargs):
++        session = build(**kwargs)
++        sessions.append(session)
++        return session
++
++    class Model(FakeLLMClient):
++        supports_close_continuation = True
++
++        def __init__(self, **kwargs):
++            super().__init__([llm_response(content="finished")])
++            self.close_calls = 0
++            models.append(self)
++
++        async def close(self):
++            self.close_calls += 1
++            started.set()
++            await release.wait()
++            finished.set()
++
++    monkeypatch.setattr(container, "LLMClient", Model)
++    monkeypatch.setattr(agent_runtime, "build_session", observe)
++    operation = asyncio.create_task(OpenCollab(tmp_path, model="fixture").agent2(
++        "finish", system_prompt="sys", tools=(), trace=False, cleanup_timeout=0.01,
++        run_control=RunControl(on_event=events.append),
++    ))
++    try:
++        await asyncio.wait_for(started.wait(), 2)
++        with pytest.raises(RunError, match="cleanup or persistence"):
++            await asyncio.wait_for(asyncio.shield(operation), 2)
++        session = sessions[0]
++        assert session.pending_close_tasks
++        assert not finished.is_set()
++        assert not any(event.type == "cleanup_completed" for event in events)
++        if boundary == "workflow":
++            ctx = SimpleNamespace(
++                sessions=sessions, pending_cleanup_tasks=session.pending_cleanup_tasks,
++                _cleanup_environment=False,
++            )
++            assert await _abort_session_environments(ctx, timeout=0.01) is True
++        if boundary == "workflow_waiter":
++            checking = asyncio.Event()
++
++            class Context:
++                @property
++                def pending_cleanup_tasks(self):
++                    checking.set()
++                    return session.pending_cleanup_tasks
++
++            waiter = asyncio.create_task(WorkflowContext.wait_for_pending_cleanup(Context()))
++            await checking.wait()
++            waiter.cancel()
++            with pytest.raises(asyncio.CancelledError):
++                await waiter
++        assert await agent_runtime._terminate_session_tasks(session, 0.01) is False
++        assert session.pending_close_tasks
++        release.set()
++        await session.aclose()
++        assert finished.is_set() and models[0].close_calls == 1
++        assert not session.pending_cleanup_tasks
++        assert len([event for event in events if event.type == "cleanup_completed"]) == 1
++    finally:
++        release.set()
++        await asyncio.gather(operation, return_exceptions=True)
++        for session in sessions:
++            await session.aclose()
+diff --git a/tests/runtime/test_owned_model_close.py b/tests/runtime/test_owned_model_close.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3b4f0fdcb6761fa01885abc109a3c3680aa6433f
+--- /dev/null
++++ b/tests/runtime/test_owned_model_close.py
+@@ -0,0 +1,300 @@
++"""Deterministic close ownership regressions; no inference or external network."""
++
++from __future__ import annotations
++
++import asyncio
++import gc
++import tempfile
++import weakref
++
++import httpx
++import openai
++import pytest
++
++from opencollab.adapters.env import LocalEnvironment
++from opencollab.adapters.llm.client import LLMClient
++from opencollab.application.session_lifecycle import close_session_resources
++from opencollab.bootstrap import build_session, container, snapshot_session
++from opencollab.domain.agent import Agent
++from tests.support.session_characterization_test_support import llm_response
++
++
++class _Transport(httpx.MockTransport):
++    def __init__(self, error=None):
++        super().__init__(self._forbidden)
++        self.entered = asyncio.Event()
++        self.release = asyncio.Event()
++        self.calls = 0
++        self.closed = False
++        self.error = error
++
++    def _forbidden(self, request):
++        raise AssertionError("No model request is permitted")
++
++    async def aclose(self):
++        self.calls += 1
++        self.entered.set()
++        await self.release.wait()
++        if self.error is not None:
++            raise self.error
++        self.closed = True
++        await super().aclose()
++
++
++def _client(monkeypatch, transport):
++    native = openai.AsyncOpenAI
++    monkeypatch.setattr(openai, "AsyncOpenAI", lambda **kw: native(
++        **kw, http_client=httpx.AsyncClient(transport=transport, trust_env=False),
++    ))
++    return LLMClient(api_key="offline-unused", base_url="http://127.0.0.1:9/v1")
++
++
++def _entry(tmp_path, monkeypatch, entry, transport):
++    client = _client(monkeypatch, transport)
++    if entry == "client":
++        return client, client.close
++    monkeypatch.setattr(container, "LLMClient", lambda **_kw: client)
++    session = build_session(
++        agent=Agent(name="offline", system_prompt="No model requests.", tools=[]),
++        env=LocalEnvironment(str(tmp_path)),
++    )
++    return session, session.aclose
++
++
++@pytest.mark.parametrize("entry", ["session", "client"])
++@pytest.mark.parametrize("trigger", ["normal", "caller", "concurrent", "repeated_cancel"])
++async def test_native_close_survives_waiter_cancellation(tmp_path, monkeypatch, entry, trigger):
++    transport = _Transport()
++    owner, close = _entry(tmp_path, monkeypatch, entry, transport)
++    waiter = asyncio.create_task(close())
++    others = []
++    try:
++        await asyncio.wait_for(transport.entered.wait(), 2)
++        if trigger != "normal":
++            waiter.cancel("caller stopped waiting")
++            with pytest.raises(asyncio.CancelledError, match="caller stopped waiting"):
++                await waiter
++            assert not transport.closed
++            if entry == "session":
++                assert owner.pending_cleanup_tasks
++            if trigger in {"concurrent", "repeated_cancel"}:
++                others = [asyncio.create_task(close()) for _ in range(3)]
++                await asyncio.sleep(0)
++                assert all(not task.done() for task in others)
++                if trigger == "repeated_cancel":
++                    others[0].cancel()
++                    with pytest.raises(asyncio.CancelledError):
++                        await others.pop(0)
++        transport.release.set()
++        await asyncio.gather(waiter, *others, return_exceptions=True)
++        await close()
++        await close()
++        assert transport.closed
++        assert transport.calls == 1
++        if entry == "session":
++            assert not owner.pending_cleanup_tasks
++    finally:
++        transport.release.set()
++        await close()
++
++
++async def test_cleanup_deadline_retains_pending_owner(tmp_path, monkeypatch):
++    transport = _Transport()
++    session, close = _entry(tmp_path, monkeypatch, "session", transport)
++    cleanup = asyncio.create_task(close_session_resources([session, session], timeout=0.01))
++    try:
++        await asyncio.wait_for(transport.entered.wait(), 2)
++        assert await asyncio.wait_for(cleanup, 2) is False
++        assert session.pending_cleanup_tasks
++        assert not transport.closed
++        # Another bounded attempt does not duplicate or destroy the pending close.
++        assert await close_session_resources([session], timeout=0.01) is False
++        assert transport.calls == 1
++        transport.release.set()
++        assert await close_session_resources([session], timeout=2) is True
++        assert transport.closed
++        assert not session.pending_cleanup_tasks
++    finally:
++        transport.release.set()
++        await close()
++
++
++@pytest.mark.parametrize("entry", ["session", "client"])
++@pytest.mark.parametrize("error", [OSError("transport failed"), asyncio.CancelledError("transport cancelled")])
++@pytest.mark.parametrize("cancel_waiter", [False, True])
++async def test_transport_failure_identity_is_sticky(tmp_path, monkeypatch, entry, error, cancel_waiter):
++    transport = _Transport(error)
++    _, close = _entry(tmp_path, monkeypatch, entry, transport)
++    if cancel_waiter:
++        waiter = asyncio.create_task(close())
++        await asyncio.wait_for(transport.entered.wait(), 2)
++        waiter.cancel("waiter cancellation")
++        with pytest.raises(asyncio.CancelledError, match="waiter cancellation"):
++            await waiter
++    transport.release.set()
++    for _ in range(2):
++        with pytest.raises(type(error)) as caught:
++            await close()
++        assert caught.value is error
++    assert transport.calls == 1
++    assert not transport.closed
++    # Synthetic error path owns no socket/file; there is no resource to abandon.
++
++
++async def test_pending_close_is_retained_after_public_owner_is_dropped():
++    from opencollab.application.resource_close import ResourceClose
++
++    entered, release, finished = asyncio.Event(), asyncio.Event(), asyncio.Event()
++
++    async def close():
++        entered.set()
++        await release.wait()
++        finished.set()
++
++    owner = ResourceClose()
++    waiter = asyncio.create_task(owner.wait(close))
++    await entered.wait()
++    operation = weakref.ref(owner.pending[0])
++    waiter.cancel()
++    with pytest.raises(asyncio.CancelledError):
++        await waiter
++    del waiter, owner
++    await asyncio.sleep(0)
++    gc.collect()
++    # The operation, rather than its facade, is retained until settlement.
++    assert operation() is not None and not operation().done()
++    release.set()
++    await asyncio.wait_for(finished.wait(), 2)
++
++
++async def test_resource_close_registry_releases_completed_tasks():
++    from opencollab.application.resource_close import ResourceClose, _pending_closes
++
++    before = set(_pending_closes)
++    owner = ResourceClose()
++    await owner.wait(lambda: asyncio.sleep(0))
++    await asyncio.sleep(0)
++    assert set(_pending_closes) == before
++
++
++async def test_last_shared_session_retains_close_after_cancellation(tmp_path, monkeypatch):
++    class Forkable(LocalEnvironment):
++        def fork_snapshot(self):
++            return type(self)(tempfile.mkdtemp(dir=tmp_path))
++
++    transport = _Transport()
++    client = _client(monkeypatch, transport)
++    monkeypatch.setattr(container, "LLMClient", lambda **_kw: client)
++    source = build_session(
++        agent=Agent(name="offline", system_prompt="No inference.", tools=[]),
++        env=Forkable(str(tmp_path)),
++    )
++    branch = snapshot_session(source)
++    waiter = None
++    try:
++        await source.aclose()
++        assert transport.calls == 0
++        waiter = asyncio.create_task(branch.aclose())
++        await asyncio.wait_for(transport.entered.wait(), 2)
++        waiter.cancel()
++        with pytest.raises(asyncio.CancelledError):
++            await waiter
++        await source.aclose()
++        assert branch.pending_cleanup_tasks and client.pending_cleanup_tasks
++        assert branch._shared_llm_ownership.owners == 0
++        transport.release.set()
++        await asyncio.gather(branch.aclose(), branch.aclose())
++        assert transport.closed and transport.calls == 1
++        assert branch._shared_llm_ownership.owners == 0
++    finally:
++        transport.release.set()
++        if waiter is not None:
++            await asyncio.gather(waiter, return_exceptions=True)
++        await branch.aclose()
++        await source.env.cleanup()
++        await branch.env.cleanup()
++
++
++@pytest.mark.parametrize("entry", ["session", "client"])
++async def test_real_socket_closes_after_cancelled_waiter(tmp_path, monkeypatch, entry):
++    entered, release, eof = asyncio.Event(), asyncio.Event(), asyncio.Event()
++    handlers = set()
++
++    async def serve(reader, writer):
++        task = asyncio.current_task()
++        handlers.add(task)
++        try:
++            await reader.readuntil(b"\r\n\r\n")
++            writer.write(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: keep-alive\r\n\r\nok")
++            await writer.drain()
++            await reader.read()
++            eof.set()
++        finally:
++            writer.close()
++            await writer.wait_closed()
++            handlers.discard(task)
++
++    server = await asyncio.start_server(serve, "127.0.0.1", 0)
++    port = server.sockets[0].getsockname()[1]
++    owner, close = _entry(tmp_path, monkeypatch, entry, httpx.AsyncHTTPTransport())
++    client = owner._llm if entry == "session" else owner
++    http = client._openai._client
++    operation = None
++    native_close = None
++    try:
++        assert (await http.get(f"http://127.0.0.1:{port}/probe")).text == "ok"
++        stream = http._transport._pool.connections[0]._connection._network_stream
++        socket = stream.get_extra_info("socket")
++        native_close = stream.aclose
++
++        async def gated_close():
++            entered.set()
++            await release.wait()
++            await native_close()
++
++        monkeypatch.setattr(stream, "aclose", gated_close)
++        operation = asyncio.create_task(close())
++        await asyncio.wait_for(entered.wait(), 2)
++        operation.cancel()
++        with pytest.raises(asyncio.CancelledError):
++            await operation
++        assert socket.fileno() >= 0
++        release.set()
++        await asyncio.wait_for(close(), 2)
++        await asyncio.wait_for(eof.wait(), 2)
++        assert socket.fileno() == -1
++    finally:
++        release.set()
++        if operation is not None:
++            await asyncio.gather(operation, return_exceptions=True)
++        if native_close is not None:
++            await native_close()
++        await http.aclose()
++        server.close()
++        await server.wait_closed()
++        remaining = tuple(handlers)
++        for task in remaining:
++            task.cancel()
++        await asyncio.gather(*remaining, return_exceptions=True)
++
++
++async def test_cleanup_observation_keeps_current_execution_owner(tmp_path):
++    observed = {}
++
++    class Model:
++        async def complete(self, messages, **kwargs):
++            current = asyncio.current_task()
++            observed['execution'] = current in session.pending_execution_tasks
++            observed['cleanup'] = current in session.pending_cleanup_tasks
++            return llm_response(content='finished')
++
++    session = build_session(
++        agent=Agent(name='offline', system_prompt='Return the marker.', tools=[]),
++        env=LocalEnvironment(str(tmp_path)), llm=Model(),
++    )
++    try:
++        await session.add_user_message('finish')
++        assert await session.run_loop() == 'finished'
++        assert observed == {'execution': True, 'cleanup': True}
++    finally:
++        await session.aclose()
