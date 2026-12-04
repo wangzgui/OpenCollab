@@ -26,6 +26,7 @@ def summarize(root, analysis):
         measured = [c for c in calls if c["phase"] == "pilot" and Path(c["run_id"]).name in {
             r["run_id"] for r in selected}]
         valid = sum(r.get("valid_experiments", 0) for r in selected)
+        deterministic_valid = sum(r.get("deterministically_passed_experiments", 0) for r in selected)
         planned = sum(r.get("planned_experiments", 0) for r in selected)
         charged = sum(c["charged_tokens"] for c in measured)
         known = [c for c in measured if c.get("usage") is not None]
@@ -36,8 +37,7 @@ def summarize(root, analysis):
             "delivered": sum(r["task_success"] for r in selected),
             "task_success_rate": ratio(sum(r["task_success"] for r in selected), len(selected)),
             "valid_experiments": valid, "planned_experiments": planned,
-            "deterministically_passed_experiments": sum(r.get("deterministically_passed_experiments", 0)
-                                                        for r in selected),
+            "deterministically_passed_experiments": deterministic_valid,
             "valid_completion_rate": ratio(valid, len(selected) * 3),
             "acceptance_rate": ratio(valid, planned),
             "completed_searches": sum(r.get("search_completed", False) for r in selected),
@@ -64,6 +64,7 @@ def summarize(root, analysis):
             "training_seconds": sum(r.get("training_seconds") or 0 for r in selected),
             "execution_seconds": sum(r.get("execution_seconds", 0) for r in selected),
             "tokens_per_valid_experiment": ratio(charged, valid),
+            "tokens_per_deterministically_passed_experiment": ratio(charged, deterministic_valid),
             "seconds_per_valid_experiment": ratio(wall, valid),
             "auditor_tokens": sum(c["charged_tokens"] for c in measured if c.get("stage") == "auditor"),
             "auditor_calls": sum(c.get("stage") == "auditor" for c in measured),

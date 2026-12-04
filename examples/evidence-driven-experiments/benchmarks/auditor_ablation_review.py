@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import dataclasses
 import json
 import os
 import tempfile
@@ -124,16 +125,23 @@ async def review(root, analysis, historical, funding, approval=None):
                     tools=[tool], budget=3333, max_steps=2, timeout=90, cleanup_timeout=30)
 
             error_type = None
+            agent_result = None
+            workflow_reason = None
             try:
                 result = await client.workflow(assessment, packet, llm=model, budget=3333,
                     artifacts=case_output / "trace", trace=True, max_steps=2, timeout=120, limit_mode="explicit")
                 status = result.status
+                workflow_reason = result.reason
+                agent_result = dataclasses.asdict(result.output) if dataclasses.is_dataclass(result.output) else (
+                    result.output if isinstance(result.output, dict) else None)
             except Exception as error:
                 status, error_type = "failed", type(error).__name__
             finally:
                 await model.close()
             (case_output / "assessment.json").write_text(json.dumps({
                 "case": path.stem, "status": status, "error_type": error_type,
+                "workflow_reason": workflow_reason, "agent_result": agent_result,
+                "submission_accepted": bool(tool.payload is not None and tool.terminal_capture_accepted),
                 "assessment": tool.payload, "adjudicated_ground_truth": False,
                 "usage": ledger.snapshot(str(case_output)),
             }, indent=2) + "\n")
