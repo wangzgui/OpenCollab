@@ -1,0 +1,45 @@
+flowchart TB
+  U[用户任务与表格数据] --> D[prepare / profile_frame<br/>先划分，再计算开发集画像]
+  D --> R[(Repository<br/>artifacts + registry + SHA256)]
+  D --> PC[Controller.planning_context<br/>筛选画像 + 结构化历史 + 预算]
+  PC --> P[Planner 独立 Session<br/>固定角色规则 + 动态 JSON]
+  P --> SO[structured_output<br/>Experiment Card Schema]
+  SO --> AP[Controller.accept_plan<br/>校验来源 / 参数 / 重复 / 预算]
+  AP --> R
+  AP --> EC[执行输入 JSON<br/>card / task / attempt / feedback / previous_code]
+  EC --> E[Executor 独立 Session<br/>仅 run_candidate 工具]
+  E --> RC[ControllerTool.run_candidate<br/>本例加载标准代码模板]
+  RC --> DR[DockerRunner / worker<br/>只读输入，隔离输出]
+  DR --> V[可信 Validator<br/>身份 / 对齐 / 配置 / 指标 / 错误分析]
+  DR --> R
+  V --> R
+  V --> AC[Controller.audit_context<br/>代码正文 + 验证结果 + 证据 ID]
+  AC --> A[Auditor 独立 Session<br/>不接收 Executor 对话]
+  A --> READ[read_evidence artifact_id]
+  READ --> R
+  R -->|限域文本，按需返回| READ
+  READ --> A
+  A --> AO[structured_output<br/>verdict / findings / evidence / issue]
+  AO --> DEC[Controller.audit + verify_audit<br/>确定性结果 + 引用 + 读取记录]
+  DEC -->|接受或失败归档| MEM[analyze + memory_snapshot<br/>结构化实验记忆，非 LLM 摘要]
+  MEM --> R
+  MEM --> PC
+  DEC -->|证据修复，不重训| AC
+  DEC -->|代码修复，有界重执行| EC
+  MEM -->|结束后按验证指标冻结| SEL[selection.json]
+  SEL --> FIN[Holdout / 外部预测 / 最终报告<br/>结果不回流到自适应规划]
+  FIN --> R
+  subgraph NATIVE[OpenCollab 每个 Session 的模型输入视图；与角色交接不同]
+    H[完整持久化历史] --> CAP[工具结果字符上限]
+    CAP --> CLEAR[压力触发的输出清理与历史 snip]
+    CLEAR --> COMPACT[必要时 AutoCompact<br/>模型摘要或缓存复用]
+    COMPACT --> REQ[实际模型请求视图]
+    REQ --> API[当前 Session 的模型调用]
+    API -->|响应追加到该 Session| H
+    H -.保留原始历史.-> SNAP[Session JSON / Journal]
+  end
+  P -.同角色内部历史.-> H
+  E -.同角色内部历史.-> H
+  A -.同角色内部历史.-> H
+  H -.运行事件，并非从快照反推.-> TRACE[Trace / events.jsonl / usage]
+  DEC -.决策事件.-> TRACE

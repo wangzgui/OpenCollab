@@ -1,0 +1,651 @@
+{
+  "source_baseline": "39874b64afee27f495a761b1c707da2331f524d2",
+  "framework_experiment_commit": "0d041faca476124d27f9e1d8ce9090decbfc166b",
+  "primary_run": "T1-r1-multi",
+  "supplementary_run": "T1-r1-single",
+  "runtime_inspection_performed": false,
+  "environment_values_read": false,
+  "T1-r1-multi": {
+    "workflow": {
+      "workflow": "evidence-driven-experiments",
+      "run_id": "workflow-f9efae47e73d4db18559d801fc51c1f2",
+      "args": {},
+      "sessions": 9,
+      "tokens_spent": 58145,
+      "budget_total": 200000,
+      "status": "completed",
+      "reason": null,
+      "failure_type": null,
+      "evidence_complete": true,
+      "trace_enabled": true,
+      "tracer_write_error": null,
+      "tracer_dropped_steps": 0,
+      "tracer_failure": null
+    },
+    "application_success": true,
+    "best": "e002",
+    "validation_comparisons": [
+      {
+        "failure": null,
+        "gain_over_first_accepted": -0.0,
+        "id": "e001",
+        "recommendation": "retain_for_evidence; do not promote",
+        "seconds": 12.698646889000003,
+        "status": "accepted",
+        "value": 387.27882284865206
+      },
+      {
+        "failure": null,
+        "gain_over_first_accepted": 16.691678022248084,
+        "id": "e002",
+        "recommendation": "retain",
+        "seconds": 8.660128587000003,
+        "status": "accepted",
+        "value": 370.58714482640397
+      },
+      {
+        "failure": null,
+        "gain_over_first_accepted": 15.422861768426685,
+        "id": "e003",
+        "recommendation": "retain_for_evidence; do not promote",
+        "seconds": 8.390672351000006,
+        "status": "accepted",
+        "value": 371.85596108022537
+      }
+    ],
+    "holdout_value": 356.00188218782085,
+    "frozen_version": "cd2774a9",
+    "source_sha256": "17d788f18f0df70e184518407087eca84037a45dfb3495889d4c0818a997f4ab",
+    "sessions": {
+      "000_planner.json": {
+        "aid": 0,
+        "model": "glm-4.6v",
+        "first_user_chars": 13520,
+        "input_keys": [
+          "analysis",
+          "available_evidence",
+          "controller_fixed_parameters",
+          "data_profile",
+          "history",
+          "memory",
+          "model_parameter_contract",
+          "recent_plan_rejections",
+          "remaining_experiments",
+          "remaining_seconds",
+          "task"
+        ],
+        "message_count": 5,
+        "tool_calls": [
+          "structured_output"
+        ]
+      },
+      "001_executor.json": {
+        "aid": 1,
+        "model": "glm-4.6v",
+        "first_user_chars": 2920,
+        "input_keys": [
+          "attempt",
+          "card",
+          "experiment_id",
+          "features",
+          "feedback",
+          "previous_code",
+          "task"
+        ],
+        "message_count": 5,
+        "tool_calls": [
+          "run_candidate"
+        ]
+      },
+      "002_auditor.json": {
+        "aid": 2,
+        "model": "glm-4.6v",
+        "first_user_chars": 11870,
+        "input_keys": [
+          "card",
+          "code",
+          "current_artifact_ids",
+          "current_metadata_reads",
+          "evidence_feedback",
+          "evidence_ids",
+          "history",
+          "note",
+          "reference_experiments",
+          "required_pass_citations",
+          "task",
+          "validation"
+        ],
+        "message_count": 8,
+        "tool_calls": [
+          "read_evidence",
+          "read_evidence",
+          "structured_output"
+        ]
+      },
+      "003_planner.json": {
+        "aid": 3,
+        "model": "glm-4.6v",
+        "first_user_chars": 15299,
+        "input_keys": [
+          "analysis",
+          "available_evidence",
+          "controller_fixed_parameters",
+          "data_profile",
+          "history",
+          "memory",
+          "model_parameter_contract",
+          "recent_plan_rejections",
+          "remaining_experiments",
+          "remaining_seconds",
+          "task"
+        ],
+        "message_count": 5,
+        "tool_calls": [
+          "structured_output"
+        ]
+      },
+      "004_executor.json": {
+        "aid": 4,
+        "model": "glm-4.6v",
+        "first_user_chars": 2938,
+        "input_keys": [
+          "attempt",
+          "card",
+          "experiment_id",
+          "features",
+          "feedback",
+          "previous_code",
+          "task"
+        ],
+        "message_count": 5,
+        "tool_calls": [
+          "run_candidate"
+        ]
+      },
+      "005_auditor.json": {
+        "aid": 5,
+        "model": "glm-4.6v",
+        "first_user_chars": 13516,
+        "input_keys": [
+          "card",
+          "code",
+          "current_artifact_ids",
+          "current_metadata_reads",
+          "evidence_feedback",
+          "evidence_ids",
+          "history",
+          "note",
+          "reference_experiments",
+          "required_pass_citations",
+          "task",
+          "validation"
+        ],
+        "message_count": 9,
+        "tool_calls": [
+          "read_evidence",
+          "read_evidence",
+          "structured_output"
+        ]
+      },
+      "006_planner.json": {
+        "aid": 6,
+        "model": "glm-4.6v",
+        "first_user_chars": 17138,
+        "input_keys": [
+          "analysis",
+          "available_evidence",
+          "controller_fixed_parameters",
+          "data_profile",
+          "history",
+          "memory",
+          "model_parameter_contract",
+          "recent_plan_rejections",
+          "remaining_experiments",
+          "remaining_seconds",
+          "task"
+        ],
+        "message_count": 5,
+        "tool_calls": [
+          "structured_output"
+        ]
+      },
+      "007_executor.json": {
+        "aid": 7,
+        "model": "glm-4.6v",
+        "first_user_chars": 3673,
+        "input_keys": [
+          "attempt",
+          "card",
+          "experiment_id",
+          "features",
+          "feedback",
+          "previous_code",
+          "task"
+        ],
+        "message_count": 5,
+        "tool_calls": [
+          "run_candidate"
+        ]
+      },
+      "008_auditor.json": {
+        "aid": 8,
+        "model": "glm-4.6v",
+        "first_user_chars": 14464,
+        "input_keys": [
+          "card",
+          "code",
+          "current_artifact_ids",
+          "current_metadata_reads",
+          "evidence_feedback",
+          "evidence_ids",
+          "history",
+          "note",
+          "reference_experiments",
+          "required_pass_citations",
+          "task",
+          "validation"
+        ],
+        "message_count": 8,
+        "tool_calls": [
+          "read_evidence",
+          "read_evidence",
+          "structured_output"
+        ]
+      }
+    },
+    "event_types": {
+      "workflow_phase": 14,
+      "workflow_log": 4,
+      "session.history_compaction": 9,
+      "workflow_agent_started": 9,
+      "context_shaping": 13,
+      "llm_call_started": 13,
+      "llm_call": 13,
+      "tool_exec": 15,
+      "session_terminal": 9
+    },
+    "shaping_rungs": {
+      "none": 13
+    },
+    "history_compaction_configuration": [
+      {
+        "aid": 0,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 95000,
+        "history_target_tokens": 71250,
+        "history_thresholds_from": "context_window"
+      },
+      {
+        "aid": 1,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 8000,
+        "history_target_tokens": 6000,
+        "history_thresholds_from": "context_window_with_run_control"
+      },
+      {
+        "aid": 2,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 95000,
+        "history_target_tokens": 71250,
+        "history_thresholds_from": "context_window"
+      },
+      {
+        "aid": 3,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 95000,
+        "history_target_tokens": 71250,
+        "history_thresholds_from": "context_window"
+      },
+      {
+        "aid": 4,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 8000,
+        "history_target_tokens": 6000,
+        "history_thresholds_from": "context_window_with_run_control"
+      },
+      {
+        "aid": 5,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 95000,
+        "history_target_tokens": 71250,
+        "history_thresholds_from": "context_window"
+      },
+      {
+        "aid": 6,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 95000,
+        "history_target_tokens": 71250,
+        "history_thresholds_from": "context_window"
+      },
+      {
+        "aid": 7,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 8000,
+        "history_target_tokens": 6000,
+        "history_thresholds_from": "context_window_with_run_control"
+      },
+      {
+        "aid": 8,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 95000,
+        "history_target_tokens": 71250,
+        "history_thresholds_from": "context_window"
+      }
+    ],
+    "summary_calls": [],
+    "run_candidate_arguments": [
+      {
+        "experiment_id": "e001",
+        "attempt": 0
+      },
+      {
+        "experiment_id": "e002",
+        "attempt": 0
+      },
+      {
+        "experiment_id": "e003",
+        "attempt": 0
+      }
+    ]
+  },
+  "T1-r1-single": {
+    "workflow": {
+      "workflow": "evidence-driven-experiments",
+      "run_id": "workflow-4d275103b015458b880721654b86324e",
+      "args": {},
+      "sessions": 1,
+      "tokens_spent": 90871,
+      "budget_total": 200000,
+      "status": "completed",
+      "reason": null,
+      "failure_type": null,
+      "evidence_complete": true,
+      "trace_enabled": true,
+      "tracer_write_error": null,
+      "tracer_dropped_steps": 0,
+      "tracer_failure": null
+    },
+    "application_success": true,
+    "best": "e002",
+    "validation_comparisons": [
+      {
+        "failure": null,
+        "gain_over_first_accepted": -0.0,
+        "id": "e001",
+        "recommendation": "retain_for_evidence; do not promote",
+        "seconds": 11.402364860000006,
+        "status": "accepted",
+        "value": 387.50624943132505
+      },
+      {
+        "failure": null,
+        "gain_over_first_accepted": 12.3441156453095,
+        "id": "e002",
+        "recommendation": "retain",
+        "seconds": 9.389770064000004,
+        "status": "accepted",
+        "value": 375.16213378601554
+      },
+      {
+        "failure": null,
+        "gain_over_first_accepted": -440.60814924297813,
+        "id": "e003",
+        "recommendation": "retain_for_evidence; do not promote",
+        "seconds": 9.731787622000013,
+        "status": "accepted",
+        "value": 828.1143986743032
+      }
+    ],
+    "holdout_value": 360.2936096143098,
+    "frozen_version": "45c454f0ddc41ff74bd553190bd6aa1fefe71b99",
+    "source_sha256": "8933a96502b2a1b711c167f704f2f2b9cb6a7a7512faa94f092a621ab162a5d7",
+    "sessions": {
+      "000_single.json": {
+        "aid": 0,
+        "model": "glm-4.6v",
+        "first_user_chars": 12163,
+        "input_keys": [
+          "analysis",
+          "available_evidence",
+          "controller_fixed_parameters",
+          "data_profile",
+          "history",
+          "memory",
+          "model_parameter_contract",
+          "recent_plan_rejections",
+          "remaining_experiments",
+          "remaining_seconds",
+          "task"
+        ],
+        "message_count": 35,
+        "tool_calls": [
+          "submit_plan",
+          "run_candidate",
+          "submit_audit",
+          "read_evidence",
+          "read_evidence",
+          "submit_audit",
+          "submit_plan",
+          "run_candidate",
+          "read_evidence",
+          "read_evidence",
+          "submit_audit",
+          "submit_plan",
+          "run_candidate",
+          "read_evidence",
+          "read_evidence",
+          "submit_audit"
+        ]
+      }
+    },
+    "event_types": {
+      "workflow_phase": 3,
+      "workflow_log": 1,
+      "session.history_compaction": 1,
+      "workflow_agent_started": 1,
+      "context_shaping": 29,
+      "llm_call_started": 17,
+      "llm_call": 17,
+      "tool_exec": 16,
+      "session_terminal": 1
+    },
+    "shaping_rungs": {
+      "none": 2,
+      "auto_compact": 14,
+      "old_history_snip": 13
+    },
+    "history_compaction_configuration": [
+      {
+        "aid": 0,
+        "model": "glm-4.6v",
+        "context_policy": "default",
+        "context_window_tokens": 128000,
+        "history_trigger_tokens": 8000,
+        "history_target_tokens": 6000,
+        "history_thresholds_from": "context_window_with_run_control"
+      }
+    ],
+    "summary_calls": [
+      {
+        "step": 15,
+        "model": "glm-4.6v",
+        "provider_model": "glm-4.6v",
+        "usage": {
+          "input_tokens": 5153,
+          "output_tokens": 683,
+          "total_tokens": 5836,
+          "cache_read_tokens": 4,
+          "cache_creation_tokens": 0,
+          "uncached_input_tokens": 5149,
+          "estimated": false,
+          "raw_usage": {
+            "completion_tokens": 683,
+            "prompt_tokens": 5153,
+            "total_tokens": 5836,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            }
+          }
+        },
+        "thinking": false
+      }
+    ],
+    "run_candidate_arguments": [
+      {
+        "experiment_id": "e001",
+        "attempt": 0
+      },
+      {
+        "experiment_id": "e002",
+        "attempt": 0
+      },
+      {
+        "experiment_id": "e003",
+        "attempt": 0
+      }
+    ]
+  },
+  "summary_calls_in_original_archives": [
+    {
+      "run": "T1-r1-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T1-r1-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T1-r2-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T1-r2-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T1-r3-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T1-r3-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T2-r1-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T2-r1-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T2-r2-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T2-r2-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T2-r3-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T2-r3-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T3-r1-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T3-r1-single",
+      "summary_calls": 0
+    },
+    {
+      "run": "T3-r2-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T3-r2-single",
+      "summary_calls": 0
+    },
+    {
+      "run": "T3-r3-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T3-r3-single",
+      "summary_calls": 0
+    },
+    {
+      "run": "T4-r1-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T4-r1-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T4-r2-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T4-r2-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T4-r3-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T4-r3-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T5-r1-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T5-r1-single",
+      "summary_calls": 0
+    },
+    {
+      "run": "T5-r2-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T5-r2-single",
+      "summary_calls": 1
+    },
+    {
+      "run": "T5-r3-multi",
+      "summary_calls": 0
+    },
+    {
+      "run": "T5-r3-single",
+      "summary_calls": 1
+    }
+  ]
+}

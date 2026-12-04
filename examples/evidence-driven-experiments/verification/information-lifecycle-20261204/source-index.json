@@ -1,0 +1,1809 @@
+[
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/workflow.py",
+    "git_blob_text_sha256": "34a13f23ad31504882e3bda2b25f42ed06e213d96afea2fc656c06a03f9866b4",
+    "symbols": [
+      {
+        "name": "make_workflow",
+        "line": 13,
+        "end_line": 243
+      },
+      {
+        "name": "run_with_opencollab",
+        "line": 246,
+        "end_line": 310
+      },
+      {
+        "name": "experiment_workflow",
+        "line": 17,
+        "end_line": 241
+      },
+      {
+        "name": "role",
+        "line": 26,
+        "end_line": 29
+      },
+      {
+        "name": "allowance",
+        "line": 31,
+        "end_line": 35
+      },
+      {
+        "name": "check_transport",
+        "line": 37,
+        "end_line": 41
+      },
+      {
+        "name": "budget_decision",
+        "line": 43,
+        "end_line": 56
+      },
+      {
+        "name": "observed",
+        "line": 58,
+        "end_line": 69
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/application.py",
+    "git_blob_text_sha256": "284f0d1040628c7ebbae08fba4e072465e6bed790d6a05c8f0d6e96feb3b879c",
+    "symbols": [
+      {
+        "name": "Controller",
+        "line": 17,
+        "end_line": 802
+      },
+      {
+        "name": "__init__",
+        "line": 18,
+        "end_line": 36
+      },
+      {
+        "name": "initialize",
+        "line": 38,
+        "end_line": 50
+      },
+      {
+        "name": "planning_context",
+        "line": 52,
+        "end_line": 119
+      },
+      {
+        "name": "memory_snapshot",
+        "line": 121,
+        "end_line": 159
+      },
+      {
+        "name": "record_plan_rejection",
+        "line": 161,
+        "end_line": 166
+      },
+      {
+        "name": "admit_experiment",
+        "line": 168,
+        "end_line": 191
+      },
+      {
+        "name": "accept_plan",
+        "line": 193,
+        "end_line": 231
+      },
+      {
+        "name": "_execute",
+        "line": 233,
+        "end_line": 287
+      },
+      {
+        "name": "execute",
+        "line": 289,
+        "end_line": 451
+      },
+      {
+        "name": "audit_context",
+        "line": 453,
+        "end_line": 496
+      },
+      {
+        "name": "read_evidence",
+        "line": 498,
+        "end_line": 511
+      },
+      {
+        "name": "continuation_directive",
+        "line": 513,
+        "end_line": 532
+      },
+      {
+        "name": "record_missing_candidate",
+        "line": 534,
+        "end_line": 548
+      },
+      {
+        "name": "reject_failed_execution",
+        "line": 550,
+        "end_line": 567
+      },
+      {
+        "name": "audit_without_reviewer",
+        "line": 569,
+        "end_line": 588
+      },
+      {
+        "name": "audit",
+        "line": 590,
+        "end_line": 719
+      },
+      {
+        "name": "interrupted",
+        "line": 721,
+        "end_line": 726
+      },
+      {
+        "name": "final_evaluation",
+        "line": 728,
+        "end_line": 789
+      },
+      {
+        "name": "finish",
+        "line": 791,
+        "end_line": 802
+      },
+      {
+        "name": "invoke",
+        "line": 236,
+        "end_line": 253
+      },
+      {
+        "name": "bounded_infrastructure",
+        "line": 255,
+        "end_line": 277
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/agents.py",
+    "git_blob_text_sha256": "8ec9ab058f043601e56aadc526f4efd28e10c0ec94cb7554c47d4927b4636bc8",
+    "symbols": [
+      {
+        "name": "ControllerTool",
+        "line": 103,
+        "end_line": 249
+      },
+      {
+        "name": "__init__",
+        "line": 107,
+        "end_line": 149
+      },
+      {
+        "name": "to_openai_schema",
+        "line": 151,
+        "end_line": 158
+      },
+      {
+        "name": "execute_with_runtime",
+        "line": 160,
+        "end_line": 249
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/memory.py",
+    "git_blob_text_sha256": "30bc2288b5cce27f816a497534fcde082410c1ed544afb8d3d6d4878f583e7c4",
+    "symbols": [
+      {
+        "name": "Repository",
+        "line": 11,
+        "end_line": 79
+      },
+      {
+        "name": "__init__",
+        "line": 14,
+        "end_line": 21
+      },
+      {
+        "name": "event",
+        "line": 23,
+        "end_line": 27
+      },
+      {
+        "name": "_atomic",
+        "line": 29,
+        "end_line": 32
+      },
+      {
+        "name": "publish",
+        "line": 34,
+        "end_line": 57
+      },
+      {
+        "name": "resolve",
+        "line": 59,
+        "end_line": 64
+      },
+      {
+        "name": "read_json",
+        "line": 66,
+        "end_line": 67
+      },
+      {
+        "name": "history",
+        "line": 69,
+        "end_line": 74
+      },
+      {
+        "name": "verify_all",
+        "line": 76,
+        "end_line": 79
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/audit.py",
+    "git_blob_text_sha256": "2ab3e6a14b78afb5f6c81f11958b3a0a308972155ca762c94d982dcd5fe512fd",
+    "symbols": [
+      {
+        "name": "verify_audit",
+        "line": 1,
+        "end_line": 38
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/contracts.py",
+    "git_blob_text_sha256": "06c816e0d33d0b572f8e0f456d577a4f49b5c166c06f7c0d198fadddf1657884",
+    "symbols": [
+      {
+        "name": "canonical",
+        "line": 12,
+        "end_line": 13
+      },
+      {
+        "name": "digest",
+        "line": 16,
+        "end_line": 17
+      },
+      {
+        "name": "file_hash",
+        "line": 20,
+        "end_line": 25
+      },
+      {
+        "name": "Limits",
+        "line": 29,
+        "end_line": 85
+      },
+      {
+        "name": "Task",
+        "line": 89,
+        "end_line": 180
+      },
+      {
+        "name": "audit_schema",
+        "line": 270,
+        "end_line": 298
+      },
+      {
+        "name": "model_parameter_contract",
+        "line": 301,
+        "end_line": 311
+      },
+      {
+        "name": "experiment_card_schema",
+        "line": 314,
+        "end_line": 350
+      },
+      {
+        "name": "validate_card",
+        "line": 353,
+        "end_line": 426
+      },
+      {
+        "name": "proposal_key",
+        "line": 429,
+        "end_line": 438
+      },
+      {
+        "name": "__post_init__",
+        "line": 48,
+        "end_line": 85
+      },
+      {
+        "name": "__post_init__",
+        "line": 112,
+        "end_line": 168
+      },
+      {
+        "name": "load",
+        "line": 171,
+        "end_line": 177
+      },
+      {
+        "name": "public",
+        "line": 179,
+        "end_line": 180
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/data.py",
+    "git_blob_text_sha256": "8632ef7fa0492fdf1c3f15961791f48a4f7af5c94383b2c48f9139fa64508b6d",
+    "symbols": [
+      {
+        "name": "distribution_shift",
+        "line": 16,
+        "end_line": 41
+      },
+      {
+        "name": "profile_frame",
+        "line": 44,
+        "end_line": 119
+      },
+      {
+        "name": "prepare",
+        "line": 122,
+        "end_line": 281
+      },
+      {
+        "name": "grouped",
+        "line": 173,
+        "end_line": 176
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/validation.py",
+    "git_blob_text_sha256": "ac7ba17af229c6858e5db7e9a515d206daacb95666a447f34eacfee78a49b6a1",
+    "symbols": [
+      {
+        "name": "score",
+        "line": 15,
+        "end_line": 43
+      },
+      {
+        "name": "validate",
+        "line": 46,
+        "end_line": 190
+      },
+      {
+        "name": "check",
+        "line": 49,
+        "end_line": 50
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/budget.py",
+    "git_blob_text_sha256": "94fe0b8f1053a42019082a0cdc720403b18994d717bacfcc2b6b8da90099dfa5",
+    "symbols": [
+      {
+        "name": "BudgetStop",
+        "line": 11,
+        "end_line": 12
+      },
+      {
+        "name": "Pricing",
+        "line": 16,
+        "end_line": 34
+      },
+      {
+        "name": "Budget",
+        "line": 37,
+        "end_line": 90
+      },
+      {
+        "name": "__post_init__",
+        "line": 22,
+        "end_line": 30
+      },
+      {
+        "name": "worst_rate",
+        "line": 33,
+        "end_line": 34
+      },
+      {
+        "name": "__init__",
+        "line": 38,
+        "end_line": 42
+      },
+      {
+        "name": "token_ceiling",
+        "line": 45,
+        "end_line": 54
+      },
+      {
+        "name": "remaining_seconds",
+        "line": 56,
+        "end_line": 57
+      },
+      {
+        "name": "check_time",
+        "line": 59,
+        "end_line": 61
+      },
+      {
+        "name": "check",
+        "line": 63,
+        "end_line": 69
+      },
+      {
+        "name": "allowance",
+        "line": 71,
+        "end_line": 76
+      },
+      {
+        "name": "snapshot",
+        "line": 78,
+        "end_line": 90
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/experiments.py",
+    "git_blob_text_sha256": "d44587505b45b81c0e06b2b8cd74a0ebbbaa55d5651814b24d878acd8d4a3e7e",
+    "symbols": [
+      {
+        "name": "analyze",
+        "line": 6,
+        "end_line": 38
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/reporting.py",
+    "git_blob_text_sha256": "723816425b552c8be8e9d132d3e39ebdeb7f31c906ff1b1e3f0c951dfc20c57f",
+    "symbols": [
+      {
+        "name": "write_report",
+        "line": 8,
+        "end_line": 99
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/execution/runner.py",
+    "git_blob_text_sha256": "e97dc7e858d20036e5e7aaa5bd855836cd9cbb67bcec0a2b9aa72c6e7de6fa02",
+    "symbols": [
+      {
+        "name": "SandboxUnavailable",
+        "line": 18,
+        "end_line": 19
+      },
+      {
+        "name": "Execution",
+        "line": 23,
+        "end_line": 31
+      },
+      {
+        "name": "DockerRunner",
+        "line": 34,
+        "end_line": 309
+      },
+      {
+        "name": "__init__",
+        "line": 37,
+        "end_line": 38
+      },
+      {
+        "name": "environment",
+        "line": 41,
+        "end_line": 55
+      },
+      {
+        "name": "command",
+        "line": 57,
+        "end_line": 63
+      },
+      {
+        "name": "preflight",
+        "line": 65,
+        "end_line": 74
+      },
+      {
+        "name": "create_arguments",
+        "line": 76,
+        "end_line": 114
+      },
+      {
+        "name": "collect_outputs",
+        "line": 116,
+        "end_line": 157
+      },
+      {
+        "name": "run",
+        "line": 159,
+        "end_line": 309
+      }
+    ]
+  },
+  {
+    "path": "examples/evidence-driven-experiments/src/edma/execution/worker.py",
+    "git_blob_text_sha256": "f05b4ec65f3fdbee70bb51593dc80d3a91f6c2ed05d3f128f112e84c77d666e7",
+    "symbols": [
+      {
+        "name": "check_preprocessing",
+        "line": 30,
+        "end_line": 88
+      },
+      {
+        "name": "transform_features",
+        "line": 91,
+        "end_line": 131
+      },
+      {
+        "name": "main",
+        "line": 134,
+        "end_line": 286
+      },
+      {
+        "name": "serializable",
+        "line": 214,
+        "end_line": 215
+      }
+    ]
+  },
+  {
+    "path": "opencollab/bootstrap/container.py",
+    "git_blob_text_sha256": "cbbf90590652d2e54f53c206080bcf3c2e0e44355cdedf9a06810df05e2f32f6",
+    "symbols": [
+      {
+        "name": "_build_initial_state",
+        "line": 95,
+        "end_line": 107
+      },
+      {
+        "name": "_resolve_llm",
+        "line": 110,
+        "end_line": 137
+      },
+      {
+        "name": "_build_summarizer",
+        "line": 140,
+        "end_line": 245
+      },
+      {
+        "name": "_history_compaction_settings",
+        "line": 248,
+        "end_line": 283
+      },
+      {
+        "name": "_trace_history_compaction",
+        "line": 286,
+        "end_line": 336
+      },
+      {
+        "name": "_build_default_shaper",
+        "line": 339,
+        "end_line": 393
+      },
+      {
+        "name": "agent_trace_view",
+        "line": 396,
+        "end_line": 403
+      },
+      {
+        "name": "build_skill_store",
+        "line": 406,
+        "end_line": 419
+      },
+      {
+        "name": "build_session_runtime",
+        "line": 422,
+        "end_line": 596
+      },
+      {
+        "name": "__getattr__",
+        "line": 624,
+        "end_line": 633
+      },
+      {
+        "name": "_summary_complete",
+        "line": 169,
+        "end_line": 203
+      },
+      {
+        "name": "_bounded_complete",
+        "line": 205,
+        "end_line": 214
+      },
+      {
+        "name": "_estimate_summary_tokens",
+        "line": 216,
+        "end_line": 224
+      },
+      {
+        "name": "_window_output_limit",
+        "line": 226,
+        "end_line": 227
+      },
+      {
+        "name": "_summary_output_limit",
+        "line": 229,
+        "end_line": 234
+      }
+    ]
+  },
+  {
+    "path": "opencollab/bootstrap/_workflow_runtime_session.py",
+    "git_blob_text_sha256": "229f0f3138b385d57368b3672086bf04e63012a27c35002a8f40126070f5e6d3",
+    "symbols": [
+      {
+        "name": "_CandidateSourceTreeProbe",
+        "line": 50,
+        "end_line": 71
+      },
+      {
+        "name": "WorkflowSessionFactory",
+        "line": 73,
+        "end_line": 507
+      },
+      {
+        "name": "build_workflow_context",
+        "line": 509,
+        "end_line": 644
+      },
+      {
+        "name": "_resolve_spec_fn",
+        "line": 646,
+        "end_line": 650
+      },
+      {
+        "name": "__init__",
+        "line": 53,
+        "end_line": 55
+      },
+      {
+        "name": "diff",
+        "line": 57,
+        "end_line": 61
+      },
+      {
+        "name": "changed",
+        "line": 63,
+        "end_line": 66
+      },
+      {
+        "name": "changed_excluding",
+        "line": 68,
+        "end_line": 71
+      },
+      {
+        "name": "__init__",
+        "line": 83,
+        "end_line": 188
+      },
+      {
+        "name": "model_request_window",
+        "line": 190,
+        "end_line": 191
+      },
+      {
+        "name": "environment_revoked",
+        "line": 194,
+        "end_line": 195
+      },
+      {
+        "name": "_next_aid",
+        "line": 197,
+        "end_line": 213
+      },
+      {
+        "name": "_save_path",
+        "line": 215,
+        "end_line": 224
+      },
+      {
+        "name": "acquire_environment",
+        "line": 226,
+        "end_line": 241
+      },
+      {
+        "name": "acquire_isolated_env",
+        "line": 243,
+        "end_line": 271
+      },
+      {
+        "name": "release_isolated_envs",
+        "line": 273,
+        "end_line": 325
+      },
+      {
+        "name": "build_workflow_session",
+        "line": 327,
+        "end_line": 433
+      },
+      {
+        "name": "_profile_prompt",
+        "line": 435,
+        "end_line": 470
+      },
+      {
+        "name": "execute_verification",
+        "line": 472,
+        "end_line": 507
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/workflow_structured.py",
+    "git_blob_text_sha256": "c1dcbdf39f5cb0b41055fd37314d1c6de23eac0ae83a342da8c6d9fa3431686b",
+    "symbols": [
+      {
+        "name": "_named_tool_choice",
+        "line": 38,
+        "end_line": 44
+      },
+      {
+        "name": "_schema_satisfied",
+        "line": 47,
+        "end_line": 60
+      },
+      {
+        "name": "_structured_retry_timeout",
+        "line": 63,
+        "end_line": 64
+      },
+      {
+        "name": "WorkflowStructuredMixin",
+        "line": 67,
+        "end_line": 278
+      },
+      {
+        "name": "_run_structured_agent",
+        "line": 70,
+        "end_line": 174
+      },
+      {
+        "name": "_forced_structured_commit",
+        "line": 176,
+        "end_line": 240
+      },
+      {
+        "name": "_carry_exploration",
+        "line": 243,
+        "end_line": 278
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/workflow_agent_run.py",
+    "git_blob_text_sha256": "3713a4bff5acca7bd69a5fa500a8d587a3abf379b47b936931c22c97edd5ff90",
+    "symbols": [
+      {
+        "name": "WorkflowAgentResult",
+        "line": 18,
+        "end_line": 31
+      },
+      {
+        "name": "WorkflowAgentRunMixin",
+        "line": 33,
+        "end_line": 206
+      },
+      {
+        "name": "_settle_agent_run",
+        "line": 36,
+        "end_line": 53
+      },
+      {
+        "name": "agent_run",
+        "line": 55,
+        "end_line": 206
+      },
+      {
+        "name": "execute",
+        "line": 105,
+        "end_line": 197
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/structured_output.py",
+    "git_blob_text_sha256": "8b1f091dc894d1d34f1c2346062c5ef67c1b72841c1fb1c068504c44d39ff8cb",
+    "symbols": [
+      {
+        "name": "StructuredOutputTool",
+        "line": 28,
+        "end_line": 93
+      },
+      {
+        "name": "__init__",
+        "line": 46,
+        "end_line": 64
+      },
+      {
+        "name": "to_openai_schema",
+        "line": 66,
+        "end_line": 74
+      },
+      {
+        "name": "execute_with_runtime",
+        "line": 76,
+        "end_line": 93
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/_session_run_completion.py",
+    "git_blob_text_sha256": "c5d356e73c0af9e93e6b275321629f8072e19faf48acf3e25f68662afc6cafa4",
+    "symbols": [
+      {
+        "name": "_with_native_completion_controls",
+        "line": 68,
+        "end_line": 78
+      },
+      {
+        "name": "_completion_keyword_parameters",
+        "line": 80,
+        "end_line": 109
+      },
+      {
+        "name": "_selector_names_tool_choice",
+        "line": 111,
+        "end_line": 121
+      },
+      {
+        "name": "_selector_has_named_segment",
+        "line": 123,
+        "end_line": 126
+      },
+      {
+        "name": "_is_tool_choice_rejection",
+        "line": 128,
+        "end_line": 166
+      },
+      {
+        "name": "_SessionRunCompletionMixin",
+        "line": 168,
+        "end_line": 1133
+      },
+      {
+        "name": "has_fixed_keywords",
+        "line": 88,
+        "end_line": 100
+      },
+      {
+        "name": "_requires_thinking_prefix",
+        "line": 171,
+        "end_line": 172
+      },
+      {
+        "name": "_execute_deferred_tools",
+        "line": 174,
+        "end_line": 197
+      },
+      {
+        "name": "_record_deferred_result",
+        "line": 199,
+        "end_line": 213
+      },
+      {
+        "name": "_settle_cancelled_deferred_row",
+        "line": 215,
+        "end_line": 233
+      },
+      {
+        "name": "_is_deferred_tool_name",
+        "line": 235,
+        "end_line": 240
+      },
+      {
+        "name": "_split_tool_calls",
+        "line": 242,
+        "end_line": 252
+      },
+      {
+        "name": "_record_submission",
+        "line": 254,
+        "end_line": 257
+      },
+      {
+        "name": "autosave_pending_step",
+        "line": 259,
+        "end_line": 291
+      },
+      {
+        "name": "clear_pending_step",
+        "line": 293,
+        "end_line": 295
+      },
+      {
+        "name": "build_tool_schemas",
+        "line": 297,
+        "end_line": 311
+      },
+      {
+        "name": "_write_only_tool_schemas",
+        "line": 313,
+        "end_line": 314
+      },
+      {
+        "name": "_tool_schemas_with_names",
+        "line": 316,
+        "end_line": 320
+      },
+      {
+        "name": "_hard_steering_tools",
+        "line": 322,
+        "end_line": 332
+      },
+      {
+        "name": "_apply_pending_tool_allowlist",
+        "line": 334,
+        "end_line": 361
+      },
+      {
+        "name": "_ordered_tool_messages",
+        "line": 363,
+        "end_line": 378
+      },
+      {
+        "name": "execute_pending_tools",
+        "line": 380,
+        "end_line": 492
+      },
+      {
+        "name": "_buffer_completed_rows",
+        "line": 495,
+        "end_line": 513
+      },
+      {
+        "name": "call_llm",
+        "line": 515,
+        "end_line": 618
+      },
+      {
+        "name": "_complete",
+        "line": 620,
+        "end_line": 658
+      },
+      {
+        "name": "_complete_with_choice",
+        "line": 660,
+        "end_line": 737
+      },
+      {
+        "name": "_request_budget_requirements",
+        "line": 739,
+        "end_line": 761
+      },
+      {
+        "name": "_estimate_context_message",
+        "line": 763,
+        "end_line": 771
+      },
+      {
+        "name": "_prepare_request_budget",
+        "line": 773,
+        "end_line": 789
+      },
+      {
+        "name": "_request_output_limit",
+        "line": 791,
+        "end_line": 812
+      },
+      {
+        "name": "remaining_budget_tokens",
+        "line": 815,
+        "end_line": 822
+      },
+      {
+        "name": "_add_completion_controls",
+        "line": 824,
+        "end_line": 894
+      },
+      {
+        "name": "_revalidate_request",
+        "line": 896,
+        "end_line": 903
+      },
+      {
+        "name": "_invoke_summary",
+        "line": 905,
+        "end_line": 992
+      },
+      {
+        "name": "_invoke_llm",
+        "line": 994,
+        "end_line": 1057
+      },
+      {
+        "name": "_start_llm_step",
+        "line": 1059,
+        "end_line": 1084
+      },
+      {
+        "name": "_stop_on_context_overflow",
+        "line": 1086,
+        "end_line": 1098
+      },
+      {
+        "name": "append_assistant_message",
+        "line": 1100,
+        "end_line": 1130
+      },
+      {
+        "name": "finish_step",
+        "line": 1132,
+        "end_line": 1133
+      },
+      {
+        "name": "accepts",
+        "line": 842,
+        "end_line": 843
+      },
+      {
+        "name": "add_control",
+        "line": 845,
+        "end_line": 875
+      },
+      {
+        "name": "revalidate_budget",
+        "line": 877,
+        "end_line": 880
+      },
+      {
+        "name": "revalidate",
+        "line": 924,
+        "end_line": 928
+      },
+      {
+        "name": "account_response",
+        "line": 944,
+        "end_line": 952
+      },
+      {
+        "name": "complete_owned",
+        "line": 954,
+        "end_line": 964
+      },
+      {
+        "name": "complete_owned",
+        "line": 1018,
+        "end_line": 1032
+      },
+      {
+        "name": "record_abandoned",
+        "line": 1034,
+        "end_line": 1038
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/_session_run_trace.py",
+    "git_blob_text_sha256": "6815ef9f5c3fad97e5d98e0522204d5a0c6f0bd506baa7ca4210188800cf7e5f",
+    "symbols": [
+      {
+        "name": "_SessionRunTraceMixin",
+        "line": 13,
+        "end_line": 204
+      },
+      {
+        "name": "_shape_and_trace",
+        "line": 16,
+        "end_line": 46
+      },
+      {
+        "name": "_maybe_trace_steering",
+        "line": 48,
+        "end_line": 82
+      },
+      {
+        "name": "record_llm_trace",
+        "line": 84,
+        "end_line": 184
+      },
+      {
+        "name": "record_llm_cancelled",
+        "line": 186,
+        "end_line": 204
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/compaction_summary.py",
+    "git_blob_text_sha256": "43212bac9d62f405a97d6c073f0a28bf09403eff23f7fd5cb2a3357df8aa265f",
+    "symbols": [
+      {
+        "name": "_fallback_content_text",
+        "line": 41,
+        "end_line": 68
+      },
+      {
+        "name": "run_coro_blocking",
+        "line": 70,
+        "end_line": 79
+      },
+      {
+        "name": "ReadTimeSummarizer",
+        "line": 81,
+        "end_line": 224
+      },
+      {
+        "name": "__init__",
+        "line": 91,
+        "end_line": 111
+      },
+      {
+        "name": "cache_key",
+        "line": 114,
+        "end_line": 126
+      },
+      {
+        "name": "last_call_cacheable",
+        "line": 129,
+        "end_line": 131
+      },
+      {
+        "name": "__call__",
+        "line": 133,
+        "end_line": 134
+      },
+      {
+        "name": "asummarize",
+        "line": 136,
+        "end_line": 157
+      },
+      {
+        "name": "_complete",
+        "line": 159,
+        "end_line": 165
+      },
+      {
+        "name": "_fits",
+        "line": 167,
+        "end_line": 179
+      },
+      {
+        "name": "_summarize_chunks",
+        "line": 181,
+        "end_line": 214
+      },
+      {
+        "name": "_fallback",
+        "line": 216,
+        "end_line": 224
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/compaction_prompt.py",
+    "git_blob_text_sha256": "fa2ee1cb91198f7be07c6a4b810e256d2e579dc4b2cb49844f55c4f4a3e27317",
+    "symbols": [
+      {
+        "name": "get_compact_prompt",
+        "line": 83,
+        "end_line": 88
+      },
+      {
+        "name": "format_compact_summary",
+        "line": 90,
+        "end_line": 107
+      },
+      {
+        "name": "transcript_recovery_note",
+        "line": 109,
+        "end_line": 115
+      },
+      {
+        "name": "build_continuation_message",
+        "line": 117,
+        "end_line": 143
+      },
+      {
+        "name": "build_summary_request",
+        "line": 145,
+        "end_line": 156
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/shaping/pipeline.py",
+    "git_blob_text_sha256": "8d8af2b2e91ab849af94bc80fe176d82a47f936f0b9f6cff5c4a59b45e6bb944",
+    "symbols": [
+      {
+        "name": "_HistoryShapingStage",
+        "line": 47,
+        "end_line": 48
+      },
+      {
+        "name": "_history_shaping_stage",
+        "line": 57,
+        "end_line": 65
+      },
+      {
+        "name": "_record_history_shaping",
+        "line": 68,
+        "end_line": 73
+      },
+      {
+        "name": "context_token_estimator",
+        "line": 77,
+        "end_line": 83
+      },
+      {
+        "name": "require_nonnegative_int",
+        "line": 86,
+        "end_line": 89
+      },
+      {
+        "name": "require_positive_int",
+        "line": 92,
+        "end_line": 95
+      },
+      {
+        "name": "history_trigger_target",
+        "line": 98,
+        "end_line": 129
+      },
+      {
+        "name": "approx_messages_tokens",
+        "line": 132,
+        "end_line": 141
+      },
+      {
+        "name": "_forced_layers",
+        "line": 145,
+        "end_line": 174
+      },
+      {
+        "name": "forced_shape",
+        "line": 177,
+        "end_line": 191
+      },
+      {
+        "name": "_rung_label",
+        "line": 194,
+        "end_line": 197
+      },
+      {
+        "name": "ShaperPipeline",
+        "line": 200,
+        "end_line": 323
+      },
+      {
+        "name": "_group_spans",
+        "line": 326,
+        "end_line": 345
+      },
+      {
+        "name": "matched_tool_result_occurrences",
+        "line": 348,
+        "end_line": 394
+      },
+      {
+        "name": "is_complete_tool_exchange",
+        "line": 397,
+        "end_line": 417
+      },
+      {
+        "name": "span_is_safe_to_compact",
+        "line": 420,
+        "end_line": 430
+      },
+      {
+        "name": "_droppable_region",
+        "line": 433,
+        "end_line": 445
+      },
+      {
+        "name": "ctx_priority",
+        "line": 448,
+        "end_line": 451
+      },
+      {
+        "name": "is_pinned",
+        "line": 454,
+        "end_line": 457
+      },
+      {
+        "name": "pinned_free_region",
+        "line": 460,
+        "end_line": 483
+      },
+      {
+        "name": "__init__",
+        "line": 207,
+        "end_line": 208
+      },
+      {
+        "name": "shape",
+        "line": 210,
+        "end_line": 217
+      },
+      {
+        "name": "ashape",
+        "line": 219,
+        "end_line": 228
+      },
+      {
+        "name": "ashape_with_report",
+        "line": 230,
+        "end_line": 257
+      },
+      {
+        "name": "shape_with_report",
+        "line": 259,
+        "end_line": 295
+      },
+      {
+        "name": "_run_rung",
+        "line": 297,
+        "end_line": 323
+      },
+      {
+        "name": "group_has_pinned",
+        "line": 474,
+        "end_line": 476
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/shaping/reactive.py",
+    "git_blob_text_sha256": "1e87dcaa37e18e3763e6250d6e9333cb66e76a29cf299db0117472fb01e63ede",
+    "symbols": [
+      {
+        "name": "_ReactiveHistoryShaper",
+        "line": 50,
+        "end_line": 79
+      },
+      {
+        "name": "ToolOutputClearShaper",
+        "line": 81,
+        "end_line": 155
+      },
+      {
+        "name": "_snipped_exchange_text",
+        "line": 157,
+        "end_line": 178
+      },
+      {
+        "name": "OldHistorySnipShaper",
+        "line": 180,
+        "end_line": 241
+      },
+      {
+        "name": "AutoCompactShaper",
+        "line": 243,
+        "end_line": 400
+      },
+      {
+        "name": "__init__",
+        "line": 55,
+        "end_line": 74
+      },
+      {
+        "name": "_over_trigger",
+        "line": 76,
+        "end_line": 79
+      },
+      {
+        "name": "__init__",
+        "line": 101,
+        "end_line": 113
+      },
+      {
+        "name": "shape",
+        "line": 115,
+        "end_line": 134
+      },
+      {
+        "name": "_indices_to_clear",
+        "line": 136,
+        "end_line": 155
+      },
+      {
+        "name": "shape",
+        "line": 196,
+        "end_line": 241
+      },
+      {
+        "name": "__init__",
+        "line": 263,
+        "end_line": 274
+      },
+      {
+        "name": "_summary_cache_key",
+        "line": 276,
+        "end_line": 290
+      },
+      {
+        "name": "_summarize",
+        "line": 292,
+        "end_line": 300
+      },
+      {
+        "name": "_asummarize",
+        "line": 302,
+        "end_line": 311
+      },
+      {
+        "name": "_cache_summary",
+        "line": 313,
+        "end_line": 321
+      },
+      {
+        "name": "shape",
+        "line": 323,
+        "end_line": 331
+      },
+      {
+        "name": "ashape",
+        "line": 333,
+        "end_line": 342
+      },
+      {
+        "name": "_cached_prefix_view",
+        "line": 344,
+        "end_line": 362
+      },
+      {
+        "name": "_compact_region",
+        "line": 364,
+        "end_line": 379
+      },
+      {
+        "name": "_replace_region",
+        "line": 381,
+        "end_line": 400
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/shaping/tool_budget.py",
+    "git_blob_text_sha256": "df980f203a306bd140bf0fc5b5c6b984c1a0951a0d4dc49e2fa5ae3797bd0429",
+    "symbols": [
+      {
+        "name": "PerToolResultBudgetShaper",
+        "line": 12,
+        "end_line": 124
+      },
+      {
+        "name": "__init__",
+        "line": 24,
+        "end_line": 35
+      },
+      {
+        "name": "shape",
+        "line": 37,
+        "end_line": 59
+      },
+      {
+        "name": "_shape_rejected_arguments",
+        "line": 61,
+        "end_line": 90
+      },
+      {
+        "name": "_shape_message",
+        "line": 92,
+        "end_line": 124
+      },
+      {
+        "name": "notice",
+        "line": 98,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "path": "opencollab/application/tool_execution_runtime.py",
+    "git_blob_text_sha256": "057a3bb6cd6686d2711eac33e63e9313e44f0f1ba0d5a984f2ce45479df70bdc",
+    "symbols": [
+      {
+        "name": "_serialized_json_bytes",
+        "line": 31,
+        "end_line": 35
+      },
+      {
+        "name": "_budgeted_metadata",
+        "line": 37,
+        "end_line": 51
+      },
+      {
+        "name": "sanitize_observation_args",
+        "line": 53,
+        "end_line": 69
+      },
+      {
+        "name": "_sanitize_observation_value",
+        "line": 71,
+        "end_line": 187
+      },
+      {
+        "name": "_positive_env_float",
+        "line": 189,
+        "end_line": 194
+      },
+      {
+        "name": "_ToolExecutionTimeoutError",
+        "line": 196,
+        "end_line": 197
+      },
+      {
+        "name": "DeferredCall",
+        "line": 213,
+        "end_line": 216
+      },
+      {
+        "name": "ToolRuntime",
+        "line": 219,
+        "end_line": 232
+      },
+      {
+        "name": "ToolExecutionRuntimeMixin",
+        "line": 234,
+        "end_line": 587
+      },
+      {
+        "name": "confirm_fn",
+        "line": 228,
+        "end_line": 229
+      },
+      {
+        "name": "ask_fn",
+        "line": 231,
+        "end_line": 232
+      },
+      {
+        "name": "environment_revoked",
+        "line": 236,
+        "end_line": 237
+      },
+      {
+        "name": "execute_tool",
+        "line": 239,
+        "end_line": 311
+      },
+      {
+        "name": "_await_execution_task",
+        "line": 314,
+        "end_line": 321
+      },
+      {
+        "name": "_cleanup_caller_cancelled_execution",
+        "line": 323,
+        "end_line": 325
+      },
+      {
+        "name": "_cleanup_timed_out_execution",
+        "line": 327,
+        "end_line": 344
+      },
+      {
+        "name": "_await_owned_cleanup_despite_cancellation",
+        "line": 346,
+        "end_line": 350
+      },
+      {
+        "name": "_wait_task",
+        "line": 352,
+        "end_line": 356
+      },
+      {
+        "name": "_track_pending_cleanup",
+        "line": 358,
+        "end_line": 363
+      },
+      {
+        "name": "_revoke_environment",
+        "line": 365,
+        "end_line": 375
+      },
+      {
+        "name": "_abort_environment_bounded",
+        "line": 377,
+        "end_line": 409
+      },
+      {
+        "name": "_task_failure",
+        "line": 412,
+        "end_line": 419
+      },
+      {
+        "name": "_tool_display_name",
+        "line": 421,
+        "end_line": 422
+      },
+      {
+        "name": "tool_execution_timeout",
+        "line": 424,
+        "end_line": 432
+      },
+      {
+        "name": "_tool_default_timeout",
+        "line": 434,
+        "end_line": 438
+      },
+      {
+        "name": "_numeric_timeout",
+        "line": 440,
+        "end_line": 449
+      },
+      {
+        "name": "tool_runtime",
+        "line": 451,
+        "end_line": 459
+      },
+      {
+        "name": "execute_deferred",
+        "line": 461,
+        "end_line": 517
+      },
+      {
+        "name": "_remember_deferred_outcome",
+        "line": 519,
+        "end_line": 523
+      },
+      {
+        "name": "_trace_short_circuit",
+        "line": 525,
+        "end_line": 543
+      },
+      {
+        "name": "_emit_observation",
+        "line": 545,
+        "end_line": 550
+      },
+      {
+        "name": "_trace_observation",
+        "line": 552,
+        "end_line": 558
+      },
+      {
+        "name": "trace_payload",
+        "line": 560,
+        "end_line": 584
+      },
+      {
+        "name": "tool_result_message",
+        "line": 586,
+        "end_line": 587
+      }
+    ]
+  },
+  {
+    "path": "opencollab/adapters/trace.py",
+    "git_blob_text_sha256": "2f86eecb8fc2330eddc49b10f614adb34429cbc80b21f79b15cbbb8acfbab9d1",
+    "symbols": [
+      {
+        "name": "_trace_lease_path",
+        "line": 28,
+        "end_line": 30
+      },
+      {
+        "name": "_acquire_trace_lease",
+        "line": 32,
+        "end_line": 44
+      },
+      {
+        "name": "_release_trace_lease",
+        "line": 46,
+        "end_line": 50
+      },
+      {
+        "name": "_recover_trace_tail",
+        "line": 52,
+        "end_line": 96
+      },
+      {
+        "name": "_quarantine_damaged_trace",
+        "line": 98,
+        "end_line": 104
+      },
+      {
+        "name": "_FlushRequest",
+        "line": 107,
+        "end_line": 108
+      },
+      {
+        "name": "_TraceWriterState",
+        "line": 111,
+        "end_line": 117
+      },
+      {
+        "name": "_latch_write_error",
+        "line": 119,
+        "end_line": 130
+      },
+      {
+        "name": "_trace_writer_loop",
+        "line": 132,
+        "end_line": 172
+      },
+      {
+        "name": "Tracer",
+        "line": 174,
+        "end_line": 360
+      },
+      {
+        "name": "AgentTraceView",
+        "line": 362,
+        "end_line": 398
+      },
+      {
+        "name": "__init__",
+        "line": 181,
+        "end_line": 242
+      },
+      {
+        "name": "log_step",
+        "line": 244,
+        "end_line": 288
+      },
+      {
+        "name": "for_agent",
+        "line": 290,
+        "end_line": 292
+      },
+      {
+        "name": "for_identity",
+        "line": 294,
+        "end_line": 296
+      },
+      {
+        "name": "flush",
+        "line": 298,
+        "end_line": 307
+      },
+      {
+        "name": "close",
+        "line": 309,
+        "end_line": 328
+      },
+      {
+        "name": "path",
+        "line": 331,
+        "end_line": 332
+      },
+      {
+        "name": "owned_paths",
+        "line": 335,
+        "end_line": 337
+      },
+      {
+        "name": "write_error",
+        "line": 340,
+        "end_line": 342
+      },
+      {
+        "name": "write_error_errno",
+        "line": 345,
+        "end_line": 347
+      },
+      {
+        "name": "dropped_steps",
+        "line": 350,
+        "end_line": 352
+      },
+      {
+        "name": "__del__",
+        "line": 354,
+        "end_line": 360
+      },
+      {
+        "name": "__init__",
+        "line": 370,
+        "end_line": 372
+      },
+      {
+        "name": "log_step",
+        "line": 374,
+        "end_line": 389
+      },
+      {
+        "name": "for_agent",
+        "line": 391,
+        "end_line": 392
+      },
+      {
+        "name": "for_identity",
+        "line": 394,
+        "end_line": 395
+      },
+      {
+        "name": "__getattr__",
+        "line": 397,
+        "end_line": 398
+      }
+    ]
+  }
+]
