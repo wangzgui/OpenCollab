@@ -5,14 +5,15 @@
 ## 1. 总体验收与尚缺事项
 
 项目已实现、完成五任务真实模型对照，并形成真实框架问题、生产补丁与定点验证证据。
-**目前可交导师审阅和演示，但不能宣称第三章四项要求全部完成：公开 Issue 尚未提交，缺少反馈链接。**
+**第三章四项要求的交付证据现已齐备，可交导师审阅和演示。C1 已正式提交为 [上游 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)。**
+提交时间为 2026-12-04 09:29:25（北京时间）。提交后回读评论数为 0，尚无维护者回复，等待反馈；不将提交视为上游认可。
 生产补丁已验证指定缺陷场景；上游完整回归/合并门槛仍未达到，课程不要求 PR 必须合并。
 
 | 老师要求 | 本项目证据 | 状态 |
 |---|---|---|
 | 自主设计并完成项目 | [代码与运行说明](README.md)、[中文 README](README.zh-CN.md)、[架构与契约](docs/v02-architecture.md)、真实 Workflow 与运行轨迹 | 已完成；适用范围限受控表格任务 |
 | 用对照实验验证设计 | [五任务报告](verification/edma5-evaluation.zh-CN.md)、[30 次原始记录](verification/edma5/final-results/results.csv)、[冻结协议](docs/edma5-experimental-protocol.md) | 已完成；五任务×两组×三次，保留失败 |
-| 定位真实问题并提交 Issue | [C1 最终技术报告](verification/final-closure-20261204/c1-final-review.zh-CN.md)、[英文 Issue 最终稿](verification/final-closure-20261204/issue-final.md)、最小复现与去重 | 部分完成：定位与材料完成，公开提交待审批，尚无 Issue URL |
+| 定位真实问题并提交 Issue | [C1 最终技术报告](verification/final-closure-20261204/c1-final-review.zh-CN.md)、[正式 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)、最小复现与去重 | 已提交，等待维护者反馈；提交后回读评论数为 0 |
 | 实现改进并验证效果 | [生产代码 c2be6131](https://github.com/wangzgui/OpenCollab/commit/c2be613124529c093b9693e1b63e53c387c8a3a9)、[差异](verification/final-closure-20261204/production.patch)、Before/After、专项测试 | 改进及定点验证已完成；完整绿色回归与 PR 合并验收未完成 |
 
 不能用 PR 草稿替代课程要求的 Issue，也不能把未发布草稿当作维护者反馈。
@@ -128,7 +129,9 @@ Session 的引用释放/错误缓存、LLMClient 的 close-start 标志与 SDK �
 框架 helper 返回 False 是正确报告未清理，不能描述成虚报成功；原失败状态与最终手动释放过程均留档。
 
 问题与项目生命周期需求相关，但不把 EDMA 的三次连接故障、未知用量或模型质量归因于 C1，也不声称安全漏洞或普遍泄漏。
-最新去重材料、贡献指南、模板、英文最终稿全部具备，**没有擅自公开提交**，因此课程这一项尚缺正式 Issue URL。
+经用户明确授权，最后一次上游去重未发现新同类 Issue，已按官方 Bug Report 字段提交 [Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)。
+回读正文与批准稿逐字一致，原复现、版本、证据与适用边界均保留。提交回执和查询见 [发布记录](verification/final-closure-20261204/issue-publication.md)。
+尚无维护者回复，等待反馈；没有把待反馈状态写成认可或修复完成。
 
 ## 5. 改进实现与验证
 
@@ -154,9 +157,9 @@ SDK 与 Workflow 能观察 pending，而不把仍持有资源的关闭任务当�
 1. 从 [中文 README](README.zh-CN.md) 解释输入输出、角色、可信边界与端到端命令，再看一条已留档 Workflow；不需要现场消耗 API。
 2. 展示 [原始 30 行结果](verification/edma5/final-results/results.csv) 与失败，再看任务级均值、SD 和有效 n；随后单独解释补偿视图。
 3. 用 [独立最小复现](verification/c1-review-20261203/README.md) 说明 C1，展示正常与取消对照、源代码和 Socket 观察。
-4. 对照 [生产补丁](verification/final-closure-20261204/production.patch)、专项测试和开销，明确尚缺公开 Issue 与完整回归。
+4. 对照 [生产补丁](verification/final-closure-20261204/production.patch)、专项测试和开销，展示 [正式 Issue](https://github.com/RISE-X-Lab/OpenCollab/issues/285)，明确等待反馈与完整回归的合并门槛。
 
 不提交原始比赛数据、私人凭据、Holdout 标签或序列化模型；公开证据索引与私有数据哈希用于关联复现。
 保留此前所有提交和实验原始文件，本轮新增目录为 `verification/final-closure-20261204/`。
-最后待办只有审批后公开提交合适的 Issue 并补上反馈链接；若后续寻求合并 PR，还须单独完成标准环境回归。
-本轮停止开发与模型实验，不把这些未完成事项隐藏在“全部完成”的结论中。
+课程要求的正式 Issue 链接已补齐，第三章项目至此收尾。后续维护者反馈按实际发生记录；若另行寻求合并 PR，还须单独完成标准环境回归。
+本轮没有修改生产代码、重跑实验或全量测试，也没有创建 PR；课程交付完成不等于上游认可或生产补丁已可合并。

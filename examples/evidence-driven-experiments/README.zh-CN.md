@@ -11,7 +11,8 @@
 [Issue 最终稿](verification/final-closure-20261204/issue-final.md)。
 原始评测与[事后基础设施补偿](verification/edma5-infrastructure-replacement.zh-CN.md)分开保留，
 不覆盖原始 30 次和全部 36 条运维记录。
-未发布上游 Issue 或 PR，课程所需 Issue URL 尚待审批后补齐。
+经审批与最后去重，已提交 [C1 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)，课程所需链接已补齐。
+提交后回读评论数为 0，等待维护者反馈；没有创建 PR。
 生产候选通过定点验证，过去完整回归的失败与超时仍未全部排清，不能据此声称已满足合并标准。
 
 ## V0.2 开发

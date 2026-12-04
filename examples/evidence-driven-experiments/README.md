@@ -14,7 +14,9 @@ See the [final report](FINAL-PROJECT-REPORT.md), [detailed Chinese report](FINAL
 [Issue final draft](verification/final-closure-20261204/issue-final.md).
 Original evaluation and [post-hoc infrastructure replacements](verification/edma5-infrastructure-replacement.zh-CN.md)
 remain separate. The original 30 runs and all 36 operational records are preserved.
-No upstream Issue or PR has been published: the required Issue URL is pending approval.
+[C1 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285) has been submitted
+after approval and a fresh duplicate check. Maintainer feedback is pending;
+there were zero comments at publication readback. No PR has been created.
 The production candidate passes focused checks; earlier full-suite failures and
 timeouts remain unresolved, so this is not a claim of merge readiness.
 

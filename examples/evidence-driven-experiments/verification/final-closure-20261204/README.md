@@ -1,5 +1,10 @@
 # Final closure evidence — 4 December 2026
 
+Publication update: [upstream Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)
+was created after explicit approval. See the [publication receipt](issue-publication.md).
+No maintainer comments were present at readback; feedback is pending. Historical
+validation snapshots retain their pre-publication state. No PR was created.
+
 - [C1 final review](c1-final-review.zh-CN.md)
 - [Issue final draft](issue-final.md)
 - [Exact source/results manifest](validation-summary.json)
