@@ -1,0 +1,76 @@
+{
+  "case": "C025",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "Post-hoc review saved; no feedback to the original study",
+    "status": "completed",
+    "reason": null,
+    "tokens": 1146,
+    "steps": 1,
+    "session_id": "4ca99a4f14c447e78b9410f35fa1e922",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": true,
+  "assessment": {
+    "verdict": "PASS",
+    "findings": [
+      {
+        "claim": "A linear model using all available features can capture the primary relationships between weather/calendar variables and bike demand.",
+        "evidence": [
+          "hypotheses"
+        ],
+        "remedy": "No remedy needed - the claim is consistent with the evidence and protocol."
+      }
+    ],
+    "limitations": "The review is based on the provided summaries and does not include full code verification or runtime execution. The assessment focuses on semantic consistency between the claim, protocol, and observed record rather than exhaustive validation of all implementation details.\""
+  },
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "33ef10e5e5e24f4cbaa215c164730c4a",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C025",
+        "status": "settled",
+        "reserved_tokens": 2835,
+        "charged_tokens": 1146,
+        "started_unix": 1796367521.0996437,
+        "context_characters": {
+          "system": 1015,
+          "user": 2744,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 1646,
+        "input_reservation": 2067,
+        "max_output_tokens": 768,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 2.8463452200003303,
+        "list_price_estimate_cny": 0.0013656,
+        "finished_unix": 1796367523.9625704,
+        "usage": {
+          "input_tokens": 1019,
+          "output_tokens": 127,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1146
+  }
+}

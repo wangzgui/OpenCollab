@@ -1,0 +1,158 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-9b4c675bd0b345e6b6b80017724e00c7",
+  "args": {
+    "task_constraints": {
+      "description": "Predict machine failure before failure outcomes are available. Five failure-mode outcome flags and the product serial identifier are excluded by the fixed data preparation. Use only the six observed process/type features. A fixed stratified 30000-row sample is used. Primary metric is probability-based ROC AUC, not accuracy. Minority recall uses native classifier labels without holdout threshold tuning. External research delivery includes probabilities for both encoded classes. Do not use external data or public solutions.",
+      "kind": "classification",
+      "metric": "roc_auc",
+      "split": "random",
+      "split_column": null,
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 0.8169955184413975,
+        "observed_validation_value": 0.8169955184413975,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": []
+        },
+        "hypothesis": "Removing the least informative feature (Type) will improve linear model performance by reducing noise and overfitting risk.",
+        "rationale": "The data profile shows that 'Type' has the weakest association with the target (normalized mutual information = 0.00058), while 'Torque' has the strongest (eta_squared = 0.024). The linear model with all features serves as a baseline. Removing 'Type' tests whether eliminating the least informative feature reduces noise and improves generalization, especially given the class imbalance (378 failures",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "failed",
+        "value": null,
+        "observed_validation_value": 0.816797378792573,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "Process temperature [K]",
+                "Air temperature [K]"
+              ],
+              "op": "difference",
+              "reason": "Capture interaction between highly correlated temperature variables to reduce multicollinearity and improve feature representation"
+            }
+          ],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Adding a temperature difference feature (Process - Air) will improve linear model performance by capturing the interaction between highly correlated temperature variables.",
+        "rationale": "The previous linear model (e001) showed highest error rates in the \"Type\" feature subgroups, particularly for Type L (1.63% error). The data profile reveals a strong correlation (0.856) between Air temperature and Process temperature, suggesting potential multicollinearity. Creating a temperature difference feature (Process - Air) could capture the interaction between these correlated variables mo",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "failed",
+        "value": null,
+        "observed_validation_value": 0.8526822704642233,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "Torque [Nm]",
+                "Rotational speed [rpm]"
+              ],
+              "op": "ratio",
+              "reason": "Create a torque-to-speed ratio to capture mechanical power relationship, which may better represent machine operational state and failure patterns than individual measurements"
+            }
+          ],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Creating a torque-to-speed ratio feature will improve linear model performance by capturing the mechanical power relationship, which is more informative than individual torque or speed measurements for predicting machine failure.",
+        "rationale": "The previous experiment (e002) failed due to insufficient evidence, but the error analysis showed that Type L had the highest error rate (1.63%) and Torque had the strongest association with the target (eta_squared = 0.024). The data profile shows high correlation between Air and Process temperature (0.856), and Torque has 193 IQR outliers. I'm creating a torque-to-speed ratio feature to capture t",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 0.8442856525279017,
+    "selected_experiment": "e001",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "14 identical feature hashes cross evaluation boundaries: review repeated-entity semantics; not by itself proof of leakage",
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 1882,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

@@ -1,0 +1,162 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-302be5d1f48e4d528507b8ead668d99a",
+  "args": {
+    "task_constraints": {
+      "description": "Predict hourly bike demand conditional on observed legitimate weather and calendar information. Count components casual/registered are excluded. Datetime is reserved for chronological isolation; hour/dayofweek/month/year are uniformly prepared without labels. Train precedes validation, which precedes final holdout. Primary MAE is a study metric, not the original Kaggle RMSLE. This is conditional demand prediction, not an unconditional forecast with unknown future weather. No future labels, external training data or public solutions.",
+      "kind": "regression",
+      "metric": "mae",
+      "split": "time",
+      "split_column": "datetime",
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "chronological_order": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 142.6261920010113,
+        "observed_validation_value": 142.6261920010113,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "season",
+            "holiday",
+            "workingday",
+            "weather",
+            "temp",
+            "atemp",
+            "humidity",
+            "windspeed",
+            "hour",
+            "dayofweek",
+            "month",
+            "year"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": []
+        },
+        "hypothesis": "Linear regression using all features provides a baseline MAE; removing highly correlated temperature features (temp, atemp) will test their redundant contribution.",
+        "rationale": "Establish a linear baseline with all features to quantify overall performance. The data shows high correlation between temp and atemp (0.992), suggesting potential redundancy. Removing these correlated temperature features in a subsequent experiment will test whether they provide unique predictive signal or merely duplicate information, controlling for feature count and model complexity. This abla",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 148.60909681908416,
+        "observed_validation_value": 148.60909681908416,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "season",
+            "holiday",
+            "workingday",
+            "weather",
+            "humidity",
+            "windspeed",
+            "hour",
+            "dayofweek",
+            "month",
+            "year"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Removing highly correlated temperature features (temp, atemp) will reduce model complexity without significant performance degradation, as they provide redundant information.",
+        "rationale": "The initial linear model (e001) used all features and achieved MAE 142.63. The data profile shows extremely high correlation (0.992) between temp and atemp, indicating redundancy. Error analysis revealed highest errors in month 6 and specific dayofweek/weather levels, suggesting calendar/weather features may be more informative than redundant temperature measures. Removing temp/atemp will test if ",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "accepted",
+        "value": 147.9185461824602,
+        "observed_validation_value": 147.9185461824602,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "season",
+            "holiday",
+            "workingday",
+            "weather",
+            "humidity",
+            "windspeed",
+            "hour",
+            "dayofweek",
+            "month",
+            "year"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "weather"
+              ],
+              "op": "bin",
+              "reason": "Bin weather into severity categories to capture non-linear relationships and reduce errors in extreme weather scenarios"
+            }
+          ],
+          "parents": [
+            "e002"
+          ]
+        },
+        "hypothesis": "Creating a weather severity index by binning weather categories will improve model performance by capturing non-linear relationships between weather conditions and bike demand, potentially reducing errors in extreme weather scenarios.",
+        "rationale": "Based on error analysis from e001 and e002, weather shows a negative correlation with bike demand (Pearson -0.143) and appears in the highest error subgroups. The current linear model may not capture weather's non-linear effects. Binning weather into severity categories (clear, misty, light rain/snow, heavy rain/snow) could reveal more meaningful patterns than treating weather as a linear numeric ",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 142.75367984950276,
+    "selected_experiment": "e001",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 1931,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

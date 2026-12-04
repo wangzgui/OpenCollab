@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="7" time="4.396" timestamp="2026-12-04T14:24:53.596350+08:00" hostname="LAPTOP-N7C2B5ST"><testcase classname="tests.test_ablation_posthoc" name="test_posthoc_statistics_preserve_missing_and_sample_size" time="2.364" /><testcase classname="tests.test_ablation_posthoc" name="test_independent_review_detects_subject_and_time_overlap" time="0.023" /><testcase classname="tests.test_ablation_posthoc" name="test_continuation_never_replays_completed_or_unfinished_attempt" time="0.359" /><testcase classname="tests.test_ablation_posthoc" name="test_unknown_connection_keeps_reservation_and_does_not_invent_usage" time="0.049" /><testcase classname="tests.test_ablation_posthoc" name="test_blinded_review_omits_group_and_original_audit" time="0.088"><failure message="ModuleNotFoundError: No module named 'jsonschema'">def test_blinded_review_omits_group_and_original_audit():
+        import sys
+    
+        sys.path.insert(0, str(Path(__file__).parents[1] / "benchmarks"))
+&gt;       module = load("auditor_ablation_review")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ablation_posthoc.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ablation_posthoc.py:12: in load
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:940: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:241: in _call_with_frames_removed
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """Fresh-session, group-blinded semantic review after the frozen study has ended."""
+    
+    import argparse
+    import asyncio
+    import json
+    import os
+    import tempfile
+    from pathlib import Path
+    
+&gt;   import jsonschema
+E   ModuleNotFoundError: No module named 'jsonschema'
+
+benchmarks/auditor_ablation_review.py:10: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_ablation_posthoc" name="test_posthoc_submission_stops_without_changing_original_run" time="0.028"><failure message="ModuleNotFoundError: No module named 'jsonschema'">@pytest.mark.asyncio
+    async def test_posthoc_submission_stops_without_changing_original_run():
+&gt;       module = load("auditor_ablation_review")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ablation_posthoc.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ablation_posthoc.py:12: in load
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:940: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:241: in _call_with_frames_removed
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """Fresh-session, group-blinded semantic review after the frozen study has ended."""
+    
+    import argparse
+    import asyncio
+    import json
+    import os
+    import tempfile
+    from pathlib import Path
+    
+&gt;   import jsonschema
+E   ModuleNotFoundError: No module named 'jsonschema'
+
+benchmarks/auditor_ablation_review.py:10: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_ablation_posthoc" name="test_posthoc_capture_rejects_unsupported_evidence" time="0.012"><failure message="ModuleNotFoundError: No module named 'jsonschema'">@pytest.mark.asyncio
+    async def test_posthoc_capture_rejects_unsupported_evidence():
+&gt;       import jsonschema
+E       ModuleNotFoundError: No module named 'jsonschema'
+
+tests/test_ablation_posthoc.py:106: ModuleNotFoundError</failure></testcase></testsuite></testsuites>

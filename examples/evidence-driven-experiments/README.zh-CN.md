@@ -2,6 +2,9 @@
 
 第三章最终交付：[DELIVERY.md](DELIVERY.md)
 
+独立 Auditor 角色消融实验：[协议、证据与结果入口](verification/auditor-ablation-20261204/README.md)。
+这组新的 Full/No-Audit 实验与历史 Single/Multi EDMA-5 评测分开归档。
+
 项目位于 OpenCollab fork 的 `examples/evidence-driven-experiments/`。
 历史 EDMA 科学实验的框架核心固定于 `0d041faca476124d27f9e1d8ce9090decbfc166b`，没有修改。
 当前项目分支另包含之后独立验证的 C1 生命周期补丁；它没有用于此前冻结的科学实验。
@@ -115,6 +118,8 @@ LLM 无权覆盖失败的确定性检查。静态检查仍不能证明任意 Pyt
 C1 已提交为[上游 Issue #285](https://github.com/RISE-X-Lab/OpenCollab/issues/285)，等待维护者反馈。
 生产候选通过了 122 项专项及相关测试和原生关闭定点对照；[交付导航](DELIVERY.md)提供
 63 次观察及单独的四节点补充复核。历史全量回归仍有失败和超时，不能声称全量绿色或达到 PR 合并标准。
-没有创建 PR，也不声称获得上游认可。单机制消融尚未完成，主对照不能隔离各机制的因果贡献。
+没有创建 PR，也不声称获得上游认可。历史主对照不能隔离单个机制的因果贡献。
+独立的 [Auditor 消融](verification/auditor-ablation-20261204/README.md)现已完成 30 次新的 Full/No-Audit 运行，
+比较完整审计策略的处理效应，保留失败与语义复核覆盖不足的限制。
 自动崩溃恢复暂未实现；已有归档可核验和分析。
 本轮实际验证记录见 [verification/README.md](verification/README.md)。

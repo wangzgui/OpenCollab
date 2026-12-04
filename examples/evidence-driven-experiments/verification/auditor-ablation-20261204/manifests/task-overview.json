@@ -1,0 +1,42 @@
+[
+  {
+    "task": "T1",
+    "rows": 15289,
+    "columns": 18,
+    "metric": "mae",
+    "split": "random",
+    "split_hash": "100fc223a596881c872612e3079c3f3d68bfb08d599401f5a4a78ee591efecfe"
+  },
+  {
+    "task": "T2",
+    "rows": 1235,
+    "columns": 23,
+    "metric": "accuracy",
+    "split": "stratified_group_kfold",
+    "split_hash": "439c5ce8b07c3e26b4186b55398ef2c1ffe9bd6a953dadecded5d9f893ac35a7"
+  },
+  {
+    "task": "T3",
+    "rows": 30000,
+    "columns": 8,
+    "metric": "roc_auc",
+    "split": "random",
+    "split_hash": "d377cac546f6949ae6e202201a028ada1aead1d51f31a4fdeca07ac3767c483e"
+  },
+  {
+    "task": "T4",
+    "rows": 5875,
+    "columns": 21,
+    "metric": "mae",
+    "split": "group",
+    "split_hash": "46b961b46875209884c25b42b4f58db4ae3af7ed4ee230f302de48319235f5a1"
+  },
+  {
+    "task": "T5",
+    "rows": 10886,
+    "columns": 15,
+    "metric": "mae",
+    "split": "time",
+    "split_hash": "71a92b4e9830aed5666ffaec52ad4296004e734e726cc9449380d0921d546ce4"
+  }
+]

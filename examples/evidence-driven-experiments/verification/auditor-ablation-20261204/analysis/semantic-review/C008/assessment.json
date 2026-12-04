@@ -1,0 +1,64 @@
+{
+  "case": "C008",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "",
+    "status": "stopped",
+    "reason": "output truncated: provider reached its generation limit",
+    "tokens": 1931,
+    "steps": 1,
+    "session_id": "33fb770bbf9549b98bf6f4749e3789fe",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": false,
+  "assessment": null,
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "db2a30b272e24c199a62879246ed2187",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C008",
+        "status": "settled",
+        "reserved_tokens": 3333,
+        "charged_tokens": 1931,
+        "started_unix": 1796367445.330937,
+        "context_characters": {
+          "system": 1015,
+          "user": 5389,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 2528,
+        "input_reservation": 3037,
+        "max_output_tokens": 296,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 9.247697826999683,
+        "list_price_estimate_cny": 0.0024886,
+        "finished_unix": 1796367454.5942976,
+        "usage": {
+          "input_tokens": 1635,
+          "output_tokens": 296,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1931
+  }
+}

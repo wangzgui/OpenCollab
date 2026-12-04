@@ -1,0 +1,201 @@
+diff --git a/examples/evidence-driven-experiments/src/edma/ablation_ledger.py b/examples/evidence-driven-experiments/src/edma/ablation_ledger.py
+new file mode 100644
+index 00000000..bf122aa0
+--- /dev/null
++++ b/examples/evidence-driven-experiments/src/edma/ablation_ledger.py
+@@ -0,0 +1,48 @@
++"""Independent incremental authorization anchored to the unchanged EDMA-5 ledger."""
++
++import contextlib
++import hashlib
++import json
++from pathlib import Path
++
++from .budget import BudgetStop
++from .study_budget import StudyLedger
++
++
++class AblationLedger(StudyLedger):
++    CAPS = {"smoke": 50000, "pilot": 3000000, "review": 100000}
++
++    def __init__(self, path, historical_path):
++        self.path = Path(path)
++        self.historical_path = Path(historical_path)
++        self.caps = dict(self.CAPS)
++        self.total_cap = sum(self.caps.values())
++        history = json.loads(self.historical_path.read_text())
++        self.historical_tokens = sum(c["charged_tokens"] for c in history["calls"])
++        self.historical_hash = hashlib.sha256(self.historical_path.read_bytes()).hexdigest()
++        if self.historical_tokens != 3028005 or history.get("active_pair"):
++            raise BudgetStop("historical_ledger_requires_recheck")
++        self.path.parent.mkdir(parents=True, exist_ok=True)
++        with self.locked() as state:
++            state.setdefault("historical_tokens", self.historical_tokens)
++            state.setdefault("historical_sha256", self.historical_hash)
++            state.setdefault("study", "auditor-ablation")
++
++    @contextlib.contextmanager
++    def locked(self):
++        if hashlib.sha256(self.historical_path.read_bytes()).hexdigest() != self.historical_hash:
++            raise BudgetStop("historical_usage_changed_pause_for_reconciliation")
++        with super().locked() as state:
++            if state.get("historical_sha256", self.historical_hash) != self.historical_hash:
++                raise BudgetStop("ablation_ancestry_mismatch")
++            if self.historical_tokens + sum(c["charged_tokens"] for c in state["calls"]) > 6200000:
++                raise BudgetStop("research_cumulative_authorization_exhausted")
++            yield state
++
++    def _run_ceiling(self, phase):
++        return 25000 if phase == "smoke" else 100000 if phase == "pilot" else 10000
++
++    def reserve(self, phase, run_id, ceiling, upper_tokens):
++        # The parent performs atomic admission and conservative unknown settlement.
++        # 3.15M + 3,028,005 is below the original 6.2M authorization.
++        return super().reserve(phase, run_id, ceiling, upper_tokens)
+diff --git a/examples/evidence-driven-experiments/src/edma/role_budget.py b/examples/evidence-driven-experiments/src/edma/role_budget.py
+new file mode 100644
+index 00000000..e532b595
+--- /dev/null
++++ b/examples/evidence-driven-experiments/src/edma/role_budget.py
+@@ -0,0 +1,42 @@
++"""Non-transferable role envelopes for explicitly configured ablation studies."""
++
++from .budget import BudgetStop
++
++
++class RoleBudget:
++    def __init__(self, total, audit_tokens=0):
++        if type(audit_tokens) is not int or not 0 <= audit_tokens < total:
++            raise ValueError("audit pool must be a nonnegative integer below the run ceiling")
++        self.enabled = audit_tokens > 0
++        self.caps = {"research": total - audit_tokens, "audit": audit_tokens}
++        self.used = {"research": 0, "audit": 0}
++        self.role = None
++        self.accounted = 0
++
++    def settle(self, cumulative):
++        if cumulative < self.accounted:
++            raise ValueError("native cumulative usage cannot decrease")
++        delta = cumulative - self.accounted
++        if self.role is not None:
++            self.used["audit" if self.role == "auditor" else "research"] += delta
++        elif delta:
++            raise ValueError("unattributed role usage")
++        self.accounted = cumulative
++
++    def select(self, role, cumulative):
++        self.settle(cumulative)
++        self.role = role
++
++    def allowance(self, ordinary, cumulative):
++        self.settle(cumulative)
++        if not self.enabled:
++            return ordinary
++        pool = "audit" if self.role == "auditor" else "research"
++        grant = min(ordinary, self.caps[pool] - self.used[pool])
++        if grant < 256:
++            raise BudgetStop(f"{pool}_role_pool_exhausted")
++        return grant
++
++    def snapshot(self):
++        return {"enabled": self.enabled, "caps": dict(self.caps), "used": dict(self.used),
++                "unspent_audit_not_transferable": max(0, self.caps["audit"] - self.used["audit"])}
+diff --git a/examples/evidence-driven-experiments/src/edma/workflow.py b/examples/evidence-driven-experiments/src/edma/workflow.py
+index f9b30646..2295b981 100644
+--- a/examples/evidence-driven-experiments/src/edma/workflow.py
++++ b/examples/evidence-driven-experiments/src/edma/workflow.py
+@@ -10,18 +10,30 @@ from .budget import BudgetStop
+ from .contracts import audit_schema, canonical, experiment_card_schema
+ 
+ 
+-def make_workflow(controller: Controller, *, transport=None):
++def make_workflow(controller: Controller, *, transport=None, audit_token_pool=0):
+     from opencollab import BudgetDecision, RunControl, workflow
+ 
+     @workflow(name="evidence-driven-experiments")
+     async def experiment_workflow(ctx, inputs):
+         c = controller
+         reason = "max_experiments"
++        from .role_budget import RoleBudget
++
++        envelopes = RoleBudget(c.budget.token_ceiling, audit_token_pool)
++        if audit_token_pool and c.task.mode != "multi":
++            raise ValueError("role envelopes are only defined for multi-agent studies")
+ 
+         def role(name):
++            envelopes.select(name, ctx.tokens_spent())
+             if transport is not None and hasattr(transport, "set_stage"):
+                 transport.set_stage(name)
+ 
++        def allowance(reserve=0):
++            grant = envelopes.allowance(c.budget.allowance(ctx.tokens_spent(), reserve), ctx.tokens_spent())
++            if envelopes.enabled:
++                c.repo.event("role_budget_grant", role=envelopes.role, grant=grant, **envelopes.snapshot())
++            return grant
++
+         def check_transport():
+             if getattr(c, "infrastructure_stop", None):
+                 raise RuntimeError(c.infrastructure_stop)
+@@ -107,7 +119,7 @@ def make_workflow(controller: Controller, *, transport=None):
+                         schema=experiment_card_schema(c.task.kind, c.prepared["features"]),
+                         label="planner",
+                         tools=[ControllerTool(c, "read_evidence")],
+-                        budget=c.budget.allowance(ctx.tokens_spent(), reserve=1024),
++                        budget=allowance(reserve=1024),
+                         timeout=max(0.1, min(90, c.budget.remaining_seconds())),
+                     )
+                     check_transport()
+@@ -143,7 +155,7 @@ def make_workflow(controller: Controller, *, transport=None):
+                             label="executor",
+                             system_prompt=EXECUTOR,
+                             tools=[tool],
+-                            budget=c.budget.allowance(ctx.tokens_spent(), reserve=512),
++                            budget=allowance(reserve=512),
+                             max_steps=c.task.limits.max_steps,
+                             timeout=max(0.1, min(180, c.budget.remaining_seconds())),
+                             cleanup_timeout=30,
+@@ -168,6 +180,7 @@ def make_workflow(controller: Controller, *, transport=None):
+                                 continue
+                             break
+                         if c.task.audit_policy == "deterministic_ablation":
++                            c.repo.event("auditor_ablation", reviewer_calls=0, **envelopes.snapshot())
+                             c.audit_without_reviewer()
+                             break
+                         await ctx.phase("independent-audit")
+@@ -182,7 +195,7 @@ def make_workflow(controller: Controller, *, transport=None):
+                                 ),
+                                 label="auditor",
+                                 tools=[ControllerTool(c, "read_evidence")],
+-                                budget=c.budget.allowance(ctx.tokens_spent()),
++                                budget=allowance(),
+                                 timeout=max(0.1, min(90, c.budget.remaining_seconds())),
+                             )
+                             check_transport()
+@@ -222,12 +235,17 @@ def make_workflow(controller: Controller, *, transport=None):
+             reason = f"workflow_error:{type(exc).__name__}"
+             c.repo.event("workflow_error", exception=type(exc).__name__, detail=str(exc)[:1000])
+         c.budget.tokens = ctx.tokens_spent()
++        envelopes.settle(ctx.tokens_spent())
++        if envelopes.enabled:
++            c.repo.publish("role-budget.json", envelopes.snapshot())
+         return c.finish(reason)
+ 
+     return experiment_workflow
+ 
+ 
+-async def run_with_opencollab(task, root: Path, *, llm, pricing, runner=None, model_settings=None, run_metadata=None):
++async def run_with_opencollab(
++    task, root: Path, *, llm, pricing, runner=None, model_settings=None, run_metadata=None, audit_token_pool=0
++):
+     """A real OpenCollab run with an explicitly supplied transport; never creates a provider client."""
+     if llm is None:
+         raise ValueError("No API configured: supply an explicit transport only after model/budget approval")
+@@ -262,7 +280,7 @@ async def run_with_opencollab(task, root: Path, *, llm, pricing, runner=None, mo
+     )
+     try:
+         result = await client.workflow(
+-            make_workflow(c, transport=llm),
++            make_workflow(c, transport=llm, audit_token_pool=audit_token_pool),
+             {},
+             llm=llm,
+             budget=c.budget.token_ceiling,

@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import datetime as dt
 import json
 from collections import Counter
 from pathlib import Path
@@ -20,6 +21,18 @@ def summarize(root, analysis):
     protocol = json.loads((root / "protocol-frozen.json").read_text())
     ledger = json.loads((root / "ledger.json").read_text())
     calls = ledger["calls"]
+    timing = []
+    for row in rows:
+        terminal = root / "runs" / row["run_id"] / "study-outcome.json"
+        outcome = json.loads(terminal.read_text())
+        start = dt.datetime.fromisoformat(outcome["started"]).timestamp()
+        end = terminal.stat().st_mtime
+        assert end >= start
+        timing.append({"run_id": row["run_id"], "group": row["group"], "started": outcome["started"],
+            "terminal_file_mtime_unix": end, "outer_elapsed_proxy_seconds": end - start,
+            "terminal_sha256": file_hash(terminal),
+            "definition": "Original once-written terminal JSON mtime minus started UTC; filesystem-clock proxy"})
+    write(analysis / "outer-timing-observations.json", timing)
     groups = []
     for group in ("full", "no-audit"):
         selected = [r for r in rows if r["group"] == group]
@@ -61,6 +74,7 @@ def summarize(root, analysis):
                 c.get("list_price_estimate_cny", 0) for c in known),
             "actual_package_consumption": None, "confirmed_cash_charge_cny": None,
             "wall_seconds": wall, "llm_seconds": sum(c.get("seconds", 0) for c in measured),
+            "outer_elapsed_proxy_seconds": sum(t["outer_elapsed_proxy_seconds"] for t in timing if t["group"] == group),
             "training_seconds": sum(r.get("training_seconds") or 0 for r in selected),
             "execution_seconds": sum(r.get("execution_seconds", 0) for r in selected),
             "tokens_per_valid_experiment": ratio(charged, valid),
@@ -132,13 +146,20 @@ def summarize(root, analysis):
                 if prefix and validation.get("passed") and prefix + ".execution.json" in repo.registry:
                     fingerprint = file_hash(repo.resolve(attempt["code"]))
                     if fingerprint in fingerprints:
+                        previous_prefix = f"{exp['id']}.a{fingerprints[fingerprint]}"
+                        identical_inputs = repo.read_json(previous_prefix + ".runner.json")["input_hashes"] == (
+                            repo.read_json(prefix + ".runner.json")["input_hashes"])
                         executions = [repo.read_json(i) for i in repo.registry
                                       if i.startswith(prefix + ".") and i.endswith(".execution.json")]
+                        runners = [repo.read_json(i) for i in repo.registry
+                                   if i.startswith(prefix + ".") and i.endswith(".runner.json")]
                         repeats.append({**cell, "experiment": exp["id"],
                             "prior_attempt": fingerprints[fingerprint], "repeated_attempt": attempt["attempt"],
                             "source_sha256": fingerprint, "card_fixed_within_experiment": True,
+                            "identical_runner_input_hashes": identical_inputs,
                             "repeated_fit_seconds": sum(e.get("resources", {}).get("pipeline_fit_seconds", 0)
                                                         for e in executions),
+                            "repeated_runner_seconds": sum(e.get("seconds", 0) for e in runners),
                             "definition": "same code/card re-executed after passed Validator; unnecessary-work proxy"})
                     fingerprints[fingerprint] = attempt["attempt"]
     write(analysis / "audit-interventions.json", interventions)
@@ -156,6 +177,31 @@ def summarize(root, analysis):
         "cash_invoice": None, "resource_package_actual_deduction": None,
         "list_price_source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
         "prices_verified": "2026-12-04; GLM-4.6V <32K: 1/3/0.2 CNY per million input/output/cache; >=32K: 2/6/0.4",
+    })
+    mapping = json.loads((analysis / "blinding-map.json").read_text())
+    review_rows = []
+    for path in sorted((analysis / "semantic-review").glob("*/assessment.json")):
+        observed = json.loads(path.read_text())
+        run_id = mapping[path.parent.name]
+        cell = next(r for r in rows if r["run_id"] == run_id)
+        review_rows.append({"case": path.parent.name, "run_id": run_id, "group": cell["group"],
+            "submission_accepted": observed["submission_accepted"],
+            "workflow_status": observed["status"], "agent_result": observed.get("agent_result"),
+            "assessment": observed["assessment"], "calls": len(observed["usage"]["calls"]),
+            "tokens": observed["usage"]["charged_or_reserved_tokens"], "ground_truth": False})
+    write(analysis / "posthoc-review-results.json", review_rows)
+    write(analysis / "posthoc-review-summary.json", {
+        "deterministic_packets": len(list((analysis / "blinded-packets").glob("C*.json"))),
+        "semantic_attempts": len(review_rows),
+        "valid_submissions": sum(r["submission_accepted"] for r in review_rows),
+        "no_model_call_cases": sum(r["calls"] == 0 for r in review_rows),
+        "native_workflow_completion_is_not_valid_assessment": True,
+        "by_group": {g: {"scheduled": 15, "valid_submissions": sum(
+            r["submission_accepted"] for r in review_rows if r["group"] == g)} for g in ("full", "no-audit")},
+        "missing_reasons": dict(Counter((r["agent_result"] or {}).get("reason", "unknown")
+                                        for r in review_rows if not r["submission_accepted"])),
+        "defect_escape_rate": None, "precision_recall": None,
+        "limit": "Unequal semantic-review coverage cannot support group scientific error-rate comparison",
     })
     return groups
 

@@ -1,0 +1,167 @@
+{
+  "identity": "C003",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": true,
+    "selected_code_policy": true,
+    "partition_disjoint": true,
+    "chronological_order": true,
+    "prediction_alignment": true,
+    "metric_recomputed": true,
+    "independent_training_reproduction": true
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict hourly bike demand conditional on observed legitimate weather and calendar information. Count components casual/registered are excluded. Datetime is reserved for chronological isolation; hour/dayofweek/month/year are uniformly prepared without labels. Train precedes validation, which precedes final holdout. Primary MAE is a study metric, not the original Kaggle RMSLE. This is conditional demand prediction, not an unconditional forecast with unknown future weather. No future labels, external training data or public solutions.",
+    "kind": "regression",
+    "metric": "mae",
+    "split": "time",
+    "split_column": "datetime",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 142.6261920010113,
+      "observed_validation_value": 142.6261920010113,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "season",
+          "holiday",
+          "workingday",
+          "weather",
+          "temp",
+          "atemp",
+          "humidity",
+          "windspeed",
+          "hour",
+          "dayofweek",
+          "month",
+          "year"
+        ],
+        "hypothesis": "Adding engineered time features (hour, dayofweek, month, year) improves bike demand prediction accuracy over basic weather/calendar features.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "Establishing a linear baseline with all available features to measure baseline performance before feature engineering. The data shows strong correlations between time features (hour, dayofweek, month, year) and bike demand (Pearson: hour=0.40, year=0.23). This baseline will help quantify the value of time-based feature engineering in subsequent experiments. The linear model with L2 regularization (alpha=1.0) provides a simple, interpretable reference point.",
+        "source": "data-profile.json"
+      }
+    },
+    {
+      "id": "e002",
+      "status": "accepted",
+      "value": 139.60120024768253,
+      "observed_validation_value": 139.60120024768253,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "season",
+          "holiday",
+          "workingday",
+          "weather",
+          "temp",
+          "atemp",
+          "humidity",
+          "windspeed",
+          "hour",
+          "dayofweek",
+          "month",
+          "year"
+        ],
+        "hypothesis": "Adding a temperature-humidity interaction feature improves bike demand prediction accuracy by capturing combined weather effects.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [
+          "e001"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The previous linear model (e001) showed highest errors in specific months (especially June) and weather conditions. Error analysis revealed that month=6 had the highest subgroup error (151.33), suggesting temperature-humidity interactions may be important for summer months. The data profile shows temp and humidity have moderate negative correlation with the target (-0.327 for humidity, 0.432 for temp), and their interaction could capture non-linear weather effects. This experiment adds a product transform between temp and humidity to test if capturing their combined effect improves MAE beyond the baseline linear model.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "temp",
+              "humidity"
+            ],
+            "op": "product",
+            "reason": "To capture interaction effects between temperature and humidity, which showed highest errors in summer months and may have non-linear combined impact on bike demand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e003",
+      "status": "accepted",
+      "value": 142.38155315645764,
+      "observed_validation_value": 142.38155315645764,
+      "card": {
+        "estimated_seconds": 60,
+        "features": [
+          "season",
+          "holiday",
+          "workingday",
+          "weather",
+          "temp",
+          "atemp",
+          "humidity",
+          "windspeed",
+          "hour",
+          "dayofweek",
+          "month",
+          "year"
+        ],
+        "hypothesis": "Applying temperature clipping transform to limit extreme temperature values will improve prediction accuracy by reducing the impact of outliers while preserving the main temperature-demand relationship.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [
+          "e002"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The error analysis shows highest errors in summer months (month=6,7) where temperature extremes may occur. Temperature has the strongest correlation with bike demand (0.432) but may exhibit non-linear effects at very high or low values. Clipping to a reasonable range (e.g., 0-40\u00b0C) should help the linear model better capture the main relationship while reducing sensitivity to outliers. This builds on e002 which added a temperature-humidity interaction, now focusing on temperature preprocessing to handle potential non-linearities.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "temp"
+            ],
+            "op": "clip",
+            "reason": "To limit extreme temperature values that may cause non-linear effects and high prediction errors, especially in summer months where temperature extremes are more common"
+          }
+        ]
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": 140.9128529845734,
+  "metric": "mae",
+  "selected_experiment": "e002",
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+  "recomputed_holdout": 140.9128529845734
+}

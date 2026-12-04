@@ -1,0 +1,147 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-80f91c6c0c6641008d281c00e6c7e8d6",
+  "args": {
+    "task_constraints": {
+      "description": "Predict blueberry yield from the supplied observed agronomic and fruit measurements. This is not a pre-flowering forecast: fruitset, fruitmass and seeds are assumed observed at prediction time. Establish a reference, then propose evidence-based controlled experiments. Evaluate MAE; lower is better. Do not use external data, notebooks, solutions or leaderboard feedback.",
+      "kind": "regression",
+      "metric": "mae",
+      "split": "random",
+      "split_column": null,
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 387.27882284865206,
+        "observed_validation_value": 387.27882284865206,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": []
+        },
+        "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear model performance by reducing multicollinearity.",
+        "rationale": "The data profile shows strong correlations among temperature features (e.g., MaxOfUpperTRange with AverageOfUpperTRange: 0.9998, MaxOfUpperTRange with AverageOfLowerTRange: 0.9998). Linear models can suffer from multicollinearity, which may inflate variance and degrade performance. By removing these six highly correlated temperature features while retaining other agronomic and fruit measurements (",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 387.841590940645,
+        "observed_validation_value": 387.841590940645,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Using only the top three predictive features (fruitset, fruitmass, seeds) will improve linear model performance by reducing noise and multicollinearity compared to the previous experiment that included less predictive features.",
+        "rationale": "The previous experiment (e001) used a linear model with 10 features including several temperature variables and bee counts. The data profile shows extremely high correlations among temperature features (r > 0.998) and strong correlations between fruitset, fruitmass, and seeds (r > 0.92). The feature-target associations reveal that fruitset (r=0.885), fruitmass (r=0.827), and seeds (r=0.869) have t",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "failed",
+        "value": null,
+        "observed_validation_value": 387.6711034378661,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "fruitset",
+                "fruitset"
+              ],
+              "op": "product",
+              "reason": "Add polynomial feature to capture potential non-linear relationship between fruitset and yield, as fruitset is the most predictive feature with pearson correlation 0.885"
+            }
+          ],
+          "parents": [
+            "e002"
+          ]
+        },
+        "hypothesis": "Adding a polynomial feature for fruitset (fruitset^2) will improve linear model performance by capturing non-linear relationships in the most predictive feature, while keeping the feature set focused on the top three predictors (fruitset, fruitmass, seeds).",
+        "rationale": "Based on the feature-target associations, fruitset (pearson=0.885) is the most predictive feature. The previous experiment (e002) used only the top three features (fruitset, fruitmass, seeds) and achieved MAE=387.84. The error analysis showed highest errors in clonesize=20.0 and RainingDays=3.77 subgroups, but the model may be missing non-linear patterns in fruitset. Adding a polynomial feature fo",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 371.15553994263075,
+    "selected_experiment": "e001",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "4 identical feature hashes cross evaluation boundaries: review repeated-entity semantics; not by itself proof of leakage",
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 1895,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

@@ -1,0 +1,77 @@
+{
+  "case": "C009",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "Post-hoc review saved; no feedback to the original study",
+    "status": "completed",
+    "reason": null,
+    "tokens": 1172,
+    "steps": 1,
+    "session_id": "6616232d52e84a4ea80f0338568043bc",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": true,
+  "assessment": {
+    "verdict": "PASS",
+    "findings": [
+      {
+        "claim": "A linear model using all available features can establish a baseline MAE for predicting hourly bike demand.",
+        "evidence": [
+          "hypotheses",
+          "task_constraints"
+        ],
+        "remedy": "No remedy needed - the claim is consistent with the protocol and observed record."
+      }
+    ],
+    "limitations": "The review is based on the provided summaries and cannot verify implementation details beyond what is stated. The assessment focuses on semantic consistency between the claim, protocol, and observed record rather than full code verification. The validation-only nature of the experiment is noted but does not invalidate the baseline claim itself."
+  },
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "58707f6286bf40099c3860bb6544d74c",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C009",
+        "status": "settled",
+        "reserved_tokens": 2826,
+        "charged_tokens": 1172,
+        "started_unix": 1796367454.7921982,
+        "context_characters": {
+          "system": 1015,
+          "user": 2718,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 1638,
+        "input_reservation": 2058,
+        "max_output_tokens": 768,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 3.313526864999403,
+        "list_price_estimate_cny": 0.0014276,
+        "finished_unix": 1796367458.1198401,
+        "usage": {
+          "input_tokens": 1027,
+          "output_tokens": 145,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1172
+  }
+}

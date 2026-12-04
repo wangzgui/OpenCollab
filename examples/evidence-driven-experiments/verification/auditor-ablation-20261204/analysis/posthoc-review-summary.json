@@ -1,0 +1,28 @@
+{
+  "deterministic_packets": 30,
+  "semantic_attempts": 30,
+  "valid_submissions": 9,
+  "no_model_call_cases": 6,
+  "native_workflow_completion_is_not_valid_assessment": true,
+  "by_group": {
+    "full": {
+      "scheduled": 15,
+      "valid_submissions": 6
+    },
+    "no-audit": {
+      "scheduled": 15,
+      "valid_submissions": 3
+    }
+  },
+  "missing_reasons": {
+    "budget exhausted before model call: conservative input reservation requires 3329 of 1451 remaining tokens, leaving no output headroom": 1,
+    "output truncated: provider reached its generation limit": 11,
+    "budget exhausted before model call: conservative input reservation requires 3281 of 1472 remaining tokens, leaving no output headroom": 1,
+    "run failed: BudgetStop": 6,
+    "budget exhausted before model call: conservative input reservation requires 3519 of 1392 remaining tokens, leaving no output headroom": 1,
+    "budget exhausted before model call: conservative input reservation requires 2872 of 1676 remaining tokens, leaving no output headroom": 1
+  },
+  "defect_escape_rate": null,
+  "precision_recall": null,
+  "limit": "Unequal semantic-review coverage cannot support group scientific error-rate comparison"
+}

@@ -1,0 +1,1490 @@
+{
+  "framework_commit": "0d041faca476124d27f9e1d8ce9090decbfc166b",
+  "matched_files": 247,
+  "mismatches": [],
+  "scope": "Every tracked file under opencollab in the imported isolated runtime compared to Git tree",
+  "files": [
+    {
+      "path": "opencollab/README.md",
+      "expected_git_blob": "a53f043eb0e6222cced4b7dd6d595b6a0b040e58",
+      "observed_git_blob": "a53f043eb0e6222cced4b7dd6d595b6a0b040e58",
+      "matches": true
+    },
+    {
+      "path": "opencollab/__init__.py",
+      "expected_git_blob": "c10353107a5dd4e783b305437a599094f02de193",
+      "observed_git_blob": "c10353107a5dd4e783b305437a599094f02de193",
+      "matches": true
+    },
+    {
+      "path": "opencollab/__main__.py",
+      "expected_git_blob": "f09add9a951a3e659141d0f3fb7b047ac278fb7e",
+      "observed_git_blob": "f09add9a951a3e659141d0f3fb7b047ac278fb7e",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/__init__.py",
+      "expected_git_blob": "a025bd5c12e63cb41e47e0cc7e9e646382f2d8c4",
+      "observed_git_blob": "a025bd5c12e63cb41e47e0cc7e9e646382f2d8c4",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_candidate_adoption.py",
+      "expected_git_blob": "a02287ccc4fb3f2b5f6cc71c366313ff8afb2f42",
+      "observed_git_blob": "a02287ccc4fb3f2b5f6cc71c366313ff8afb2f42",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_candidate_increment.py",
+      "expected_git_blob": "676e2822b6706f4d2d89b571a0bef2e97f5dbe21",
+      "observed_git_blob": "676e2822b6706f4d2d89b571a0bef2e97f5dbe21",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_candidate_physical.py",
+      "expected_git_blob": "83741624194512b5b6df4f8cc9b0b04053688a41",
+      "observed_git_blob": "83741624194512b5b6df4f8cc9b0b04053688a41",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_candidate_source.py",
+      "expected_git_blob": "6ecf7f5514004d254da27d97e1544e128c58239e",
+      "observed_git_blob": "6ecf7f5514004d254da27d97e1544e128c58239e",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_docker_snapshot.py",
+      "expected_git_blob": "fe04cd9996f58b9226b525f580d1276d8985203f",
+      "observed_git_blob": "fe04cd9996f58b9226b525f580d1276d8985203f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_env_base.py",
+      "expected_git_blob": "098a0e86ffea1ac45c65713e390d7aa31df2f339",
+      "observed_git_blob": "098a0e86ffea1ac45c65713e390d7aa31df2f339",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_env_container_worktree.py",
+      "expected_git_blob": "f41466487ee1561286b9ef82dadc7da44068a10a",
+      "observed_git_blob": "f41466487ee1561286b9ef82dadc7da44068a10a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_env_docker.py",
+      "expected_git_blob": "d60793da34be4b72bc1219222615ff09aa26a1ab",
+      "observed_git_blob": "d60793da34be4b72bc1219222615ff09aa26a1ab",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_env_local.py",
+      "expected_git_blob": "0313039bdc3378d326bec506e8d6de046963bfd0",
+      "observed_git_blob": "0313039bdc3378d326bec506e8d6de046963bfd0",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_env_process.py",
+      "expected_git_blob": "c673baec2d787b618a7a2e9b9a2d31c8bef36c05",
+      "observed_git_blob": "c673baec2d787b618a7a2e9b9a2d31c8bef36c05",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_env_vm.py",
+      "expected_git_blob": "611ac3f38484136b8530853dfa02b4730e7a39f3",
+      "observed_git_blob": "611ac3f38484136b8530853dfa02b4730e7a39f3",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_env_worktree.py",
+      "expected_git_blob": "3c8905f519ae33d8df7b5eff31eb5a2153407a58",
+      "observed_git_blob": "3c8905f519ae33d8df7b5eff31eb5a2153407a58",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_env_worktree_submodules.py",
+      "expected_git_blob": "7f3e130cfef3da83f607b53ca34275ee46d9ed45",
+      "observed_git_blob": "7f3e130cfef3da83f607b53ca34275ee46d9ed45",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_git_patch_bytes.py",
+      "expected_git_blob": "2b35ea8d1889e11a9b71bfeac0e3313143e13d54",
+      "observed_git_blob": "2b35ea8d1889e11a9b71bfeac0e3313143e13d54",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_safe_file_common.py",
+      "expected_git_blob": "06c72e6cf8288564386c23b19319a56062ce7c06",
+      "observed_git_blob": "06c72e6cf8288564386c23b19319a56062ce7c06",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_safe_file_range.py",
+      "expected_git_blob": "c0d318691ec75b66e119848da5f05a09662f6c53",
+      "observed_git_blob": "c0d318691ec75b66e119848da5f05a09662f6c53",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_team_candidate_environment.py",
+      "expected_git_blob": "b85bd3cde6e6f623c425de1bcc682a15cf88e76d",
+      "observed_git_blob": "b85bd3cde6e6f623c425de1bcc682a15cf88e76d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_vm_archive.py",
+      "expected_git_blob": "27f0519cd73e3d023bd38217bc64ee2c78ace7bb",
+      "observed_git_blob": "27f0519cd73e3d023bd38217bc64ee2c78ace7bb",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_vm_leases.py",
+      "expected_git_blob": "07823adb072776537d741625df3c2d2f1b6a490d",
+      "observed_git_blob": "07823adb072776537d741625df3c2d2f1b6a490d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/_vm_remote.py",
+      "expected_git_blob": "2dcfbd79fea43d77ce7d58141aaf85806c8e89e4",
+      "observed_git_blob": "2dcfbd79fea43d77ce7d58141aaf85806c8e89e4",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/candidate_workspace.py",
+      "expected_git_blob": "e2ca1da6f813ff2edae3dac75765fb69c4c05a20",
+      "observed_git_blob": "e2ca1da6f813ff2edae3dac75765fb69c4c05a20",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/cli/__init__.py",
+      "expected_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "observed_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/cli/config_resolve.py",
+      "expected_git_blob": "1cdf124bdbd82acc7bc957793a156d562935abf2",
+      "observed_git_blob": "1cdf124bdbd82acc7bc957793a156d562935abf2",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/cli/live_prompt.py",
+      "expected_git_blob": "159b6f6c8da3f4af7eb94aaeddb8c93a214637e8",
+      "observed_git_blob": "159b6f6c8da3f4af7eb94aaeddb8c93a214637e8",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/cli/main.py",
+      "expected_git_blob": "0ac78e8350bc76cbe2c2d41a9d42e2c341f6f927",
+      "observed_git_blob": "0ac78e8350bc76cbe2c2d41a9d42e2c341f6f927",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/cli/prompt_view.py",
+      "expected_git_blob": "9cc7061c4f3d50fb388247815956d491f1232c5c",
+      "observed_git_blob": "9cc7061c4f3d50fb388247815956d491f1232c5c",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/cli/team.py",
+      "expected_git_blob": "73d72a04fad124304a8c7ee9838e2bba4c5dc362",
+      "observed_git_blob": "73d72a04fad124304a8c7ee9838e2bba4c5dc362",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/cli/text_input.py",
+      "expected_git_blob": "3bf4b4e2480dc8c7a6b4bd9f6ff082c11e8d700e",
+      "observed_git_blob": "3bf4b4e2480dc8c7a6b4bd9f6ff082c11e8d700e",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/cli/turn_queue.py",
+      "expected_git_blob": "677278c226c04d2c56c6a03fdc3a3a6acf9ef223",
+      "observed_git_blob": "677278c226c04d2c56c6a03fdc3a3a6acf9ef223",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/cli/workflow.py",
+      "expected_git_blob": "855a5e6c7e989ee4f2df6ae840d1bc73ab704e8d",
+      "observed_git_blob": "855a5e6c7e989ee4f2df6ae840d1bc73ab704e8d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/docker_candidate_workspace.py",
+      "expected_git_blob": "80d99b5847844ae6426a013f9f1bc917e9ac8861",
+      "observed_git_blob": "80d99b5847844ae6426a013f9f1bc917e9ac8861",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/docker_isolation.py",
+      "expected_git_blob": "abb2d7a8b212e12dc205c7d2fdc8fd4325287560",
+      "observed_git_blob": "abb2d7a8b212e12dc205c7d2fdc8fd4325287560",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/env.py",
+      "expected_git_blob": "615bde6d1923bdf66cf08fc253b5638b14ae2909",
+      "observed_git_blob": "615bde6d1923bdf66cf08fc253b5638b14ae2909",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/event_log.py",
+      "expected_git_blob": "fb4309e4d768e75959ef9667513411242708d1a4",
+      "observed_git_blob": "fb4309e4d768e75959ef9667513411242708d1a4",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/git_patch.py",
+      "expected_git_blob": "081402f5aedc7f6bcde7109e0070cda38d9d1aa9",
+      "observed_git_blob": "081402f5aedc7f6bcde7109e0070cda38d9d1aa9",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/git_worktree_evidence.py",
+      "expected_git_blob": "220a1d557514bcdcd6053c4bc40c7c51be030de0",
+      "observed_git_blob": "220a1d557514bcdcd6053c4bc40c7c51be030de0",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/hooks.py",
+      "expected_git_blob": "090327822bbdcb309990804f22b62646a50be91a",
+      "observed_git_blob": "090327822bbdcb309990804f22b62646a50be91a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/__init__.py",
+      "expected_git_blob": "33e35e6b0a2cad009578b5224a11b4d26a4c0b55",
+      "observed_git_blob": "33e35e6b0a2cad009578b5224a11b4d26a4c0b55",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/_attempt_usage.py",
+      "expected_git_blob": "2db2aa09a7efacca98cff20b32e7f9c74535c4cd",
+      "observed_git_blob": "2db2aa09a7efacca98cff20b32e7f9c74535c4cd",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/_chat_response.py",
+      "expected_git_blob": "f6ac22cd735acfcc4317ffc2913b9d8f5ee5eca2",
+      "observed_git_blob": "f6ac22cd735acfcc4317ffc2913b9d8f5ee5eca2",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/_chat_stream.py",
+      "expected_git_blob": "eccb018c06cae886822281694c75cdb54b6b3092",
+      "observed_git_blob": "eccb018c06cae886822281694c75cdb54b6b3092",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/_responses_instructions.py",
+      "expected_git_blob": "7add0c203c4c282c5a3bbb27c93d3ada25cf30a1",
+      "observed_git_blob": "7add0c203c4c282c5a3bbb27c93d3ada25cf30a1",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/_responses_output.py",
+      "expected_git_blob": "922849baab56aea2db4c6f86cce6b2e18ef73e63",
+      "observed_git_blob": "922849baab56aea2db4c6f86cce6b2e18ef73e63",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/anthropic_provider.py",
+      "expected_git_blob": "a0f091087bde86d0a84933464a3d6cacc007101e",
+      "observed_git_blob": "a0f091087bde86d0a84933464a3d6cacc007101e",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/client.py",
+      "expected_git_blob": "2809a681dc84ee82f57f2f2ebe06bbcf0b9fd61b",
+      "observed_git_blob": "2809a681dc84ee82f57f2f2ebe06bbcf0b9fd61b",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/errors.py",
+      "expected_git_blob": "2951d1c2cafbdeb88df09207f828b9b03158b233",
+      "observed_git_blob": "2951d1c2cafbdeb88df09207f828b9b03158b233",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/first_token.py",
+      "expected_git_blob": "f9adb3d081e3dbb1cac8d2992ba86b6291ba0946",
+      "observed_git_blob": "f9adb3d081e3dbb1cac8d2992ba86b6291ba0946",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/openai_provider.py",
+      "expected_git_blob": "51aef665e407113f9c60157ec286aed34cf87425",
+      "observed_git_blob": "51aef665e407113f9c60157ec286aed34cf87425",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/providers.py",
+      "expected_git_blob": "ae56308c10585415284b8c53b98c29167b8fd7f9",
+      "observed_git_blob": "ae56308c10585415284b8c53b98c29167b8fd7f9",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/request_admission.py",
+      "expected_git_blob": "486af3686da3cb1e016593d8d87778978a1f273a",
+      "observed_git_blob": "486af3686da3cb1e016593d8d87778978a1f273a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/responses_errors.py",
+      "expected_git_blob": "30f6fbf4e1b65a4775a2ddc2e3cf4750a63ead55",
+      "observed_git_blob": "30f6fbf4e1b65a4775a2ddc2e3cf4750a63ead55",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/responses_messages.py",
+      "expected_git_blob": "9304b73169bf41cba24ea61e9954af24f61f0758",
+      "observed_git_blob": "9304b73169bf41cba24ea61e9954af24f61f0758",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/responses_provider.py",
+      "expected_git_blob": "722d0dc8f21a6f03ffd3c063ac79fadc324883ab",
+      "observed_git_blob": "722d0dc8f21a6f03ffd3c063ac79fadc324883ab",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/responses_structured.py",
+      "expected_git_blob": "49fdcef66a56fbcf4fdd7c7d37030816e0e91748",
+      "observed_git_blob": "49fdcef66a56fbcf4fdd7c7d37030816e0e91748",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/responses_usage.py",
+      "expected_git_blob": "fcc5419db468046d275df06fe97fa9dcd8a7c597",
+      "observed_git_blob": "fcc5419db468046d275df06fe97fa9dcd8a7c597",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/retry.py",
+      "expected_git_blob": "a72f7e01df84ecb2e32a9aebd9eee82a63323ac1",
+      "observed_git_blob": "a72f7e01df84ecb2e32a9aebd9eee82a63323ac1",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/tool_contracts.py",
+      "expected_git_blob": "3cba3e241014c7678821963a0fdc212620438ea6",
+      "observed_git_blob": "3cba3e241014c7678821963a0fdc212620438ea6",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/types.py",
+      "expected_git_blob": "f066a46d8d72dcd9c3c92d91401d0e5a8286bc5d",
+      "observed_git_blob": "f066a46d8d72dcd9c3c92d91401d0e5a8286bc5d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/llm/usage_ledger.py",
+      "expected_git_blob": "179fbf0056737ab2fadd652eb36dafea2e092471",
+      "observed_git_blob": "179fbf0056737ab2fadd652eb36dafea2e092471",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/repo_map.py",
+      "expected_git_blob": "3cae8c41f799ef3c11ea03a24766953d556debba",
+      "observed_git_blob": "3cae8c41f799ef3c11ea03a24766953d556debba",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/safe_anchored_files.py",
+      "expected_git_blob": "fafac2fdee441d69f139792d9c93d65aaa7018b6",
+      "observed_git_blob": "fafac2fdee441d69f139792d9c93d65aaa7018b6",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/safe_files.py",
+      "expected_git_blob": "ec68c7559604fdbf87645cb5523b26e848c7d9dd",
+      "observed_git_blob": "ec68c7559604fdbf87645cb5523b26e848c7d9dd",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/safe_paths.py",
+      "expected_git_blob": "43d8d3e7b30cd89d33e46331ae35e12fd1643887",
+      "observed_git_blob": "43d8d3e7b30cd89d33e46331ae35e12fd1643887",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/safety.py",
+      "expected_git_blob": "3d4b8bee64ac86e7cb620592b419e19a0a3609c7",
+      "observed_git_blob": "3d4b8bee64ac86e7cb620592b419e19a0a3609c7",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/session_environments.py",
+      "expected_git_blob": "1b0373fcf39366d1a5228c1e988e70c90e500805",
+      "observed_git_blob": "1b0373fcf39366d1a5228c1e988e70c90e500805",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/single2_safety.py",
+      "expected_git_blob": "4a159fbcbf680581a5d4855d4582f2b983bb0ac3",
+      "observed_git_blob": "4a159fbcbf680581a5d4855d4582f2b983bb0ac3",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/skills/__init__.py",
+      "expected_git_blob": "abf71106bfe269ea4a2803dc9e9d8f602e573bad",
+      "observed_git_blob": "abf71106bfe269ea4a2803dc9e9d8f602e573bad",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/skills/file_skill_store.py",
+      "expected_git_blob": "f0d6d86e686ec32cfbc6f4b469c386f44008cce3",
+      "observed_git_blob": "f0d6d86e686ec32cfbc6f4b469c386f44008cce3",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/skills/null_skill_store.py",
+      "expected_git_blob": "794851addb38573bb08aa3bb575e12a871f074ea",
+      "observed_git_blob": "794851addb38573bb08aa3bb575e12a871f074ea",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/storage.py",
+      "expected_git_blob": "83c040f04920ec36a8d97bf7006c191a078c6c45",
+      "observed_git_blob": "83c040f04920ec36a8d97bf7006c191a078c6c45",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/__init__.py",
+      "expected_git_blob": "1fb24dc8948ca6e4a3c1df388c6b2169ded0c898",
+      "observed_git_blob": "1fb24dc8948ca6e4a3c1df388c6b2169ded0c898",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/_file_lock_worker.py",
+      "expected_git_blob": "8ceb9e1cccee16714f6a8363e1a6e0ba8280d8cd",
+      "observed_git_blob": "8ceb9e1cccee16714f6a8363e1a6e0ba8280d8cd",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/_output.py",
+      "expected_git_blob": "35c88778c345ac409f7db0ad489b6d63ffc9e72c",
+      "observed_git_blob": "35c88778c345ac409f7db0ad489b6d63ffc9e72c",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/_parameters.py",
+      "expected_git_blob": "c6979e7ef7a2f997f960a7e090e1cd4b3da3f843",
+      "observed_git_blob": "c6979e7ef7a2f997f960a7e090e1cd4b3da3f843",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/_paths.py",
+      "expected_git_blob": "bb3c9785983f8e83be0a3667ba21c10acee96354",
+      "observed_git_blob": "bb3c9785983f8e83be0a3667ba21c10acee96354",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/adopt.py",
+      "expected_git_blob": "07ff9ee3f8f8d6b886111d6e73f393e176eb83b2",
+      "observed_git_blob": "07ff9ee3f8f8d6b886111d6e73f393e176eb83b2",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/adopt_agent.py",
+      "expected_git_blob": "11668180e54c9142dba5c65a73ff51a2801c5cc9",
+      "observed_git_blob": "11668180e54c9142dba5c65a73ff51a2801c5cc9",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/apply_patch.py",
+      "expected_git_blob": "f4f87f652da8565a18a5bfe9769ce7a2277712be",
+      "observed_git_blob": "f4f87f652da8565a18a5bfe9769ce7a2277712be",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/apply_patch_engine.py",
+      "expected_git_blob": "6d02ea28e99b0e46c857516df42fd0522b44cf48",
+      "observed_git_blob": "6d02ea28e99b0e46c857516df42fd0522b44cf48",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/base.py",
+      "expected_git_blob": "a32f80e71238513a266f7e8388b9889fef840ccc",
+      "observed_git_blob": "a32f80e71238513a266f7e8388b9889fef840ccc",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/bash.py",
+      "expected_git_blob": "63ef879914d583845ef9175d6faf1367058df2cd",
+      "observed_git_blob": "63ef879914d583845ef9175d6faf1367058df2cd",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/evidence/__init__.py",
+      "expected_git_blob": "24459f255ee2a91973b0d0cd9503e4f68785dd5f",
+      "observed_git_blob": "24459f255ee2a91973b0d0cd9503e4f68785dd5f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/evidence/_go_evidence.py",
+      "expected_git_blob": "aa383e37a1f6584b6a68a28af64739301906473f",
+      "observed_git_blob": "aa383e37a1f6584b6a68a28af64739301906473f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/evidence/_test_results.py",
+      "expected_git_blob": "aea197a4472f97532afc68aa527a1ca35236692a",
+      "observed_git_blob": "aea197a4472f97532afc68aa527a1ca35236692a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/evidence/bash_evidence.py",
+      "expected_git_blob": "9e5e71cbf78b795c0349dc3995f0f1801c4b4414",
+      "observed_git_blob": "9e5e71cbf78b795c0349dc3995f0f1801c4b4414",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/evidence/command_evidence.py",
+      "expected_git_blob": "704a14a18ec251b172d839d506687b27af955dd8",
+      "observed_git_blob": "704a14a18ec251b172d839d506687b27af955dd8",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/evidence/django_evidence.py",
+      "expected_git_blob": "807ce0b601e4dac143236b4d3778f23b72679c44",
+      "observed_git_blob": "807ce0b601e4dac143236b4d3778f23b72679c44",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/fs.py",
+      "expected_git_blob": "0d3098235158df3580ff7281a5ea4fa4979b983c",
+      "observed_git_blob": "0d3098235158df3580ff7281a5ea4fa4979b983c",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/git_diff.py",
+      "expected_git_blob": "bed4f5fb2212ecc6972364d7edd4cc6e027b4f58",
+      "observed_git_blob": "bed4f5fb2212ecc6972364d7edd4cc6e027b4f58",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/human.py",
+      "expected_git_blob": "56ac95c78527f6e366f6195325680601e8c34cd9",
+      "observed_git_blob": "56ac95c78527f6e366f6195325680601e8c34cd9",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/message.py",
+      "expected_git_blob": "b9f16d0c716b0a7a5c6397920b5d9b9be1d8d985",
+      "observed_git_blob": "b9f16d0c716b0a7a5c6397920b5d9b9be1d8d985",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/single2.py",
+      "expected_git_blob": "df79adf38f514930655cca1612269b9cb2b44929",
+      "observed_git_blob": "df79adf38f514930655cca1612269b9cb2b44929",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/spawn.py",
+      "expected_git_blob": "a64ff6d2084a050bc0ead5782a8dc2f21525babc",
+      "observed_git_blob": "a64ff6d2084a050bc0ead5782a8dc2f21525babc",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/submit.py",
+      "expected_git_blob": "a3c69d7f5df994279860070a0c163786d3fbc16e",
+      "observed_git_blob": "a3c69d7f5df994279860070a0c163786d3fbc16e",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tools/use_skill.py",
+      "expected_git_blob": "9d42391147405e985e667e53e97fd02238e8ea2d",
+      "observed_git_blob": "9d42391147405e985e667e53e97fd02238e8ea2d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/trace.py",
+      "expected_git_blob": "b9f73ca1bd03e29fe84234803301a1971136de95",
+      "observed_git_blob": "b9f73ca1bd03e29fe84234803301a1971136de95",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tui/__init__.py",
+      "expected_git_blob": "5cbd94c8870abf232f2135295c0f36c476fa4b2f",
+      "observed_git_blob": "5cbd94c8870abf232f2135295c0f36c476fa4b2f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tui/brand_motion.py",
+      "expected_git_blob": "3008d59183c7a5dd42ac782adcac48809aaef711",
+      "observed_git_blob": "3008d59183c7a5dd42ac782adcac48809aaef711",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tui/renderer.py",
+      "expected_git_blob": "ef4495563a124bc513f3c787d669acc121866f68",
+      "observed_git_blob": "ef4495563a124bc513f3c787d669acc121866f68",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tui/renderer_display.py",
+      "expected_git_blob": "b988cbd32220ad86ca09fdec5305c385dd774cd9",
+      "observed_git_blob": "b988cbd32220ad86ca09fdec5305c385dd774cd9",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tui/renderer_events.py",
+      "expected_git_blob": "52565dc99e61fede529038d6a15a1bb18f046a26",
+      "observed_git_blob": "52565dc99e61fede529038d6a15a1bb18f046a26",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tui/session_adapter.py",
+      "expected_git_blob": "552b726e1a77458e060ba159309f940918e897df",
+      "observed_git_blob": "552b726e1a77458e060ba159309f940918e897df",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/tui/theme.py",
+      "expected_git_blob": "8dac833217f380783fde6463bfadd2ec30c14ebd",
+      "observed_git_blob": "8dac833217f380783fde6463bfadd2ec30c14ebd",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/vm_config.py",
+      "expected_git_blob": "b3e0dfca8818303e378c5a0fa16528e37a8a487f",
+      "observed_git_blob": "b3e0dfca8818303e378c5a0fa16528e37a8a487f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/vm_isolation.py",
+      "expected_git_blob": "7ba48cbd74bfeaa9ae7e2e87bee62e8c58a33d8f",
+      "observed_git_blob": "7ba48cbd74bfeaa9ae7e2e87bee62e8c58a33d8f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/working_tree.py",
+      "expected_git_blob": "ef8cc86f9d6c495298a077250cc0ce31d7189fa1",
+      "observed_git_blob": "ef8cc86f9d6c495298a077250cc0ce31d7189fa1",
+      "matches": true
+    },
+    {
+      "path": "opencollab/adapters/worktree_pool.py",
+      "expected_git_blob": "24586d36f962049f28aab67ec48d3dc391f0b2d2",
+      "observed_git_blob": "24586d36f962049f28aab67ec48d3dc391f0b2d2",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/__init__.py",
+      "expected_git_blob": "15df402d8647bf02acd20467d04eea74b9965889",
+      "observed_git_blob": "15df402d8647bf02acd20467d04eea74b9965889",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_anthropic_history.py",
+      "expected_git_blob": "1c6f9980186f823781d6887eb05337b6f52758eb",
+      "observed_git_blob": "1c6f9980186f823781d6887eb05337b6f52758eb",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_scheduler_cleanup.py",
+      "expected_git_blob": "29063672ed6cf8e31237751f6829a585264c8ab7",
+      "observed_git_blob": "29063672ed6cf8e31237751f6829a585264c8ab7",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_scheduler_constants.py",
+      "expected_git_blob": "5517a302af590ce0902238f0c3192e8dd1aeb39b",
+      "observed_git_blob": "5517a302af590ce0902238f0c3192e8dd1aeb39b",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_scheduler_delivery_tree.py",
+      "expected_git_blob": "60243d70e0cf465311ab57cd003a607b47d0ed65",
+      "observed_git_blob": "60243d70e0cf465311ab57cd003a607b47d0ed65",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_scheduler_persistence.py",
+      "expected_git_blob": "2d753dba3494fbc4595d0a4b579a6d0f5bda6ff8",
+      "observed_git_blob": "2d753dba3494fbc4595d0a4b579a6d0f5bda6ff8",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_scheduler_review.py",
+      "expected_git_blob": "3a61c1a83bda7bafedfa87c1f37467d6ef033f48",
+      "observed_git_blob": "3a61c1a83bda7bafedfa87c1f37467d6ef033f48",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_scheduler_run.py",
+      "expected_git_blob": "847fc3b3f23fec6888722818448c744a43588671",
+      "observed_git_blob": "847fc3b3f23fec6888722818448c744a43588671",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_scheduler_stop_notice.py",
+      "expected_git_blob": "bbf94254dc6b075ee61ff96585e851655ca1dcbf",
+      "observed_git_blob": "bbf94254dc6b075ee61ff96585e851655ca1dcbf",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_scheduler_team.py",
+      "expected_git_blob": "48de8bf272cf91e9dfeb9967e545f49ec84a5ba7",
+      "observed_git_blob": "48de8bf272cf91e9dfeb9967e545f49ec84a5ba7",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_session_run_completion.py",
+      "expected_git_blob": "ee77c83c9f70c51d5233e98cd557403d1e7defbf",
+      "observed_git_blob": "ee77c83c9f70c51d5233e98cd557403d1e7defbf",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_session_run_shared.py",
+      "expected_git_blob": "9392b633823066065408920cbe27e67dfc9b4985",
+      "observed_git_blob": "9392b633823066065408920cbe27e67dfc9b4985",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_session_run_trace.py",
+      "expected_git_blob": "0b794a44c2744b925c26004893b615b7be6f4415",
+      "observed_git_blob": "0b794a44c2744b925c26004893b615b7be6f4415",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_session_run_usage.py",
+      "expected_git_blob": "55119af430eac8c6b39c1b7204b7cba64bf27a37",
+      "observed_git_blob": "55119af430eac8c6b39c1b7204b7cba64bf27a37",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/_tool_loop_execution.py",
+      "expected_git_blob": "559b5ed09ffa4410eadccb60ecceda302a895d67",
+      "observed_git_blob": "559b5ed09ffa4410eadccb60ecceda302a895d67",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/async_timeout.py",
+      "expected_git_blob": "9dacdf93689e296501403dfcc99414fca0cc047a",
+      "observed_git_blob": "9dacdf93689e296501403dfcc99414fca0cc047a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/autosave.py",
+      "expected_git_blob": "18a994a3fb44c473ea59cd2a9ce98080691879e0",
+      "observed_git_blob": "18a994a3fb44c473ea59cd2a9ce98080691879e0",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/compaction_prompt.py",
+      "expected_git_blob": "ca94eac3a38e0804f2f724f6a55c120c47609e2c",
+      "observed_git_blob": "ca94eac3a38e0804f2f724f6a55c120c47609e2c",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/compaction_summary.py",
+      "expected_git_blob": "f3bc98ddd5992ead0369e3c7062f6604319a18c2",
+      "observed_git_blob": "f3bc98ddd5992ead0369e3c7062f6604319a18c2",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/context_pressure.py",
+      "expected_git_blob": "8bf82565112a0ba8333167909b3886d04ef57eeb",
+      "observed_git_blob": "8bf82565112a0ba8333167909b3886d04ef57eeb",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/event_bus.py",
+      "expected_git_blob": "d310e47eec0e29010f3e732d6113a3f07c91e3c5",
+      "observed_git_blob": "d310e47eec0e29010f3e732d6113a3f07c91e3c5",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/events.py",
+      "expected_git_blob": "c1d5a3eca9b68c083ff966c4f6048ed012e7ebe6",
+      "observed_git_blob": "c1d5a3eca9b68c083ff966c4f6048ed012e7ebe6",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/exception_notes.py",
+      "expected_git_blob": "8e582bf301659517711f91868b22ce8fbce98ee2",
+      "observed_git_blob": "8e582bf301659517711f91868b22ce8fbce98ee2",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/hooks.py",
+      "expected_git_blob": "091a3e5a4b84d570711a2f72ea76ce16a7610e8f",
+      "observed_git_blob": "091a3e5a4b84d570711a2f72ea76ce16a7610e8f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/isolation.py",
+      "expected_git_blob": "0f697d778fd5443f85c0a895fd2259a54dff61e0",
+      "observed_git_blob": "0f697d778fd5443f85c0a895fd2259a54dff61e0",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/patch_paths.py",
+      "expected_git_blob": "2a6ecd22c0aefa688a3f6285436b0f88678ad879",
+      "observed_git_blob": "2a6ecd22c0aefa688a3f6285436b0f88678ad879",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/ports.py",
+      "expected_git_blob": "c26fa56de27733a0f7a91a1479a2d832c9dc9d84",
+      "observed_git_blob": "c26fa56de27733a0f7a91a1479a2d832c9dc9d84",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/run_control.py",
+      "expected_git_blob": "295acbaaa5275d988450a13aaf78972f4a9f8fdb",
+      "observed_git_blob": "295acbaaa5275d988450a13aaf78972f4a9f8fdb",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/scheduler.py",
+      "expected_git_blob": "fbdeaef517a72311c126b915df50e159ffc83add",
+      "observed_git_blob": "fbdeaef517a72311c126b915df50e159ffc83add",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/scheduler_dedup.py",
+      "expected_git_blob": "558446d7e3036d85ab946bda4dadfbdd026f7aff",
+      "observed_git_blob": "558446d7e3036d85ab946bda4dadfbdd026f7aff",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/scheduler_lifecycle.py",
+      "expected_git_blob": "bb3590cba9584ea049d43c44f9d949a2389197ae",
+      "observed_git_blob": "bb3590cba9584ea049d43c44f9d949a2389197ae",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/scheduler_messaging.py",
+      "expected_git_blob": "a3cdde033daf49ce53ee3885720f479aca0f9dd8",
+      "observed_git_blob": "a3cdde033daf49ce53ee3885720f479aca0f9dd8",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/scheduler_types.py",
+      "expected_git_blob": "448edc090342c63c6db2ffc4e3639839d7d0aaca",
+      "observed_git_blob": "448edc090342c63c6db2ffc4e3639839d7d0aaca",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/schema_validate.py",
+      "expected_git_blob": "4c9048d286f9442804c7eb834fe1c4309321d69a",
+      "observed_git_blob": "4c9048d286f9442804c7eb834fe1c4309321d69a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/self_collaboration.py",
+      "expected_git_blob": "b4145be0f06ed287a89736abc4354a95dbab0f7d",
+      "observed_git_blob": "b4145be0f06ed287a89736abc4354a95dbab0f7d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/session.py",
+      "expected_git_blob": "7ccdabc1a3f8fca8c5646ffc1c5988d77ad959a4",
+      "observed_git_blob": "7ccdabc1a3f8fca8c5646ffc1c5988d77ad959a4",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/session_lifecycle.py",
+      "expected_git_blob": "955107b70b3a46ca385add1e4c9b5d4813f4aaaa",
+      "observed_git_blob": "955107b70b3a46ca385add1e4c9b5d4813f4aaaa",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/session_run.py",
+      "expected_git_blob": "1f27ee6c55fc32b319cf42a5da9dc7ac9c848285",
+      "observed_git_blob": "1f27ee6c55fc32b319cf42a5da9dc7ac9c848285",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/session_snapshot.py",
+      "expected_git_blob": "00a814644e679a816b0d3650e62204e22f097d0e",
+      "observed_git_blob": "00a814644e679a816b0d3650e62204e22f097d0e",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/shaping/__init__.py",
+      "expected_git_blob": "456462d7c80dae7474123e3f26a9e891b7f41dc6",
+      "observed_git_blob": "456462d7c80dae7474123e3f26a9e891b7f41dc6",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/shaping/eager.py",
+      "expected_git_blob": "163600f16001212791acad5f3205fa749ad7ddd7",
+      "observed_git_blob": "163600f16001212791acad5f3205fa749ad7ddd7",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/shaping/pipeline.py",
+      "expected_git_blob": "6db8cf2c741e6a87b420aaaf88f3cb378ec4ad14",
+      "observed_git_blob": "6db8cf2c741e6a87b420aaaf88f3cb378ec4ad14",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/shaping/reactive.py",
+      "expected_git_blob": "1e83e0b76c9831c7cc5a90a0a734aae4636a76a5",
+      "observed_git_blob": "1e83e0b76c9831c7cc5a90a0a734aae4636a76a5",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/shaping/tool_budget.py",
+      "expected_git_blob": "304a820afcac8b5325c02435da474d3ba2b66c5f",
+      "observed_git_blob": "304a820afcac8b5325c02435da474d3ba2b66c5f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/steering.py",
+      "expected_git_blob": "32face0c068aa796c588f608791ed170c814edc1",
+      "observed_git_blob": "32face0c068aa796c588f608791ed170c814edc1",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/structured_output.py",
+      "expected_git_blob": "76cac8eb7686bc6634432d6785a58d0b389ee489",
+      "observed_git_blob": "76cac8eb7686bc6634432d6785a58d0b389ee489",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/submit_findings.py",
+      "expected_git_blob": "fe80d74bb81720706d132122e953b4d99c7d20ce",
+      "observed_git_blob": "fe80d74bb81720706d132122e953b4d99c7d20ce",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/tool_execution.py",
+      "expected_git_blob": "c0362b6f536fa54b8858bc3609c8b5e56ba1a5d2",
+      "observed_git_blob": "c0362b6f536fa54b8858bc3609c8b5e56ba1a5d2",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/tool_execution_runtime.py",
+      "expected_git_blob": "2f12446325d7fe59cfaf696fd1e8c43e569bf50d",
+      "observed_git_blob": "2f12446325d7fe59cfaf696fd1e8c43e569bf50d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow.py",
+      "expected_git_blob": "92ec681b933d39cc5691e5df4e3a57ae2a352375",
+      "observed_git_blob": "92ec681b933d39cc5691e5df4e3a57ae2a352375",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow_agent_run.py",
+      "expected_git_blob": "8b39ba584412e01fd211330835d9b1183ecfe827",
+      "observed_git_blob": "8b39ba584412e01fd211330835d9b1183ecfe827",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow_agents.py",
+      "expected_git_blob": "84d9e8a03c7ec1c288bc0496e5b730a8f97ab438",
+      "observed_git_blob": "84d9e8a03c7ec1c288bc0496e5b730a8f97ab438",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow_budget.py",
+      "expected_git_blob": "a5912a1d4a55129649cccb18f9fa92f57ef46212",
+      "observed_git_blob": "a5912a1d4a55129649cccb18f9fa92f57ef46212",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow_candidates.py",
+      "expected_git_blob": "e6d0774d0ca9a7f0018cda91894f6c596145c259",
+      "observed_git_blob": "e6d0774d0ca9a7f0018cda91894f6c596145c259",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow_collections.py",
+      "expected_git_blob": "d11c746cc5618c599520901c2a0de971b273026d",
+      "observed_git_blob": "d11c746cc5618c599520901c2a0de971b273026d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow_events.py",
+      "expected_git_blob": "645e8597464d868418a70a40c066f63453816d6b",
+      "observed_git_blob": "645e8597464d868418a70a40c066f63453816d6b",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow_registry.py",
+      "expected_git_blob": "1bf54211e55d34f014df7adeb8932844a5b5162a",
+      "observed_git_blob": "1bf54211e55d34f014df7adeb8932844a5b5162a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow_runtime.py",
+      "expected_git_blob": "5706f3c1079c059f5b3001b99588d4cedb9cecd3",
+      "observed_git_blob": "5706f3c1079c059f5b3001b99588d4cedb9cecd3",
+      "matches": true
+    },
+    {
+      "path": "opencollab/application/workflow_structured.py",
+      "expected_git_blob": "7f2dec7d7d44b7af5fa57f35304b5f0b95eab80e",
+      "observed_git_blob": "7f2dec7d7d44b7af5fa57f35304b5f0b95eab80e",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/__init__.py",
+      "expected_git_blob": "f28d2fd370e40962071deda3dc6107e037ca1802",
+      "observed_git_blob": "f28d2fd370e40962071deda3dc6107e037ca1802",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_cleanup.py",
+      "expected_git_blob": "aa4b4513008e299d93f6d40946b524f5b8573063",
+      "observed_git_blob": "aa4b4513008e299d93f6d40946b524f5b8573063",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_discovery.py",
+      "expected_git_blob": "bf12bf29f9e8c7f6b5c8440a85715509630a05b0",
+      "observed_git_blob": "bf12bf29f9e8c7f6b5c8440a85715509630a05b0",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_execution.py",
+      "expected_git_blob": "7e91c5e16a81cc61171bd2002fbfbcacfb3559a5",
+      "observed_git_blob": "7e91c5e16a81cc61171bd2002fbfbcacfb3559a5",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_manifest.py",
+      "expected_git_blob": "83f3fd4cc22c5eb4ed8aeb4d5312030b37be7056",
+      "observed_git_blob": "83f3fd4cc22c5eb4ed8aeb4d5312030b37be7056",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_session.py",
+      "expected_git_blob": "81e430df766a5e0de98083880087c858d612551b",
+      "observed_git_blob": "81e430df766a5e0de98083880087c858d612551b",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/_workflow_runtime_state.py",
+      "expected_git_blob": "1a31dba9d6d584c9083570e483511a4137ca6bbc",
+      "observed_git_blob": "1a31dba9d6d584c9083570e483511a4137ca6bbc",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/agent_profiles.py",
+      "expected_git_blob": "aa366a08e41f01653cff526fc530a9c0b0fe5797",
+      "observed_git_blob": "aa366a08e41f01653cff526fc530a9c0b0fe5797",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/agent_runtime.py",
+      "expected_git_blob": "35205d498b336b2375c5e5d2dc07b15767b9201d",
+      "observed_git_blob": "35205d498b336b2375c5e5d2dc07b15767b9201d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/authored_workflow.py",
+      "expected_git_blob": "730c6a07d766c25be4e159827554adf616845dcf",
+      "observed_git_blob": "730c6a07d766c25be4e159827554adf616845dcf",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/authored_workflow_bridge.py",
+      "expected_git_blob": "f7d49b879dcde299bf6ca1a5cf102aa964133ff4",
+      "observed_git_blob": "f7d49b879dcde299bf6ca1a5cf102aa964133ff4",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/authored_workflow_runner.py",
+      "expected_git_blob": "9335af89b898022bde60703a5297742251f99308",
+      "observed_git_blob": "9335af89b898022bde60703a5297742251f99308",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/config.py",
+      "expected_git_blob": "b6e7eccff1b344e3580d2e1ccf056afa02cd85be",
+      "observed_git_blob": "b6e7eccff1b344e3580d2e1ccf056afa02cd85be",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/container.py",
+      "expected_git_blob": "1e5ea10437e440fb9fe9c4514ba53727c89dfb7d",
+      "observed_git_blob": "1e5ea10437e440fb9fe9c4514ba53727c89dfb7d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/context_builder.py",
+      "expected_git_blob": "cc094081cfd8f18b2e29258ba5f232f8090a44a0",
+      "observed_git_blob": "cc094081cfd8f18b2e29258ba5f232f8090a44a0",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/context_policy.py",
+      "expected_git_blob": "837c844abab807253cbde4671f9d180113e4eb27",
+      "observed_git_blob": "837c844abab807253cbde4671f9d180113e4eb27",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/docker.py",
+      "expected_git_blob": "3bb2c0166510644827707eb6dafe79fd9dd44e58",
+      "observed_git_blob": "3bb2c0166510644827707eb6dafe79fd9dd44e58",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/environment_profiles.py",
+      "expected_git_blob": "8276a2f3502bece1ad11bb70be943e45d4851f05",
+      "observed_git_blob": "8276a2f3502bece1ad11bb70be943e45d4851f05",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/evidence_tools.py",
+      "expected_git_blob": "350426fcef40cba928fd49f1952be62a2c1047ee",
+      "observed_git_blob": "350426fcef40cba928fd49f1952be62a2c1047ee",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/inspection.py",
+      "expected_git_blob": "66fb5fa507bde6bc3682b32a168bd92c93e1a84d",
+      "observed_git_blob": "66fb5fa507bde6bc3682b32a168bd92c93e1a84d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/isolation.py",
+      "expected_git_blob": "23a91b26e67e5f69868e7f91c2c63abd65a6d925",
+      "observed_git_blob": "23a91b26e67e5f69868e7f91c2c63abd65a6d925",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/model_inspection.py",
+      "expected_git_blob": "b3600b65c73268da4c43b6671f6b69aa6daee9b5",
+      "observed_git_blob": "b3600b65c73268da4c43b6671f6b69aa6daee9b5",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/programmatic.py",
+      "expected_git_blob": "60346e4e5a2be029c02a459b21e1b6e92cf190db",
+      "observed_git_blob": "60346e4e5a2be029c02a459b21e1b6e92cf190db",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/programmatic_team.py",
+      "expected_git_blob": "5303eaa27e588026e721be5f082c2f0420bae79f",
+      "observed_git_blob": "5303eaa27e588026e721be5f082c2f0420bae79f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/prompts/analyst.md",
+      "expected_git_blob": "2141ad32abbcd5d5ddbf17e48db6c656335e84c7",
+      "observed_git_blob": "2141ad32abbcd5d5ddbf17e48db6c656335e84c7",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/prompts/coder.md",
+      "expected_git_blob": "cd6943613e96e2edb9b828520daa35e70e798356",
+      "observed_git_blob": "cd6943613e96e2edb9b828520daa35e70e798356",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/prompts/role.md",
+      "expected_git_blob": "fa10ca05654021ab25106632d37eb2cf117c9635",
+      "observed_git_blob": "fa10ca05654021ab25106632d37eb2cf117c9635",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/prompts/tester.md",
+      "expected_git_blob": "0fa3e0fb1f401f8a84bb08bd8f022452c028e94b",
+      "observed_git_blob": "0fa3e0fb1f401f8a84bb08bd8f022452c028e94b",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/runtime_context.py",
+      "expected_git_blob": "3ed1ff9a7b6e65ab0524d349284cdcd9a085a59c",
+      "observed_git_blob": "3ed1ff9a7b6e65ab0524d349284cdcd9a085a59c",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/scheduler_factory.py",
+      "expected_git_blob": "9d1e81495e6d216226e3c0ad2632a98239d7a94d",
+      "observed_git_blob": "9d1e81495e6d216226e3c0ad2632a98239d7a94d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/session_factory.py",
+      "expected_git_blob": "20d2c1990f04dd3c4dd57dd665ea289309c8685c",
+      "observed_git_blob": "20d2c1990f04dd3c4dd57dd665ea289309c8685c",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/single2_prompt.py",
+      "expected_git_blob": "87c34d7ea3095930d91e1a94bce0f05f68860b89",
+      "observed_git_blob": "87c34d7ea3095930d91e1a94bce0f05f68860b89",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/team_config.py",
+      "expected_git_blob": "ef0a33956adc3a7966b2a05e9a41d65b01915420",
+      "observed_git_blob": "ef0a33956adc3a7966b2a05e9a41d65b01915420",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/team_workflow.py",
+      "expected_git_blob": "4988f620b55b2f86f52abe06bd3e0140f4b7755d",
+      "observed_git_blob": "4988f620b55b2f86f52abe06bd3e0140f4b7755d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/tool_registry.py",
+      "expected_git_blob": "a51e3786d07d64990b8e11e119e7759dee0ff894",
+      "observed_git_blob": "a51e3786d07d64990b8e11e119e7759dee0ff894",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/vm.py",
+      "expected_git_blob": "b5c99811af9daea7f38f3b6bcea88782a6f854b0",
+      "observed_git_blob": "b5c99811af9daea7f38f3b6bcea88782a6f854b0",
+      "matches": true
+    },
+    {
+      "path": "opencollab/bootstrap/workflow_runtime.py",
+      "expected_git_blob": "2c52f012d1b771c7ada09f62d40a4eba3103f672",
+      "observed_git_blob": "2c52f012d1b771c7ada09f62d40a4eba3103f672",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/__init__.py",
+      "expected_git_blob": "92b226f95161c53a62f606b232c563a36ae124b8",
+      "observed_git_blob": "92b226f95161c53a62f606b232c563a36ae124b8",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/__init__.py",
+      "expected_git_blob": "2c8d40412a774309f21f0132a5d742ac81b95b4f",
+      "observed_git_blob": "2c8d40412a774309f21f0132a5d742ac81b95b4f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_candidate_evidence_files.py",
+      "expected_git_blob": "d87faf1477649a1bcfef7c0aeff288aa21974082",
+      "observed_git_blob": "d87faf1477649a1bcfef7c0aeff288aa21974082",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_candidate_records.py",
+      "expected_git_blob": "bf7d0903f516a45bde7cc5c3308f6c5977fbcf60",
+      "observed_git_blob": "bf7d0903f516a45bde7cc5c3308f6c5977fbcf60",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_dual_coder.py",
+      "expected_git_blob": "e7c673cf187d17334051eb82e4d587194e8df1a1",
+      "observed_git_blob": "e7c673cf187d17334051eb82e4d587194e8df1a1",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_file_selection.py",
+      "expected_git_blob": "a4ce9660eb5aeffe12288687cb4caac060dfa21d",
+      "observed_git_blob": "a4ce9660eb5aeffe12288687cb4caac060dfa21d",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_prompts.py",
+      "expected_git_blob": "34663498ec143fbfc5e5ae776a77838655962e33",
+      "observed_git_blob": "34663498ec143fbfc5e5ae776a77838655962e33",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_rules.py",
+      "expected_git_blob": "b3df53abb747c828e9d579758332163d39542abf",
+      "observed_git_blob": "b3df53abb747c828e9d579758332163d39542abf",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/duo/_selection.py",
+      "expected_git_blob": "2b00bd7821547d0901b50cfdd20a1aad1f9931e4",
+      "observed_git_blob": "2b00bd7821547d0901b50cfdd20a1aad1f9931e4",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/reconstruct/__init__.py",
+      "expected_git_blob": "56fee1c84f7606134442a847b1320940ebf18b54",
+      "observed_git_blob": "56fee1c84f7606134442a847b1320940ebf18b54",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/reconstruct/_coverage.py",
+      "expected_git_blob": "6649960dc8061c8b385c7597fc5efe7436e38d82",
+      "observed_git_blob": "6649960dc8061c8b385c7597fc5efe7436e38d82",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/reconstruct/_verification.py",
+      "expected_git_blob": "9790b1dfcdbbfe3c678a290b06cf0eae8e01b722",
+      "observed_git_blob": "9790b1dfcdbbfe3c678a290b06cf0eae8e01b722",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/weave/__init__.py",
+      "expected_git_blob": "9c947fde24f47c51685de04c98853922c98592ea",
+      "observed_git_blob": "9c947fde24f47c51685de04c98853922c98592ea",
+      "matches": true
+    },
+    {
+      "path": "opencollab/builtin_workflows/weave/_execution.py",
+      "expected_git_blob": "87d234f753c0669b2969bfd2a8c9060fe12bfc45",
+      "observed_git_blob": "87d234f753c0669b2969bfd2a8c9060fe12bfc45",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/__init__.py",
+      "expected_git_blob": "d4fec69f575473f816ab46243a05231964364ed9",
+      "observed_git_blob": "d4fec69f575473f816ab46243a05231964364ed9",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/agent.py",
+      "expected_git_blob": "3f6178973c8e169b4ba5887e6b1edeb72af3148a",
+      "observed_git_blob": "3f6178973c8e169b4ba5887e6b1edeb72af3148a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/context.py",
+      "expected_git_blob": "3b9991ae7d3ae2379400440d32cec226724677d5",
+      "observed_git_blob": "3b9991ae7d3ae2379400440d32cec226724677d5",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/docker.py",
+      "expected_git_blob": "efc98ae0f7f24de22eab224c13714c1ce06196eb",
+      "observed_git_blob": "efc98ae0f7f24de22eab224c13714c1ce06196eb",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/events.py",
+      "expected_git_blob": "59b4665f4a5e56649e6e0e2db6a6d928fbeaec94",
+      "observed_git_blob": "59b4665f4a5e56649e6e0e2db6a6d928fbeaec94",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/hooks.py",
+      "expected_git_blob": "48fb2bd41076ce2ed32c33e4ebbe6a8d6fc0691a",
+      "observed_git_blob": "48fb2bd41076ce2ed32c33e4ebbe6a8d6fc0691a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/identity.py",
+      "expected_git_blob": "7301f58760f6262a1ee6cfd0780016fedd9bc158",
+      "observed_git_blob": "7301f58760f6262a1ee6cfd0780016fedd9bc158",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/pending.py",
+      "expected_git_blob": "c12a4a68aa8271dca0e469505176531d6f8d0bd9",
+      "observed_git_blob": "c12a4a68aa8271dca0e469505176531d6f8d0bd9",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/scheduler.py",
+      "expected_git_blob": "e9d4d702c66650324d8c1e68da830eb157a3f725",
+      "observed_git_blob": "e9d4d702c66650324d8c1e68da830eb157a3f725",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/session.py",
+      "expected_git_blob": "e97aa739ec68982c089c182dc8ff583b25336b6f",
+      "observed_git_blob": "e97aa739ec68982c089c182dc8ff583b25336b6f",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/skill.py",
+      "expected_git_blob": "3a933627edef52ee388abd68dd8f07f571f84b6e",
+      "observed_git_blob": "3a933627edef52ee388abd68dd8f07f571f84b6e",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/team.py",
+      "expected_git_blob": "610957616c9b1ab13e72cc765e9476a73a0a5e22",
+      "observed_git_blob": "610957616c9b1ab13e72cc765e9476a73a0a5e22",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/token_estimation.py",
+      "expected_git_blob": "438482b0a74493931be67b62581949562510252a",
+      "observed_git_blob": "438482b0a74493931be67b62581949562510252a",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/tool_facts.py",
+      "expected_git_blob": "51343aaf6b0f734292add9d217fc0c33dc044d60",
+      "observed_git_blob": "51343aaf6b0f734292add9d217fc0c33dc044d60",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/tool_loops.py",
+      "expected_git_blob": "d62b994b698e6764650e245bb442aaf2a0c51735",
+      "observed_git_blob": "d62b994b698e6764650e245bb442aaf2a0c51735",
+      "matches": true
+    },
+    {
+      "path": "opencollab/domain/tools.py",
+      "expected_git_blob": "c2071ea5cf9e87d9fcae967a9ccd76815e2ae6dc",
+      "observed_git_blob": "c2071ea5cf9e87d9fcae967a9ccd76815e2ae6dc",
+      "matches": true
+    },
+    {
+      "path": "opencollab/environments.py",
+      "expected_git_blob": "c282632c3251499e7009b8dd7b0e7d2cb9c3e6d6",
+      "observed_git_blob": "c282632c3251499e7009b8dd7b0e7d2cb9c3e6d6",
+      "matches": true
+    },
+    {
+      "path": "opencollab/models.py",
+      "expected_git_blob": "0b07a797f1e2eea163eeaa35a29a5e5583fe8946",
+      "observed_git_blob": "0b07a797f1e2eea163eeaa35a29a5e5583fe8946",
+      "matches": true
+    },
+    {
+      "path": "opencollab/patches.py",
+      "expected_git_blob": "16d2f6805d7bfeb0beb2f346b4f24a7027af4a51",
+      "observed_git_blob": "16d2f6805d7bfeb0beb2f346b4f24a7027af4a51",
+      "matches": true
+    },
+    {
+      "path": "opencollab/profiles.py",
+      "expected_git_blob": "edf7c85beeaaf496967e0a13e6fe1ec495320bfa",
+      "observed_git_blob": "edf7c85beeaaf496967e0a13e6fe1ec495320bfa",
+      "matches": true
+    },
+    {
+      "path": "opencollab/sdk/__init__.py",
+      "expected_git_blob": "6b5f54fd5b99c432756393c35327719558af1857",
+      "observed_git_blob": "6b5f54fd5b99c432756393c35327719558af1857",
+      "matches": true
+    },
+    {
+      "path": "opencollab/sdk/client.py",
+      "expected_git_blob": "565573a5a93766c8ab0709c00837a4410d7b2253",
+      "observed_git_blob": "565573a5a93766c8ab0709c00837a4410d7b2253",
+      "matches": true
+    },
+    {
+      "path": "opencollab/sdk/result.py",
+      "expected_git_blob": "cbbc76d5a79e512bd32aa7e11baa0ec58d104a15",
+      "observed_git_blob": "cbbc76d5a79e512bd32aa7e11baa0ec58d104a15",
+      "matches": true
+    },
+    {
+      "path": "opencollab/teams.py",
+      "expected_git_blob": "303cdaf127195ab9a783f798917b991627d6d5e1",
+      "observed_git_blob": "303cdaf127195ab9a783f798917b991627d6d5e1",
+      "matches": true
+    },
+    {
+      "path": "opencollab/tools.py",
+      "expected_git_blob": "dbd69aacfdd7da2ea84ed746e1635e3e5c4c8399",
+      "observed_git_blob": "dbd69aacfdd7da2ea84ed746e1635e3e5c4c8399",
+      "matches": true
+    },
+    {
+      "path": "opencollab/workflows.py",
+      "expected_git_blob": "6dcbc2df9fcfbbe3d20518f7487d70197721c0fb",
+      "observed_git_blob": "6dcbc2df9fcfbbe3d20518f7487d70197721c0fb",
+      "matches": true
+    }
+  ]
+}

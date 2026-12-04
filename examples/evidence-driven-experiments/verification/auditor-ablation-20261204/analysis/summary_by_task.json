@@ -1,0 +1,712 @@
+[
+  {
+    "task": "T1",
+    "group": "full",
+    "scheduled": 3,
+    "delivered": 2,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 2,
+      "mean": 371.550403871526,
+      "sample_sd": 0.5584219235355647,
+      "median": 371.550403871526,
+      "min": 371.15553994263075,
+      "max": 371.9452678004212
+    },
+    "best_validation": {
+      "n": 2,
+      "mean": 387.11645772548303,
+      "sample_sd": 0.22961895924201267,
+      "median": 387.11645772548303,
+      "min": 386.954092602314,
+      "max": 387.27882284865206
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 60916,
+      "sample_sd": 16916.575392200397,
+      "median": 64315,
+      "min": 42558,
+      "max": 75875
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 102.11507945233309,
+      "sample_sd": 37.65795427468458,
+      "median": 114.23276171199996,
+      "min": 59.890054494999276,
+      "max": 132.22242215000006
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 0.4444444444444444,
+      "sample_sd": 0.38490017945975047,
+      "median": 0.6666666666666666,
+      "min": 0.0,
+      "max": 0.6666666666666666
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 0.6666666666666666,
+      "sample_sd": 0.33333333333333337,
+      "median": 0.6666666666666666,
+      "min": 0.3333333333333333,
+      "max": 1.0
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 0.5555555555555556,
+      "sample_sd": 0.5091750772173156,
+      "median": 0.6666666666666666,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.1106302706665095,
+      "sample_sd": 0.03544160623402636,
+      "median": 0.10421045399971263,
+      "min": 0.07883736599978874,
+      "max": 0.14884299200002715
+    }
+  },
+  {
+    "task": "T1",
+    "group": "no-audit",
+    "scheduled": 3,
+    "delivered": 3,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 3,
+      "mean": 371.06700977942495,
+      "sample_sd": 0.153267679022145,
+      "median": 371.15545788136046,
+      "min": 370.89003151428363,
+      "max": 371.15553994263075
+    },
+    "best_validation": {
+      "n": 3,
+      "mean": 385.43934897337397,
+      "sample_sd": 3.384929989838861,
+      "median": 387.27882284865206,
+      "min": 381.53297464014474,
+      "max": 387.50624943132505
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 24364.666666666668,
+      "sample_sd": 204.03512769455492,
+      "median": 24321,
+      "min": 24186,
+      "max": 24587
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 94.74018181066693,
+      "sample_sd": 12.483015079826448,
+      "median": 93.17498936300035,
+      "min": 83.11357600799988,
+      "max": 107.93198006100056
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.2205511543331037,
+      "sample_sd": 0.08470635451641537,
+      "median": 0.19737537499986502,
+      "min": 0.14984488299978693,
+      "max": 0.3144332049996592
+    }
+  },
+  {
+    "task": "T2",
+    "group": "full",
+    "scheduled": 3,
+    "delivered": 2,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 2,
+      "mean": 0.6265560165975104,
+      "sample_sd": 0.0176043182038144,
+      "median": 0.6265560165975104,
+      "min": 0.6141078838174274,
+      "max": 0.6390041493775933
+    },
+    "best_validation": {
+      "n": 2,
+      "mean": 0.6504951532141865,
+      "sample_sd": 0.0021620518562079196,
+      "median": 0.6504951532141865,
+      "min": 0.6489663516853849,
+      "max": 0.652023954742988
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 53452.666666666664,
+      "sample_sd": 8334.541759049103,
+      "median": 49055,
+      "min": 48238,
+      "max": 63065
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 141.9745905626668,
+      "sample_sd": 36.00179390975173,
+      "median": 154.12856670300062,
+      "min": 101.46883817100002,
+      "max": 170.3263668139998
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 0.3333333333333333,
+      "sample_sd": 0.3333333333333333,
+      "median": 0.3333333333333333,
+      "min": 0.0,
+      "max": 0.6666666666666666
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 0.4444444444444444,
+      "sample_sd": 0.19245008972987523,
+      "median": 0.3333333333333333,
+      "min": 0.3333333333333333,
+      "max": 0.6666666666666666
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 0.6666666666666666,
+      "sample_sd": 0.5773502691896257,
+      "median": 1.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.6587627259996983,
+      "sample_sd": 0.20164430839647643,
+      "median": 0.7309021829987614,
+      "min": 0.43097092999983033,
+      "max": 0.8144150650005031
+    }
+  },
+  {
+    "task": "T2",
+    "group": "no-audit",
+    "scheduled": 3,
+    "delivered": 3,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 3,
+      "mean": 0.6445366528354081,
+      "sample_sd": 0.004791288540992792,
+      "median": 0.6473029045643154,
+      "min": 0.6390041493775933,
+      "max": 0.6473029045643154
+    },
+    "best_validation": {
+      "n": 3,
+      "mean": 0.6627254921313331,
+      "sample_sd": 0.009267803237855815,
+      "median": 0.6680762608255056,
+      "min": 0.652023954742988,
+      "max": 0.6680762608255056
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 26198.333333333332,
+      "sample_sd": 5044.852062581552,
+      "median": 23360,
+      "min": 23212,
+      "max": 32023
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 155.73732548500016,
+      "sample_sd": 6.750034235613272,
+      "median": 153.12162643200008,
+      "min": 150.68659411400017,
+      "max": 163.4037559090002
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.9235899926661659,
+      "sample_sd": 0.08972391965290571,
+      "median": 0.9191972309999983,
+      "min": 0.8361431389994323,
+      "max": 1.0154296079990672
+    }
+  },
+  {
+    "task": "T3",
+    "group": "full",
+    "scheduled": 3,
+    "delivered": 3,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 3,
+      "mean": 0.859144925343382,
+      "sample_sd": 0.025737015479939,
+      "median": 0.8442856525279017,
+      "min": 0.8442856525279017,
+      "max": 0.8888634709743427
+    },
+    "best_validation": {
+      "n": 3,
+      "mean": 0.8288796944086192,
+      "sample_sd": 0.020583996581317033,
+      "median": 0.8169955184413975,
+      "min": 0.8169955184413975,
+      "max": 0.8526480463430627
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 66509,
+      "sample_sd": 10969.028945171036,
+      "median": 62699,
+      "min": 57953,
+      "max": 78875
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 147.81120154200002,
+      "sample_sd": 19.686594338258978,
+      "median": 139.879951205,
+      "min": 133.32734303999996,
+      "max": 170.22631038100008
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 0.5555555555555556,
+      "sample_sd": 0.19245008972987523,
+      "median": 0.6666666666666666,
+      "min": 0.3333333333333333,
+      "max": 0.6666666666666666
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 0.5555555555555556,
+      "sample_sd": 0.19245008972987523,
+      "median": 0.6666666666666666,
+      "min": 0.3333333333333333,
+      "max": 0.6666666666666666
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.4686747259997143,
+      "sample_sd": 0.012227675349917654,
+      "median": 0.47270774099888513,
+      "min": 0.4549399790003008,
+      "max": 0.478376457999957
+    }
+  },
+  {
+    "task": "T3",
+    "group": "no-audit",
+    "scheduled": 3,
+    "delivered": 3,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 3,
+      "mean": 0.8843861153340875,
+      "sample_sd": 0.0014528289407416137,
+      "median": 0.8852249065141111,
+      "min": 0.8827085329740402,
+      "max": 0.8852249065141111
+    },
+    "best_validation": {
+      "n": 3,
+      "mean": 0.8506360282727267,
+      "sample_sd": 0.003544195440263179,
+      "median": 0.8526822704642233,
+      "min": 0.8465435438897335,
+      "max": 0.8526822704642233
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 17799.333333333332,
+      "sample_sd": 5.131601439446884,
+      "median": 17798,
+      "min": 17795,
+      "max": 17805
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 87.23352670466693,
+      "sample_sd": 0.9433177349986039,
+      "median": 87.07163882900022,
+      "min": 86.38162950600008,
+      "max": 88.24731177900048
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.36094672866677985,
+      "sample_sd": 0.004693428498874019,
+      "median": 0.3623496810000688,
+      "min": 0.35571181399973284,
+      "max": 0.36477869100053795
+    }
+  },
+  {
+    "task": "T4",
+    "group": "full",
+    "scheduled": 3,
+    "delivered": 3,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 3,
+      "mean": 7.903893533698628,
+      "sample_sd": 0.1530057493920438,
+      "median": 7.956853473510892,
+      "min": 7.731443728112887,
+      "max": 8.023383399472104
+    },
+    "best_validation": {
+      "n": 3,
+      "mean": 10.417326231703418,
+      "sample_sd": 0.04984217555135337,
+      "median": 10.438222976245667,
+      "min": 10.360437176681671,
+      "max": 10.453318542182915
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 57940,
+      "sample_sd": 4860.459649045551,
+      "median": 60226,
+      "min": 52358,
+      "max": 61236
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 105.75885078466672,
+      "sample_sd": 1.1965406276519033,
+      "median": 106.41651833800006,
+      "min": 104.37772687899997,
+      "max": 106.48230713700013
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.10484665133344606,
+      "sample_sd": 0.07129989272380421,
+      "median": 0.06634296399943196,
+      "min": 0.06107648099987273,
+      "max": 0.1871205090010335
+    }
+  },
+  {
+    "task": "T4",
+    "group": "no-audit",
+    "scheduled": 3,
+    "delivered": 3,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 3,
+      "mean": 7.956080819038053,
+      "sample_sd": 0.019653354256538816,
+      "median": 7.956853473510892,
+      "min": 7.936052531936789,
+      "max": 7.975336451666481
+    },
+    "best_validation": {
+      "n": 3,
+      "mean": 10.437235208483484,
+      "sample_sd": 0.014201892858504147,
+      "median": 10.431966363950286,
+      "min": 10.42642071931725,
+      "max": 10.453318542182915
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 23950.666666666668,
+      "sample_sd": 207.76027852631825,
+      "median": 23993,
+      "min": 23725,
+      "max": 24134
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 72.85391483866685,
+      "sample_sd": 3.1238209031240634,
+      "median": 71.85145211800045,
+      "min": 70.35438656099996,
+      "max": 76.35590583700014
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.15937507666694728,
+      "sample_sd": 0.07843038454576212,
+      "median": 0.2002495060005458,
+      "min": 0.06895010599964735,
+      "max": 0.20892561800064868
+    }
+  },
+  {
+    "task": "T5",
+    "group": "full",
+    "scheduled": 3,
+    "delivered": 2,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 2,
+      "mean": 141.8332664170381,
+      "sample_sd": 1.3016611591819296,
+      "median": 141.8332664170381,
+      "min": 140.9128529845734,
+      "max": 142.75367984950276
+    },
+    "best_validation": {
+      "n": 3,
+      "mean": 141.6178614165684,
+      "sample_sd": 1.7464798030807676,
+      "median": 142.6261920010113,
+      "min": 139.60120024768253,
+      "max": 142.6261920010113
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 42690,
+      "sample_sd": 11565.551781043567,
+      "median": 45394,
+      "min": 30012,
+      "max": 52664
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 96.08800016000016,
+      "sample_sd": 27.590019507793233,
+      "median": 80.62185228399994,
+      "min": 79.70038010200005,
+      "max": 127.94176809400051
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 0.5555555555555556,
+      "sample_sd": 0.3849001794597505,
+      "median": 0.3333333333333333,
+      "min": 0.3333333333333333,
+      "max": 1.0
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 0.5555555555555556,
+      "sample_sd": 0.3849001794597505,
+      "median": 0.3333333333333333,
+      "min": 0.3333333333333333,
+      "max": 1.0
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.09192051499970451,
+      "sample_sd": 0.06069676504112981,
+      "median": 0.10148766199927195,
+      "min": 0.02700833299968508,
+      "max": 0.1472655500001565
+    }
+  },
+  {
+    "task": "T5",
+    "group": "no-audit",
+    "scheduled": 3,
+    "delivered": 1,
+    "not_started": 0,
+    "final_holdout": {
+      "n": 1,
+      "mean": 142.75367984950276,
+      "sample_sd": null,
+      "median": 142.75367984950276,
+      "min": 142.75367984950276,
+      "max": 142.75367984950276
+    },
+    "best_validation": {
+      "n": 3,
+      "mean": 142.6944809606432,
+      "sample_sd": 0.11827994767847098,
+      "median": 142.6261920010113,
+      "min": 142.6261920010113,
+      "max": 142.831058879907
+    },
+    "charged_or_reserved_tokens": {
+      "n": 3,
+      "mean": 20706.333333333332,
+      "sample_sd": 5561.368027143441,
+      "median": 17517,
+      "min": 17474,
+      "max": 27128
+    },
+    "wall_seconds": {
+      "n": 3,
+      "mean": 73.36709299133311,
+      "sample_sd": 41.238700118742834,
+      "median": 92.99586916599992,
+      "min": 25.980590950999613,
+      "max": 101.12481885699981
+    },
+    "valid_experiment_completion_rate": {
+      "n": 3,
+      "mean": 0.5555555555555556,
+      "sample_sd": 0.3849001794597505,
+      "median": 0.3333333333333333,
+      "min": 0.3333333333333333,
+      "max": 1.0
+    },
+    "deterministic_completion_rate": {
+      "n": 3,
+      "mean": 0.5555555555555556,
+      "sample_sd": 0.3849001794597505,
+      "median": 0.3333333333333333,
+      "min": 0.3333333333333333,
+      "max": 1.0
+    },
+    "experiment_acceptance_rate": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "training_seconds": {
+      "n": 3,
+      "mean": 0.06209306966699538,
+      "sample_sd": 0.04872746683990935,
+      "median": 0.04682183199975043,
+      "min": 0.022830309000710258,
+      "max": 0.11662706800052547
+    }
+  }
+]

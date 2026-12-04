@@ -1,0 +1,95 @@
+{
+  "snapshot_version": 1,
+  "aid": 1,
+  "role": "workflow_agent",
+  "model": "glm-4.6v",
+  "session_state": {
+    "used_tokens": 1040,
+    "context_tokens": 1002,
+    "step_count": 1,
+    "markup_recovered": 0,
+    "recent_call_hashes": [
+      "097ae87d6faa641cedff347468d6702a"
+    ],
+    "reads_since_last_edit": 0,
+    "has_landed_write": true,
+    "low_yield_since_progress": 0,
+    "distinct_evidence_count": 1,
+    "seen_result_hashes": [
+      "097ae87d6faa641cedff347468d6702a",
+      "686a47ab403b96562d3341709390d173"
+    ],
+    "scout_ledger": [
+      {
+        "tool": "run_candidate",
+        "target": "{\"attempt\": 0, \"experiment_id\": \"e001\"}",
+        "outcome": "hit",
+        "snippet": "{\"checks\": {\"artifacts_complete\": true, \"class_domain\": true, \"code_identity\": true, \"declared_configuration\": true, \"execution_success\": true, \"finite_predictions\": true, \"pipeline_builder_policy\": true, \"prediction_shape\": true, \"row_alig"
+      }
+    ],
+    "steps_since_progress": 0,
+    "wind_down_done": false,
+    "wind_down_attempts": 0,
+    "wind_down_token_mark": 0,
+    "budget_reserve_consumed": false,
+    "loop_blocked_since_progress": 0,
+    "loop_state": {
+      "version": 1,
+      "edit_seq": 1,
+      "blocked_rounds": 0,
+      "last_counted_step": 1,
+      "operations": {}
+    },
+    "write_effect_unknown": false,
+    "last_progress_unknown": false,
+    "phase": "done",
+    "terminal_reason": "submitted",
+    "pending_events": [],
+    "pending_external_user_turn": null,
+    "active_turn_start_message_index": null,
+    "completed_turn_start_message_index": 2,
+    "pending_step_latency": null,
+    "submitted_summary": null,
+    "anthropic_history": null
+  },
+  "run_id": "workflow-2d99070f31304f2bb0eb946f12fdf155",
+  "_autosave_sequence": 4,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the Executor.\nExecute the approved card with run_candidate(experiment_id, attempt).\nOmit source for standard experiments: the Controller supplies the versioned sklearn pipeline.\nInspect validation diagnostics and correct only the failing part. For custom implementation,\nsource is complete Python text defining build_pipeline(frame, card, kind, seed).\nframe is a train-feature DataFrame, card is a dict (use card[\"parameters\"]), kind is\nclassification/regression and seed is an integer. Return an unfitted sklearn Pipeline.\nUse read_evidence for current source and exact execution records.\n",
+      "timestamp": "2026-12-04T05:23:22.078932+00:00"
+    },
+    {
+      "role": "user",
+      "content": "{\"attempt\": 0, \"card\": {\"estimated_seconds\": 10, \"features\": [\"signal\", \"group\", \"missing\"], \"hypothesis\": \"Excluding the 'noise' feature will improve linear model accuracy by reducing overfitting to irrelevant information.\", \"model\": \"linear\", \"parameters\": {\"C\": 1.0}, \"parents\": [], \"preprocessing\": {\"numeric_imputation\": \"median\", \"polynomial_degree\": 1, \"scaling\": \"standard\"}, \"rationale\": \"The data contains 192 rows with four features: 'signal', 'noise', 'group', and 'missing'. Feature-target associations show 'signal' (0.56), 'missing' (0.52), and 'group' (0.52) have strong associations with the target, while 'noise' has a very weak association (0.014). The 'noise' feature may introduce noise or overfitting. I will test whether removing it improves linear model accuracy. This follows the principle of starting with a simple linear baseline and then performing a controlled feature ablation. The linear model with default C=1.0 and standard scaling provides a reference point. Numeric imputation uses median to handle any potential missing values in the remaining features.\", \"source\": \"task.json\"}, \"experiment_id\": \"e001\", \"features\": [\"signal\", \"noise\", \"group\", \"missing\"], \"feedback\": null, \"previous_code\": null, \"task\": {\"audit_policy\": \"required\", \"description\": \"Compare simple pipelines under missing values and categorical features\", \"final_refit\": false, \"folds\": 3, \"holdout_fraction\": 0.2, \"id_column\": null, \"image\": \"sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a\", \"kind\": \"classification\", \"limits\": {\"cpus\": 1.0, \"evidence_repairs\": 1, \"execution_seconds\": 60, \"global_recoveries\": 6, \"history_trigger_tokens\": null, \"infrastructure_retries\": 1, \"max_cost\": 1.0, \"max_experiments\": 1, \"max_failures\": 2, \"max_output_bytes\": 16777216, \"max_steps\": 12, \"memory\": \"1g\", \"pids\": 64, \"repair_attempts\": 1, \"stage_tokens\": 32000, \"total_tokens\": 100000, \"wall_seconds\": 900}, \"metric\": \"accuracy\", \"mode\": \"multi\", \"probability_columns\": {}, \"seed\": 42, \"split\": \"random\", \"split_column\": null, \"submission_type\": \"label\", \"target\": \"label\", \"validation_fraction\": 0.2}}\n\n[Budget: ~32k/32k tokens left, ~11 steps left.]",
+      "timestamp": "2026-12-04T05:23:22.079870+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I will run the candidate for experiment e001, attempt 0.\n",
+      "tool_calls": [
+        {
+          "id": "call_-7017705944364610988",
+          "type": "function",
+          "function": {
+            "name": "run_candidate",
+            "arguments": "{\"experiment_id\": \"e001\", \"attempt\": 0}"
+          }
+        }
+      ],
+      "timestamp": "2026-12-04T05:23:24.973670+00:00"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_-7017705944364610988",
+      "content": "{\"checks\": {\"artifacts_complete\": true, \"class_domain\": true, \"code_identity\": true, \"declared_configuration\": true, \"execution_success\": true, \"finite_predictions\": true, \"pipeline_builder_policy\": true, \"prediction_shape\": true, \"row_alignment\": true, \"sandbox_verified\": true, \"split_disjoint\": true, \"valid_probabilities\": true}, \"current_artifact_ids\": {\"code\": \"e001.a0.code.py\", \"validation\": \"e001.a0.validation.json\"}, \"current_metadata_reads\": [\"e001.a0.execution.json\", \"e001.a0.runner.json\"], \"error_analysis\": {\"complementarity\": [], \"confusion_matrix\": [[22, 4], [3, 19]], \"errors\": 7, \"highest_observed_subgroup_errors\": [{\"error\": 0.17391304347826086, \"feature\": \"group\", \"level\": \"a\", \"n\": 23}, {\"error\": 0.12, \"feature\": \"group\", \"level\": \"b\", \"n\": 25}], \"per_class\": {\"0\": {\"f1-score\": 0.8627450980392157, \"precision\": 0.88, \"recall\": 0.8461538461538461, \"support\": 26.0}, \"1\": {\"f1-score\": 0.8444444444444444, \"precision\": 0.8260869565217391, \"recall\": 0.8636363636363636, \"support\": 22.0}, \"accuracy\": 0.8541666666666666, \"macro avg\": {\"f1-score\": 0.8535947712418301, \"precision\": 0.8530434782608696, \"recall\": 0.8548951048951049, \"support\": 48.0}, \"weighted avg\": {\"f1-score\": 0.8543572984749456, \"precision\": 0.8552898550724638, \"recall\": 0.8541666666666666, \"support\": 48.0}}}, \"metric\": \"accuracy\", \"partition\": \"validation\", \"passed\": true, \"required_pass_citations\": [\"e001.a0.code.py\", \"e001.a0.validation.json\", \"e001.a0.execution.json\", \"e001.a0.runner.json\"], \"value\": 0.8541666666666666, \"warnings\": [\"Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path\"]}",
+      "timestamp": "2026-12-04T05:23:36.994791+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Controller stage completed; evidence saved",
+      "timestamp": "2026-12-04T05:23:36.995061+00:00"
+    }
+  ]
+}

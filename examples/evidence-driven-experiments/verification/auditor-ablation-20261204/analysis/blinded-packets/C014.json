@@ -1,0 +1,195 @@
+{
+  "identity": "C014",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": true,
+    "selected_code_policy": true,
+    "partition_disjoint": true,
+    "group_overlap_zero": true,
+    "prediction_alignment": true,
+    "metric_recomputed": true,
+    "independent_training_reproduction": true
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict total UPDRS for previously unseen subjects from recorded voice measurements, age, sex and known time since recruitment. Subject IDs are used only for group isolation. Concurrent motor_UPDRS is excluded. These are interpolated research labels; repeated recordings do not constitute independent patients. Interpret generalization across the held-out subjects only, not clinical efficacy. Primary MAE is row-weighted. Do not use external training data or published solutions.",
+    "kind": "regression",
+    "metric": "mae",
+    "split": "group",
+    "split_column": "subject#",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 10.360437176681671,
+      "observed_validation_value": 10.360437176681671,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "age",
+          "sex",
+          "test_time",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ3",
+          "Shimmer:APQ5",
+          "Shimmer:APQ11",
+          "Shimmer:DDA",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ],
+        "hypothesis": "Removing highly correlated jitter features (Jitter(%), Jitter(Abs), Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will improve linear regression performance by reducing multicollinearity and focusing on more informative predictors.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The data shows strong correlations among jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984), indicating multicollinearity. Linear models are sensitive to multicollinearity, which can destabilize coefficient estimates and hurt generalization. By removing these redundant jitter features and keeping only one representative (or none), we can create a more stable model. The remaining features include age (strong target association, r=0.40), PPE (r=0.18), and other voice measurements that show moderate correlations with the target. This ablation test will help determine if the jitter features provide unique predictive value beyond their redundancy.",
+        "source": "task.json"
+      }
+    },
+    {
+      "id": "e002",
+      "status": "accepted",
+      "value": 10.61169579845688,
+      "observed_validation_value": 10.61169579845688,
+      "card": {
+        "estimated_seconds": 60,
+        "features": [
+          "age",
+          "sex",
+          "test_time",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ3",
+          "Shimmer:APQ5",
+          "Shimmer:APQ11",
+          "Shimmer:DDA",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ],
+        "hypothesis": "Adding age-based feature engineering (age bins and age-squared) to the existing linear model will improve performance by capturing non-linear relationships between age and total UPDRS.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [
+          "e001"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The first experiment (e001) established a linear regression baseline with MAE 10.36 by removing highly correlated jitter features. Error analysis revealed age as the strongest predictor of high errors, with the oldest age group (71) showing the largest residual errors. The data profile shows age has the highest target association (Pearson 0.40) and contains outliers. Adding age-based feature engineering - specifically age bins to capture threshold effects and age-squared to model potential non-linear relationships - could improve model performance by better representing how age impacts total UPDRS. This builds on the existing feature set while introducing controlled non-linearity through transforms rather than changing the core model.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "age"
+            ],
+            "op": "bin",
+            "reason": "Age shows strong target association and outlier effects; binning may capture threshold effects in older patients where errors are highest"
+          },
+          {
+            "inputs": [
+              "age",
+              "age"
+            ],
+            "op": "product",
+            "reason": "Age-squared term to model potential non-linear relationship between age and total UPDRS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e003",
+      "status": "accepted",
+      "value": 10.61169579845688,
+      "observed_validation_value": 10.61169579845688,
+      "card": {
+        "estimated_seconds": 60,
+        "features": [
+          "age",
+          "sex",
+          "test_time",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ3",
+          "Shimmer:APQ5",
+          "Shimmer:APQ11",
+          "Shimmer:DDA",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ],
+        "hypothesis": "Adding a missing indicator for the age bin with highest error (age >= 71) will improve linear regression performance by explicitly modeling the outlier behavior observed in older patients where errors are highest.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [
+          "e002"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "Error analysis from e001 and e002 shows the highest errors occur in the age=71 subgroup (error ~26.4, n=165). The previous experiments added age bins and age-squared terms, but the model still struggles with this specific older age group. Adding a missing indicator for age >= 71 will explicitly capture the outlier behavior in this subgroup, which appears to have systematically higher prediction errors. This targeted feature engineering approach focuses on the most problematic subgroup identified in error analysis while maintaining the existing feature set and transformations.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "age"
+            ],
+            "op": "bin",
+            "reason": "Age shows strong target association and outlier effects; binning may capture threshold effects in older patients where errors are highest"
+          },
+          {
+            "inputs": [
+              "age",
+              "age"
+            ],
+            "op": "product",
+            "reason": "Age-squared term to model potential non-linear relationship between age and total UPDRS"
+          },
+          {
+            "inputs": [
+              "age"
+            ],
+            "op": "missing",
+            "reason": "Create indicator for age >= 71 (highest error subgroup) to explicitly model outlier behavior in older patients"
+          }
+        ]
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": 7.731443728112887,
+  "metric": "mae",
+  "selected_experiment": "e001",
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+  "recomputed_holdout": 7.731443728112887
+}

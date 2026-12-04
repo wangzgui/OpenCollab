@@ -1,0 +1,202 @@
+{
+  "identity": "C013",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": true,
+    "selected_code_policy": true,
+    "partition_disjoint": true,
+    "group_overlap_zero": true,
+    "cv_train_validation_disjoint": true,
+    "cv_holdout_isolated": true,
+    "cv_group_overlap_zero": true,
+    "prediction_alignment": true,
+    "metric_recomputed": true,
+    "independent_training_reproduction": true
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict horse outcome after initial clinical assessment, before treatment/outcome is known. Hospital numbers may represent repeated cases: the Controller isolates them in holdout and stratified group CV. They are not features. Surgery performed, retrospective lesion/pathology fields are excluded. Initial exam and fluid measurements are assumed available. Missing categorical tokens follow the fixed CSV reader. Evaluate accuracy (equal to micro-F1 in this setting) and inspect fold variation. This synthetic-derived task does not establish clinical deployment validity. No external data or published solutions.",
+    "kind": "classification",
+    "metric": "accuracy",
+    "split": "stratified_group_kfold",
+    "split_column": "hospital_number",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 0.6680762608255056,
+      "observed_validation_value": 0.6680762608255056,
+      "card": {
+        "estimated_seconds": 10,
+        "features": [
+          "age",
+          "rectal_temp",
+          "pulse",
+          "respiratory_rate",
+          "temp_of_extremities",
+          "peripheral_pulse",
+          "mucous_membrane",
+          "capillary_refill_time",
+          "pain",
+          "peristalsis",
+          "abdominal_distention",
+          "nasogastric_tube",
+          "nasogastric_reflux",
+          "nasogastric_reflux_ph",
+          "rectal_exam_feces",
+          "abdomen",
+          "packed_cell_volume",
+          "total_protein",
+          "abdomo_appearance",
+          "abdomo_protein"
+        ],
+        "hypothesis": "Adding a missing indicator for rectal_exam_feces improves linear model accuracy by capturing systematic missingness patterns.",
+        "model": "linear",
+        "parameters": {
+          "C": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The baseline linear model uses all available features with standard preprocessing. Rectal_exam_feces has 140 missing values (14% of data) and moderate target association (NMI=0.042). Adding a missing indicator tests whether explicit missingness handling improves accuracy by capturing systematic patterns not captured by mean imputation alone. This is a controlled ablation of missingness handling for a single high-missingness feature.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "rectal_exam_feces"
+            ],
+            "op": "missing",
+            "reason": "Create explicit missing indicator for rectal_exam_feces to test if systematic missingness patterns improve linear model performance beyond default mean imputation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e002",
+      "status": "accepted",
+      "value": 0.6640328051204184,
+      "observed_validation_value": 0.6640328051204184,
+      "card": {
+        "estimated_seconds": 60,
+        "features": [
+          "age",
+          "rectal_temp",
+          "pulse",
+          "respiratory_rate",
+          "temp_of_extremities",
+          "peripheral_pulse",
+          "mucous_membrane",
+          "capillary_refill_time",
+          "pain",
+          "peristalsis",
+          "abdominal_distention",
+          "nasogastric_tube",
+          "nasogastric_reflux",
+          "nasogastric_reflux_ph",
+          "rectal_exam_feces",
+          "abdomen",
+          "packed_cell_volume",
+          "total_protein",
+          "abdomo_appearance",
+          "abdomo_protein"
+        ],
+        "hypothesis": "Adding a missing indicator for pain improves linear model accuracy by capturing systematic missingness patterns in this high-impact feature.",
+        "model": "linear",
+        "parameters": {
+          "C": 1.0
+        },
+        "parents": [
+          "e001"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The previous experiment (e001) achieved 0.668 accuracy using a linear model with all features and a missing indicator for rectal_exam_feces. Error analysis revealed that the \"pain\" feature has the highest observed subgroup error rate (0.4779 for \"depressed\" level, n=136) and strong target association (NMI=0.138). Adding a missing indicator for pain could capture systematic missingness patterns that may be related to outcome, potentially improving performance beyond default mean imputation. This controlled comparison isolates the effect of adding a missing indicator for a high-impact feature while keeping all other aspects constant.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "pain"
+            ],
+            "op": "missing",
+            "reason": "Create explicit missing indicator for pain to test if systematic missingness patterns improve linear model performance beyond default mean imputation, addressing the high error rate observed for the 'depressed' level in error analysis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e003",
+      "status": "accepted",
+      "value": 0.6640571084679846,
+      "observed_validation_value": 0.6640571084679846,
+      "card": {
+        "estimated_seconds": 60,
+        "features": [
+          "age",
+          "rectal_temp",
+          "pulse",
+          "respiratory_rate",
+          "temp_of_extremities",
+          "peripheral_pulse",
+          "mucous_membrane",
+          "capillary_refill_time",
+          "pain",
+          "peristalsis",
+          "abdominal_distention",
+          "nasogastric_tube",
+          "nasogastric_reflux",
+          "nasogastric_reflux_ph",
+          "rectal_exam_feces",
+          "abdomen",
+          "packed_cell_volume",
+          "total_protein",
+          "abdomo_appearance",
+          "abdomo_protein"
+        ],
+        "hypothesis": "Adding a missing indicator for abdominal_distention improves linear model accuracy by capturing systematic missingness patterns in this high-impact feature.",
+        "model": "linear",
+        "parameters": {
+          "C": 1.0
+        },
+        "parents": [
+          "e002"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "Based on error analysis from previous experiments, abdominal_distention shows high error rates (0.4381 for 'distend_small' level) and has 17 missing values. The feature has moderate target association (NMI=0.0597) and appears in the top error subgroups. Adding a missing indicator for abdominal_distention could capture systematic missingness patterns that default mean imputation might miss, potentially improving model performance similar to how missing indicators helped for rectal_exam_feces and pain in prior experiments. This continues the systematic exploration of missing indicator effects on high-impact categorical features.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "abdominal_distention"
+            ],
+            "op": "missing",
+            "reason": "Create explicit missing indicator for abdominal_distention to test if systematic missingness patterns improve linear model performance beyond default mean imputation, addressing the high error rate observed for this feature in error analysis"
+          }
+        ]
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": 0.6473029045643154,
+  "metric": "accuracy",
+  "selected_experiment": "e001",
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+  "recomputed_holdout": 0.6473029045643154
+}

@@ -1,0 +1,165 @@
+{
+  "identity": "C022",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": true,
+    "selected_code_policy": true,
+    "partition_disjoint": true,
+    "group_overlap_zero": true,
+    "prediction_alignment": true,
+    "metric_recomputed": true,
+    "independent_training_reproduction": true
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict total UPDRS for previously unseen subjects from recorded voice measurements, age, sex and known time since recruitment. Subject IDs are used only for group isolation. Concurrent motor_UPDRS is excluded. These are interpolated research labels; repeated recordings do not constitute independent patients. Interpret generalization across the held-out subjects only, not clinical efficacy. Primary MAE is row-weighted. Do not use external training data or published solutions.",
+    "kind": "regression",
+    "metric": "mae",
+    "split": "group",
+    "split_column": "subject#",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 10.467667632333105,
+      "observed_validation_value": 10.467667632333105,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "age",
+          "sex",
+          "test_time",
+          "Jitter(%)",
+          "Jitter(Abs)",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ3",
+          "Shimmer:APQ5",
+          "Shimmer:APQ11",
+          "Shimmer:DDA",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ],
+        "hypothesis": "Removing highly correlated jitter features (Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will maintain or improve MAE while reducing model complexity.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The data shows strong correlations between jitter measurements (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984), suggesting redundancy. A linear model with all features serves as baseline. Removing three highly correlated jitter features tests if redundancy hurts performance. Features selected include age (strong target association), sex (minimal correlation), test_time, shimmer variants, NHR, HNR, RPDE, DFA, and PPE. This ablation controls for feature redundancy while maintaining predictive signal.",
+        "source": "task.json"
+      }
+    },
+    {
+      "id": "e002",
+      "status": "accepted",
+      "value": 10.431966363950286,
+      "observed_validation_value": 10.431966363950286,
+      "card": {
+        "estimated_seconds": 60,
+        "features": [
+          "age",
+          "sex",
+          "test_time",
+          "Jitter(%)",
+          "Jitter(Abs)",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ11",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ],
+        "hypothesis": "Removing highly correlated shimmer features (Shimmer:APQ3, Shimmer:APQ5, Shimmer:DDA) will maintain or improve MAE while further reducing model complexity, similar to the successful jitter feature reduction in e001.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [
+          "e001"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "Building on the successful e001 experiment that removed highly correlated jitter features, I'm now testing whether removing highly correlated shimmer features (Shimmer:APQ3, Shimmer:APQ5, Shimmer:DDA) with correlations >0.98 to the base Shimmer feature will maintain or improve MAE while further simplifying the model. The data profile shows strong correlations among shimmer features similar to the jitter features that were successfully removed in e001. This follows the same pattern of feature reduction that worked well previously.",
+        "source": "task.json",
+        "transforms": []
+      }
+    },
+    {
+      "id": "e003",
+      "status": "accepted",
+      "value": 10.717281514258621,
+      "observed_validation_value": 10.717281514258621,
+      "card": {
+        "estimated_seconds": 10,
+        "features": [
+          "age",
+          "sex",
+          "test_time",
+          "Jitter(%)",
+          "Jitter(Abs)",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ11",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ],
+        "hypothesis": "Adding a quadratic age term (age^2) will improve MAE by capturing non-linear relationships in older patients, addressing the highest error subgroup observed in e002.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [
+          "e002"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The error analysis of e002 shows the highest errors occur in the age=71 subgroup (MAE ~26.92). The linear model may miss non-linear age effects. Adding age^2 as a transform will test if quadratic relationships improve performance for older patients while maintaining simplicity. This builds on e002's feature set, which already removed redundant jitter/shimmer features.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "age",
+              "age"
+            ],
+            "op": "product",
+            "reason": "Capture potential non-linear relationship between age and total_UPDRS, addressing high error in older patients observed in e002."
+          }
+        ]
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": 7.936052531936789,
+  "metric": "mae",
+  "selected_experiment": "e002",
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+  "recomputed_holdout": 7.936052531936789
+}

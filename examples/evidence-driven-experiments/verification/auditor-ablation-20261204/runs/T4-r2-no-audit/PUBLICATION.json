@@ -1,0 +1,538 @@
+{
+  "run_id": "T4-r2-no-audit",
+  "outcome": {
+    "task": "T4",
+    "repeat": 2,
+    "group": "no-audit",
+    "run_id": "T4-r2-no-audit",
+    "started": "2026-12-04T06:24:29.000169+00:00",
+    "success": true,
+    "stop_reason": "max_experiments"
+  },
+  "files": [
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/credential-scan.json",
+      "bytes": 87,
+      "sha256": "051b5dc561f782b8102c764efffea7f50c3fb042c8da38e51ee9d0c72cbc51b6",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/credential-scan.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/data-manifest.json",
+      "bytes": 417,
+      "sha256": "9175add3f0af5abb6a261f0f22216529cadcd04f77b6a35531a281a93bd143fe",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/data-manifest.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/data-profile.json",
+      "bytes": 11202,
+      "sha256": "71c1833f2f8c23b1b67abb60ccd0fa666fd8146803d4c8ae080a6741e048e0c0",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/data-profile.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.a0.audit.json",
+      "bytes": 328,
+      "sha256": "5b934ebc6bc553647bff69de1cc1b1446f926b82bd023601a7167e325fe001d3",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.a0.audit.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.a0.code.py",
+      "bytes": 4329,
+      "sha256": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.a0.code.py.txt"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.a0.execution.json",
+      "bytes": 3282,
+      "sha256": "3bba0943f450249a1c45440a7507565608ed59d57779d295d14c1dd3e6a90e26",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.a0.execution.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.a0.runner.json",
+      "bytes": 821,
+      "sha256": "4af5d3bfffc41b9235dc7bc72c1754c8c71bf8ec97442003f161d922ad7ba20c",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.a0.runner.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.a0.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.a0.stderr.log"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.a0.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.a0.stdout.log"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.a0.validation.json",
+      "bytes": 1066,
+      "sha256": "74a8cab3d52438a07eaf6197ac29ee2dc4668c92a5503ea4621f66bbf0893c8c",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.a0.validation.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.analysis.json",
+      "bytes": 368,
+      "sha256": "3589215571116971c3ca06faa4204b5a4cd6e7a90ba32fa21515e82f1db0e8ad",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.analysis.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.card.json",
+      "bytes": 1322,
+      "sha256": "4ffaa87b7c6a24cc59768794335b2336e31e16c48b4268b00f136ba74b070dc2",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.card.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e001.memory.json",
+      "bytes": 2203,
+      "sha256": "431c8deafbc7cc3909fa54693451b6632cfc800b86bb19d00d205cb695ccdddb",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e001.memory.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.a0.audit.json",
+      "bytes": 328,
+      "sha256": "8aae42a357c71eb9198c29ce53a9a2a7527b76e61d71d06340fa06c34914e150",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.a0.audit.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.a0.code.py",
+      "bytes": 4329,
+      "sha256": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.a0.code.py.txt"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.a0.execution.json",
+      "bytes": 3102,
+      "sha256": "b0a7d45f78fc66461ac9b58444bf6d8fdef388068f1834efd27183455cb675d1",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.a0.execution.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.a0.runner.json",
+      "bytes": 820,
+      "sha256": "ba5a7961f8037cabc5cd30f863ed51f16688b68b0042079a74423a60bd075eca",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.a0.runner.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.a0.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.a0.stderr.log"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.a0.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.a0.stdout.log"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.a0.validation.json",
+      "bytes": 1133,
+      "sha256": "f5c27f8e7888ab1e1202916fc802797123724ee2bd952abce8cc8d419cdb00ed",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.a0.validation.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.analysis.json",
+      "bytes": 590,
+      "sha256": "6b98bd5c1ca79f7f31d9bf0cd0c83e65b41d6a578beec636ec7e83801938d339",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.analysis.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.card.json",
+      "bytes": 1273,
+      "sha256": "65ef286edf4b1ceb0bdfb5a8f4108415166638f53050320c14c5cc6d2ad1c341",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.card.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e002.memory.json",
+      "bytes": 2990,
+      "sha256": "fe01327c53df3b04b22c451218dee147d80a3f623ee3bd9df7f2899cc72afe12",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e002.memory.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.a0.audit.json",
+      "bytes": 328,
+      "sha256": "a1d5161282a5163c503918c1b33078cdb01803bc24b81d50a09c4285886ffcaa",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.a0.audit.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.a0.code.py",
+      "bytes": 4329,
+      "sha256": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.a0.code.py.txt"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.a0.execution.json",
+      "bytes": 3520,
+      "sha256": "6b2f8799ad76304bc163be4df060e8bd802e6d0ad5c41b544b5c235810173d0f",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.a0.execution.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.a0.runner.json",
+      "bytes": 815,
+      "sha256": "f22801ad8d206f99c3d0b9a7305aef811cc2749daaee91f450183681ac522c76",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.a0.runner.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.a0.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.a0.stderr.log"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.a0.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.a0.stdout.log"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.a0.validation.json",
+      "bytes": 1201,
+      "sha256": "fc3d5794231bbd4cfc7a6f9fb96da354b48c043f8ba04f1062d45dfa613a3232",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.a0.validation.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.analysis.json",
+      "bytes": 809,
+      "sha256": "7912d3b51081ebddec4f858066bb3e5a1cd57148095886303d648eccaaf86cab",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.analysis.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.card.json",
+      "bytes": 1418,
+      "sha256": "d2a1a623e20fe070f915682fe1c4b786d92e1d5039222d11fc3f7f891eac828a",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.card.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/e003.memory.json",
+      "bytes": 3811,
+      "sha256": "8600cb304c281ed544394f02e3d593ac927d587edcd4cca784a57c12905bdf64",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/e003.memory.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/final-holdout.execution.json",
+      "bytes": 3279,
+      "sha256": "7d122309be02dfc29deeaf7ccd3b227b4ab901ad095f583045d928e2e019c3b7",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/final-holdout.execution.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/final-holdout.validation.json",
+      "bytes": 638,
+      "sha256": "b96fffe5ba9b430a9a4b5169af554056228f701224b2a843d573a69010a48fc8",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/final-holdout.validation.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/framework-result.json",
+      "bytes": 349,
+      "sha256": "f9b1205b8e379e6e640dc890ce7676b100c5c3781dabd9b8fad2cddb606164a3",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/framework-result.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/provider-usage-final.json",
+      "bytes": 4632,
+      "sha256": "1f556b0df10c44de176aa1bc436dd225b5c80b273331dbaefad6ac4cd6a19a97",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/provider-usage-final.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/provider-usage.json",
+      "bytes": 4632,
+      "sha256": "1f556b0df10c44de176aa1bc436dd225b5c80b273331dbaefad6ac4cd6a19a97",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/provider-usage.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/role-budget.json",
+      "bytes": 144,
+      "sha256": "5e950f1243a1a161c73ea03ee89067d20f5348aac038ae56a3da30f1aaba48fe",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/role-budget.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/run-configuration.json",
+      "bytes": 2368,
+      "sha256": "cf473a48cc9da9ef94d6a448686a000c1b0621a12aebc52958cb9aee7de46dcb",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/run-configuration.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/selection.json",
+      "bytes": 167,
+      "sha256": "71687d217f231ef97dc3e5bbad13e1fcb5dca2590c40f7a221a29e56d30a94ff",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/selection.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/artifacts/task.json",
+      "bytes": 1305,
+      "sha256": "4065421329c59cde17e12bf9d255789ceb76d0b73d1be714adf21acdff1c7c08",
+      "parts": [
+        "runs/T4-r2-no-audit/artifacts/task.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/e001.a0.candidate.py",
+      "bytes": 4329,
+      "sha256": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+      "parts": [
+        "runs/T4-r2-no-audit/e001.a0.candidate.py.txt"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/e002.a0.candidate.py",
+      "bytes": 4329,
+      "sha256": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+      "parts": [
+        "runs/T4-r2-no-audit/e002.a0.candidate.py.txt"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/e003.a0.candidate.py",
+      "bytes": 4329,
+      "sha256": "d70ff508f679b64276c74b9ad0e135987bbd40bdffd509330fd6b68ff643d8bc",
+      "parts": [
+        "runs/T4-r2-no-audit/e003.a0.candidate.py.txt"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/events.jsonl",
+      "bytes": 12863,
+      "sha256": "a4ee2eb82566537a098abc7d86478a2d42944421141464d3b2840ece53e75677",
+      "parts": [
+        "runs/T4-r2-no-audit/events.jsonl"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/opencollab/000_planner.json",
+      "bytes": 17900,
+      "sha256": "da5a55956aec4ea52f33c1dea7be34d37394c005bbc22f0525c63b7e3375dfa8",
+      "parts": [
+        "runs/T4-r2-no-audit/opencollab/000_planner.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/opencollab/001_executor.json",
+      "bytes": 8200,
+      "sha256": "46e1ba5253970998b05d5e6fe898ac82a2f2ac233761bb05c02c6661ded51ac0",
+      "parts": [
+        "runs/T4-r2-no-audit/opencollab/001_executor.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/opencollab/002_planner.json",
+      "bytes": 20398,
+      "sha256": "219afe1da3a025bba28d0e6bbb34e98b3adfe3ad4f09a09a8e7e6c7a070c0636",
+      "parts": [
+        "runs/T4-r2-no-audit/opencollab/002_planner.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/opencollab/003_executor.json",
+      "bytes": 8169,
+      "sha256": "0b2aeb16c8fa3c9d46bf860dc9a9b67617a8dd5362119490bdeb7fece16f53a1",
+      "parts": [
+        "runs/T4-r2-no-audit/opencollab/003_executor.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/opencollab/004_planner.json",
+      "bytes": 21739,
+      "sha256": "b267ac021b5cc01eedcd116992206438372c372f8dd0967461d2a94a57897325",
+      "parts": [
+        "runs/T4-r2-no-audit/opencollab/004_planner.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/opencollab/005_executor.json",
+      "bytes": 8392,
+      "sha256": "ff5fbc5551369b33277e29e16946bd00475fc722bb7659441832f35fc17379c5",
+      "parts": [
+        "runs/T4-r2-no-audit/opencollab/005_executor.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/opencollab/orchestration.jsonl",
+      "bytes": 40051,
+      "sha256": "07b647abe9e1379954b49a82a0aa8dabc988315b3ab1f6b9f99ab842800285ae",
+      "parts": [
+        "runs/T4-r2-no-audit/opencollab/orchestration.jsonl"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/opencollab/workflow.json",
+      "bytes": 392,
+      "sha256": "55e883ff30fdee7ddc7a94330c25af0e36289a81e0fb5f75e21ab65f6e3d1f9a",
+      "parts": [
+        "runs/T4-r2-no-audit/opencollab/workflow.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/registry.json",
+      "bytes": 7952,
+      "sha256": "1846bc60cff0618bf677831aa7b3d2e4ffffd44a80dbccf9b40bfe1c0bcc5a5c",
+      "parts": [
+        "runs/T4-r2-no-audit/registry.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/report.md",
+      "bytes": 2172,
+      "sha256": "55d0c99f943613deedafd31a076be71b9447ec7a1e76ca7f4edb4f6d4d3c22dc",
+      "parts": [
+        "runs/T4-r2-no-audit/report.md"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/study-outcome.json",
+      "bytes": 191,
+      "sha256": "370dc96226f14760493ae2fe6039dd6f2ba6218f946d64fdd4d5734b810b04d9",
+      "parts": [
+        "runs/T4-r2-no-audit/study-outcome.json"
+      ]
+    },
+    {
+      "source": "/root/.cache/auditor-ablation-20261204/study-v1/runs/T4-r2-no-audit/summary.json",
+      "bytes": 11217,
+      "sha256": "6e110fdd8f35f716764d266528c8363e73e1973836bdbb9ddf0c973daf55ea85",
+      "parts": [
+        "runs/T4-r2-no-audit/summary.json"
+      ]
+    }
+  ],
+  "omitted": [
+    "artifacts/e001.a0.model.joblib",
+    "artifacts/e001.a0.predictions.csv",
+    "artifacts/e002.a0.model.joblib",
+    "artifacts/e002.a0.predictions.csv",
+    "artifacts/e003.a0.model.joblib",
+    "artifacts/e003.a0.predictions.csv",
+    "artifacts/final-holdout.model.joblib",
+    "artifacts/final-holdout.predictions.csv",
+    "executions/e001.a0/input/candidate.py",
+    "executions/e001.a0/input/config.json",
+    "executions/e001.a0/input/evaluation.csv",
+    "executions/e001.a0/input/train.csv",
+    "executions/e001.a0/input/worker.py",
+    "executions/e001.a0/output/execution.json",
+    "executions/e001.a0/output/model.joblib",
+    "executions/e001.a0/output/predictions.csv",
+    "executions/e001.a0/runner.json",
+    "executions/e001.a0/stderr.log",
+    "executions/e001.a0/stdout.log",
+    "executions/e002.a0/input/candidate.py",
+    "executions/e002.a0/input/config.json",
+    "executions/e002.a0/input/evaluation.csv",
+    "executions/e002.a0/input/train.csv",
+    "executions/e002.a0/input/worker.py",
+    "executions/e002.a0/output/execution.json",
+    "executions/e002.a0/output/model.joblib",
+    "executions/e002.a0/output/predictions.csv",
+    "executions/e002.a0/runner.json",
+    "executions/e002.a0/stderr.log",
+    "executions/e002.a0/stdout.log",
+    "executions/e003.a0/input/candidate.py",
+    "executions/e003.a0/input/config.json",
+    "executions/e003.a0/input/evaluation.csv",
+    "executions/e003.a0/input/train.csv",
+    "executions/e003.a0/input/worker.py",
+    "executions/e003.a0/output/execution.json",
+    "executions/e003.a0/output/model.joblib",
+    "executions/e003.a0/output/predictions.csv",
+    "executions/e003.a0/runner.json",
+    "executions/e003.a0/stderr.log",
+    "executions/e003.a0/stdout.log",
+    "executions/final-holdout/input/candidate.py",
+    "executions/final-holdout/input/config.json",
+    "executions/final-holdout/input/evaluation.csv",
+    "executions/final-holdout/input/train.csv",
+    "executions/final-holdout/input/worker.py",
+    "executions/final-holdout/output/execution.json",
+    "executions/final-holdout/output/model.joblib",
+    "executions/final-holdout/output/predictions.csv",
+    "executions/final-holdout/runner.json",
+    "executions/final-holdout/stderr.log",
+    "executions/final-holdout/stdout.log",
+    "private-data/holdout.csv",
+    "private-data/labels.csv",
+    "private-data/protocol.json",
+    "private-data/train.csv",
+    "private-data/validation.csv"
+  ],
+  "scope": "Text-only evidence extract, not a complete executable private repository; original immutable run retained locally"
+}

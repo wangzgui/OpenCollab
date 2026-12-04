@@ -1,0 +1,521 @@
+{
+  "study": "auditor-ablation",
+  "framework_commit": "0d041faca476124d27f9e1d8ce9090decbfc166b",
+  "tasks": {
+    "T1": {
+      "task_path": "/root/.cache/edma5/data-v3/T1/task.json",
+      "configuration": {
+        "csv": "/root/.cache/edma5/data-v3/T1/train.csv",
+        "target": "yield",
+        "description": "Predict blueberry yield from the supplied observed agronomic and fruit measurements. This is not a pre-flowering forecast: fruitset, fruitmass and seeds are assumed observed at prediction time. Establish a reference, then propose evidence-based controlled experiments. Evaluate MAE; lower is better. Do not use external data, notebooks, solutions or leaderboard feedback.",
+        "kind": "regression",
+        "metric": "mae",
+        "test_csv": "/root/.cache/edma5/data-v3/T1/test.csv",
+        "id_column": "id",
+        "sample_submission": "/root/.cache/edma5/data-v3/T1/sample_submission.csv",
+        "submission_type": "label",
+        "probability_columns": {},
+        "seed": 42,
+        "validation_fraction": 0.2,
+        "holdout_fraction": 0.2,
+        "split": "random",
+        "split_column": null,
+        "final_refit": false,
+        "folds": 3,
+        "image": "sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a",
+        "mode": "multi",
+        "audit_policy": "required",
+        "limits": {
+          "max_experiments": 3,
+          "infrastructure_retries": 1,
+          "global_recoveries": 6,
+          "evidence_repairs": 1,
+          "max_failures": 2,
+          "repair_attempts": 1,
+          "total_tokens": 100000,
+          "history_trigger_tokens": 8000,
+          "stage_tokens": 32000,
+          "max_steps": 12,
+          "max_cost": 1.2,
+          "wall_seconds": 900,
+          "execution_seconds": 120,
+          "cpus": 1,
+          "memory": "2g",
+          "pids": 64,
+          "max_output_bytes": 16777216
+        }
+      },
+      "files": {
+        "/root/.cache/edma5/data-v3/T1/train.csv": "2fd9ce3715bb81539f36cae12ad46108036f10a3af0f7eb5d148f1ff3a2fd4b3",
+        "/root/.cache/edma5/data-v3/T1/original-submission.csv": "2549c53178343f1c8b95c0cf6be715d7efc16d9edb07cf02e137c4536b1babac",
+        "/root/.cache/edma5/data-v3/T1/sample_submission.csv": "2549c53178343f1c8b95c0cf6be715d7efc16d9edb07cf02e137c4536b1babac",
+        "/root/.cache/edma5/data-v3/T1/test.csv": "a4d86840c37094ca697b4cc207cbdd06f4929be7757160dfa480488e763d411f",
+        "/root/.cache/edma5/data-v3/T1/task.json": "e77227256825fd9c043e7f5ddd1b5146c497b7e02d0df1a82789b117c3e52f14",
+        "/root/.cache/edma5/data-v3/T1/preflight.json": "bdf818f16124283b260c75a9f35c108659d47cd2eb2b0c22dfa33a4f06d3a7b8",
+        "/root/.cache/edma5/data-v3/T1/sample-original-rows.npy": "90e8f7bd0ec67a483c5eacc392406f1cf419f807b16561ecea9c562bf577e1e4"
+      },
+      "split_sha256": "100fc223a596881c872612e3079c3f3d68bfb08d599401f5a4a78ee591efecfe"
+    },
+    "T2": {
+      "task_path": "/root/.cache/edma5/data-v3/T2/task.json",
+      "configuration": {
+        "csv": "/root/.cache/edma5/data-v3/T2/train.csv",
+        "target": "outcome",
+        "description": "Predict horse outcome after initial clinical assessment, before treatment/outcome is known. Hospital numbers may represent repeated cases: the Controller isolates them in holdout and stratified group CV. They are not features. Surgery performed, retrospective lesion/pathology fields are excluded. Initial exam and fluid measurements are assumed available. Missing categorical tokens follow the fixed CSV reader. Evaluate accuracy (equal to micro-F1 in this setting) and inspect fold variation. This synthetic-derived task does not establish clinical deployment validity. No external data or published solutions.",
+        "kind": "classification",
+        "metric": "accuracy",
+        "test_csv": "/root/.cache/edma5/data-v3/T2/test.csv",
+        "id_column": "id",
+        "sample_submission": "/root/.cache/edma5/data-v3/T2/sample_submission.csv",
+        "submission_type": "label",
+        "probability_columns": {},
+        "seed": 42,
+        "validation_fraction": 0.2,
+        "holdout_fraction": 0.2,
+        "split": "stratified_group_kfold",
+        "split_column": "hospital_number",
+        "final_refit": false,
+        "folds": 3,
+        "image": "sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a",
+        "mode": "multi",
+        "audit_policy": "required",
+        "limits": {
+          "max_experiments": 3,
+          "infrastructure_retries": 1,
+          "global_recoveries": 6,
+          "evidence_repairs": 1,
+          "max_failures": 2,
+          "repair_attempts": 1,
+          "total_tokens": 100000,
+          "history_trigger_tokens": 8000,
+          "stage_tokens": 32000,
+          "max_steps": 12,
+          "max_cost": 1.2,
+          "wall_seconds": 900,
+          "execution_seconds": 120,
+          "cpus": 1,
+          "memory": "2g",
+          "pids": 64,
+          "max_output_bytes": 16777216
+        }
+      },
+      "files": {
+        "/root/.cache/edma5/data-v3/T2/train.csv": "ae9efdeac4212714285f8bf49eaab56d5cce65caa4f690920a102d9441d0d623",
+        "/root/.cache/edma5/data-v3/T2/original-submission.csv": "50fe208054f8bd98b51fe804c39fccf4e034cbdfa29140fdb229c8b29d3c957b",
+        "/root/.cache/edma5/data-v3/T2/sample_submission.csv": "50fe208054f8bd98b51fe804c39fccf4e034cbdfa29140fdb229c8b29d3c957b",
+        "/root/.cache/edma5/data-v3/T2/test.csv": "b21504c38783df94683b071458a3eb799018bd643fb2d34ff4e3e002c0d679fd",
+        "/root/.cache/edma5/data-v3/T2/task.json": "551fb7d44e08f0ebd3f0ffb5ff8864576b0e69554bf940d4b2f8b1ac9fbbab55",
+        "/root/.cache/edma5/data-v3/T2/preflight.json": "a8c5fad0b9df37fea76541ff4ca8f93cc594e3c3a2ec1c3bc5a87de22df69c05",
+        "/root/.cache/edma5/data-v3/T2/sample-original-rows.npy": "83df900addc34c080067487be3fe57cc2e78aa6741ec900f9177e3a58d0f7107"
+      },
+      "split_sha256": "439c5ce8b07c3e26b4186b55398ef2c1ffe9bd6a953dadecded5d9f893ac35a7"
+    },
+    "T3": {
+      "task_path": "/root/.cache/edma5/data-v3/T3/task.json",
+      "configuration": {
+        "csv": "/root/.cache/edma5/data-v3/T3/train.csv",
+        "target": "Machine failure",
+        "description": "Predict machine failure before failure outcomes are available. Five failure-mode outcome flags and the product serial identifier are excluded by the fixed data preparation. Use only the six observed process/type features. A fixed stratified 30000-row sample is used. Primary metric is probability-based ROC AUC, not accuracy. Minority recall uses native classifier labels without holdout threshold tuning. External research delivery includes probabilities for both encoded classes. Do not use external data or public solutions.",
+        "kind": "classification",
+        "metric": "roc_auc",
+        "test_csv": "/root/.cache/edma5/data-v3/T3/test.csv",
+        "id_column": "id",
+        "sample_submission": "/root/.cache/edma5/data-v3/T3/sample_submission.csv",
+        "submission_type": "probability",
+        "probability_columns": {
+          "0": "probability_0",
+          "1": "probability_1"
+        },
+        "seed": 42,
+        "validation_fraction": 0.2,
+        "holdout_fraction": 0.2,
+        "split": "random",
+        "split_column": null,
+        "final_refit": false,
+        "folds": 3,
+        "image": "sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a",
+        "mode": "multi",
+        "audit_policy": "required",
+        "limits": {
+          "max_experiments": 3,
+          "infrastructure_retries": 1,
+          "global_recoveries": 6,
+          "evidence_repairs": 1,
+          "max_failures": 2,
+          "repair_attempts": 1,
+          "total_tokens": 100000,
+          "history_trigger_tokens": 8000,
+          "stage_tokens": 32000,
+          "max_steps": 12,
+          "max_cost": 1.2,
+          "wall_seconds": 900,
+          "execution_seconds": 120,
+          "cpus": 1,
+          "memory": "2g",
+          "pids": 64,
+          "max_output_bytes": 16777216
+        }
+      },
+      "files": {
+        "/root/.cache/edma5/data-v3/T3/train.csv": "cf7fe7c9d548d606a1ec89d1402bf6ba76b031a1e23c54c09aee934e2479370b",
+        "/root/.cache/edma5/data-v3/T3/original-submission.csv": "5f2d6066b6a02f322e331c88a9869657b02c47e811449d5f8543634df835ec45",
+        "/root/.cache/edma5/data-v3/T3/sample_submission.csv": "987a6ad41229e967178272aac94c62b8cd9ab498b4ded0b61473af2ed32a4a10",
+        "/root/.cache/edma5/data-v3/T3/test.csv": "ad0033408ce0293dac998cf32f91548acd5e753e9d308ab9cce1ff90e4945516",
+        "/root/.cache/edma5/data-v3/T3/task.json": "8f5b32638614cae4e87f114ea78e611a6ac173ca6f1ba96189f271b33b89b359",
+        "/root/.cache/edma5/data-v3/T3/preflight.json": "a3e5b920001d68dff089aadaf40e4165b5eac8f1a9a6166320974f20af9c1b00",
+        "/root/.cache/edma5/data-v3/T3/sample-original-rows.npy": "cc8ab9011f835713034cdf4db1298ea98cc7d126f69fa6873fcabeddff199a5d"
+      },
+      "split_sha256": "d377cac546f6949ae6e202201a028ada1aead1d51f31a4fdeca07ac3767c483e"
+    },
+    "T4": {
+      "task_path": "/root/.cache/edma5/data-v3/T4/task.json",
+      "configuration": {
+        "csv": "/root/.cache/edma5/data-v3/T4/train.csv",
+        "target": "total_UPDRS",
+        "description": "Predict total UPDRS for previously unseen subjects from recorded voice measurements, age, sex and known time since recruitment. Subject IDs are used only for group isolation. Concurrent motor_UPDRS is excluded. These are interpolated research labels; repeated recordings do not constitute independent patients. Interpret generalization across the held-out subjects only, not clinical efficacy. Primary MAE is row-weighted. Do not use external training data or published solutions.",
+        "kind": "regression",
+        "metric": "mae",
+        "test_csv": null,
+        "id_column": null,
+        "sample_submission": null,
+        "submission_type": "label",
+        "probability_columns": {},
+        "seed": 42,
+        "validation_fraction": 0.2,
+        "holdout_fraction": 0.2,
+        "split": "group",
+        "split_column": "subject#",
+        "final_refit": false,
+        "folds": 3,
+        "image": "sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a",
+        "mode": "multi",
+        "audit_policy": "required",
+        "limits": {
+          "max_experiments": 3,
+          "infrastructure_retries": 1,
+          "global_recoveries": 6,
+          "evidence_repairs": 1,
+          "max_failures": 2,
+          "repair_attempts": 1,
+          "total_tokens": 100000,
+          "history_trigger_tokens": 8000,
+          "stage_tokens": 32000,
+          "max_steps": 12,
+          "max_cost": 1.2,
+          "wall_seconds": 900,
+          "execution_seconds": 120,
+          "cpus": 1,
+          "memory": "2g",
+          "pids": 64,
+          "max_output_bytes": 16777216
+        }
+      },
+      "files": {
+        "/root/.cache/edma5/data-v3/T4/train.csv": "860020fd34497ad732aa99c5db28f78f8f4bd39aeb67991571d3eb30c454f45a",
+        "/root/.cache/edma5/data-v3/T4/task.json": "d0633183893b5952277ec08996863e16cea938f9cd6b28698d11fa3513d54e42",
+        "/root/.cache/edma5/data-v3/T4/preflight.json": "06e1825c0a09b01e2f0de3cfc94f1e88f6fd7ca129db23dbae5bc3c022349389",
+        "/root/.cache/edma5/data-v3/T4/sample-original-rows.npy": "b9e7ab642d0891ccbf327588decb655d03d9db3aaa24373eeb19591086bd79b8"
+      },
+      "split_sha256": "46b961b46875209884c25b42b4f58db4ae3af7ed4ee230f302de48319235f5a1"
+    },
+    "T5": {
+      "task_path": "/root/.cache/edma5/data-v3/T5/task.json",
+      "configuration": {
+        "csv": "/root/.cache/edma5/data-v3/T5/train.csv",
+        "target": "count",
+        "description": "Predict hourly bike demand conditional on observed legitimate weather and calendar information. Count components casual/registered are excluded. Datetime is reserved for chronological isolation; hour/dayofweek/month/year are uniformly prepared without labels. Train precedes validation, which precedes final holdout. Primary MAE is a study metric, not the original Kaggle RMSLE. This is conditional demand prediction, not an unconditional forecast with unknown future weather. No future labels, external training data or public solutions.",
+        "kind": "regression",
+        "metric": "mae",
+        "test_csv": "/root/.cache/edma5/data-v3/T5/test.csv",
+        "id_column": "record_id",
+        "sample_submission": "/root/.cache/edma5/data-v3/T5/sample_submission.csv",
+        "submission_type": "label",
+        "probability_columns": {},
+        "seed": 42,
+        "validation_fraction": 0.2,
+        "holdout_fraction": 0.2,
+        "split": "time",
+        "split_column": "datetime",
+        "final_refit": false,
+        "folds": 3,
+        "image": "sha256:3e60a5b072a59caef860cc83f8accc42c3bcaab65beaa534bd1fd2ac804fe58a",
+        "mode": "multi",
+        "audit_policy": "required",
+        "limits": {
+          "max_experiments": 3,
+          "infrastructure_retries": 1,
+          "global_recoveries": 6,
+          "evidence_repairs": 1,
+          "max_failures": 2,
+          "repair_attempts": 1,
+          "total_tokens": 100000,
+          "history_trigger_tokens": 8000,
+          "stage_tokens": 32000,
+          "max_steps": 12,
+          "max_cost": 1.2,
+          "wall_seconds": 900,
+          "execution_seconds": 120,
+          "cpus": 1,
+          "memory": "2g",
+          "pids": 64,
+          "max_output_bytes": 16777216
+        }
+      },
+      "files": {
+        "/root/.cache/edma5/data-v3/T5/train.csv": "0493f71702c56f7fcf3ca07fed86a6dac4a0750ef856a57fc212f5d0162818dc",
+        "/root/.cache/edma5/data-v3/T5/original-submission.csv": "58c27951183b10437d6752cf5bac708ae9f80490d991c24ff76de296f71cb2f2",
+        "/root/.cache/edma5/data-v3/T5/sample_submission.csv": "0c1c777baaf2b49ca1c1652a53eba65bd9fe8337a63be041a98e492a4f9d114d",
+        "/root/.cache/edma5/data-v3/T5/test.csv": "23cb4f832616a64080c65fa5b637a2be29691a4b462a8d5f396065f86a74a940",
+        "/root/.cache/edma5/data-v3/T5/task.json": "ea6959668b0ac6837e87399b555e7c98b87710698d5a26c7384c04488872ec96",
+        "/root/.cache/edma5/data-v3/T5/preflight.json": "c25bbc0489ef231feaf7c1e68b3d39f2d0e9e262d60958404f57540423e7156c",
+        "/root/.cache/edma5/data-v3/T5/sample-original-rows.npy": "ffb002646c24645c195e091a34c43864b6c21600dbb6655f74c2ba1f7c308468"
+      },
+      "split_sha256": "71a92b4e9830aed5666ffaec52ad4296004e734e726cc9449380d0921d546ce4"
+    }
+  },
+  "runs": [
+    {
+      "task": "T1",
+      "repeat": 1,
+      "group": "full",
+      "run_id": "T1-r1-full"
+    },
+    {
+      "task": "T1",
+      "repeat": 1,
+      "group": "no-audit",
+      "run_id": "T1-r1-no-audit"
+    },
+    {
+      "task": "T2",
+      "repeat": 1,
+      "group": "full",
+      "run_id": "T2-r1-full"
+    },
+    {
+      "task": "T2",
+      "repeat": 1,
+      "group": "no-audit",
+      "run_id": "T2-r1-no-audit"
+    },
+    {
+      "task": "T3",
+      "repeat": 1,
+      "group": "full",
+      "run_id": "T3-r1-full"
+    },
+    {
+      "task": "T3",
+      "repeat": 1,
+      "group": "no-audit",
+      "run_id": "T3-r1-no-audit"
+    },
+    {
+      "task": "T4",
+      "repeat": 1,
+      "group": "full",
+      "run_id": "T4-r1-full"
+    },
+    {
+      "task": "T4",
+      "repeat": 1,
+      "group": "no-audit",
+      "run_id": "T4-r1-no-audit"
+    },
+    {
+      "task": "T5",
+      "repeat": 1,
+      "group": "full",
+      "run_id": "T5-r1-full"
+    },
+    {
+      "task": "T5",
+      "repeat": 1,
+      "group": "no-audit",
+      "run_id": "T5-r1-no-audit"
+    },
+    {
+      "task": "T1",
+      "repeat": 2,
+      "group": "no-audit",
+      "run_id": "T1-r2-no-audit"
+    },
+    {
+      "task": "T1",
+      "repeat": 2,
+      "group": "full",
+      "run_id": "T1-r2-full"
+    },
+    {
+      "task": "T2",
+      "repeat": 2,
+      "group": "no-audit",
+      "run_id": "T2-r2-no-audit"
+    },
+    {
+      "task": "T2",
+      "repeat": 2,
+      "group": "full",
+      "run_id": "T2-r2-full"
+    },
+    {
+      "task": "T3",
+      "repeat": 2,
+      "group": "no-audit",
+      "run_id": "T3-r2-no-audit"
+    },
+    {
+      "task": "T3",
+      "repeat": 2,
+      "group": "full",
+      "run_id": "T3-r2-full"
+    },
+    {
+      "task": "T4",
+      "repeat": 2,
+      "group": "no-audit",
+      "run_id": "T4-r2-no-audit"
+    },
+    {
+      "task": "T4",
+      "repeat": 2,
+      "group": "full",
+      "run_id": "T4-r2-full"
+    },
+    {
+      "task": "T5",
+      "repeat": 2,
+      "group": "no-audit",
+      "run_id": "T5-r2-no-audit"
+    },
+    {
+      "task": "T5",
+      "repeat": 2,
+      "group": "full",
+      "run_id": "T5-r2-full"
+    },
+    {
+      "task": "T1",
+      "repeat": 3,
+      "group": "no-audit",
+      "run_id": "T1-r3-no-audit"
+    },
+    {
+      "task": "T1",
+      "repeat": 3,
+      "group": "full",
+      "run_id": "T1-r3-full"
+    },
+    {
+      "task": "T2",
+      "repeat": 3,
+      "group": "full",
+      "run_id": "T2-r3-full"
+    },
+    {
+      "task": "T2",
+      "repeat": 3,
+      "group": "no-audit",
+      "run_id": "T2-r3-no-audit"
+    },
+    {
+      "task": "T3",
+      "repeat": 3,
+      "group": "no-audit",
+      "run_id": "T3-r3-no-audit"
+    },
+    {
+      "task": "T3",
+      "repeat": 3,
+      "group": "full",
+      "run_id": "T3-r3-full"
+    },
+    {
+      "task": "T4",
+      "repeat": 3,
+      "group": "no-audit",
+      "run_id": "T4-r3-no-audit"
+    },
+    {
+      "task": "T4",
+      "repeat": 3,
+      "group": "full",
+      "run_id": "T4-r3-full"
+    },
+    {
+      "task": "T5",
+      "repeat": 3,
+      "group": "full",
+      "run_id": "T5-r3-full"
+    },
+    {
+      "task": "T5",
+      "repeat": 3,
+      "group": "no-audit",
+      "run_id": "T5-r3-no-audit"
+    }
+  ],
+  "provider": {
+    "model": "glm-4.6v",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+    "thinking": false,
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "timeout_seconds": 90.0,
+    "provider": "openai",
+    "wire_protocol": "chat_completions",
+    "tool_choice_policy": "auto; none requests omit tools",
+    "input_admission": "native conservative request estimate + 10% + 256 tokens",
+    "native_config": {
+      "wire_protocol": "chat_completions",
+      "thinking": false,
+      "thinking_params": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "context_window": 128000,
+      "llm_timeout": 90.0,
+      "llm_connect_timeout": 15,
+      "llm_max_retries": 0,
+      "llm_stream_chat": false,
+      "provider_error_time_budget": 0
+    },
+    "pricing": {
+      "input_per_million": 2.0,
+      "output_per_million": 6.0,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-02; maximum published tier)",
+      "currency": "CNY"
+    }
+  },
+  "source_sha256": "311ee3e2d7f6d0db9989e481d236f4454604e3c58e228779bbf990aa807ca394",
+  "controller_versions": {
+    "opencollab": "0.9.6",
+    "openai": "2.36.0",
+    "httpx": "0.28.1",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1"
+  },
+  "planner_prompt_sha256": "36c7c3be6a2f777219d3e2c2c2e70bb0a3f160582b2e0aa3d800c5e70ed91acf",
+  "executor_prompt_sha256": "4af2e8917b5f38da275f0e484d00950faff61090ce2c4d25a2954650392644f1",
+  "audit_pool": 40000,
+  "research_pool": 60000,
+  "per_run_tokens": 100000,
+  "authorized_increment": 3150000,
+  "phase_caps": {
+    "smoke": 50000,
+    "pilot": 3000000,
+    "review": 100000
+  },
+  "historical_cumulative_tokens": 3028005,
+  "cumulative_upper": 6178005,
+  "only_treatment": "LLM Auditor called versus deterministic-only acceptance; no substitute self-review",
+  "unknown_usage_policy": "Full reservation retained; no model fallback or cash; pause on unresolved usage",
+  "no_retries_of_scientific_or_model_failures": true,
+  "post_review": "Blinded equal-material review after all runs; no feedback into completed runs",
+  "revision": "0a9a3a459695df4a0420b9b9caecef118fded357",
+  "harness_sha256": "80f332f469a0624549644632c922288761c7617b9387c4b387f5b89a38cb1706"
+}

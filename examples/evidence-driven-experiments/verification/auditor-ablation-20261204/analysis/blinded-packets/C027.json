@@ -1,0 +1,73 @@
+{
+  "identity": "C027",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": false,
+    "selected_code_policy": null,
+    "partition_disjoint": true,
+    "independent_training_reproduction": null
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict blueberry yield from the supplied observed agronomic and fruit measurements. This is not a pre-flowering forecast: fruitset, fruitmass and seeds are assumed observed at prediction time. Establish a reference, then propose evidence-based controlled experiments. Evaluate MAE; lower is better. Do not use external data, notebooks, solutions or leaderboard feedback.",
+    "kind": "regression",
+    "metric": "mae",
+    "split": "random",
+    "split_column": null,
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "interrupted",
+      "value": null,
+      "observed_validation_value": null,
+      "card": {
+        "estimated_seconds": 10,
+        "features": [
+          "clonesize",
+          "honeybee",
+          "bumbles",
+          "andrena",
+          "osmia",
+          "MaxOfUpperTRange",
+          "MinOfUpperTRange",
+          "AverageOfUpperTRange",
+          "MaxOfLowerTRange",
+          "MinOfLowerTRange",
+          "AverageOfLowerTRange",
+          "RainingDays",
+          "AverageRainingDays",
+          "fruitset",
+          "fruitmass",
+          "seeds"
+        ],
+        "hypothesis": "A linear regression model using all available features can predict blueberry yield with a baseline MAE of approximately 500-600.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "I'm establishing a linear regression baseline using all features to establish a reference MAE. The data shows strong correlations between fruitset, fruitmass, and seeds with the target yield (Pearson coefficients 0.885, 0.827, and 0.869 respectively), suggesting these will be important predictors. The linear model with standard scaling and median imputation provides a simple, interpretable baseline before testing more complex models or feature subsets. This baseline will help quantify how much improvement can be gained from more sophisticated approaches.",
+        "source": "task.json"
+      }
+    }
+  ],
+  "validation_warnings": [
+    "4 identical feature hashes cross evaluation boundaries: review repeated-entity semantics; not by itself proof of leakage",
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": null,
+  "metric": "mae",
+  "selected_experiment": null,
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection."
+}

@@ -1,0 +1,80 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-9a85c32dcb044a17bfaf84e56fc0461c",
+  "args": {
+    "task_constraints": {
+      "description": "Predict hourly bike demand conditional on observed legitimate weather and calendar information. Count components casual/registered are excluded. Datetime is reserved for chronological isolation; hour/dayofweek/month/year are uniformly prepared without labels. Train precedes validation, which precedes final holdout. Primary MAE is a study metric, not the original Kaggle RMSLE. This is conditional demand prediction, not an unconditional forecast with unknown future weather. No future labels, external training data or public solutions.",
+      "kind": "regression",
+      "metric": "mae",
+      "split": "time",
+      "split_column": "datetime",
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": false,
+      "selected_code_policy": null,
+      "partition_disjoint": true,
+      "chronological_order": true,
+      "independent_training_reproduction": null
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 142.6261920010113,
+        "observed_validation_value": 142.6261920010113,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "season",
+            "holiday",
+            "workingday",
+            "weather",
+            "temp",
+            "atemp",
+            "humidity",
+            "windspeed",
+            "hour",
+            "dayofweek",
+            "month",
+            "year"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": []
+        },
+        "hypothesis": "A linear model using all available features can capture the primary relationships between weather/calendar variables and bike demand.",
+        "rationale": "Establishing a linear baseline with all features provides a reference point for evaluating more complex models. The data shows moderate correlations between temperature (temp/atemp) and demand, as well as hour and demand. Linear models are computationally efficient and help identify which features contribute most to prediction. This baseline will reveal whether simple linear relationships suffice ",
+        "text_truncated": true
+      }
+    ],
+    "holdout": null,
+    "selected_experiment": null,
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 1146,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

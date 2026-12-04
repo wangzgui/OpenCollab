@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "ruff": {"command": "python -m ruff check .", "exit_code": 0},
+  "architecture": {"command": "lint-imports", "exit_code": 0, "contracts_kept": 4, "contracts_broken": 0, "files": 309, "dependencies": 2109},
+  "dependency_hygiene": {"command": "deptry .", "exit_code": 0, "files": 253},
+  "full_opencollab_pytest_executed": false,
+  "application_pytest_scope": "129 complete application cases, then 2 ledger and 7 post-hoc supplemental cases; overlapping invocations retained separately",
+  "case_probe": {"command": "python benchmarks/auditor_ablation_case_checks.py --root STUDY --analysis ANALYSIS", "asserted_examples": 4, "exit_code": 0},
+  "historical_reports_and_opencollab_core_diff_from_task_baseline": "empty"
+}

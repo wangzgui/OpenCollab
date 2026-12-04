@@ -1,0 +1,181 @@
+{
+  "identity": "C026",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": true,
+    "selected_code_policy": true,
+    "partition_disjoint": true,
+    "group_overlap_zero": true,
+    "prediction_alignment": true,
+    "metric_recomputed": true,
+    "independent_training_reproduction": true
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict total UPDRS for previously unseen subjects from recorded voice measurements, age, sex and known time since recruitment. Subject IDs are used only for group isolation. Concurrent motor_UPDRS is excluded. These are interpolated research labels; repeated recordings do not constitute independent patients. Interpret generalization across the held-out subjects only, not clinical efficacy. Primary MAE is row-weighted. Do not use external training data or published solutions.",
+    "kind": "regression",
+    "metric": "mae",
+    "split": "group",
+    "split_column": "subject#",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 10.467667632333105,
+      "observed_validation_value": 10.467667632333105,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "age",
+          "sex",
+          "test_time",
+          "Jitter(%)",
+          "Jitter(Abs)",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ3",
+          "Shimmer:APQ5",
+          "Shimmer:APQ11",
+          "Shimmer:DDA",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ],
+        "hypothesis": "Removing highly correlated jitter features (Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will improve linear model performance by reducing multicollinearity.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The data shows strong correlations between jitter measurements (e.g., Jitter(%) with Jitter:RAP/PPQ5/DDP >0.96). Multicollinearity can destabilize linear models. I'll test if removing these redundant features improves MAE by reducing variance inflation. The baseline uses all features to establish a reference point.",
+        "source": "task.json"
+      }
+    },
+    {
+      "id": "e002",
+      "status": "accepted",
+      "value": 10.438222976245667,
+      "observed_validation_value": 10.438222976245667,
+      "card": {
+        "estimated_seconds": 60,
+        "features": [
+          "age",
+          "sex",
+          "test_time",
+          "Jitter(%)",
+          "Jitter(Abs)",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ3",
+          "Shimmer:APQ5",
+          "Shimmer:APQ11",
+          "Shimmer:DDA",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ],
+        "hypothesis": "Adding age-based interaction terms (age \u00d7 jitter, age \u00d7 shimmer, age \u00d7 NHR) will improve linear model performance by capturing non-linear relationships between age and voice features.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [
+          "e001"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The first experiment (e001) removed highly correlated jitter features and achieved MAE 10.47. The data profile shows strong shimmer feature correlations and that age has the highest target association (Pearson 0.402). Error analysis from e001 reveals age subgroups (especially age 71) have highest errors, suggesting age may be a key factor. I will test whether adding age-based interaction terms improves the linear model by capturing non-linear relationships, while keeping the same feature set as e001 to isolate the transform effect.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "age",
+              "Jitter(%)"
+            ],
+            "op": "product",
+            "reason": "Capture potential non-linear interaction between age and jitter"
+          },
+          {
+            "inputs": [
+              "age",
+              "Shimmer"
+            ],
+            "op": "product",
+            "reason": "Capture potential non-linear interaction between age and shimmer"
+          },
+          {
+            "inputs": [
+              "age",
+              "NHR"
+            ],
+            "op": "product",
+            "reason": "Capture potential non-linear interaction between age and NHR"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e003",
+      "status": "accepted",
+      "value": 14.790957514820652,
+      "observed_validation_value": 14.790957514820652,
+      "card": {
+        "estimated_seconds": 60,
+        "features": [
+          "age",
+          "sex",
+          "test_time",
+          "RPDE",
+          "DFA",
+          "PPE",
+          "HNR",
+          "NHR"
+        ],
+        "hypothesis": "Switching to a non-linear model (hist_gradient_boosting) with a reduced feature set (excluding highly correlated jitter and shimmer features) will improve performance by capturing non-linear relationships and reducing multicollinearity.",
+        "model": "hist_gradient_boosting",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "max_iter": 100
+        },
+        "parents": [
+          "e002"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The previous linear model with interaction terms showed modest improvement (MAE 10.44 vs 10.47). Error analysis reveals highest errors in specific age groups (71, 68, 57), suggesting non-linear relationships or overfitting. Highly correlated jitter/shimmer features (correlations >0.9) may cause multicollinearity. A non-linear model (hist_gradient_boosting) with a reduced feature set focusing on the most informative predictors (age, sex, test_time, RPDE, DFA, PPE, HNR, NHR) should better capture complex patterns while reducing redundancy. This controlled comparison tests model complexity and feature selection simultaneously.",
+        "source": "task.json",
+        "transforms": []
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": 8.023383399472104,
+  "metric": "mae",
+  "selected_experiment": "e002",
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+  "recomputed_holdout": 8.023383399472104
+}

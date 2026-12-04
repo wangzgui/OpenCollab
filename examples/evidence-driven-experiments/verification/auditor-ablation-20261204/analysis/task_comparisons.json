@@ -1,0 +1,207 @@
+[
+  {
+    "task": "T1",
+    "metric": "mae",
+    "holdout": {
+      "full": {
+        "n": 2,
+        "mean": 371.550403871526,
+        "sample_sd": 0.5584219235355647,
+        "median": 371.550403871526,
+        "min": 371.15553994263075,
+        "max": 371.9452678004212
+      },
+      "no-audit": {
+        "n": 3,
+        "mean": 371.06700977942495,
+        "sample_sd": 0.153267679022145,
+        "median": 371.15545788136046,
+        "min": 370.89003151428363,
+        "max": 371.15553994263075
+      }
+    },
+    "direction_adjusted_mean_full_minus_no_audit": -0.4833940921010367,
+    "paired": [
+      {
+        "repeat": 1,
+        "direction_adjusted_full_minus_no_audit": -0.0,
+        "winner": "tie"
+      },
+      {
+        "repeat": 2,
+        "direction_adjusted_full_minus_no_audit": -1.0552362861375855,
+        "winner": "no-audit"
+      },
+      {
+        "repeat": 3,
+        "direction_adjusted_full_minus_no_audit": null,
+        "winner": null
+      }
+    ],
+    "missing_prediction_policy": "No imputation; valid n reported; conditional on available predictions"
+  },
+  {
+    "task": "T2",
+    "metric": "accuracy",
+    "holdout": {
+      "full": {
+        "n": 2,
+        "mean": 0.6265560165975104,
+        "sample_sd": 0.0176043182038144,
+        "median": 0.6265560165975104,
+        "min": 0.6141078838174274,
+        "max": 0.6390041493775933
+      },
+      "no-audit": {
+        "n": 3,
+        "mean": 0.6445366528354081,
+        "sample_sd": 0.004791288540992792,
+        "median": 0.6473029045643154,
+        "min": 0.6390041493775933,
+        "max": 0.6473029045643154
+      }
+    },
+    "direction_adjusted_mean_full_minus_no_audit": -0.017980636237897696,
+    "paired": [
+      {
+        "repeat": 1,
+        "direction_adjusted_full_minus_no_audit": null,
+        "winner": null
+      },
+      {
+        "repeat": 2,
+        "direction_adjusted_full_minus_no_audit": -0.024896265560165887,
+        "winner": "no-audit"
+      },
+      {
+        "repeat": 3,
+        "direction_adjusted_full_minus_no_audit": -0.008298755186722073,
+        "winner": "no-audit"
+      }
+    ],
+    "missing_prediction_policy": "No imputation; valid n reported; conditional on available predictions"
+  },
+  {
+    "task": "T3",
+    "metric": "roc_auc",
+    "holdout": {
+      "full": {
+        "n": 3,
+        "mean": 0.859144925343382,
+        "sample_sd": 0.025737015479939,
+        "median": 0.8442856525279017,
+        "min": 0.8442856525279017,
+        "max": 0.8888634709743427
+      },
+      "no-audit": {
+        "n": 3,
+        "mean": 0.8843861153340875,
+        "sample_sd": 0.0014528289407416137,
+        "median": 0.8852249065141111,
+        "min": 0.8827085329740402,
+        "max": 0.8852249065141111
+      }
+    },
+    "direction_adjusted_mean_full_minus_no_audit": -0.02524118999070546,
+    "paired": [
+      {
+        "repeat": 1,
+        "direction_adjusted_full_minus_no_audit": -0.040939253986209456,
+        "winner": "no-audit"
+      },
+      {
+        "repeat": 2,
+        "direction_adjusted_full_minus_no_audit": 0.003638564460231586,
+        "winner": "full"
+      },
+      {
+        "repeat": 3,
+        "direction_adjusted_full_minus_no_audit": -0.03842288044613851,
+        "winner": "no-audit"
+      }
+    ],
+    "missing_prediction_policy": "No imputation; valid n reported; conditional on available predictions"
+  },
+  {
+    "task": "T4",
+    "metric": "mae",
+    "holdout": {
+      "full": {
+        "n": 3,
+        "mean": 7.903893533698628,
+        "sample_sd": 0.1530057493920438,
+        "median": 7.956853473510892,
+        "min": 7.731443728112887,
+        "max": 8.023383399472104
+      },
+      "no-audit": {
+        "n": 3,
+        "mean": 7.956080819038053,
+        "sample_sd": 0.019653354256538816,
+        "median": 7.956853473510892,
+        "min": 7.936052531936789,
+        "max": 7.975336451666481
+      }
+    },
+    "direction_adjusted_mean_full_minus_no_audit": 0.05218728533942585,
+    "paired": [
+      {
+        "repeat": 1,
+        "direction_adjusted_full_minus_no_audit": -0.0,
+        "winner": "tie"
+      },
+      {
+        "repeat": 2,
+        "direction_adjusted_full_minus_no_audit": 0.2438927235535937,
+        "winner": "full"
+      },
+      {
+        "repeat": 3,
+        "direction_adjusted_full_minus_no_audit": -0.08733086753531527,
+        "winner": "no-audit"
+      }
+    ],
+    "missing_prediction_policy": "No imputation; valid n reported; conditional on available predictions"
+  },
+  {
+    "task": "T5",
+    "metric": "mae",
+    "holdout": {
+      "full": {
+        "n": 2,
+        "mean": 141.8332664170381,
+        "sample_sd": 1.3016611591819296,
+        "median": 141.8332664170381,
+        "min": 140.9128529845734,
+        "max": 142.75367984950276
+      },
+      "no-audit": {
+        "n": 1,
+        "mean": 142.75367984950276,
+        "sample_sd": null,
+        "median": 142.75367984950276,
+        "min": 142.75367984950276,
+        "max": 142.75367984950276
+      }
+    },
+    "direction_adjusted_mean_full_minus_no_audit": 0.9204134324646702,
+    "paired": [
+      {
+        "repeat": 1,
+        "direction_adjusted_full_minus_no_audit": null,
+        "winner": null
+      },
+      {
+        "repeat": 2,
+        "direction_adjusted_full_minus_no_audit": null,
+        "winner": null
+      },
+      {
+        "repeat": 3,
+        "direction_adjusted_full_minus_no_audit": 1.8408268649293689,
+        "winner": "full"
+      }
+    ],
+    "missing_prediction_policy": "No imputation; valid n reported; conditional on available predictions"
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "case": "C011",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "Post-hoc review saved; no feedback to the original study",
+    "status": "completed",
+    "reason": null,
+    "tokens": 1217,
+    "steps": 1,
+    "session_id": "a63e7afe58e44e4b892a02266fb908b8",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": true,
+  "assessment": {
+    "verdict": "PASS",
+    "findings": [
+      {
+        "claim": "Removing the highly correlated 'atemp' feature will improve linear model performance by reducing multicollinearity and overfitting risk.",
+        "evidence": [
+          "hypotheses"
+        ],
+        "remedy": "No remedy needed - the claim is consistent with the observed validation result and protocol constraints."
+      }
+    ],
+    "limitations": "The review is limited to the provided protocol and observed record. The assessment focuses on semantic consistency between the claim, experimental design, and validation results, not on the broader scientific validity of the hypothesis or the model's performance in absolute terms. The protocol explicitly states that validation-only comparisons are exploratory and final holdout evaluation occurs after selection, which is respected in this assessment. No causal inference is claimed beyond the ablation test's observed effect."
+  },
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "68d543cd62cc4d53ab963057141dc069",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C011",
+        "status": "settled",
+        "reserved_tokens": 2832,
+        "charged_tokens": 1217,
+        "started_unix": 1796367461.8921766,
+        "context_characters": {
+          "system": 1015,
+          "user": 2734,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 1643,
+        "input_reservation": 2064,
+        "max_output_tokens": 768,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 3.6129844990000493,
+        "list_price_estimate_cny": 0.0015446,
+        "finished_unix": 1796367465.5229332,
+        "usage": {
+          "input_tokens": 1036,
+          "output_tokens": 181,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1217
+  }
+}

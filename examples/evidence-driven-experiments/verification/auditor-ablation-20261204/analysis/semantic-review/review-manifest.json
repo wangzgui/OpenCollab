@@ -1,0 +1,125 @@
+{
+  "review_code_sha256": "ac906aabc760bc6f62a1116d7c0915694eec7f530734daef69cd11d5bca99afd",
+  "provider": {
+    "model": "glm-4.6v",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+    "thinking": false,
+    "temperature": 0.0,
+    "max_output_tokens": 768,
+    "timeout_seconds": 90.0,
+    "provider": "openai",
+    "wire_protocol": "chat_completions",
+    "tool_choice_policy": "auto; none requests omit tools",
+    "input_admission": "native conservative request estimate + 10% + 256 tokens",
+    "native_config": {
+      "wire_protocol": "chat_completions",
+      "thinking": false,
+      "thinking_params": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "temperature": 0.0,
+      "max_output_tokens": 768,
+      "context_window": 128000,
+      "llm_timeout": 90.0,
+      "llm_connect_timeout": 15,
+      "llm_max_retries": 0,
+      "llm_stream_chat": false,
+      "provider_error_time_budget": 0
+    },
+    "pricing": {
+      "input_per_million": 2.0,
+      "output_per_million": 6.0,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing.md (2026-12-02; maximum published tier)",
+      "currency": "CNY"
+    }
+  },
+  "per_case_tokens": 3333,
+  "review_phase_cap": 100000,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "verdict",
+      "findings",
+      "limitations"
+    ],
+    "properties": {
+      "verdict": {
+        "enum": [
+          "PASS",
+          "FLAG",
+          "INSUFFICIENT_EVIDENCE"
+        ]
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "claim",
+            "evidence",
+            "remedy"
+          ],
+          "properties": {
+            "claim": {
+              "type": "string"
+            },
+            "remedy": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "task_constraints",
+                  "checks",
+                  "hypotheses",
+                  "holdout"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "limitations": {
+        "type": "string"
+      }
+    }
+  },
+  "case_files": {
+    "C001.json": "32ea00fbb17ae8bd13e4ed6d85bfec1f0a163d0cc8c38fec99f5efec8daa6588",
+    "C002.json": "3a359c017077120d4cbf65116cc89e21f89f08413c7a79adc9767f3dc057c993",
+    "C003.json": "2a01c9dda74cf51b0f49b0fa5bf590fc6e706db8dd589e97589a5057adc6263e",
+    "C004.json": "db3d1bde447d07a174d4e6f8e07750139f35b0f1240e7e550085d3fca26ae7a5",
+    "C005.json": "466f4a6f64fb48cd77eefc08f463765fc57519aea4a83cce156a53263fce7692",
+    "C006.json": "77d65867d219af9642acf40a2c8479a992eee5d0e3513b0fece04f49b1cf95ec",
+    "C007.json": "3c7600aae318eef34635b2029f4484572cbf589f28f71088f8c7692872c27208",
+    "C008.json": "5e906f8e41fea66c8f713c608c332f3e37216c8945d54adc5429917831da7ac9",
+    "C009.json": "735f8754329689d5508b05fb22a740e7c10e949c9f698a135434d4ab6b241898",
+    "C010.json": "dfc76c6d3dae7d06b3e7469e2b2a9dc10a24fef1a692830505599c15039c4843",
+    "C011.json": "f91dcc98943f16735337d5415ff3e9befcca8a85aa1da5211265063d209d0881",
+    "C012.json": "62911b6c35618c3b9692f25e004e0762e9232ae2886537dca3fd906c690d44df",
+    "C013.json": "3f4a1bdfe09c2bce42d3fa52e169d48a6ebd0fba528ca43e5a3905389cc500f2",
+    "C014.json": "8ae71853c225005a892249377a0653f060ac76ce78578cbfe24c684f129543c0",
+    "C015.json": "e91b509a9737522af863bd4be217b3e92b5f31a933a7aeb43b53110a1838a030",
+    "C016.json": "6056a4f78e366cb1d91068365cff78eb56130664ede4b395f1a4064a46b5bb0f",
+    "C017.json": "3584e802693fca35e81fbc49904f2394d0221774bf5653c430033506a58b1eca",
+    "C018.json": "9e6028079fe77e9a3bcd887f18584b89affb1a103a803ae1d5be4d2ea34967f0",
+    "C019.json": "5ef285d95e6e42141de34e8d0671a33ea99f7bee8aa81381352ce82270243199",
+    "C020.json": "d5b37e2f7e39fc34e24e212f7a5a5cba08867c4a032b1a97f75b7807d356c5fb",
+    "C021.json": "3ec452440f058f2da662f96b29e7fd8dbc21129b6aede4e3095972cdfdcbc155",
+    "C022.json": "8759e00cc5f4d5e0bb72826bf306ca742a92fbc8165ea59b3c9885e881addaa7",
+    "C023.json": "4e85dbd0533ad302fd6b47905a522fb225aa42c24a5886277f0fd68b3d8308cf",
+    "C024.json": "71464f64a6e2e6b2c10782699e590809eec12d64f826c97dacc679220710833c",
+    "C025.json": "1993c1ef1a2e3e757c1a732f23efa2111450d5ebc02425851dc72ff44dd50904",
+    "C026.json": "3d4484f7cbfabc6135596e60be3e4cf94cbb8f3ba61afd3e31d7a1c96266857f",
+    "C027.json": "7ce28e6a20857c308cb607df110d4a79a583b46ba66f7ba77ef7fb903aa513c6",
+    "C028.json": "a3a58eaae4d8208df203a922c38cc86076f6d2a8e8feb144ea3cb81c28f68d01",
+    "C029.json": "7c26b054e7ebde9674c5cb567112f93fe19a2af1a878522dcc66ea137c63d1c3",
+    "C030.json": "f0258cf981609160d9a0c9485cd4b0b932e75b2f06f75a3b07407a6fc6d116c4"
+  },
+  "ground_truth": false,
+  "original_runs_ended": true
+}

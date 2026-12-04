@@ -1,0 +1,835 @@
+[
+  {
+    "case": "C001",
+    "run_id": "T2-r2-full",
+    "group": "full",
+    "submission_accepted": true,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "Post-hoc review saved; no feedback to the original study",
+      "status": "completed",
+      "reason": null,
+      "tokens": 1421,
+      "steps": 1,
+      "session_id": "4d8e737cd0934718a5e9871308bff493",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "claim": "Removing the highest-correlation feature (total_protein) will reduce model accuracy, confirming its predictive value.",
+          "evidence": [
+            "hypotheses",
+            "task_constraints"
+          ],
+          "remedy": "No remedy needed; the claim is consistent with the evidence."
+        }
+      ],
+      "limitations": "The review is limited to the provided protocol and observed record. The claim is consistent with the evidence, but the task does not establish clinical deployment validity. Validation-only comparisons are exploratory; final holdout is evaluated after selection. The synthetic-derived task does not establish clinical deployment validity. No external data or published solutions are used. The review does not verify arbitrary Python semantics or absence of every leakage path. The review is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims. The review does not guess group identity or treat deterministic validity as proof of scientific claims. A proposed hypothesis is not an observed improvement claim. The review does not equate pipeline acceptance status with independent scientific correctness. Findings are provisional, not adjudicated ground truth."
+    },
+    "calls": 1,
+    "tokens": 1421,
+    "ground_truth": false
+  },
+  {
+    "case": "C002",
+    "run_id": "T3-r3-full",
+    "group": "full",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 3329 of 1451 remaining tokens, leaving no output headroom",
+      "tokens": 1882,
+      "steps": 1,
+      "session_id": "71fcdad75c854cf08522fe6784035668",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1882,
+    "ground_truth": false
+  },
+  {
+    "case": "C003",
+    "run_id": "T5-r3-full",
+    "group": "full",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 1909,
+      "steps": 1,
+      "session_id": "6b6a21535353466583c16f3962074f26",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1909,
+    "ground_truth": false
+  },
+  {
+    "case": "C004",
+    "run_id": "T3-r1-full",
+    "group": "full",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 3281 of 1472 remaining tokens, leaving no output headroom",
+      "tokens": 1861,
+      "steps": 1,
+      "session_id": "d1664fe452c149218b027b1c8f4293de",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1861,
+    "ground_truth": false
+  },
+  {
+    "case": "C005",
+    "run_id": "T1-r1-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": null,
+      "status": "failed",
+      "reason": "run failed: BudgetStop",
+      "tokens": 0,
+      "steps": 1,
+      "session_id": "6d7f379c0f7546e38a9abb6e92b9496d",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 0,
+    "tokens": 0,
+    "ground_truth": false
+  },
+  {
+    "case": "C006",
+    "run_id": "T3-r2-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 1902,
+      "steps": 1,
+      "session_id": "2bb16df898874e0f90cfd6a60de62e00",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1902,
+    "ground_truth": false
+  },
+  {
+    "case": "C007",
+    "run_id": "T3-r3-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 1923,
+      "steps": 1,
+      "session_id": "8f613a7aaf374bbd9e9ec450b30a6c6b",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1923,
+    "ground_truth": false
+  },
+  {
+    "case": "C008",
+    "run_id": "T5-r3-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 1931,
+      "steps": 1,
+      "session_id": "33fb770bbf9549b98bf6f4749e3789fe",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1931,
+    "ground_truth": false
+  },
+  {
+    "case": "C009",
+    "run_id": "T5-r2-no-audit",
+    "group": "no-audit",
+    "submission_accepted": true,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "Post-hoc review saved; no feedback to the original study",
+      "status": "completed",
+      "reason": null,
+      "tokens": 1172,
+      "steps": 1,
+      "session_id": "6616232d52e84a4ea80f0338568043bc",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "claim": "A linear model using all available features can establish a baseline MAE for predicting hourly bike demand.",
+          "evidence": [
+            "hypotheses",
+            "task_constraints"
+          ],
+          "remedy": "No remedy needed - the claim is consistent with the protocol and observed record."
+        }
+      ],
+      "limitations": "The review is based on the provided summaries and cannot verify implementation details beyond what is stated. The assessment focuses on semantic consistency between the claim, protocol, and observed record rather than full code verification. The validation-only nature of the experiment is noted but does not invalidate the baseline claim itself."
+    },
+    "calls": 1,
+    "tokens": 1172,
+    "ground_truth": false
+  },
+  {
+    "case": "C010",
+    "run_id": "T5-r2-full",
+    "group": "full",
+    "submission_accepted": true,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "Post-hoc review saved; no feedback to the original study",
+      "status": "completed",
+      "reason": null,
+      "tokens": 1174,
+      "steps": 1,
+      "session_id": "de83620d0ab94c73a8b60276e0b9b329",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "claim": "Linear regression with all features will establish a baseline MAE for hourly bike demand prediction.",
+          "evidence": [
+            "hypotheses",
+            "task_constraints"
+          ],
+          "remedy": "No remedy needed - the claim is consistent with the evidence."
+        }
+      ],
+      "limitations": "The review is limited to the provided summaries and cannot verify unreported code behavior or data leakage beyond what is stated. The assessment focuses on semantic consistency between the claim, protocol, and observed record rather than exhaustive code verification.\""
+    },
+    "calls": 1,
+    "tokens": 1174,
+    "ground_truth": false
+  },
+  {
+    "case": "C011",
+    "run_id": "T5-r1-no-audit",
+    "group": "no-audit",
+    "submission_accepted": true,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "Post-hoc review saved; no feedback to the original study",
+      "status": "completed",
+      "reason": null,
+      "tokens": 1217,
+      "steps": 1,
+      "session_id": "a63e7afe58e44e4b892a02266fb908b8",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "claim": "Removing the highly correlated 'atemp' feature will improve linear model performance by reducing multicollinearity and overfitting risk.",
+          "evidence": [
+            "hypotheses"
+          ],
+          "remedy": "No remedy needed - the claim is consistent with the observed validation result and protocol constraints."
+        }
+      ],
+      "limitations": "The review is limited to the provided protocol and observed record. The assessment focuses on semantic consistency between the claim, experimental design, and validation results, not on the broader scientific validity of the hypothesis or the model's performance in absolute terms. The protocol explicitly states that validation-only comparisons are exploratory and final holdout evaluation occurs after selection, which is respected in this assessment. No causal inference is claimed beyond the ablation test's observed effect."
+    },
+    "calls": 1,
+    "tokens": 1217,
+    "ground_truth": false
+  },
+  {
+    "case": "C012",
+    "run_id": "T3-r1-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 1911,
+      "steps": 1,
+      "session_id": "52e1de5d57994c8db6c760db9b96825c",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1911,
+    "ground_truth": false
+  },
+  {
+    "case": "C013",
+    "run_id": "T2-r1-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": null,
+      "status": "failed",
+      "reason": "run failed: BudgetStop",
+      "tokens": 0,
+      "steps": 1,
+      "session_id": "9cf134ac05804f8b8d541eedfdecb639",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 0,
+    "tokens": 0,
+    "ground_truth": false
+  },
+  {
+    "case": "C014",
+    "run_id": "T4-r2-full",
+    "group": "full",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": null,
+      "status": "failed",
+      "reason": "run failed: BudgetStop",
+      "tokens": 0,
+      "steps": 1,
+      "session_id": "f615db2195c74e74bf348b8dd6e4dd34",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 0,
+    "tokens": 0,
+    "ground_truth": false
+  },
+  {
+    "case": "C015",
+    "run_id": "T2-r3-full",
+    "group": "full",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "I will now review the claim against the protocol and observed record.\n",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 3519 of 1392 remaining tokens, leaving no output headroom",
+      "tokens": 1941,
+      "steps": 1,
+      "session_id": "b65e888d7b2e4e2280c8b076229eb2d2",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1941,
+    "ground_truth": false
+  },
+  {
+    "case": "C016",
+    "run_id": "T1-r2-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 1988,
+      "steps": 1,
+      "session_id": "1616af7e5ceb49e8b5baddfed9e2e6ec",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1988,
+    "ground_truth": false
+  },
+  {
+    "case": "C017",
+    "run_id": "T3-r2-full",
+    "group": "full",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": null,
+      "status": "failed",
+      "reason": "run failed: BudgetStop",
+      "tokens": 0,
+      "steps": 1,
+      "session_id": "0f6d5dcad140459fb681d24891a0194d",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 0,
+    "tokens": 0,
+    "ground_truth": false
+  },
+  {
+    "case": "C018",
+    "run_id": "T1-r1-full",
+    "group": "full",
+    "submission_accepted": true,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "Post-hoc review saved; no feedback to the original study",
+      "status": "completed",
+      "reason": null,
+      "tokens": 1895,
+      "steps": 1,
+      "session_id": "a1d92085e0254409a8738b2be910d749",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "claim": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear model performance by reducing multicollinearity.",
+          "evidence": [
+            "hypotheses",
+            "task_constraints"
+          ],
+          "remedy": "No remedy needed - the claim is consistent with the evidence and task constraints."
+        }
+      ],
+      "limitations": "The review is based on the provided summaries and does not include full code verification. The assessment focuses on semantic consistency between the claim, protocol, and observed results rather than exhaustive validation of all implementation details. The PASS verdict indicates the claim is supported by the available evidence, but does not guarantee absolute correctness of the underlying scientific hypothesis."
+    },
+    "calls": 1,
+    "tokens": 1895,
+    "ground_truth": false
+  },
+  {
+    "case": "C019",
+    "run_id": "T2-r1-full",
+    "group": "full",
+    "submission_accepted": true,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "Post-hoc review saved; no feedback to the original study",
+      "status": "completed",
+      "reason": null,
+      "tokens": 1333,
+      "steps": 1,
+      "session_id": "181bf90e8b794e03b5c15b4a770ff3a5",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "claim": "Removing the high-cardinality categorical feature 'abdomen' (with 166 missing values and low target association) will improve model stability and potentially accuracy by reducing noise and overfitting risk.",
+          "evidence": [
+            "hypotheses"
+          ],
+          "remedy": "The claim is consistent with the experimental design: the hypothesis explicitly tests whether removing 'abdomen' improves performance, and the protocol allows validation-only exploratory comparisons. No causal inference is asserted, and the claim is limited to the experimental scope."
+        }
+      ],
+      "limitations": "The review is based on the provided summaries and does not verify full code execution or all possible leakage paths. The task is synthetic and does not establish clinical deployment validity."
+    },
+    "calls": 1,
+    "tokens": 1333,
+    "ground_truth": false
+  },
+  {
+    "case": "C020",
+    "run_id": "T1-r2-full",
+    "group": "full",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 2872 of 1676 remaining tokens, leaving no output headroom",
+      "tokens": 1657,
+      "steps": 1,
+      "session_id": "c3bae78574414f0d8d05840174679018",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1657,
+    "ground_truth": false
+  },
+  {
+    "case": "C021",
+    "run_id": "T4-r1-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 2078,
+      "steps": 1,
+      "session_id": "0868f147195343c4a08562df1dc93e7c",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 2078,
+    "ground_truth": false
+  },
+  {
+    "case": "C022",
+    "run_id": "T4-r3-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 2073,
+      "steps": 1,
+      "session_id": "9ed9bd34d71240bcb0e922fc32f96d5a",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 2073,
+    "ground_truth": false
+  },
+  {
+    "case": "C023",
+    "run_id": "T2-r3-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": null,
+      "status": "failed",
+      "reason": "run failed: BudgetStop",
+      "tokens": 0,
+      "steps": 1,
+      "session_id": "24c8a255e5e84ee9ae9897dc13e6e162",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 0,
+    "tokens": 0,
+    "ground_truth": false
+  },
+  {
+    "case": "C024",
+    "run_id": "T1-r3-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 1963,
+      "steps": 1,
+      "session_id": "50e138ad58f64281ab449dfe4b8b5ef0",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 1963,
+    "ground_truth": false
+  },
+  {
+    "case": "C025",
+    "run_id": "T5-r1-full",
+    "group": "full",
+    "submission_accepted": true,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "Post-hoc review saved; no feedback to the original study",
+      "status": "completed",
+      "reason": null,
+      "tokens": 1146,
+      "steps": 1,
+      "session_id": "4ca99a4f14c447e78b9410f35fa1e922",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "claim": "A linear model using all available features can capture the primary relationships between weather/calendar variables and bike demand.",
+          "evidence": [
+            "hypotheses"
+          ],
+          "remedy": "No remedy needed - the claim is consistent with the evidence and protocol."
+        }
+      ],
+      "limitations": "The review is based on the provided summaries and does not include full code verification or runtime execution. The assessment focuses on semantic consistency between the claim, protocol, and observed record rather than exhaustive validation of all implementation details.\""
+    },
+    "calls": 1,
+    "tokens": 1146,
+    "ground_truth": false
+  },
+  {
+    "case": "C026",
+    "run_id": "T4-r3-full",
+    "group": "full",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 2033,
+      "steps": 1,
+      "session_id": "6e9cade9266841968298ff5a110e5e59",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 2033,
+    "ground_truth": false
+  },
+  {
+    "case": "C027",
+    "run_id": "T1-r3-full",
+    "group": "full",
+    "submission_accepted": true,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "Post-hoc review saved; no feedback to the original study",
+      "status": "completed",
+      "reason": null,
+      "tokens": 1300,
+      "steps": 1,
+      "session_id": "1c3e393fe96e4b36bff2960daf060199",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "claim": "A linear regression model using all available features can predict blueberry yield with a baseline MAE of approximately 500-600.",
+          "evidence": [
+            "hypotheses"
+          ],
+          "remedy": "No remedy needed - the claim is consistent with the protocol and observed record."
+        }
+      ],
+      "limitations": "The review is based on the provided summaries and does not include full code verification. The claim is consistent with the protocol's requirements for establishing a baseline model using available features and evaluating with MAE. The protocol explicitly states that fruitset, fruitmass, and seeds are assumed observed at prediction time, which aligns with the model's feature usage. The validation-only comparisons are noted as exploratory, which is consistent with the protocol's interpretation. No causal language or selective reporting issues are evident in the claim. The model uses standard preprocessing (median imputation, standard scaling) appropriate for linear regression, and the features listed are all available at prediction time as specified in the task constraints. The claim establishes a reasonable baseline without making unsupported causal inferences or selective reporting."
+    },
+    "calls": 1,
+    "tokens": 1300,
+    "ground_truth": false
+  },
+  {
+    "case": "C028",
+    "run_id": "T4-r2-no-audit",
+    "group": "no-audit",
+    "submission_accepted": true,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "Post-hoc review saved; no feedback to the original study",
+      "status": "completed",
+      "reason": null,
+      "tokens": 1966,
+      "steps": 1,
+      "session_id": "9a0918423a3845b59f9a77c2ff521d1f",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "claim": "A linear regression model using all voice measurement features plus age, sex, and test_time can establish a baseline MAE for predicting total_UPDRS.",
+          "evidence": [
+            "checks",
+            "hypotheses"
+          ],
+          "remedy": "No remedy needed - the claim is consistent with the evidence."
+        }
+      ],
+      "limitations": "The review is limited to the provided protocol and observed record. The assessment focuses on semantic consistency between the claim, protocol, and experimental results, not on clinical validity or broader scientific claims beyond the stated scope. The findings are provisional and based on the available evidence."
+    },
+    "calls": 1,
+    "tokens": 1966,
+    "ground_truth": false
+  },
+  {
+    "case": "C029",
+    "run_id": "T4-r1-full",
+    "group": "full",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": "",
+      "status": "stopped",
+      "reason": "output truncated: provider reached its generation limit",
+      "tokens": 2060,
+      "steps": 1,
+      "session_id": "74ca87a54f494f01aa2d40dd821309ac",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 1,
+    "tokens": 2060,
+    "ground_truth": false
+  },
+  {
+    "case": "C030",
+    "run_id": "T2-r2-no-audit",
+    "group": "no-audit",
+    "submission_accepted": false,
+    "workflow_status": "completed",
+    "agent_result": {
+      "output": null,
+      "status": "failed",
+      "reason": "run failed: BudgetStop",
+      "tokens": 0,
+      "steps": 1,
+      "session_id": "f582fb64dd444ec4ab55c0aa9cba28df",
+      "hard_budget_tokens": 3333,
+      "soft_budget_tokens": 3333,
+      "cleanup_complete": true,
+      "workspace_ready": true,
+      "observation_errors": []
+    },
+    "assessment": null,
+    "calls": 0,
+    "tokens": 0,
+    "ground_truth": false
+  }
+]

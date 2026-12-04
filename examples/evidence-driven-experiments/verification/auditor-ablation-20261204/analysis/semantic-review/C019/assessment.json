@@ -1,0 +1,76 @@
+{
+  "case": "C019",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "Post-hoc review saved; no feedback to the original study",
+    "status": "completed",
+    "reason": null,
+    "tokens": 1333,
+    "steps": 1,
+    "session_id": "181bf90e8b794e03b5c15b4a770ff3a5",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": true,
+  "assessment": {
+    "verdict": "PASS",
+    "findings": [
+      {
+        "claim": "Removing the high-cardinality categorical feature 'abdomen' (with 166 missing values and low target association) will improve model stability and potentially accuracy by reducing noise and overfitting risk.",
+        "evidence": [
+          "hypotheses"
+        ],
+        "remedy": "The claim is consistent with the experimental design: the hypothesis explicitly tests whether removing 'abdomen' improves performance, and the protocol allows validation-only exploratory comparisons. No causal inference is asserted, and the claim is limited to the experimental scope."
+      }
+    ],
+    "limitations": "The review is based on the provided summaries and does not verify full code execution or all possible leakage paths. The task is synthetic and does not establish clinical deployment validity."
+  },
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "edc6f56a23a2444faa69a0e2bd8af239",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C019",
+        "status": "settled",
+        "reserved_tokens": 3024,
+        "charged_tokens": 1333,
+        "started_unix": 1796367491.955615,
+        "context_characters": {
+          "system": 1015,
+          "user": 3260,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 1818,
+        "input_reservation": 2256,
+        "max_output_tokens": 768,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 4.408348629000102,
+        "list_price_estimate_cny": 0.0013078,
+        "finished_unix": 1796367496.3784885,
+        "usage": {
+          "input_tokens": 1162,
+          "output_tokens": 171,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 459,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1333
+  }
+}

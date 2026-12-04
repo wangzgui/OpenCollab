@@ -1,0 +1,169 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-83cb757104674f02834c822f86df99d6",
+  "args": {
+    "task_constraints": {
+      "description": "Predict blueberry yield from the supplied observed agronomic and fruit measurements. This is not a pre-flowering forecast: fruitset, fruitmass and seeds are assumed observed at prediction time. Establish a reference, then propose evidence-based controlled experiments. Evaluate MAE; lower is better. Do not use external data, notebooks, solutions or leaderboard feedback.",
+      "kind": "regression",
+      "metric": "mae",
+      "split": "random",
+      "split_column": null,
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 387.27882284865206,
+        "observed_validation_value": 387.27882284865206,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [],
+          "parents": []
+        },
+        "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear model performance by reducing multicollinearity, as these features show near-perfect correlations (>0.998) and weak individual associations with yield (|pearson| < 0.03).",
+        "rationale": "The baseline linear model uses all features to establish performance. Temperature features show extreme multicollinearity (correlations >0.998) and weak individual yield associations (|pearson| < 0.03), suggesting they may harm model stability. Removing them tests whether reducing multicollinearity improves MAE. This ablation controls for feature count by excluding only the six highly correlated t",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 387.4466378635602,
+        "observed_validation_value": 387.4466378635602,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "fruitset",
+                "fruitmass"
+              ],
+              "op": "product",
+              "reason": "Capture potential non-linear interaction between the two most predictive fruit measurements that are highly correlated (0.937)"
+            }
+          ],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Adding a quadratic interaction term between fruitset and fruitmass will improve linear model performance by capturing non-linear relationships in the highly correlated fruit measurements, as these features show strong individual associations with yield (fruitset: 0.885, fruitmass: 0.827) and moderate correlation with each other (0.937).",
+        "rationale": "The previous linear model (e001) removed highly correlated temperature features and achieved MAE 387.28. The error analysis showed highest errors in clonesize and RainingDays, but fruitset/fruitmass/seeds remain strong predictors. Since fruitset and fruitmass have a 0.937 correlation and both strongly correlate with yield, adding a quadratic interaction term (fruitset * fruitmass) may capture non-",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "accepted",
+        "value": 387.27882284865206,
+        "observed_validation_value": 387.27882284865206,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "honeybee"
+              ],
+              "op": "missing",
+              "reason": "Capture potential non-linear effects of honeybee absence that may contribute to high errors in subgroups"
+            }
+          ],
+          "parents": [
+            "e002"
+          ]
+        },
+        "hypothesis": "Adding a missing indicator for honeybee will improve linear model performance by capturing potential non-linear effects or interactions related to honeybee absence, as honeybee shows a negative association with yield (-0.125) and appears in high-error subgroups.",
+        "rationale": "The current best model (e002) includes fruitset, fruitmass, seeds, clonesize, and bee pollinators. Honeybee has a negative correlation with yield (-0.125) and appears in high-error subgroups. Adding a missing indicator could capture non-linear effects of honeybee absence that the linear model misses, potentially reducing MAE. This is a controlled change from e002 by adding a transform while keepin",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 371.15553994263075,
+    "selected_experiment": "e001",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "4 identical feature hashes cross evaluation boundaries: review repeated-entity semantics; not by itself proof of leakage",
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 0,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

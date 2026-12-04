@@ -2,6 +2,9 @@
 
 Chapter 3 Delivery: [DELIVERY.md](DELIVERY.md)
 
+Independent Auditor ablation study: [protocol, evidence and results](verification/auditor-ablation-20261204/README.md).
+This new Full/No-Audit study is separate from the historical Single/Multi EDMA-5 evaluation.
+
 A controlled, evidence-preserving tabular experiment application built on **real
 OpenCollab Workflow and Session primitives**. The application lives in this fork's
 `examples/evidence-driven-experiments/`. Historical EDMA studies used unchanged
@@ -254,5 +257,8 @@ awaiting maintainer feedback. The production candidate passed 122 focused and
 related tests and the recorded native-close comparisons; see [delivery evidence](DELIVERY.md)
 for the 63 observations and the separate four-node follow-up. Historical full-suite
 failures and timeouts remain: this is not full green CI or PR merge readiness.
-No PR was created and no upstream endorsement is claimed. Mechanism-specific
-ablations have not been completed; the main comparison does not isolate their effects.
+No PR was created and no upstream endorsement is claimed. The historical main
+comparison does not isolate individual mechanisms. A separate
+[Auditor ablation](verification/auditor-ablation-20261204/README.md) now records
+30 new Full/No-Audit runs; it estimates the complete audit-policy effect and
+retains failures and incomplete semantic-review coverage.

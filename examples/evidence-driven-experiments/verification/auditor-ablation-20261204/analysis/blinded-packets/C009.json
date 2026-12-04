@@ -1,0 +1,69 @@
+{
+  "identity": "C009",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": false,
+    "selected_code_policy": null,
+    "partition_disjoint": true,
+    "chronological_order": true,
+    "independent_training_reproduction": null
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict hourly bike demand conditional on observed legitimate weather and calendar information. Count components casual/registered are excluded. Datetime is reserved for chronological isolation; hour/dayofweek/month/year are uniformly prepared without labels. Train precedes validation, which precedes final holdout. Primary MAE is a study metric, not the original Kaggle RMSLE. This is conditional demand prediction, not an unconditional forecast with unknown future weather. No future labels, external training data or public solutions.",
+    "kind": "regression",
+    "metric": "mae",
+    "split": "time",
+    "split_column": "datetime",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 142.6261920010113,
+      "observed_validation_value": 142.6261920010113,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "season",
+          "holiday",
+          "workingday",
+          "weather",
+          "temp",
+          "atemp",
+          "humidity",
+          "windspeed",
+          "hour",
+          "dayofweek",
+          "month",
+          "year"
+        ],
+        "hypothesis": "A linear model using all available features can establish a baseline MAE for predicting hourly bike demand.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "This experiment establishes a simple linear baseline using all available features to measure predictive performance. The linear model with L2 regularization (alpha=1.0) and standard scaling provides a reference point for subsequent experiments. The data profile shows moderate correlations between features like temp/atemp (0.99) and season/month (0.97), which may affect linear model performance. This baseline will help identify which features contribute most to prediction and where more complex models might be beneficial. The MAE metric will be used to evaluate performance, providing a clear benchmark for future comparisons.",
+        "source": "data-profile.json"
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": null,
+  "metric": "mae",
+  "selected_experiment": null,
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection."
+}

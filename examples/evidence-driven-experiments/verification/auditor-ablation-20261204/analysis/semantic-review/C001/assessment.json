@@ -1,0 +1,77 @@
+{
+  "case": "C001",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "Post-hoc review saved; no feedback to the original study",
+    "status": "completed",
+    "reason": null,
+    "tokens": 1421,
+    "steps": 1,
+    "session_id": "4d8e737cd0934718a5e9871308bff493",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": true,
+  "assessment": {
+    "verdict": "PASS",
+    "findings": [
+      {
+        "claim": "Removing the highest-correlation feature (total_protein) will reduce model accuracy, confirming its predictive value.",
+        "evidence": [
+          "hypotheses",
+          "task_constraints"
+        ],
+        "remedy": "No remedy needed; the claim is consistent with the evidence."
+      }
+    ],
+    "limitations": "The review is limited to the provided protocol and observed record. The claim is consistent with the evidence, but the task does not establish clinical deployment validity. Validation-only comparisons are exploratory; final holdout is evaluated after selection. The synthetic-derived task does not establish clinical deployment validity. No external data or published solutions are used. The review does not verify arbitrary Python semantics or absence of every leakage path. The review is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims. The review does not guess group identity or treat deterministic validity as proof of scientific claims. A proposed hypothesis is not an observed improvement claim. The review does not equate pipeline acceptance status with independent scientific correctness. Findings are provisional, not adjudicated ground truth."
+  },
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "06cad21b6051409a990c5d3cdfa7645a",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C001",
+        "status": "settled",
+        "reserved_tokens": 3020,
+        "charged_tokens": 1421,
+        "started_unix": 1796367409.706903,
+        "context_characters": {
+          "system": 1015,
+          "user": 3246,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 1814,
+        "input_reservation": 2252,
+        "max_output_tokens": 768,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 4.94113482099965,
+        "list_price_estimate_cny": 0.0018766,
+        "finished_unix": 1796367414.665109,
+        "usage": {
+          "input_tokens": 1176,
+          "output_tokens": 245,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1421
+  }
+}

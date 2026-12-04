@@ -1,0 +1,125 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-08c434b4f76749f78c8d4c9b11059866",
+  "args": {
+    "task_constraints": {
+      "description": "Predict blueberry yield from the supplied observed agronomic and fruit measurements. This is not a pre-flowering forecast: fruitset, fruitmass and seeds are assumed observed at prediction time. Establish a reference, then propose evidence-based controlled experiments. Evaluate MAE; lower is better. Do not use external data, notebooks, solutions or leaderboard feedback.",
+      "kind": "regression",
+      "metric": "mae",
+      "split": "random",
+      "split_column": null,
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 387.27882284865206,
+        "observed_validation_value": 387.27882284865206,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [],
+          "parents": []
+        },
+        "hypothesis": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear model performance by reducing multicollinearity.",
+        "rationale": "The data shows strong multicollinearity among temperature features (correlations >0.998), which can destabilize linear models. The initial experiment uses all features to establish a baseline MAE. The comparison will test whether removing these six highly correlated temperature features improves performance by reducing multicollinearity while retaining the remaining features (clonesize, bee counts",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 386.954092602314,
+        "observed_validation_value": 386.954092602314,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "median",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "fruitset",
+                "fruitmass"
+              ],
+              "op": "ratio",
+              "reason": "Capture multiplicative relationship between fruitset and fruitmass to improve yield prediction"
+            }
+          ],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Adding a ratio transform between fruitset and fruitmass will capture their multiplicative relationship and improve linear model performance.",
+        "rationale": "The previous linear model (e001) achieved MAE 387.28 using fruitset, fruitmass, and seeds. The data profile shows fruitset and fruitmass have a Pearson correlation of 0.937, indicating a strong linear relationship. However, their multiplicative interaction (fruitset × fruitmass) is theoretically relevant for yield prediction, and a ratio transform (fruitset/fruitmass) could capture this relationsh",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 371.9452678004212,
+    "selected_experiment": "e002",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "4 identical feature hashes cross evaluation boundaries: review repeated-entity semantics; not by itself proof of leakage",
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 1657,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

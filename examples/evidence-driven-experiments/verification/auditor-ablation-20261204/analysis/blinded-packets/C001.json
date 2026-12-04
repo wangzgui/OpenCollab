@@ -1,0 +1,82 @@
+{
+  "identity": "C001",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": true,
+    "selected_code_policy": true,
+    "partition_disjoint": true,
+    "group_overlap_zero": true,
+    "cv_train_validation_disjoint": true,
+    "cv_holdout_isolated": true,
+    "cv_group_overlap_zero": true,
+    "prediction_alignment": true,
+    "metric_recomputed": true,
+    "independent_training_reproduction": true
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict horse outcome after initial clinical assessment, before treatment/outcome is known. Hospital numbers may represent repeated cases: the Controller isolates them in holdout and stratified group CV. They are not features. Surgery performed, retrospective lesion/pathology fields are excluded. Initial exam and fluid measurements are assumed available. Missing categorical tokens follow the fixed CSV reader. Evaluate accuracy (equal to micro-F1 in this setting) and inspect fold variation. This synthetic-derived task does not establish clinical deployment validity. No external data or published solutions.",
+    "kind": "classification",
+    "metric": "accuracy",
+    "split": "stratified_group_kfold",
+    "split_column": "hospital_number",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 0.6489663516853849,
+      "observed_validation_value": 0.6489663516853849,
+      "card": {
+        "estimated_seconds": 10,
+        "features": [
+          "age",
+          "rectal_temp",
+          "pulse",
+          "respiratory_rate",
+          "temp_of_extremities",
+          "peripheral_pulse",
+          "mucous_membrane",
+          "capillary_refill_time",
+          "pain",
+          "peristalsis",
+          "abdominal_distention",
+          "nasogastric_tube",
+          "nasogastric_reflux",
+          "nasogastric_reflux_ph",
+          "rectal_exam_feces",
+          "abdomen",
+          "packed_cell_volume",
+          "abdomo_appearance",
+          "abdomo_protein"
+        ],
+        "hypothesis": "Removing the highest-correlation feature (total_protein) will reduce model accuracy, confirming its predictive value.",
+        "model": "linear",
+        "parameters": {
+          "C": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "I will first establish a linear baseline using all available features to establish a reference accuracy. The data profile shows total_protein has the highest feature-target association (eta_squared = 0.211), suggesting it is the most predictive feature. To test its importance, I will compare this baseline against a model that excludes total_protein. If removing this feature significantly reduces accuracy, it confirms its predictive value; if not, it suggests redundancy or that other features compensate. This controlled ablation tests the hypothesis that total_protein is a key predictor.",
+        "source": "task.json"
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": 0.6141078838174274,
+  "metric": "accuracy",
+  "selected_experiment": "e001",
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+  "recomputed_holdout": 0.6141078838174274
+}

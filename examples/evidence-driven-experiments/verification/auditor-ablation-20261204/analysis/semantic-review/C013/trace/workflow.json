@@ -1,0 +1,209 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-85b81b11cb214a749c3d1f09620a7e29",
+  "args": {
+    "task_constraints": {
+      "description": "Predict horse outcome after initial clinical assessment, before treatment/outcome is known. Hospital numbers may represent repeated cases: the Controller isolates them in holdout and stratified group CV. They are not features. Surgery performed, retrospective lesion/pathology fields are excluded. Initial exam and fluid measurements are assumed available. Missing categorical tokens follow the fixed CSV reader. Evaluate accuracy (equal to micro-F1 in this setting) and inspect fold variation. This synthetic-derived task does not establish clinical deployment validity. No external data or published solutions.",
+      "kind": "classification",
+      "metric": "accuracy",
+      "split": "stratified_group_kfold",
+      "split_column": "hospital_number",
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "group_overlap_zero": true,
+      "cv_train_validation_disjoint": true,
+      "cv_holdout_isolated": true,
+      "cv_group_overlap_zero": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 0.6680762608255056,
+        "observed_validation_value": 0.6680762608255056,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "rectal_exam_feces"
+              ],
+              "op": "missing",
+              "reason": "Create explicit missing indicator for rectal_exam_feces to test if systematic missingness patterns improve linear model performance beyond default mean imputation"
+            }
+          ],
+          "parents": []
+        },
+        "hypothesis": "Adding a missing indicator for rectal_exam_feces improves linear model accuracy by capturing systematic missingness patterns.",
+        "rationale": "The baseline linear model uses all available features with standard preprocessing. Rectal_exam_feces has 140 missing values (14% of data) and moderate target association (NMI=0.042). Adding a missing indicator tests whether explicit missingness handling improves accuracy by capturing systematic patterns not captured by mean imputation alone. This is a controlled ablation of missingness handling fo",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 0.6640328051204184,
+        "observed_validation_value": 0.6640328051204184,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "pain"
+              ],
+              "op": "missing",
+              "reason": "Create explicit missing indicator for pain to test if systematic missingness patterns improve linear model performance beyond default mean imputation, addressing the high error rate observed for the 'depressed' level in error analysis"
+            }
+          ],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Adding a missing indicator for pain improves linear model accuracy by capturing systematic missingness patterns in this high-impact feature.",
+        "rationale": "The previous experiment (e001) achieved 0.668 accuracy using a linear model with all features and a missing indicator for rectal_exam_feces. Error analysis revealed that the \"pain\" feature has the highest observed subgroup error rate (0.4779 for \"depressed\" level, n=136) and strong target association (NMI=0.138). Adding a missing indicator for pain could capture systematic missingness patterns tha",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "accepted",
+        "value": 0.6640571084679846,
+        "observed_validation_value": 0.6640571084679846,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "abdominal_distention"
+              ],
+              "op": "missing",
+              "reason": "Create explicit missing indicator for abdominal_distention to test if systematic missingness patterns improve linear model performance beyond default mean imputation, addressing the high error rate observed for this feature in error analysis"
+            }
+          ],
+          "parents": [
+            "e002"
+          ]
+        },
+        "hypothesis": "Adding a missing indicator for abdominal_distention improves linear model accuracy by capturing systematic missingness patterns in this high-impact feature.",
+        "rationale": "Based on error analysis from previous experiments, abdominal_distention shows high error rates (0.4381 for 'distend_small' level) and has 17 missing values. The feature has moderate target association (NMI=0.0597) and appears in the top error subgroups. Adding a missing indicator for abdominal_distention could capture systematic missingness patterns that default mean imputation might miss, potenti",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 0.6473029045643154,
+    "selected_experiment": "e001",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 0,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

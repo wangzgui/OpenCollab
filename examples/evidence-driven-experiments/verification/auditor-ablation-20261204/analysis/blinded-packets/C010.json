@@ -1,0 +1,72 @@
+{
+  "identity": "C010",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": true,
+    "selected_code_policy": true,
+    "partition_disjoint": true,
+    "chronological_order": true,
+    "prediction_alignment": true,
+    "metric_recomputed": true,
+    "independent_training_reproduction": true
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict hourly bike demand conditional on observed legitimate weather and calendar information. Count components casual/registered are excluded. Datetime is reserved for chronological isolation; hour/dayofweek/month/year are uniformly prepared without labels. Train precedes validation, which precedes final holdout. Primary MAE is a study metric, not the original Kaggle RMSLE. This is conditional demand prediction, not an unconditional forecast with unknown future weather. No future labels, external training data or public solutions.",
+    "kind": "regression",
+    "metric": "mae",
+    "split": "time",
+    "split_column": "datetime",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 142.6261920010113,
+      "observed_validation_value": 142.6261920010113,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "season",
+          "holiday",
+          "workingday",
+          "weather",
+          "temp",
+          "atemp",
+          "humidity",
+          "windspeed",
+          "hour",
+          "dayofweek",
+          "month",
+          "year"
+        ],
+        "hypothesis": "Linear regression with all features will establish a baseline MAE for hourly bike demand prediction.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "This experiment establishes a linear regression baseline using all available features to measure predictive performance. The linear model serves as a reference point for future comparisons. I'm using standard scaling and median imputation as preprocessing steps. The alpha parameter is set to 1.0 (default) for L2 regularization. This baseline will help quantify how much improvement can be achieved with more complex models or feature engineering in subsequent experiments. The high correlation between temp and atemp (0.99) suggests potential multicollinearity, but the linear model can still provide a useful baseline.",
+        "source": "task.json"
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": 142.75367984950276,
+  "metric": "mae",
+  "selected_experiment": "e001",
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+  "recomputed_holdout": 142.75367984950276
+}

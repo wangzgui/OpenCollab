@@ -1,0 +1,25 @@
+{"mode": "multi", "split_id": "71a92b4e9830aed5666ffaec52ad4296004e734e726cc9449380d0921d546ce4", "time": 1796365660.7980235, "type": "initialized"}
+{"admitted": true, "expected_tokens": 7168, "remaining_tokens": 100000, "required_seconds": 3, "reservation": {"audit": 4096, "implementation": 1024, "planning": 1024, "recovery": 1024}, "time": 1796365660.8043292, "type": "experiment_admission"}
+{"caps": {"audit": 40000, "research": 60000}, "enabled": true, "grant": 32000, "role": "planner", "time": 1796365660.810511, "type": "role_budget_grant", "unspent_audit_not_transferable": 40000, "used": {"audit": 0, "research": 0}}
+{"admitted": true, "expected_tokens": 7168, "remaining_tokens": 95023, "required_seconds": 90, "reservation": {"audit": 4096, "implementation": 1024, "planning": 1024, "recovery": 1024}, "time": 1796365669.249694, "type": "experiment_admission"}
+{"experiment": "e001", "parents": [], "proposal": "e609db594a52f2d2f3fa70464cc4a12243fd50d9ad2b6e41cf85e95daee5856b", "time": 1796365669.2530909, "type": "experiment_planned"}
+{"caps": {"audit": 40000, "research": 60000}, "enabled": true, "grant": 32000, "role": "executor", "time": 1796365669.2569408, "type": "role_budget_grant", "unspent_audit_not_transferable": 40000, "used": {"audit": 0, "research": 4977}}
+{"minimum_output_tokens": 1, "reason": "precheck", "reserved_input_tokens": 0, "time": 1796365669.2623098, "type": "native_budget_snapshot", "used_tokens": 0}
+{"aid": 1, "event_type": "budget_decision", "observation": {"accepted": true, "hard_budget_tokens": 32000, "reason": "precheck", "soft_budget_tokens": 32000}, "steps": 0, "time": 1796365669.2662432, "type": "session_observation", "used_tokens": 0}
+{"aid": 1, "event_type": "context_shaping", "observation": {"emergency": false, "rung": "none", "tokens_after": 1343, "tokens_before": 1343}, "steps": 0, "time": 1796365669.2749507, "type": "session_observation", "used_tokens": 0}
+{"minimum_output_tokens": 1, "reason": "request", "reserved_input_tokens": 1544, "time": 1796365669.27946, "type": "native_budget_snapshot", "used_tokens": 0}
+{"directive": "Live Controller state: 0 of 3 experiments closed. Next action: run_candidate for e001 attempt 0. Continue through the supplied tools now. A progress summary does not advance or finish the experiment program. Preserve the fixed task constraints and never invent results.", "time": 1796365669.2833483, "type": "controller_continuation"}
+{"aid": 1, "event_type": "budget_decision", "observation": {"accepted": true, "hard_budget_tokens": 32000, "reason": "request", "soft_budget_tokens": 32000}, "steps": 0, "time": 1796365669.2866123, "type": "session_observation", "used_tokens": 0}
+{"aid": 1, "event_type": "usage", "observation": {"cache_creation_tokens": 0, "cache_read_tokens": 332, "error_type": null, "estimated": false, "input_tokens": 1118, "late": false, "output_tokens": 45, "purpose": "completion", "reasoning_tokens": null, "total_tokens": 1163}, "steps": 1, "time": 1796365672.197287, "type": "session_observation", "used_tokens": 1163}
+{"attempt": 0, "experiment": "e001", "implementation": "standard", "time": 1796365672.2279677, "type": "implementation_selected"}
+{"attempt": 0, "experiment": "e001", "passed": true, "time": 1796365680.7335734, "type": "experiment_executed"}
+{"aid": 1, "event_type": "session_stopped", "observation": {"pending_provider_requests": 0, "phase": "done", "reason": "submitted"}, "steps": 1, "time": 1796365680.7424564, "type": "session_observation", "used_tokens": 1163}
+{"aid": 1, "event_type": "cleanup_completed", "observation": {"pending_provider_requests": 0}, "steps": 1, "time": 1796365680.784725, "type": "session_observation", "used_tokens": 1163}
+{"caps": {"audit": 40000, "research": 60000}, "enabled": true, "reviewer_calls": 0, "time": 1796365680.7880454, "type": "auditor_ablation", "unspent_audit_not_transferable": 40000, "used": {"audit": 0, "research": 4977}}
+{"attempt": 0, "experiment": "e001", "origin": "controller_ablation", "time": 1796365680.7931843, "type": "audit_completed", "verdict": "PASS"}
+{"actual_tokens": 1163, "experiment": "e001", "time": 1796365680.79658, "type": "reservation_released"}
+{"experiment": "e001", "status": "accepted", "time": 1796365680.802015, "type": "experiment_completed", "value": 142.6261920010113}
+{"admitted": true, "expected_tokens": 7168, "remaining_tokens": 93860, "required_seconds": 16.04256119799902, "reservation": {"audit": 4096, "implementation": 1024, "planning": 1024, "recovery": 1024}, "time": 1796365680.805751, "type": "experiment_admission"}
+{"caps": {"audit": 40000, "research": 60000}, "enabled": true, "grant": 32000, "role": "planner", "time": 1796365680.8105652, "type": "role_budget_grant", "unspent_audit_not_transferable": 40000, "used": {"audit": 0, "research": 6140}}
+{"failure_type": "infrastructure", "reason": "ProviderFailure", "time": 1796365686.0447276, "type": "failure"}
+{"detail": "provider_stopped_after_failure", "exception": "ProviderFailure", "time": 1796365686.0482397, "type": "workflow_error"}

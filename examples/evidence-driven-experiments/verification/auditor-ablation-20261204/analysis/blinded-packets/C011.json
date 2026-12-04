@@ -1,0 +1,68 @@
+{
+  "identity": "C011",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": false,
+    "selected_code_policy": null,
+    "partition_disjoint": true,
+    "chronological_order": true,
+    "independent_training_reproduction": null
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict hourly bike demand conditional on observed legitimate weather and calendar information. Count components casual/registered are excluded. Datetime is reserved for chronological isolation; hour/dayofweek/month/year are uniformly prepared without labels. Train precedes validation, which precedes final holdout. Primary MAE is a study metric, not the original Kaggle RMSLE. This is conditional demand prediction, not an unconditional forecast with unknown future weather. No future labels, external training data or public solutions.",
+    "kind": "regression",
+    "metric": "mae",
+    "split": "time",
+    "split_column": "datetime",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 142.831058879907,
+      "observed_validation_value": 142.831058879907,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "season",
+          "holiday",
+          "workingday",
+          "weather",
+          "temp",
+          "humidity",
+          "windspeed",
+          "hour",
+          "dayofweek",
+          "month",
+          "year"
+        ],
+        "hypothesis": "Removing the highly correlated 'atemp' feature will improve linear model performance by reducing multicollinearity and overfitting risk.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The data profile shows strong correlation (0.992) between 'temp' and 'atemp', indicating multicollinearity. Linear models are sensitive to this, potentially causing unstable coefficients and overfitting. Removing 'atemp' should simplify the model while retaining most predictive information, as 'temp' captures the same thermal information. This ablation test will establish whether the correlated feature adds value or harms generalization. The baseline uses all features to provide a comparison point.",
+        "source": "data-profile.json"
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": null,
+  "metric": "mae",
+  "selected_experiment": null,
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection."
+}

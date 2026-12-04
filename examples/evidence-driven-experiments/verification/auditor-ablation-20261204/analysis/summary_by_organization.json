@@ -1,0 +1,140 @@
+[
+  {
+    "group": "full",
+    "scheduled_runs": 15,
+    "delivered": 12,
+    "task_success_rate": 0.8,
+    "valid_experiments": 26,
+    "planned_experiments": 33,
+    "deterministically_passed_experiments": 33,
+    "valid_completion_rate": 0.5777777777777777,
+    "acceptance_rate": 0.7878787878787878,
+    "completed_searches": 8,
+    "search_completion_rate": 0.5333333333333333,
+    "reproduction_eligible": 12,
+    "reproduction_attempted": 12,
+    "reproduction_passed": 12,
+    "charged_or_reserved_tokens": 844523,
+    "measured_tokens": 833146,
+    "unknown_reserved_tokens": 11377,
+    "unknown_calls": 1,
+    "model_calls": 189,
+    "known_input_tokens": 799068,
+    "known_output_tokens": 34078,
+    "optional_usage_fields": {
+      "reasoning_tokens": {
+        "known_sum": 0,
+        "observed_calls": 188,
+        "all_calls_known": false
+      },
+      "cache_read_tokens": {
+        "known_sum": 147742,
+        "observed_calls": 188,
+        "all_calls_known": false
+      },
+      "cache_creation_tokens": {
+        "known_sum": 0,
+        "observed_calls": 0,
+        "all_calls_known": false
+      }
+    },
+    "known_list_price_estimate_cny": 0.7831084,
+    "total_list_price_estimate_cny": null,
+    "actual_package_consumption": null,
+    "confirmed_cash_charge_cny": null,
+    "wall_seconds": 1781.2431675050004,
+    "llm_seconds": 981.8909623770076,
+    "outer_elapsed_proxy_seconds": 1830.296615600586,
+    "training_seconds": 4.304504666997218,
+    "execution_seconds": 653.4316306019946,
+    "tokens_per_valid_experiment": 32481.653846153848,
+    "tokens_per_deterministically_passed_experiment": 25591.60606060606,
+    "seconds_per_valid_experiment": 68.50935259634618,
+    "auditor_tokens": 470099,
+    "auditor_calls": 98,
+    "auditor_llm_seconds": 456.1615444650063,
+    "failures": {
+      "evidence": 15,
+      "planning": 5,
+      "budget": 4,
+      "infrastructure": 1
+    },
+    "stop_reasons": {
+      "max_experiments": 7,
+      "insufficient_completion_reserve": 3,
+      "workflow_error:ProviderFailure": 1,
+      "planning_failure_limit": 2,
+      "insufficient_input_and_output_headroom": 1,
+      "failure_limit": 1
+    },
+    "code_repairs": 9,
+    "evidence_repairs": 0,
+    "metric_aggregation": "Task-specific metrics are never averaged across tasks"
+  },
+  {
+    "group": "no-audit",
+    "scheduled_runs": 15,
+    "delivered": 13,
+    "task_success_rate": 0.8666666666666667,
+    "valid_experiments": 41,
+    "planned_experiments": 41,
+    "deterministically_passed_experiments": 41,
+    "valid_completion_rate": 0.9111111111111111,
+    "acceptance_rate": 1.0,
+    "completed_searches": 13,
+    "search_completion_rate": 0.8666666666666667,
+    "reproduction_eligible": 13,
+    "reproduction_attempted": 13,
+    "reproduction_passed": 13,
+    "charged_or_reserved_tokens": 339058,
+    "measured_tokens": 316297,
+    "unknown_reserved_tokens": 22761,
+    "unknown_calls": 2,
+    "model_calls": 86,
+    "known_input_tokens": 296607,
+    "known_output_tokens": 19690,
+    "optional_usage_fields": {
+      "reasoning_tokens": {
+        "known_sum": 0,
+        "observed_calls": 84,
+        "all_calls_known": false
+      },
+      "cache_read_tokens": {
+        "known_sum": 49048,
+        "observed_calls": 84,
+        "all_calls_known": false
+      },
+      "cache_creation_tokens": {
+        "known_sum": 0,
+        "observed_calls": 0,
+        "all_calls_known": false
+      }
+    },
+    "known_list_price_estimate_cny": 0.3164386000000001,
+    "total_list_price_estimate_cny": null,
+    "actual_package_consumption": null,
+    "confirmed_cash_charge_cny": null,
+    "wall_seconds": 1451.796125491002,
+    "llm_seconds": 597.6966941099981,
+    "outer_elapsed_proxy_seconds": 1499.908933877945,
+    "training_seconds": 5.1796680659999765,
+    "execution_seconds": 714.8155092250008,
+    "tokens_per_valid_experiment": 8269.707317073171,
+    "tokens_per_deterministically_passed_experiment": 8269.707317073171,
+    "seconds_per_valid_experiment": 35.40966159734151,
+    "auditor_tokens": 0,
+    "auditor_calls": 0,
+    "auditor_llm_seconds": 0,
+    "failures": {
+      "infrastructure": 2,
+      "planning": 2
+    },
+    "stop_reasons": {
+      "max_experiments": 13,
+      "workflow_error:ProviderFailure": 2
+    },
+    "code_repairs": 0,
+    "evidence_repairs": 0,
+    "metric_aggregation": "Task-specific metrics are never averaged across tasks"
+  }
+]

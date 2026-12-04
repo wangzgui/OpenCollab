@@ -1,0 +1,202 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-4eca8d9a72784787a5ca8e2a503d89f8",
+  "args": {
+    "task_constraints": {
+      "description": "Predict horse outcome after initial clinical assessment, before treatment/outcome is known. Hospital numbers may represent repeated cases: the Controller isolates them in holdout and stratified group CV. They are not features. Surgery performed, retrospective lesion/pathology fields are excluded. Initial exam and fluid measurements are assumed available. Missing categorical tokens follow the fixed CSV reader. Evaluate accuracy (equal to micro-F1 in this setting) and inspect fold variation. This synthetic-derived task does not establish clinical deployment validity. No external data or published solutions.",
+      "kind": "classification",
+      "metric": "accuracy",
+      "split": "stratified_group_kfold",
+      "split_column": "hospital_number",
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "group_overlap_zero": true,
+      "cv_train_validation_disjoint": true,
+      "cv_holdout_isolated": true,
+      "cv_group_overlap_zero": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 0.6670783114891877,
+        "observed_validation_value": 0.6670783114891877,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": []
+        },
+        "hypothesis": "A linear model using all features can achieve baseline accuracy, and removing the top numeric predictors (total_protein, packed_cell_volume, pulse) will significantly reduce performance, indicating their importance.",
+        "rationale": "Establish a linear baseline with all features to quantify overall predictive capacity. The data profile shows strong numeric predictors (total_protein, packed_cell_volume, pulse) with high eta-squared values. Removing these will test whether the model relies on these specific features versus categorical ones. This controlled ablation isolates the impact of the most informative numeric variables wh",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 0.6680762608255056,
+        "observed_validation_value": 0.6680762608255056,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "rectal_exam_feces"
+              ],
+              "op": "missing",
+              "reason": "To explicitly capture systematic differences between observed and missing cases for the highly missing feature rectal_exam_feces, which showed high error rates for missing values in related features and has strong target association."
+            }
+          ],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Adding a missing indicator for the highly missing feature \"rectal_exam_feces\" will improve linear model accuracy by capturing systematic differences between observed and missing cases, as suggested by the error analysis showing high error rates for missing values in related features.",
+        "rationale": "The baseline linear model (e001) achieved 0.667 accuracy using all features. Error analysis revealed high error rates for missing values in features like \"temp_of_extremities\" (50% error when missing) and \"pain\" (47.8% error when \"depressed\"). The feature \"rectal_exam_feces\" has 140 missing values (14% of data) and showed 42.2% normalized mutual information with the target. Adding a missing indica",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "accepted",
+        "value": 0.6650672094780856,
+        "observed_validation_value": 0.6650672094780856,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "age",
+            "rectal_temp",
+            "pulse",
+            "respiratory_rate",
+            "temp_of_extremities",
+            "peripheral_pulse",
+            "mucous_membrane",
+            "capillary_refill_time",
+            "pain",
+            "peristalsis",
+            "abdominal_distention",
+            "nasogastric_tube",
+            "nasogastric_reflux",
+            "nasogastric_reflux_ph",
+            "rectal_exam_feces",
+            "abdomen",
+            "packed_cell_volume",
+            "total_protein",
+            "abdomo_appearance",
+            "abdomo_protein"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "total_protein",
+                "packed_cell_volume"
+              ],
+              "op": "ratio",
+              "reason": "To capture the relationship between total protein and packed cell volume, two clinically important indicators with strong target associations that may provide complementary information about the horse's physiological state."
+            }
+          ],
+          "parents": [
+            "e002"
+          ]
+        },
+        "hypothesis": "Creating a ratio feature between total_protein and packed_cell_volume will improve linear model accuracy by capturing the relationship between these two important clinical indicators, as both show strong target associations and may provide complementary information about the horse's physiological state.",
+        "rationale": "The error analysis from e002 shows high error rates for specific feature levels, particularly \"pain\" at \"depressed\" level (47.8% error) and \"abdomo_appearance\" at \"serosanguious\" (43.9% error). Both total_protein and packed_cell_volume show strong target associations (eta_squared values of 0.211 and 0.109 respectively) and are clinically relevant indicators. Creating a ratio feature between these ",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 0.6473029045643154,
+    "selected_experiment": "e002",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 0,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

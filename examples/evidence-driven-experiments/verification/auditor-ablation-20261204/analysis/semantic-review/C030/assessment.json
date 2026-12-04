@@ -1,0 +1,32 @@
+{
+  "case": "C030",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": null,
+    "status": "failed",
+    "reason": "run failed: BudgetStop",
+    "tokens": 0,
+    "steps": 1,
+    "session_id": "f582fb64dd444ec4ab55c0aa9cba28df",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": false,
+  "assessment": null,
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [],
+    "charged_or_reserved_tokens": 0
+  }
+}

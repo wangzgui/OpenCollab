@@ -1,0 +1,158 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-1a3b63aa498b43aa9abdb7c2aed8edbb",
+  "args": {
+    "task_constraints": {
+      "description": "Predict machine failure before failure outcomes are available. Five failure-mode outcome flags and the product serial identifier are excluded by the fixed data preparation. Use only the six observed process/type features. A fixed stratified 30000-row sample is used. Primary metric is probability-based ROC AUC, not accuracy. Minority recall uses native classifier labels without holdout threshold tuning. External research delivery includes probabilities for both encoded classes. Do not use external data or public solutions.",
+      "kind": "classification",
+      "metric": "roc_auc",
+      "split": "random",
+      "split_column": null,
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 0.8169955184413975,
+        "observed_validation_value": 0.8169955184413975,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": []
+        },
+        "hypothesis": "Adding a temperature ratio feature (Process/Air) improves ROC AUC by capturing thermal stress interactions.",
+        "rationale": "The data profile shows strong correlation (0.856) between Air and Process temperature, suggesting thermal interactions may be predictive. A ratio feature could capture stress relationships not visible in individual temperatures. Starting with linear model (C=1.0) as baseline, then adding the ratio to test interaction value. Using all features initially to establish reference performance before fea",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 0.8526822704642233,
+        "observed_validation_value": 0.8526822704642233,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "Torque [Nm]",
+                "Rotational speed [rpm]"
+              ],
+              "op": "ratio",
+              "reason": "To capture mechanical stress interactions between torque and rotational speed, which showed strong individual associations with the target in the data profile."
+            }
+          ],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Adding a torque-to-rotational speed ratio feature improves ROC AUC by capturing mechanical stress interactions, as torque showed the strongest association with the target in the data profile.",
+        "rationale": "The previous linear model (e001) achieved ROC AUC 0.817 using all features. The data profile shows Torque [Nm] has the strongest feature-target association (eta_squared=0.024). Rotational speed [rpm] also has notable outliers and a moderate association. A torque-to-speed ratio could capture mechanical stress interactions not represented by individual features. This is a focused feature engineering",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "accepted",
+        "value": 0.8185247962764155,
+        "observed_validation_value": 0.8185247962764155,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "Tool wear [min]",
+                "Rotational speed [rpm]"
+              ],
+              "op": "ratio",
+              "reason": "To capture wear-related stress interactions between tool wear and rotational speed, which showed moderate individual associations with the target and rotational speed had IQR outliers suggesting stress conditions."
+            }
+          ],
+          "parents": [
+            "e002"
+          ]
+        },
+        "hypothesis": "Adding a tool wear-to-rotational speed ratio feature improves ROC AUC by capturing wear-related stress interactions, as tool wear showed a moderate association with the target and rotational speed had outliers suggesting stress conditions.",
+        "rationale": "Building on the previous experiments (e001 and e002) that added temperature ratio and torque-to-speed ratio features, I observe that tool wear has a moderate association with the target (eta_squared=0.0024) and rotational speed shows IQR outliers (869), suggesting stress conditions. The current best model (e002) achieved ROC AUC 0.8527 with torque-to-speed ratio. Adding a tool wear-to-rotational s",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 0.8852249065141111,
+    "selected_experiment": "e002",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "14 identical feature hashes cross evaluation boundaries: review repeated-entity semantics; not by itself proof of leakage",
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 1902,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

@@ -1,0 +1,154 @@
+{
+  "identity": "C008",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": true,
+    "selected_code_policy": true,
+    "partition_disjoint": true,
+    "chronological_order": true,
+    "prediction_alignment": true,
+    "metric_recomputed": true,
+    "independent_training_reproduction": true
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict hourly bike demand conditional on observed legitimate weather and calendar information. Count components casual/registered are excluded. Datetime is reserved for chronological isolation; hour/dayofweek/month/year are uniformly prepared without labels. Train precedes validation, which precedes final holdout. Primary MAE is a study metric, not the original Kaggle RMSLE. This is conditional demand prediction, not an unconditional forecast with unknown future weather. No future labels, external training data or public solutions.",
+    "kind": "regression",
+    "metric": "mae",
+    "split": "time",
+    "split_column": "datetime",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "accepted",
+      "value": 142.6261920010113,
+      "observed_validation_value": 142.6261920010113,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "season",
+          "holiday",
+          "workingday",
+          "weather",
+          "temp",
+          "atemp",
+          "humidity",
+          "windspeed",
+          "hour",
+          "dayofweek",
+          "month",
+          "year"
+        ],
+        "hypothesis": "Linear regression using all features provides a baseline MAE; removing highly correlated temperature features (temp, atemp) will test their redundant contribution.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "Establish a linear baseline with all features to quantify overall performance. The data shows high correlation between temp and atemp (0.992), suggesting potential redundancy. Removing these correlated temperature features in a subsequent experiment will test whether they provide unique predictive signal or merely duplicate information, controlling for feature count and model complexity. This ablation helps identify essential predictors for bike demand.",
+        "source": "task.json"
+      }
+    },
+    {
+      "id": "e002",
+      "status": "accepted",
+      "value": 148.60909681908416,
+      "observed_validation_value": 148.60909681908416,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "season",
+          "holiday",
+          "workingday",
+          "weather",
+          "humidity",
+          "windspeed",
+          "hour",
+          "dayofweek",
+          "month",
+          "year"
+        ],
+        "hypothesis": "Removing highly correlated temperature features (temp, atemp) will reduce model complexity without significant performance degradation, as they provide redundant information.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [
+          "e001"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "The initial linear model (e001) used all features and achieved MAE 142.63. The data profile shows extremely high correlation (0.992) between temp and atemp, indicating redundancy. Error analysis revealed highest errors in month 6 and specific dayofweek/weather levels, suggesting calendar/weather features may be more informative than redundant temperature measures. Removing temp/atemp will test if these highly correlated features contribute unique predictive value or merely add noise, potentially improving model efficiency and generalization. This ablation directly addresses the observed high correlation and aims to simplify the model while maintaining performance.",
+        "source": "task.json",
+        "transforms": []
+      }
+    },
+    {
+      "id": "e003",
+      "status": "accepted",
+      "value": 147.9185461824602,
+      "observed_validation_value": 147.9185461824602,
+      "card": {
+        "estimated_seconds": 60,
+        "features": [
+          "season",
+          "holiday",
+          "workingday",
+          "weather",
+          "humidity",
+          "windspeed",
+          "hour",
+          "dayofweek",
+          "month",
+          "year"
+        ],
+        "hypothesis": "Creating a weather severity index by binning weather categories will improve model performance by capturing non-linear relationships between weather conditions and bike demand, potentially reducing errors in extreme weather scenarios.",
+        "model": "linear",
+        "parameters": {
+          "alpha": 1.0
+        },
+        "parents": [
+          "e002"
+        ],
+        "preprocessing": {
+          "numeric_imputation": "median",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "Based on error analysis from e001 and e002, weather shows a negative correlation with bike demand (Pearson -0.143) and appears in the highest error subgroups. The current linear model may not capture weather's non-linear effects. Binning weather into severity categories (clear, misty, light rain/snow, heavy rain/snow) could reveal more meaningful patterns than treating weather as a linear numeric feature. This builds on e002 (temperature ablation) by testing feature engineering rather than removal, focusing on a feature that appears in error subgroups. The weather bin transform aims to improve model fit while maintaining interpretability.",
+        "source": "task.json",
+        "transforms": [
+          {
+            "inputs": [
+              "weather"
+            ],
+            "op": "bin",
+            "reason": "Bin weather into severity categories to capture non-linear relationships and reduce errors in extreme weather scenarios"
+          }
+        ]
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": 142.75367984950276,
+  "metric": "mae",
+  "selected_experiment": "e001",
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+  "recomputed_holdout": 142.75367984950276
+}

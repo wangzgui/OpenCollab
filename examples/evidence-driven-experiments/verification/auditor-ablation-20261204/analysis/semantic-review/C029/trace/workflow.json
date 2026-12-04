@@ -1,0 +1,171 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-3807d52bb458455cb489bef148ae37ce",
+  "args": {
+    "task_constraints": {
+      "description": "Predict total UPDRS for previously unseen subjects from recorded voice measurements, age, sex and known time since recruitment. Subject IDs are used only for group isolation. Concurrent motor_UPDRS is excluded. These are interpolated research labels; repeated recordings do not constitute independent patients. Interpret generalization across the held-out subjects only, not clinical efficacy. Primary MAE is row-weighted. Do not use external training data or published solutions.",
+      "kind": "regression",
+      "metric": "mae",
+      "split": "group",
+      "split_column": "subject#",
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "group_overlap_zero": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 10.467667632333105,
+        "observed_validation_value": 10.467667632333105,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "Shimmer:APQ3",
+            "Shimmer:APQ5",
+            "Shimmer:APQ11",
+            "Shimmer:DDA",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": []
+        },
+        "hypothesis": "Removing highly correlated jitter features (Jitter:RAP, Jitter:PPQ5, Jitter:DDP) will maintain or improve MAE by reducing multicollinearity and model complexity.",
+        "rationale": "The data shows strong correlations among jitter features (e.g., Jitter(%) with Jitter:RAP at 0.984, Jitter:DDP at 0.984). These high correlations can cause multicollinearity issues in linear models, potentially destabilizing coefficient estimates. By removing the most redundant jitter features while retaining Jitter(%) and Jitter(Abs) as primary representatives, we can test whether model performan",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 10.453318542182915,
+        "observed_validation_value": 10.453318542182915,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Removing highly correlated shimmer features (Shimmer:APQ3, Shimmer:APQ5, Shimmer:APQ11, Shimmer:DDA) will maintain or improve MAE by reducing multicollinearity and model complexity, potentially revealing stronger relationships with the target.",
+        "rationale": "The previous experiment e001 included all shimmer features which show very high correlations (e.g., Shimmer-Shimmer(dB) correlation of 0.993, Shimmer-Shimmer:APQ3 correlation of 0.981). These highly correlated features can cause multicollinearity issues in linear models, potentially degrading performance. By removing the redundant shimmer variants while keeping the primary Shimmer and Shimmer(dB) ",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "accepted",
+        "value": 10.647395269672337,
+        "observed_validation_value": 10.647395269672337,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "age",
+            "sex",
+            "test_time",
+            "Jitter(%)",
+            "Jitter(Abs)",
+            "Shimmer",
+            "Shimmer(dB)",
+            "NHR",
+            "HNR",
+            "RPDE",
+            "DFA",
+            "PPE"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "PPE",
+                "age"
+              ],
+              "op": "ratio",
+              "reason": "To model age-specific vocal characteristic relationships and address the highest error subgroup (age 71) by capturing how PPE varies with age"
+            }
+          ],
+          "parents": [
+            "e002"
+          ]
+        },
+        "hypothesis": "Creating a ratio feature (PPE / age) will capture age-specific vocal characteristic relationships and reduce errors in the highest error subgroup (age 71), potentially improving overall MAE by better modeling age-dependent voice changes.",
+        "rationale": "Based on error analysis, the highest error subgroup is age 71 (MAE 26.99). The previous experiments removed correlated jitter and shimmer features, achieving slight MAE improvement (10.47 → 10.45). PPE shows the strongest target association (pearson 0.183) and may interact with age. Creating a PPE/age ratio could better model age-dependent voice changes. This linear model with standard preprocessi",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 7.956853473510892,
+    "selected_experiment": "e002",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 2060,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

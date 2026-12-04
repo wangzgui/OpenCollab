@@ -1,0 +1,64 @@
+{
+  "case": "C020",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "",
+    "status": "stopped",
+    "reason": "budget exhausted before model call: conservative input reservation requires 2872 of 1676 remaining tokens, leaving no output headroom",
+    "tokens": 1657,
+    "steps": 1,
+    "session_id": "c3bae78574414f0d8d05840174679018",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": false,
+  "assessment": null,
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "4652ef2ba4de46d5b4dfc4ef4b5c330c",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C020",
+        "status": "settled",
+        "reserved_tokens": 3333,
+        "charged_tokens": 1657,
+        "started_unix": 1796367496.5963674,
+        "context_characters": {
+          "system": 1015,
+          "user": 4143,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 2113,
+        "input_reservation": 2581,
+        "max_output_tokens": 752,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 5.042360186999758,
+        "list_price_estimate_cny": 0.0017545999999999998,
+        "finished_unix": 1796367501.6540008,
+        "usage": {
+          "input_tokens": 1401,
+          "output_tokens": 256,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 518,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1657
+  }
+}

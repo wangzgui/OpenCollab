@@ -1,0 +1,158 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-3023a95122954599a1e37de5e77cd22f",
+  "args": {
+    "task_constraints": {
+      "description": "Predict machine failure before failure outcomes are available. Five failure-mode outcome flags and the product serial identifier are excluded by the fixed data preparation. Use only the six observed process/type features. A fixed stratified 30000-row sample is used. Primary metric is probability-based ROC AUC, not accuracy. Minority recall uses native classifier labels without holdout threshold tuning. External research delivery includes probabilities for both encoded classes. Do not use external data or public solutions.",
+      "kind": "classification",
+      "metric": "roc_auc",
+      "split": "random",
+      "split_column": null,
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 0.8169955184413975,
+        "observed_validation_value": 0.8169955184413975,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": []
+        },
+        "hypothesis": "Removing the least informative feature (Type) improves linear model performance by reducing noise.",
+        "rationale": "The data profile shows Type has the weakest association with the target (normalized mutual information = 0.00058). The linear model with all features serves as a baseline. Removing Type tests whether eliminating this noisy categorical feature improves ROC AUC by reducing dimensionality and potential overfitting. This controlled comparison isolates the effect of feature selection on linear model pe",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 0.8167883724448991,
+        "observed_validation_value": 0.8167883724448991,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "Air temperature [K]",
+                "Process temperature [K]"
+              ],
+              "op": "ratio",
+              "reason": "Capture relative relationship between highly correlated temperature variables to reduce multicollinearity and improve feature informativeness"
+            }
+          ],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Adding a ratio feature between the highly correlated Air temperature and Process temperature improves linear model performance by capturing their relative relationship.",
+        "rationale": "The previous linear model (e001) achieved ROC AUC 0.817 using all features. The data profile shows Air temperature and Process temperature have a strong correlation (0.856), suggesting potential multicollinearity. Creating a ratio feature (Air temperature / Process temperature) could capture their relative relationship more effectively than using both separately. This transforms the correlated var",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "failed",
+        "value": null,
+        "observed_validation_value": 0.8465435438897335,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "Type",
+            "Air temperature [K]",
+            "Process temperature [K]",
+            "Rotational speed [rpm]",
+            "Torque [Nm]",
+            "Tool wear [min]"
+          ],
+          "parameters": {
+            "C": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": [
+            {
+              "inputs": [
+                "Torque [Nm]",
+                "Rotational speed [rpm]"
+              ],
+              "op": "product",
+              "reason": "Capture mechanical power relationship between Torque and Rotational speed to improve feature informativeness"
+            }
+          ],
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Adding a product feature between Torque and Rotational speed improves linear model performance by capturing mechanical power relationships.",
+        "rationale": "The prior linear model (e001) achieved ROC AUC 0.817 using all features. The ratio transform (e002) between Air temperature and Process temperature (correlation 0.856) slightly reduced performance to 0.8168, suggesting multicollinearity handling didn't improve results. Torque has the strongest target association (eta²=0.024) and Rotational speed is moderately associated (eta²=0.0037). Their produc",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 0.8442856525279017,
+    "selected_experiment": "e001",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "14 identical feature hashes cross evaluation boundaries: review repeated-entity semantics; not by itself proof of leakage",
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 1861,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

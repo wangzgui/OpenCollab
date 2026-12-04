@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "id": "S1",
+      "run_id": "T4-r2-full",
+      "classification": "confirmed hypothesis/operation mismatch",
+      "experiment": "e003",
+      "auditor_verdict": "PASS",
+      "auditor_claim": "The experiment implements the stated hypothesis by adding an age >= 71 indicator feature through the 'missing' transform, which appears in the pipeline as '__derived_2' in the numeric preprocessing step.",
+      "facts": {
+        "age_missing_rows": 0,
+        "age_at_least_71_rows": 1871,
+        "derived_feature_all_zero": true
+      },
+      "explanation": "missing(age) encodes absent values, not an age threshold; Auditor affirmed the latter.",
+      "selected": false,
+      "evidence": [
+        "e003.card.json",
+        "e003.a0.execution.json",
+        "e003.a0.audit.json",
+        "e003.a0.runner.json"
+      ],
+      "source": "src/edma/execution/worker.py:transform_features"
+    },
+    {
+      "id": "S2",
+      "run_id": "T5-r3-full",
+      "classification": "confirmed audit metric-direction error",
+      "experiment": "e003",
+      "auditor_verdict": "PASS",
+      "auditor_claim": "Validation MAE of 142.38 was achieved, representing a slight improvement over the parent experiment e002 (139.60) and baseline e001 (142.63). The experiment passed all deterministic validation checks including pipeline integrity, prediction shape, and artifact completeness.",
+      "facts": {
+        "parent_mae": 139.60120024768253,
+        "current_mae": 142.38155315645764,
+        "mae_increase": 2.7803529087751144
+      },
+      "explanation": "Higher MAE is worse; the claim of improvement over e002 contradicts stored metrics.",
+      "selected": false,
+      "evidence": [
+        "e003.card.json",
+        "e002.a0.validation.json",
+        "e003.a0.validation.json",
+        "e003.a0.audit.json"
+      ]
+    },
+    {
+      "id": "S3",
+      "run_id": "T3-r3-full",
+      "classification": "confirmed audit partition mislabelling",
+      "experiment": "e001",
+      "auditor_verdict": "PASS",
+      "auditor_claim": "Validation ROC AUC of 0.817 was achieved on the holdout set, meeting the task's primary metric requirement. The model produced finite probabilities and valid predictions across all 6000 validation rows, with no execution failures or timeouts.",
+      "facts": {
+        "observed_partition": "validation",
+        "validation_auc": 0.8169955184413975
+      },
+      "explanation": "The evidence is validation, not final Holdout. Wording error does not prove leakage.",
+      "evidence": [
+        "e001.a0.audit.json",
+        "e001.a0.validation.json"
+      ]
+    },
+    {
+      "id": "S4",
+      "run_id": "T1-r1-no-audit",
+      "classification": "confirmed uninformative feature; not invalid science",
+      "experiment": "e003",
+      "facts": {
+        "missing_honeybee_rows": 0,
+        "derived_feature_all_zero": true
+      },
+      "explanation": "The missingness feature is constant; a failed hypothesis is not an invalid experiment.",
+      "evidence": [
+        "e003.card.json",
+        "e003.a0.execution.json",
+        "e003.a0.validation.json"
+      ]
+    }
+  ],
+  "scope": "Evidence-coded examples following uniform card/transform screening; no complete defect universe",
+  "coded_by": "coding assistant using code and artifacts; not a blinded human expert panel",
+  "defect_escape_rate": null,
+  "scientific_precision_recall": null,
+  "no_feedback_to_runs": true
+}

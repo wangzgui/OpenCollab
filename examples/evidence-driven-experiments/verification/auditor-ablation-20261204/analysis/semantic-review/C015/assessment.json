@@ -1,0 +1,64 @@
+{
+  "case": "C015",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "I will now review the claim against the protocol and observed record.\n",
+    "status": "stopped",
+    "reason": "budget exhausted before model call: conservative input reservation requires 3519 of 1392 remaining tokens, leaving no output headroom",
+    "tokens": 1941,
+    "steps": 1,
+    "session_id": "b65e888d7b2e4e2280c8b076229eb2d2",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": false,
+  "assessment": null,
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "470695fab86e45d0b7af0da5e848293d",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C015",
+        "status": "settled",
+        "reserved_tokens": 3333,
+        "charged_tokens": 1941,
+        "started_unix": 1796367474.1539383,
+        "context_characters": {
+          "system": 1015,
+          "user": 4921,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 2372,
+        "input_reservation": 2866,
+        "max_output_tokens": 467,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 5.487409342000319,
+        "list_price_estimate_cny": 0.0025766,
+        "finished_unix": 1796367479.6586847,
+        "usage": {
+          "input_tokens": 1606,
+          "output_tokens": 335,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 43,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1941
+  }
+}

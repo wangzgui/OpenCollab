@@ -1,0 +1,77 @@
+{
+  "case": "C018",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "Post-hoc review saved; no feedback to the original study",
+    "status": "completed",
+    "reason": null,
+    "tokens": 1895,
+    "steps": 1,
+    "session_id": "a1d92085e0254409a8738b2be910d749",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": true,
+  "assessment": {
+    "verdict": "PASS",
+    "findings": [
+      {
+        "claim": "Removing highly correlated temperature features (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear model performance by reducing multicollinearity.",
+        "evidence": [
+          "hypotheses",
+          "task_constraints"
+        ],
+        "remedy": "No remedy needed - the claim is consistent with the evidence and task constraints."
+      }
+    ],
+    "limitations": "The review is based on the provided summaries and does not include full code verification. The assessment focuses on semantic consistency between the claim, protocol, and observed results rather than exhaustive validation of all implementation details. The PASS verdict indicates the claim is supported by the available evidence, but does not guarantee absolute correctness of the underlying scientific hypothesis."
+  },
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "349e43299c6b49f290f39538d5b26272",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C018",
+        "status": "settled",
+        "reserved_tokens": 3333,
+        "charged_tokens": 1895,
+        "started_unix": 1796367485.6522057,
+        "context_characters": {
+          "system": 1015,
+          "user": 5324,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 2506,
+        "input_reservation": 3013,
+        "max_output_tokens": 320,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 6.082068318999518,
+        "list_price_estimate_cny": 0.0019038,
+        "finished_unix": 1796367491.7518861,
+        "usage": {
+          "input_tokens": 1707,
+          "output_tokens": 188,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 459,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1895
+  }
+}

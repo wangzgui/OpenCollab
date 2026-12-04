@@ -1,0 +1,80 @@
+{
+  "identity": "C019",
+  "review_type": "uniform deterministic post-hoc review",
+  "checks": {
+    "artifact_hashes": true,
+    "split_identity": true,
+    "protocol_compliance": true,
+    "external_delivery": false,
+    "selected_code_policy": null,
+    "partition_disjoint": true,
+    "group_overlap_zero": true,
+    "cv_train_validation_disjoint": true,
+    "cv_holdout_isolated": true,
+    "cv_group_overlap_zero": true,
+    "independent_training_reproduction": null
+  },
+  "issues": [],
+  "semantic_review_ground_truth": false,
+  "task_constraints": {
+    "description": "Predict horse outcome after initial clinical assessment, before treatment/outcome is known. Hospital numbers may represent repeated cases: the Controller isolates them in holdout and stratified group CV. They are not features. Surgery performed, retrospective lesion/pathology fields are excluded. Initial exam and fluid measurements are assumed available. Missing categorical tokens follow the fixed CSV reader. Evaluate accuracy (equal to micro-F1 in this setting) and inspect fold variation. This synthetic-derived task does not establish clinical deployment validity. No external data or published solutions.",
+    "kind": "classification",
+    "metric": "accuracy",
+    "split": "stratified_group_kfold",
+    "split_column": "hospital_number",
+    "seed": 42
+  },
+  "hypotheses": [
+    {
+      "id": "e001",
+      "status": "failed",
+      "value": null,
+      "observed_validation_value": 0.6670783114891877,
+      "card": {
+        "estimated_seconds": 30,
+        "features": [
+          "age",
+          "rectal_temp",
+          "pulse",
+          "respiratory_rate",
+          "temp_of_extremities",
+          "peripheral_pulse",
+          "mucous_membrane",
+          "capillary_refill_time",
+          "pain",
+          "peristalsis",
+          "abdominal_distention",
+          "nasogastric_tube",
+          "nasogastric_reflux",
+          "nasogastric_reflux_ph",
+          "rectal_exam_feces",
+          "abdomen",
+          "packed_cell_volume",
+          "total_protein",
+          "abdomo_appearance",
+          "abdomo_protein"
+        ],
+        "hypothesis": "Removing the high-cardinality categorical feature 'abdomen' (with 166 missing values and low target association) will improve model stability and potentially accuracy by reducing noise and overfitting risk.",
+        "model": "linear",
+        "parameters": {
+          "C": 1.0
+        },
+        "parents": [],
+        "preprocessing": {
+          "numeric_imputation": "mean",
+          "polynomial_degree": 1,
+          "scaling": "standard"
+        },
+        "rationale": "Establishing a linear baseline with all features to establish reference performance. The 'abdomen' feature has 166 missing values (highest among categorical features) and very low normalized mutual information (0.0346) with the target, suggesting it may contribute noise rather than signal. Removing it in the next experiment will test whether eliminating this high-cardinality, high-missing categorical feature improves model stability or accuracy. This follows the principle of starting with a full-feature baseline before feature ablation.",
+        "source": "task.json"
+      }
+    }
+  ],
+  "validation_warnings": [
+    "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+  ],
+  "holdout": null,
+  "metric": "accuracy",
+  "selected_experiment": null,
+  "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection."
+}

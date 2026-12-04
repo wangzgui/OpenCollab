@@ -1,0 +1,77 @@
+{
+  "case": "C028",
+  "status": "completed",
+  "error_type": null,
+  "workflow_reason": null,
+  "agent_result": {
+    "output": "Post-hoc review saved; no feedback to the original study",
+    "status": "completed",
+    "reason": null,
+    "tokens": 1966,
+    "steps": 1,
+    "session_id": "9a0918423a3845b59f9a77c2ff521d1f",
+    "hard_budget_tokens": 3333,
+    "soft_budget_tokens": 3333,
+    "cleanup_complete": true,
+    "workspace_ready": true,
+    "observation_errors": []
+  },
+  "submission_accepted": true,
+  "assessment": {
+    "verdict": "PASS",
+    "findings": [
+      {
+        "claim": "A linear regression model using all voice measurement features plus age, sex, and test_time can establish a baseline MAE for predicting total_UPDRS.",
+        "evidence": [
+          "checks",
+          "hypotheses"
+        ],
+        "remedy": "No remedy needed - the claim is consistent with the evidence."
+      }
+    ],
+    "limitations": "The review is limited to the provided protocol and observed record. The assessment focuses on semantic consistency between the claim, protocol, and experimental results, not on clinical validity or broader scientific claims beyond the stated scope. The findings are provisional and based on the available evidence."
+  },
+  "adjudicated_ground_truth": false,
+  "usage": {
+    "authorization": {
+      "smoke": 50000,
+      "pilot": 3000000,
+      "review": 100000
+    },
+    "authorization_changes": [],
+    "calls": [
+      {
+        "id": "32d3e45de4654d0c8f63572cb360d5c8",
+        "phase": "review",
+        "run_id": "/root/.cache/auditor-ablation-20261204/study-v1/analysis-final/semantic-review/C028",
+        "status": "settled",
+        "reserved_tokens": 3333,
+        "charged_tokens": 1966,
+        "started_unix": 1796367532.4870088,
+        "context_characters": {
+          "system": 1015,
+          "user": 5538,
+          "assistant": 0,
+          "tool": 0
+        },
+        "tool_schema_characters": 663,
+        "native_input_estimate": 2578,
+        "input_reservation": 3092,
+        "max_output_tokens": 241,
+        "stage": "posthoc-review",
+        "provider_model": "glm-4.6v",
+        "seconds": 5.370071188000111,
+        "list_price_estimate_cny": 0.0018384,
+        "finished_unix": 1796367537.8718572,
+        "usage": {
+          "input_tokens": 1819,
+          "output_tokens": 147,
+          "reasoning_tokens": 0,
+          "cache_read_tokens": 527,
+          "cache_creation_tokens": null
+        }
+      }
+    ],
+    "charged_or_reserved_tokens": 1966
+  }
+}

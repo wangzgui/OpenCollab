@@ -1,0 +1,149 @@
+{
+  "workflow": "blinded-posthoc-review",
+  "run_id": "workflow-632fa6d28e3142948e1322e5a74ccd50",
+  "args": {
+    "task_constraints": {
+      "description": "Predict blueberry yield from the supplied observed agronomic and fruit measurements. This is not a pre-flowering forecast: fruitset, fruitmass and seeds are assumed observed at prediction time. Establish a reference, then propose evidence-based controlled experiments. Evaluate MAE; lower is better. Do not use external data, notebooks, solutions or leaderboard feedback.",
+      "kind": "regression",
+      "metric": "mae",
+      "split": "random",
+      "split_column": null,
+      "seed": 42
+    },
+    "checks": {
+      "artifact_hashes": true,
+      "split_identity": true,
+      "protocol_compliance": true,
+      "external_delivery": true,
+      "selected_code_policy": true,
+      "partition_disjoint": true,
+      "prediction_alignment": true,
+      "metric_recomputed": true,
+      "independent_training_reproduction": true
+    },
+    "hypotheses": [
+      {
+        "id": "e001",
+        "status": "accepted",
+        "value": 387.27882284865206,
+        "observed_validation_value": 387.27882284865206,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 1,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": []
+        },
+        "hypothesis": "Removing highly correlated temperature variables (MaxOfUpperTRange, MinOfUpperTRange, AverageOfUpperTRange, MaxOfLowerTRange, MinOfLowerTRange, AverageOfLowerTRange) will improve linear regression performance by reducing multicollinearity, as these variables show near-perfect correlations (0.998-1.0) and weak individual associations with yield (|r| < 0.03).",
+        "rationale": "The data shows strong multicollinearity among temperature variables (all pairwise correlations >0.998), which can destabilize linear models. These variables have very weak individual correlations with yield (|r| < 0.03), suggesting they may be redundant. By removing them, we test whether reducing multicollinearity improves model stability and performance. This ablation experiment establishes a con",
+        "text_truncated": true
+      },
+      {
+        "id": "e002",
+        "status": "accepted",
+        "value": 383.69905452660294,
+        "observed_validation_value": 383.69905452660294,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "clonesize",
+            "honeybee",
+            "bumbles",
+            "andrena",
+            "osmia",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 2,
+            "scaling": "standard"
+          },
+          "transforms": null,
+          "parents": [
+            "e001"
+          ]
+        },
+        "hypothesis": "Adding quadratic polynomial features for the three most predictive variables (fruitset, fruitmass, seeds) will improve linear regression performance by capturing non-linear yield relationships, as these features show strong linear associations (r > 0.82) and may exhibit diminishing returns or threshold effects.",
+        "rationale": "The first experiment established a linear baseline (MAE 387.28) by removing highly correlated temperature variables. Error analysis showed high residuals for specific clonesize values and rainfall features, suggesting potential non-linear relationships. The three most predictive features (fruitset, fruitmass, seeds) have strong linear associations (r > 0.82) but may exhibit non-linear yield relati",
+        "text_truncated": true
+      },
+      {
+        "id": "e003",
+        "status": "accepted",
+        "value": 381.53297464014474,
+        "observed_validation_value": 381.53297464014474,
+        "specification": {
+          "model": "linear",
+          "features": [
+            "clonesize",
+            "bumbles",
+            "RainingDays",
+            "AverageRainingDays",
+            "fruitset",
+            "fruitmass",
+            "seeds"
+          ],
+          "parameters": {
+            "alpha": 1.0
+          },
+          "preprocessing": {
+            "numeric_imputation": "mean",
+            "polynomial_degree": 2,
+            "scaling": "standard"
+          },
+          "transforms": [],
+          "parents": [
+            "e002"
+          ]
+        },
+        "hypothesis": "Removing the three least predictive pollinator variables (honeybee, andrena, osmia) with weak yield associations (|r| < 0.2) will improve linear regression performance by reducing noise and multicollinearity, while retaining the quadratic polynomial features for the strongest predictors (fruitset, fruitmass, seeds) that showed MAE improvement in e002.",
+        "rationale": "The previous best experiment (e002) showed MAE improvement by adding quadratic features for fruitset, fruitmass, and seeds (r > 0.82). However, three pollinator variables (honeybee, andrena, osmia) show weak associations with yield (|r| < 0.2) and may introduce noise. Removing these while retaining the successful polynomial features and stronger predictors (bumbles, clonesize, RainingDays) should ",
+        "text_truncated": true
+      }
+    ],
+    "holdout": 370.89003151428363,
+    "selected_experiment": "e003",
+    "interpretation": "Validation-only comparisons are exploratory; final holdout is evaluated after selection.",
+    "validation_warnings": [
+      "4 identical feature hashes cross evaluation boundaries: review repeated-entity semantics; not by itself proof of leakage",
+      "Static checks and runtime metadata cannot prove arbitrary Python semantics or absence of every leakage path"
+    ],
+    "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. This is a semantic assessment of summaries, not arbitrary full-code verification. Truncated or absent evidence cannot justify confident extra claims."
+  },
+  "sessions": 1,
+  "tokens_spent": 1988,
+  "budget_total": 3333,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

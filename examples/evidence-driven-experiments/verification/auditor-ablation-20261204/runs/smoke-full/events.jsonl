@@ -1,0 +1,5 @@
+{"mode": "multi", "split_id": "c953ff41b7f9adc2a34a880c5fe6abf5c8ed55807941c072d4c015b0069eb862", "time": 1796361286.0610073, "type": "initialized"}
+{"admitted": true, "expected_tokens": 7168, "remaining_tokens": 25000, "required_seconds": 2, "reservation": {"audit": 4096, "implementation": 1024, "planning": 1024, "recovery": 1024}, "time": 1796361286.068925, "type": "experiment_admission"}
+{"caps": {"audit": 10000, "research": 15000}, "enabled": true, "grant": 15000, "role": "planner", "time": 1796361286.0761738, "type": "role_budget_grant", "unspent_audit_not_transferable": 10000, "used": {"audit": 0, "research": 0}}
+{"failure_type": "infrastructure", "reason": "ProviderFailure", "time": 1796361347.564959, "type": "failure"}
+{"detail": "provider_stopped_after_failure", "exception": "ProviderFailure", "time": 1796361347.5676968, "type": "workflow_error"}
