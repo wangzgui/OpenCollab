@@ -95,8 +95,9 @@ def freeze(root, revision):
     proposed = json.loads((root / "protocol-proposed.json").read_text())
     if proposed["source_sha256"] != source_identity():
         raise ValueError("source changed after preflight; repeat offline preflight before freeze")
+    smoke_ids = json.loads((root / "smoke-ready.json").read_text())
     for group in ("full", "no-audit"):
-        result = json.loads((root / "runs" / f"smoke-{group}" / "summary.json").read_text())
+        result = json.loads((root / "runs" / smoke_ids[group] / "summary.json").read_text())
         if not result["application_success"]:
             raise BudgetStop("both_real_workflow_smokes_must_deliver_before_formal_freeze")
     if not revision:
@@ -113,14 +114,16 @@ async def execute(task, output, root, ledger, funding_path, secret, *, phase, po
     task.image = runner.preflight()
     with tempfile.TemporaryDirectory(prefix="auditor-ablation-provider-") as workspace:
         os.environ["OPENCOLLAB_API_KEY"] = secret
+        transport_ceiling = min(25000, task.limits.total_tokens) if phase == "smoke" else task.limits.total_tokens
         transport = create_transport(settings, workspace, ledger, phase, str(output),
-                                     task.limits.total_tokens, task.limits.max_cost)
+                                     transport_ceiling, task.limits.max_cost)
         transport.max_calls = task.limits.max_steps * task.limits.max_experiments
         transport.authorized_until = funding["valid_until"]
         config = {"study": "auditor-ablation", "provider": settings.public(), "organization": task.mode,
                   "source_sha256": source_identity(), "controller_versions": controller_versions(),
                   "image_id": task.image, "data_sha256": file_hash(Path(task.csv)),
                   "effective_configuration": transport.effective_configuration,
+                  "physical_transport_ceiling": transport_ceiling,
                   "role_envelopes": {"audit": pool, "research": task.limits.total_tokens - pool}, **metadata}
         try:
             _, report = await run_with_opencollab(task, output, llm=transport, pricing=settings.pricing,
@@ -139,7 +142,7 @@ async def execute(task, output, root, ledger, funding_path, secret, *, phase, po
                 transport.boundary.scan(output)
 
 
-async def run(root, historical_ledger, funding, smoke_task=None):
+async def run(root, historical_ledger, funding, smoke_task=None, smoke_suffix="", smoke_group="both"):
     root = Path(root)
     ledger = AblationLedger(root / "ledger.json", historical_ledger)
     secret = os.environ.pop("OPENCOLLAB_API_KEY", "")
@@ -156,7 +159,10 @@ async def run(root, historical_ledger, funding, smoke_task=None):
         raise ValueError("this execution requires the verified original framework checkout")
     (root / "runs").mkdir(exist_ok=True)
     if smoke_task:
-        cells = [{"group": group, "run_id": f"smoke-{group}"} for group in ("full", "no-audit")]
+        if any(c in smoke_suffix for c in ("/", "\\", ".")):
+            raise ValueError("invalid Smoke identity suffix")
+        groups = ("full", "no-audit") if smoke_group == "both" else (smoke_group,)
+        cells = [{"group": group, "run_id": f"smoke-{group}{smoke_suffix}"} for group in groups]
     else:
         cells = protocol["runs"]
     for index, cell in enumerate(cells):
@@ -175,9 +181,9 @@ async def run(root, historical_ledger, funding, smoke_task=None):
             task.mode = "multi"
             task.audit_policy = "required" if cell["group"] == "full" else "deterministic_ablation"
             task.limits.max_experiments = 1
-            task.limits.total_tokens = 25000
+            task.limits.total_tokens = 100000
             task.limits.stage_tokens = 32000
-            pool = 10000
+            pool = POOL
         else:
             frozen = protocol["tasks"][cell["task"]]
             if any(file_hash(Path(p)) != h for p, h in frozen["files"].items()):
@@ -198,6 +204,14 @@ async def run(root, historical_ledger, funding, smoke_task=None):
         print(json.dumps({**cell, **state}), flush=True)
         if any(c["status"] in {"pending", "unreconciled"} for c in ledger.snapshot()["calls"]):
             raise BudgetStop("unknown_usage_retained_pause_for_reconciliation")
+    if smoke_task:
+        successful = {}
+        for outcome in sorted((root / "runs").glob("smoke-*/study-outcome.json")):
+            row = json.loads(outcome.read_text())
+            if row["success"]:
+                successful[row["group"]] = row["run_id"]
+        if set(successful) == {"full", "no-audit"}:
+            write(root / "smoke-ready.json", successful)
 
 
 def main():
@@ -210,6 +224,8 @@ def main():
     parser.add_argument("--funding", type=Path)
     parser.add_argument("--smoke-task", type=Path)
     parser.add_argument("--revision")
+    parser.add_argument("--smoke-suffix", default="")
+    parser.add_argument("--smoke-group", choices=["both", "full", "no-audit"], default="both")
     args = parser.parse_args()
     if args.command == "prepare":
         preflight(args.original, args.root, args.historical_csv)
@@ -217,7 +233,7 @@ def main():
         freeze(args.root, args.revision)
     else:
         asyncio.run(run(args.root, args.historical_ledger, args.funding,
-                        args.smoke_task if args.command == "smoke" else None))
+                        args.smoke_task if args.command == "smoke" else None, args.smoke_suffix, args.smoke_group))
 
 
 if __name__ == "__main__":
