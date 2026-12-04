@@ -88,11 +88,22 @@ def collect(root, output, *, reproduce_models=False):
                     k: protocol["tasks"][cell["task"]]["configuration"][k]
                     for k in ("description", "kind", "metric", "split", "split_column", "seed")}
                 record["hypotheses"] = [
-                    {k: h.get(k) for k in ("id", "status", "value", "card")}
+                    {k: h.get(k) for k in ("id", "status", "value", "observed_validation_value", "card")}
                     for h in json.loads((folder / "summary.json").read_text())["experiments"]]
+                experiments = json.loads((folder / "summary.json").read_text())["experiments"]
+                row["deterministically_passed_experiments"] = sum(any(
+                    repo.read_json(a["validation"])["passed"] for a in h["attempts"] if a.get("validation"))
+                    for h in experiments)
+                row["deterministic_completion_rate"] = row["deterministically_passed_experiments"] / 3
+                row["acceptance_definition"] = (
+                    "Native Controller acceptance: Full includes LLM audit; No-Audit is deterministic only. "
+                    "Not a shared ground-truth scientific correctness label.")
                 record["holdout"] = row["final_holdout"]
                 record["metric"] = protocol["tasks"][cell["task"]]["configuration"]["metric"]
                 selection = repo.read_json("selection.json") if "selection.json" in repo.registry else None
+                record["selected_experiment"] = selection["experiment"] if selection else None
+                record["interpretation"] = json.loads((folder / "summary.json").read_text())["analysis"][
+                    "interpretation"]
                 record["checks"]["selected_code_policy"] = (
                     not inspect_code(repo.resolve(selection["code"]).read_text()) if selection else None)
                 split = json.loads((folder / "private-data/protocol.json").read_text())
@@ -158,7 +169,8 @@ def collect(root, output, *, reproduce_models=False):
                 "not_started": sum(r["status"] == "not_started" for r in selected),
                 **{key: stats([r.get(key) for r in selected]) for key in (
                     "final_holdout", "best_validation", "charged_or_reserved_tokens", "wall_seconds",
-                    "valid_experiment_completion_rate", "experiment_acceptance_rate", "training_seconds")}})
+                    "valid_experiment_completion_rate", "deterministic_completion_rate",
+                    "experiment_acceptance_rate", "training_seconds")}})
     write(output / "summary_by_task.json", summaries)
     write(output / "review-limitations.json", {
         "blind_review_scope": "Uniform hash/protocol/metric/prediction checks and optional fresh training reproduction",

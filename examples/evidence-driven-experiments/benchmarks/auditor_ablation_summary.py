@@ -36,6 +36,8 @@ def summarize(root, analysis):
             "delivered": sum(r["task_success"] for r in selected),
             "task_success_rate": ratio(sum(r["task_success"] for r in selected), len(selected)),
             "valid_experiments": valid, "planned_experiments": planned,
+            "deterministically_passed_experiments": sum(r.get("deterministically_passed_experiments", 0)
+                                                        for r in selected),
             "valid_completion_rate": ratio(valid, len(selected) * 3),
             "acceptance_rate": ratio(valid, planned),
             "completed_searches": sum(r.get("search_completed", False) for r in selected),

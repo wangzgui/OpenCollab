@@ -11,6 +11,7 @@ from auditor_ablation_continue import acknowledge, connection_check
 from edma.ablation_ledger import AblationLedger
 from edma.agents import SCIENTIFIC_REVIEW
 from edma.contracts import canonical
+from edma.contracts import file_hash
 from edma.provider import ProviderSettings, create_transport, verify_funding
 
 SCHEMA = {
@@ -60,14 +61,16 @@ def compact(packet):
     for row in packet.get("hypotheses", []):
         card = row.get("card") or {}
         history.append({
-            **{k: row.get(k) for k in ("id", "status", "value")},
-            "specification": {k: card.get(k) for k in ("model", "features", "parameters", "transforms", "parents")},
+            **{k: row.get(k) for k in ("id", "status", "value", "observed_validation_value")},
+            "specification": {k: card.get(k) for k in (
+                "model", "features", "parameters", "preprocessing", "transforms", "parents")},
             "hypothesis": card.get("hypothesis", "")[:800],
             "rationale": card.get("rationale", "")[:400],
             "text_truncated": len(card.get("hypothesis", "")) > 800 or len(card.get("rationale", "")) > 400,
         })
     return {"task_constraints": packet.get("task_constraints"), "checks": packet["checks"],
             "hypotheses": history, "holdout": packet.get("holdout"),
+            "selected_experiment": packet.get("selected_experiment"), "interpretation": packet.get("interpretation"),
             "scope": "Full artifact hashes, code policy, predictions and metrics were checked deterministically. "
                      "This is a semantic assessment of summaries, not arbitrary full-code verification. "
                      "Truncated or absent evidence cannot justify confident extra claims."}
@@ -90,6 +93,12 @@ async def review(root, analysis, historical, funding, approval=None):
     if policy and (not policy.get("user_approved") or policy.get("study") != "auditor-ablation"):
         raise ValueError("invalid study continuation approval")
     settings = ProviderSettings(model="glm-4.6v", max_output_tokens=768)
+    (destination / "review-manifest.json").write_text(json.dumps({
+        "review_code_sha256": file_hash(Path(__file__)), "provider": settings.public(),
+        "per_case_tokens": 3333, "review_phase_cap": 100000, "schema": SCHEMA,
+        "case_files": {p.name: file_hash(p) for p in sorted((analysis / "blinded-packets").glob("C*.json"))},
+        "ground_truth": False, "original_runs_ended": True,
+    }, indent=2) + "\n")
     # The private correspondence map is deliberately not read by the reviewer.
     for path in sorted((analysis / "blinded-packets").glob("C*.json")):
         packet = compact(json.loads(path.read_text()))
@@ -109,7 +118,9 @@ async def review(root, analysis, historical, funding, approval=None):
                 return await ctx.agent_run(canonical(inputs), label="posthoc-review",
                     system_prompt=SCIENTIFIC_REVIEW + " This is a blinded post-hoc review. "
                     "Use submit_review once. Do not guess group identity or treat deterministic validity "
-                    "as proof of scientific claims. Findings are provisional, not adjudicated ground truth.",
+                    "as proof of scientific claims. A proposed hypothesis is not an observed improvement claim. "
+                    "Do not equate pipeline acceptance status with independent scientific correctness. "
+                    "Findings are provisional, not adjudicated ground truth.",
                     tools=[tool], budget=3333, max_steps=2, timeout=90, cleanup_timeout=30)
 
             error_type = None
